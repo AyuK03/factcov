@@ -236,6 +236,17 @@ class Verbs:
     events: Mapping[str, str]
 
 
+def relations_asked(question: str) -> frozenset[str]:
+    """The relationship types a question names, such as DEPENDS_ON for "depend on" (D-069)."""
+    text = " ".join(question.lower().split())
+    return frozenset(
+        rel
+        for phrase, (relation, _) in load_verbs().phrases.items()
+        if relation.last == relation.follow and re.search(rf"\b{re.escape(phrase)}\b", text)
+        for rel in relation.follow
+    )
+
+
 @cache
 def load_verbs() -> Verbs:
     """Read the bundled phrases. Raises ValueError for an unknown key or a repeated phrase."""

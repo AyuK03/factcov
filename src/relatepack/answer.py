@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from relatepack.packer import Status
-from relatepack.verifier import ABSTENTION
+from relatepack.verifier import ABSTENTION, relations_asked
 
 DEFAULT_MODEL = "qwen2.5:3b"
 # The one instruction every arm gets, word for word (D-039). Everything after it is the arm's own
@@ -81,6 +81,8 @@ def stub_answer(compilation: Mapping[str, Any]) -> str:
     if not lines:  # a single anchor without a target: state what the prompt says about it
         anchors = set(compilation["anchors"])
         about = [e for e in compilation["edges"] if anchors & {e["src"], e["dst"]}]
+        asked = relations_asked(compilation["question"])
+        about = [e for e in about if e["rel"] in asked] or about
         lines = [f"{name(e['src'])} {says(e['src'], e['rel'])} {name(e['dst'])}." for e in about]
     if not lines:
         lines = [f"The question is about {name(node_id)}." for node_id in compilation["anchors"]]
@@ -106,7 +108,8 @@ def graph_draft(compilation: Mapping[str, Any]) -> str:
     lead = []
     if compilation["candidates"]:
         best, anchor = compilation["candidates"][0]["id"], compilation["anchors"][0]
-        if compilation["intent"] == "causal":
+        # A recorded cause is one link away, and the body already says it.
+        if compilation["intent"] == "causal" and len(compilation["candidates"][0]["path"]) > 1:
             lead = [f"{name(best)} caused {name(anchor)}."]
     body = stub_answer({**compilation, "status": Status.GROUNDED})
     return "\n".join(lead) + ("\n" if lead else "") + body

@@ -36,6 +36,7 @@ from relatepack.packer import (
 )
 from relatepack.render import make_aliases
 from relatepack.time_order import CHANGED_BY, CLAIM, CONFIGS, INCIDENTS, PRS, PathRule
+from relatepack.verifier import relations_asked
 
 FORMAT = 1  # version of the compilation JSON
 MAX_ANCHORS = 3
@@ -704,6 +705,7 @@ def compile_question(
             # D-068: in a store of documents, the facts closest to the question in meaning fill the
             # prompt, from around the search hits.
             relevance=search.similar(question, ids) if documents else None,
+            asked=relations_asked(question),
         )
         if result.status is Status.UNCONNECTED:
             warnings += ("the anchors do not connect: the prompt holds the facts nearest each one",)
