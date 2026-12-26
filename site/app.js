@@ -158,7 +158,7 @@ async function prove() {
 
 // ---- verdicts ----
 const VERDICTS = {
-  SUPPORTED: ["yes", "Backed by the graph"],
+  SUPPORTED: ["yes", "Its link or value is on record"],
   CONTRADICTED: ["no", "False"],
   UNSUPPORTED: ["no", "Not in the facts"],
   UNDETERMINED: ["unsure", "Cannot be confirmed"],
@@ -169,7 +169,9 @@ function verdicts(list, findings, own = false) {
     ...findings.map((f) => {
       // The graph's own draft gives up only when no link says what was asked.
       const none = own && f.check === "abstention";
-      const [kind, word] = none ? ["unsure", "Nothing on record says it"] : VERDICTS[f.verdict];
+      const [kind, word] = none ? ["unsure", "Nothing on record says it"]
+        : f.reason.startsWith("abstains, and") ? ["yes", "Right: no record answers this"]
+        : VERDICTS[f.verdict];
       const parts = f.sentence.split(/(\[N\d+(?:, ?N\d+)*\])/).map((part) =>
         /^\[N\d/.test(part) ? el("span", { className: "cite", textContent: part.slice(1, -1) }) : part,
       );
@@ -444,8 +446,9 @@ function render() {
 function numbers({ tables, verifier }) {
   const v = verifier;
   $("numbers").append(
-    el("p", { textContent: `The checker caught ${v.detected} of ${v.wrong} planted errors and wrongly rejected ${v.falsely_rejected} of ${v.correct} correct ones, leaving ${v.left_undetermined} it could not confirm. The project’s author wrote those sentences on a small invented graph, so this shows it works as designed, not how it does in the wild.` }),
-    el("p", { textContent: `Finding the right facts is the weak part. On ${tables[0].rows[0].correct.n} questions about a software manual, plain search with a longer prompt answered more:` }),
+    el("p", { textContent: "What it misses today. An outside review wrote 16 false sentences to probe for gaps, and 11 were accepted. Most added a made-up detail to a true link; others gave a wrong severity or status. For seven invented incidents it also accepted 16 changes that were not the recorded cause. Fixing this is the current work." }),
+    el("p", { textContent: `On the project’s own test sentences it caught ${v.detected} of ${v.wrong} errors and wrongly rejected ${v.falsely_rejected} of ${v.correct} correct ones. We wrote those sentences ourselves, on a small invented graph, so they show it works as designed and not how accurate it is.` }),
+    el("p", { textContent: `Finding the right facts is also weak. On ${tables[0].rows[0].correct.n} questions about a software manual, plain search with a longer prompt answered more:` }),
     ...tables.map((t) =>
       el("div", { className: "scroll", tabIndex: 0 },
         el("table", {},
