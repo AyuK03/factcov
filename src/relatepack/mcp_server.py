@@ -4,13 +4,15 @@ checks an answer against it.
     uv run python -m relatepack.mcp_server            # stdio, for an MCP client
     RELATEPACK_STORE=data/d2_docs.rl uv run python -m relatepack.mcp_server
 
-Tools: compile_context and verify_citations. Resources: relatepack://schema and
-relatepack://node/{id}. Everything runs offline and read-only: the store is opened read-only for
-each call, and no model is called.
+Tools: ask (one question to one checked answer), and compile_context and verify_citations for
+agents that want the parts. Resources: relatepack://schema and relatepack://node/{id}. Everything is
+read-only. ask calls the model set in RELATEPACK_ENDPOINT or OLLAMA_HOST, or answers from the graph
+alone if neither is set; the other tools call no model.
 """
 
 import json
 import os
+import threading
 from pathlib import Path
 from typing import Any
 
@@ -18,6 +20,7 @@ import relate
 from mcp.server.mcpserver import MCPServer
 
 from relatepack import adapters
+from relatepack.ask import Asker, AskWorker
 from relatepack.compiler import compile_question
 from relatepack.cypher import open_fixture, plain
 from relatepack.datasets import ROOT
@@ -31,8 +34,11 @@ NEIGHBOURS = 25
 
 
 def store_path() -> str:
-    """The store this server reads: RELATEPACK_STORE, or D1; "fixture" is the seed graph."""
-    return os.environ.get("RELATEPACK_STORE") or str(DEFAULT_STORE)
+    """The store this server reads: RELATEPACK_STORE, or D1 when run from a clone, else the seed
+    graph ("fixture"), which ships inside the package so an installed server always answers."""
+    if chosen := os.environ.get("RELATEPACK_STORE"):
+        return chosen
+    return str(DEFAULT_STORE) if DEFAULT_STORE.exists() else "fixture"
 
 
 def _open() -> relate.Connection:
@@ -43,11 +49,37 @@ def _open() -> relate.Connection:
 server = MCPServer(
     name="relatepack",
     instructions=(
-        "Call compile_context with a question to get a small prompt of cited facts from the graph, "
+        "Call ask with a question to get one checked answer with its sources. Or, step by step: "
+        "call compile_context with a question to get a small prompt of cited facts from the graph, "
         "answer from those facts only, citing [N...] references, then call verify_citations with "
         "your answer and the compilation to see which sentences the graph supports."
     ),
 )
+
+
+_askers: dict[str, AskWorker] = {}
+_askers_lock = threading.Lock()  # two first questions at once must not open the store twice
+
+
+def _asker() -> AskWorker:
+    """One Asker per store, opened at the first question and kept open on its own thread."""
+    path = store_path()
+    with _askers_lock:
+        if path not in _askers:
+            _askers[path] = AskWorker(lambda: Asker(path))
+        return _askers[path]
+
+
+@server.tool(
+    description=(
+        "Answer a question from the knowledge graph in one step. Returns a checked answer, a status "
+        "(Confirmed, Likely, Couldn't establish, or Which one did you mean?), why, what is missing, "
+        "and the sources. Sentences the records do not support are already removed."
+    )
+)
+def ask(question: str, context: str = "") -> dict[str, Any]:
+    """The result of relatepack.ask, with graph detail under details."""
+    return _asker().ask(question, context=context or None).to_json()
 
 
 @server.tool(description="Compile a question into a small prompt of cited graph facts.")

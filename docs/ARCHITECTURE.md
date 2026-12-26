@@ -4,6 +4,8 @@ How RelatePack works, in diagrams. [SPEC.md](SPEC.md) has the exact rules, and [
 
 ## Pipeline
 
+![From a store to a checked answer: anchors, bridges, packing, a model or the graph's own draft, and the verifier](diagrams/architecture-pipeline.svg)
+
 The compiler turns a question into a prompt with no model involved, and the model's answer is then checked against that prompt's facts.
 
 ```mermaid
@@ -27,6 +29,7 @@ flowchart LR
   class S,A,B,E,V relate;
 ```
 
+- **One question, one answer (D-076):** `ask.py` runs these stages, drops every model sentence the verifier does not support, falls back to the graph's own draft when none is left, and puts one label on the result. The `ask` command, the chat page (`serve.py`) and the MCP `ask` tool all return this same result, described by [ask-result.json](schema/ask-result.json).
 - **A GitHub repository (D-073):** `github.py` turns GitHub's public records into nodes and links, and the same stages then run on them. The page passes it the browser's `fetch`, the CLI passes `urllib`; everything after that is shared.
 - **In the browser (D-071):** the live explorer runs these same stages from `src/relatepack`, with Relate's WebAssembly build in place of `relate-db`. The page checks that both give the same prompt hash.
 - **Prevention points** (D-026, D-064): the links without which no valid route leads from the cause to the effect, found on the full time-valid graph.

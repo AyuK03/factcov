@@ -1,9 +1,14 @@
 {
   "mcpServers": {
     "relatepack": {
-      "command": "uv",
-      "args": ["run", "--directory", "/path/to/relatepack", "python", "-m", "relatepack.mcp_server"],
-      "env": {"RELATEPACK_STORE": "data/eng_vault.rl"}
+      "command": "uvx",
+      "args": [
+        "--python",
+        "3.11",
+        "--from",
+        "git+https://github.com/AyuK03/relatepack",
+        "relatepack-mcp"
+      ]
     }
   }
 }

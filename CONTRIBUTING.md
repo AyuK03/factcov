@@ -190,8 +190,8 @@ and the parts of [docs/SPEC.md](docs/SPEC.md) that the step touches.
 | [docs/DATA_GUIDE.md](docs/DATA_GUIDE.md) | How to write and build the D1 markdown vault |
 | [docs/relate-dialect-findings.md](docs/relate-dialect-findings.md) | Cypher and CLI forms tested against the pinned `relate-db` |
 | [docs/LESSONS.md](docs/LESSONS.md) | What went wrong, why, and what now prevents it |
-| `JUDGES.md` | Copy-paste commands and expected output per OS (planned) |
+| `JUDGES.md` | Copy-paste commands and expected output per OS |
 | `data/MANIFEST.json` | Store counts, content hash and versions |
-| [.env.example](.env.example) | Model host, model name and an optional hosted-model key |
-| `mcp_config.example.json` | Example MCP client configuration (planned) |
+| [.env.example](.env.example) | Local model address and name, and an optional GitHub token |
+| `mcp_config.example.json` | Example MCP client configuration |
 | `CONTRIBUTING.md` | This file |
