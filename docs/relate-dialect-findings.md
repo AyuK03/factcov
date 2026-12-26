@@ -86,3 +86,9 @@ Sources: the installed `relate` agent skill, `relate agent-context`, `relate <co
 - The query string uses an operator syntax: `AND`, `OR` and `NOT` are operators, `*` matches everything, and quotes, parentheses and brackets are errors. The compiler sends only the question's lower-case words, joined by spaces.
 - Scores repeat exactly across runs, so `ORDER BY score DESC, id` gives a fixed order.
 - A read-only store cannot create the index, so the store build (P1.2) has to.
+
+### WebAssembly build (D-071)
+
+- Relate's official 1.5.0 browser build (`relate-relate-wasm-1.5.0.tgz`) runs every query of the compiler and the verifier unchanged, including full-text `SEARCH`, `ALL SHORTEST` and quantified patterns, and gives the same prompt hashes.
+- `LIMIT` takes at most 2^31 - 1 there: a larger value fails with `IntegerTooLarge: SKIP/LIMIT exceeds the platform row-index width` (L-029).
+- `scripts/check_site.mjs` pins both in Chrome.

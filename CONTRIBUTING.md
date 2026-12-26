@@ -57,6 +57,7 @@ uv run ruff format .                                                      # form
 uv run relatepack compile "<question>" --store fixture --answer answer.txt
 uv run relatepack verify --answer answer.txt --compilation compilation.json
 uv run python eval/verifier_eval.py                                       # verifier results table
+uv run python scripts/build_site.py                                       # live explorer, in build/site
 uv run python -m relatepack.d2 build                                      # build the D2 store
 relate query -d data/eng_vault.rl --read-only                             # inspect the D1 store
 ```
@@ -72,7 +73,8 @@ relate query -d data/eng_vault.rl --read-only                             # insp
    test first and record the result there (see [Cypher rules](#cypher-rules)).
 4. **Determinism.** `ORDER BY` before every `LIMIT`; ties broken on `(src_id, rel_type, dst_id)`;
    anchors resolved through `:Entity(id)`; no unseeded randomness.
-5. **Offline and zero-key.** Compile, verify, the explorer and MCP run with no network and no keys.
+5. **Offline and zero-key.** Compile, verify and MCP run with no network and no keys. The live
+   explorer loads from the network, then sends nothing (D-071).
    Model steps are optional; keys come only from `.env` and are never committed.
 6. **Every behaviour change ships with tests,** and pytest and ruff pass (see [Tests](#tests)).
 7. **Scope.** P0 modules first; P1 and P2 only when agreed. A new dependency goes into
@@ -89,8 +91,9 @@ relate query -d data/eng_vault.rl --read-only                             # insp
 11. **Lessons.** Read [docs/LESSONS.md](docs/LESSONS.md) before starting a task. When something goes
     wrong, add an entry and turn it into a rule or a test where possible.
 12. **Professional and neutral.** The repository, its commit messages, pull requests and comments
-    describe the work, not the tools used to produce it. No `Co-Authored-By` lines, "Generated with"
-    notes or tool credits; `.githooks/commit-msg` rejects them.
+    describe the work, not the tools used to produce it. Ayushi Kandpal is the only author of new
+    commits (D-072): never add a co-author, human or tool. No `Co-Authored-By` lines, "Generated with"
+    notes or tool credits, for any assistant or editor; `.githooks/commit-msg` rejects them.
 
 ## Docs sync
 
@@ -150,9 +153,9 @@ The suite grows with behaviours, not with examples.
 
 ## Workflow
 
-**Members.** Member 1 owns the engine and D2, and writes the benchmark questions. Member 2 owns D1, D3,
-evaluation and the reasoning features in Phase 12. The full split is in
-[docs/PLAN.md](docs/PLAN.md). Member 1 never opens, reads or quotes anything in `data/traps/`, so the
+**Members.** Member 1, Ayushi Kandpal, owns every open step (D-045, D-072). Member 2 built the store
+pipeline and the D1 vault, and no longer works on the project. Until the Stage 1 questions are frozen
+(D-044), Member 1 never opens, reads or quotes anything in `data/traps/`, so the
 questions are written without knowledge of the planted traps.
 
 **Before starting,** read this file, [docs/PLAN.md](docs/PLAN.md), [docs/LESSONS.md](docs/LESSONS.md),

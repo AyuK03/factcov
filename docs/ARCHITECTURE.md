@@ -27,8 +27,9 @@ flowchart LR
   class S,A,B,E,V relate;
 ```
 
-- **Prevention points** (planned, D-026): the links without which no valid route leads from the cause to the effect, found on the full time-valid graph.
-- **Anchors** are exact matches on an id, name or key, then one more from Relate's full-text index when the question describes an entity instead of naming it. A weak or tied text match is reported, not guessed, and a name that is not in the store is never matched by its parts.
+- **In the browser (D-071):** the live explorer runs these same stages from `src/relatepack`, with Relate's WebAssembly build in place of `relate-db`. The page checks that both give the same prompt hash.
+- **Prevention points** (D-026, D-064): the links without which no valid route leads from the cause to the effect, found on the full time-valid graph.
+- **Anchors** are exact matches on an id, name or key, then one more from Relate's full-text index when the question describes an entity instead of naming it. A weak or tied text match is reported, not guessed, and a name that is not in the store is never matched by its parts. In a store of documents, hybrid search picks the anchor instead (D-068).
 - **Bridges:** the intent's edge types and time rule are inside the Cypher path pattern. A Python search takes over when Relate's paths do not settle the answer, and the compiler counts how often; see [Where the search runs](SPEC.md#where-the-search-runs).
 
 ## Packing

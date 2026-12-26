@@ -8,9 +8,8 @@
 
 | Member | Owns |
 | --- | --- |
-| Member 1 (M1) | Owns every open step since 10 Dec (D-045): engine, data, evaluation, judge experience. Writes the main benchmark questions blind to `data/traps/` (Stage 1), then the trap probes after the Stage 1 freeze (Stage 2, D-044). |
+| Member 1 (M1) | Ayushi Kandpal. Owns every open step and finishes the project alone (D-045, D-072): engine, data, evaluation, judge experience. Writes the main benchmark questions blind to `data/traps/` (Stage 1), then the trap probes after the Stage 1 freeze (Stage 2, D-044). |
 | Member 2 (M2) | Built the store pipeline (Phase 1) and the D1 vault with its traps (P4.1). On 10 Dec handed every open task to M1 (D-045). |
-| Both | Final docs, video and submission. |
 
 ## How to read this file
 
@@ -24,12 +23,9 @@
 
 | Member | Now | Next | Blocked |
 | --- | --- | --- | --- |
-| M1 | Paused on 11 Dec; work handed to Member 2 for review and finishing (see "Handover to Member 2") | Confirm the D1 Stage 1 questions and their `needs_chain` labels | Nothing |
-| M2 | Review, enhance and finish: the handover list below | D1 freeze, D1 dev rounds, Stage 2 traps, D1 test runs, submission | D1 runs wait for Member 1's confirmation of the D1 questions |
+| M1 | Live explorer (P9.1), plain questions, verifier on copied notation | Confirm and freeze the D1 questions, then the pending list below | D1 runs and the traps wait for the D1 freeze, which needs Ayushi's review of the questions |
 
-Member 2's clone was reset to the new history on 9 Dec (D-023).
-
-## Handover to Member 2 (11 Dec)
+## Pending work (written 11 Dec, taken back by Member 1 on 26 Dec, D-072)
 
 Everything is on `main`; nothing is kept only on Member 1's machine except tool settings. Built files
 that are not committed are rebuilt by: `uv run python -m relatepack.d2 build` (D2 store) and
@@ -38,7 +34,7 @@ that are not committed are rebuilt by: `uv run python -m relatepack.d2 build` (D
 **State.** D2 is frozen (D-043) and its test split has run once on both models (3B and 7B), verified
 against the frozen method (D-055, D-065). RelatePack loses to hybrid search on D2 accuracy; the README
 says so beside prompt size (D-057). Causal direction, time-valid facts, the graph draft, constrained
-output and prevention points are built (D-058, D-061 to D-064). 468 tests pass.
+output and prevention points are built (D-058, D-061 to D-064).
 
 **Pending, in order:**
 
@@ -59,10 +55,9 @@ output and prevention points are built (D-058, D-061 to D-064). 468 tests pass.
    separately.
 5. **Verifier on real answers (P6.4):** label a sample of 3B answers by hand before the verifier sees
    them; publish detection and false-rejection rates.
-6. **Not built yet:** D3 (P4.3), the static explorer (P9.1), spreading activation and pattern memory
+6. **Not built yet:** D3 (P4.3), spreading activation and pattern memory
    (P12.7, P12.8, keep only if dev improves), the retry (P11.2) and the other stretch steps.
-7. **Submission:** final README and JUDGES.md pass (the 60-second tour still mentions the explorer
-   as planned); record the video from `docs/submission/VIDEO_SCRIPT.md`; paste
+7. **Submission:** final README and JUDGES.md pass; record the video from `docs/submission/VIDEO_SCRIPT.md`; paste
    `docs/submission/DEVPOST.md` into Devpost (re-check every number against the README); run a
    secrets check over the whole history; make the repo public and add the topics `relate` and
    `relate-neo4j-hackathon`.
@@ -80,10 +75,10 @@ Every step is built in full; milestones set the order, not a reduced scope. The 
 | ID | Milestone | Owner | Status | Reached when |
 | --- | --- | --- | --- | --- |
 | MS1 | Walking skeleton | M1 | [x] 2026-12-08, CI passed on `d0a24c7` | Built on a Cypher seed fixture (P3.4), so it does not depend on M2. The fixture, `relatepack compile`, IR with hash, a stub or local-model answer, `relatepack verify` and printed verdicts work end to end, and run in CI. Needs Phase 2, P3.1, P3.4, P5.0, P6.0 (verifier v0), and the parts of P5.1 and P5.2 that run on the fixture; those two steps are finished on the built store for MS2. P6.1's full checks come after MS1 |
-| MS2 | Real data end to end | Both | [ ] | The same path works on D1 and D2 with the real anchor resolver, packer and verifier. Needs P4.1, P4.2, P5.1 to P5.3 and P6.1 |
+| MS2 | Real data end to end | M1 | [ ] | The same path works on D1 and D2 with the real anchor resolver, packer and verifier. Needs P4.1, P4.2, P5.1 to P5.3 and P6.1 |
 | MS3 | Measured | M1 | [ ] | Benchmark results are committed and the README tables are generated from them. Needs P12.3 to P12.6, a keep-or-drop decision on P12.7 and P12.8, P8.2 and P8.3 |
-| MS4 | Judge-ready | Both | [ ] | Explorer is live; `JUDGES.md`, demo and fresh-clone check are done; video is recorded. Needs P9.1 to P9.3, P10.1 and the video and fresh-clone parts of P10.2 |
-| MS5 | Submitted | Both | [ ] | Submission is confirmed on Devpost. Needs P10.2 |
+| MS4 | Judge-ready | M1 | [ ] | Explorer is live; `JUDGES.md`, demo and fresh-clone check are done; video is recorded. Needs P9.1 to P9.3, P10.1 and the video and fresh-clone parts of P10.2 |
+| MS5 | Submitted | M1 | [ ] | Submission is confirmed on Devpost. Needs P10.2 |
 
 ## Phase overview
 
@@ -116,8 +111,8 @@ The numbers and priorities match "Feature modules" in [SPEC.md](SPEC.md#feature-
 | 5 | Baselines (`src/relatepack/baselines/`) | P0 | Built: arms A to E, chunk index in Relate (D-048) | M1 | P8.1 |
 | 6 | Benchmark (`eval/`) | P0 | Runner, aliases and report built; runs pending | M1 | P8.0, P8.2, P8.3 |
 | 7 | MCP server (`src/relatepack/mcp_server.py`) | P0 | Planned | M1 | P3.3, P6.3 |
-| 8 | CLI (`src/relatepack/cli.py`) | P0 | In progress: `compile` and `verify` | M1 | P3.1, P3.2, P9.2 |
-| 9 | Static explorer (`site/`) | P0 | Planned | M1 | P9.1 |
+| 8 | CLI (`src/relatepack/cli.py`) | P0 | Done: `compile`, `verify`, `demo`, `doctor`, `graph` | M1 | P3.1, P3.2, P9.2 |
+| 9 | Live explorer (`site/`) | P0 | Done (D-071) | M1 | P9.1 |
 | 10 | Text-to-Cypher baseline (arm F) | P1 | Planned | Unassigned | P11.3 |
 | 11 | Relate extension (`extension/`) | P1 | Planned | Unassigned | P11.1 |
 | 12 | One retry when the verifier fails | P1 | Planned | M1 | P11.2 |
@@ -230,7 +225,7 @@ P7.1 and P7.2 are done by M1, who did not build the data and has not seen the tr
 
 | ID | Owner | Depends on | Definition of done | Status | Branch | Date done |
 | --- | --- | --- | --- | --- | --- | --- |
-| P9.1 | M1 (from M2) | P5.3, P6.2, P8.2 | `site/` is a static explorer with precomputed compilations for 10 questions: flat chunks versus IR, token counts, graph view, and the verifier on planted-error answers. A GitHub Pages workflow exists; the live page is confirmed in P10.1, once the repo is public | [ ] | | |
+| P9.1 | M1 (from M2) | P5.3, P6.2, P8.2 | Changed by D-071: the page runs the compiler and verifier live. First plan: `site/` is a static explorer with precomputed compilations for 10 questions: flat chunks versus IR, token counts, graph view, and the verifier on planted-error answers. A GitHub Pages workflow exists; the live page is confirmed in P10.1, once the repo is public | [x] | m1/live-demo | 2026-12-26 |
 | P9.2 | M1 | P3.2, P5.3, P6.1, P8.3 | `relatepack demo` works offline (precomputed answers when Ollama is absent); the README 60-second tour is filled from results; CI compiles and verifies on the committed store | [~] | m1/benchmark | |
 | P9.3 | M1 (from M2) | P9.2 | `JUDGES.md` covers macOS, Linux and Windows, with copy-paste commands and the expected output of each (moved from P9.2) | [x] | m1/benchmark | 2026-12-10 |
 
@@ -238,7 +233,7 @@ P7.1 and P7.2 are done by M1, who did not build the data and has not seen the tr
 
 | ID | Owner | Depends on | Definition of done | Status | Branch | Date done |
 | --- | --- | --- | --- | --- | --- | --- |
-| P10.1 | Both | P9.1, P9.2, P9.3 | Pre-public review done (`docs/LESSONS.md`, `CONTRIBUTING.md`); repo is public; topics, CI badge and the live explorer are confirmed | [ ] | | |
+| P10.1 | M1 | P9.1, P9.2, P9.3 | Pre-public review done (`docs/LESSONS.md`, `CONTRIBUTING.md`); repo is public; topics, CI badge and the live explorer are confirmed | [ ] | | |
 | P10.2 | Both | P10.1 | Video recorded (script in the spec); Devpost text has "How we differ" (\[n\] = baselines that actually ran) and the additional-info answers; fresh-clone test passes; submitted | [ ] | | |
 
 ## Phase 11: Stretch (P1)
@@ -342,3 +337,7 @@ Cut from the top first:
 | 2026-12-11 | P12.4 | pending | Prevention points (D-064) in the compilation file and `compile` output; matches brute force; a redundant route gives none. |
 | 2026-12-11 | P8.2 | pending | D2 test split run once on the 7B model (D-056 timing), verified against the frozen method: 576 of 576 prompt hashes equal the 3B run's (D-065). Local commits `26ebe92`, `da3a75b` and `f38ebb1` carry partial copies of the 7B raw files, staged while the run was writing; all 18 are exact byte prefixes of the final files, so nothing in them disagrees with the committed results. History is not rewritten. |
 | 2026-12-11 | Handover | pending | Work paused and handed to Member 2: pending list under "Handover to Member 2"; video script and Devpost draft moved into `docs/submission/`; a stray empty file `57344` removed. |
+| 2026-12-26 | P5.1, P5.2, P5.3 | pending | Plain questions answered and D1's missing index added (D-067, L-028); document search by meaning and shorter prompts, no accuracy gain on D2 dev (D-068); the relationship asked about comes first (D-069). |
+| 2026-12-26 | P6.2 | pending | The verifier reads copied notation and checks written details (D-070, L-030). |
+| 2026-12-26 | P9.1 | pending | Live explorer in the browser, with a Chrome check before every publish (D-071, L-029). |
+| 2026-12-26 | Plan | pending | Member 1 finishes the project alone; handover withdrawn (D-072). |
