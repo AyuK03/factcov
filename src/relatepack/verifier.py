@@ -27,7 +27,7 @@ from relatepack.graph import Edge, Node, Subgraph
 from relatepack.intent import Intent, Query, TimeRule, default_profile
 from relatepack.packer import MAX_HOPS, Status
 from relatepack.quantities import Quantity, blank, find_days, find_quantities, property_quantities
-from relatepack.render import Renderer
+from relatepack.render import DEFAULT_DISPLAY, Renderer
 from relatepack.time_order import (
     ALL_TIMES,
     CHANGED_BY,
@@ -247,6 +247,13 @@ def relations_asked(question: str) -> frozenset[str]:
     )
 
 
+# The prompt's own way to write a link, "--DEPENDS_ON (protocol=http)-->", which small models copy.
+# A backward arrow is not read, because its words would run the wrong way (D-070).
+_ARROW = re.compile(r"(?<![<-])--([A-Z][A-Z_]*)(\s*\([^()]*\))?-->")
+
+_DETAIL = re.compile(r"\b([a-z][a-z_]*)=([^,()]+)")
+
+
 @cache
 def load_verbs() -> Verbs:
     """Read the bundled phrases. Raises ValueError for an unknown key or a repeated phrase."""
@@ -339,6 +346,8 @@ class Verifier:
         self.sha256 = compilation["sha256"]
         self.grounded = compilation["status"] == Status.GROUNDED
         self.causal = compilation["intent"] == Intent.CAUSAL
+        # The facts as the prompt writes them; a model may copy one word for word (D-070).
+        self.lines = {x for x in compilation.get("ir", "").splitlines() if "-->" in x}
         aliases = {node_id: alias for alias, node_id in compilation["aliases"].items()}
         # A NO_GROUNDED_PATH prompt names nodes but states no facts about them.
         known = {n.id for n in graph.nodes}
@@ -394,11 +403,15 @@ class Verifier:
         def finding(verdict: Verdict, reason: str, check: Check | None = None) -> Finding:
             return Finding(sentence, verdict, reason, check, tuple(passed), cited, tuple(paths))
 
+        if sentence.strip() in self.lines:
+            return finding(Verdict.SUPPORTED, "copied word for word from the prompt")
         nodes = self._cited_nodes(cited)
         names = self._read_names(sentence, nodes)
         # Words inside a name or a date are not verbs or negations: "no-cache", "May 5".
         days = [(day.start, day.end) for day in find_days(sentence)]
-        text = blank(sentence, [*names.spans, *days])
+        text = _ARROW.sub(
+            lambda m: f"  {m[1]}{m[2] or ''}   ", blank(sentence, [*names.spans, *days])
+        )
         verbs = list(self._verb.finditer(text))
         negated = bool(_NEGATION.search(text))
         if not cited:
@@ -486,6 +499,9 @@ class Verifier:
         passed.append(Check.COVERAGE)
         if _TENTATIVE.search(text):
             return finding(Verdict.UNDETERMINED, "asked or supposed, not stated", Check.RELATION)
+        details = self._wrong_detail(sentence, nodes)
+        if details:
+            return finding(Verdict.CONTRADICTED, details, Check.VALUES)
         if related:
             return finding(Verdict.SUPPORTED, "; ".join(" - ".join(p) for p in paths))
         if (
@@ -641,6 +657,27 @@ class Verifier:
                 reverse = bool(_PASSIVE.search(sentence[: verb.start()]))
             claims.append(Claim(phrase, verb.start(), relation, reverse, subjects, objects, other))
         return claims
+
+    def _wrong_detail(self, sentence: str, nodes: Mapping[str, str]) -> str | None:
+        """Check details in the prompt's notation, "tier=p2", against the entity cited just before
+        them, or against the link when they are inside its arrow (D-070)."""
+        cited, citations = set(nodes.values()), list(_CITATION.finditer(sentence))
+        arrows = [m.span() for m in _ARROW.finditer(sentence)]
+        for m in _DETAIL.finditer(sentence):
+            if any(start < m.start() < end for start, end in arrows):
+                ends = [e for e in self.graph.edges if {e.src_id, e.dst_id} <= cited]
+                owner, props = "the link", [e.props for e in ends]
+            else:
+                last = [c[1] for c in citations if c.start() < m.start()][-1:]
+                owners = [nodes[a] for text in last for a in re.findall(r"N\d+", text)]
+                owner = " and ".join(owners)
+                props = [n.props for n in self.graph.nodes if n.id in owners]
+            rest = sentence[m.start(2) :]
+            real = [str(DEFAULT_DISPLAY.value(p[m[1]])) for p in props if m[1] in p]
+            if not any(rest.startswith(v) and not rest[len(v) :][:1].isalnum() for v in real):
+                said = f"{m[1]}={m[2].strip()}"
+                return f"{said} is not what the prompt says about {owner or 'any entity'}"
+        return None
 
     @staticmethod
     def _clause_start(
