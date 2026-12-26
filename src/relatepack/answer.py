@@ -38,8 +38,10 @@ SAYS = {
     "MODIFIED": "modified",
     "OWNS": "owns",
     "READS": "reads",
+    "REPORTED": "reported",
     "RESOLVED_BY": "was resolved by",
     "SUPERSEDES": "supersedes",
+    "WROTE": "wrote",
 }
 
 
@@ -71,6 +73,9 @@ def stub_answer(compilation: Mapping[str, Any]) -> str:
         paths = [c["path"] for c in compilation["candidates"]]
         direct = [path[0] for path in paths if len(path) == 1]
         edges = [tuple(e) for e in direct or reversed(paths[0])]
+        if compilation["target"] == "Person":  # several people can have changed one file
+            near = [path for path in paths if len(path) == len(paths[0])]
+            edges = list(dict.fromkeys(tuple(e) for path in near for e in reversed(path)))
     replaced = {e["dst"] for e in compilation["edges"] if e["rel"] == "SUPERSEDES"}
     replaced |= {n["id"] for n in compilation["nodes"] if n["props"].get("status") == "superseded"}
 
@@ -82,7 +87,10 @@ def stub_answer(compilation: Mapping[str, Any]) -> str:
         anchors = set(compilation["anchors"])
         about = [e for e in compilation["edges"] if anchors & {e["src"], e["dst"]}]
         asked = relations_asked(compilation["question"])
-        about = [e for e in about if e["rel"] in asked] or about
+        if asked:  # nothing else about the entity would answer the question (D-073)
+            about = [e for e in about if e["rel"] in asked]
+            if not about:
+                return f"{ABSTENTION}.\n"
         lines = [f"{name(e['src'])} {says(e['src'], e['rel'])} {name(e['dst'])}." for e in about]
     if not lines:
         lines = [f"The question is about {name(node_id)}." for node_id in compilation["anchors"]]

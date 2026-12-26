@@ -4,8 +4,11 @@ scripts/build_site.py runs these functions on relate-db to prepare the examples,
 them in the visitor's browser, on Relate's WebAssembly build. Both give the same prompt hash.
 """
 
+import os
 import re
+import tempfile
 from collections.abc import Iterable, Mapping
+from pathlib import Path
 from typing import Any
 
 import relate
@@ -75,17 +78,60 @@ def tricks(answer: str, compilation: Mapping[str, Any]) -> list[dict[str, Any]]:
     ]
 
 
+def _write(db: relate.Connection, graph: Mapping[str, Any], cut: Iterable[Any] = ()) -> None:
+    nodes = [Node(n["id"], tuple(n["labels"]), n["props"]) for n in graph["nodes"]]
+    edges = [Edge(e["src"], e["rel"], e["dst"], e["props"]) for e in graph["edges"]]
+    write_graph(db, Subgraph(nodes, (e for e in edges if e.key not in cut)))
+    db.execute(TEXT_INDEX)
+
+
+def write_store(graph: Mapping[str, Any], out: Path) -> None:
+    """Write a graph as a Relate store, replacing the file only once the new one is complete."""
+    if out.exists() and not (out.is_file() and out.suffix == ".rl"):
+        raise ValueError(f"{out} exists and is not a .rl store")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=out.parent) as work:
+        staged = Path(work) / "store.rl"
+        db = relate.connect(str(staged))
+        try:
+            _write(db, graph)
+        finally:
+            db.close()
+        os.replace(staged, out)
+
+
+def left_out(graph: Mapping[str, Any], compilation: Mapping[str, Any], answer: str) -> int:
+    """How many links like the ones the answer states, at the record asked about, did not fit."""
+    if len(compilation["anchors"]) != 1 or compilation["intent"] == "causal":
+        return 0
+    anchor = compilation["anchors"][0]
+    alias = {node_id: f"[{a}]" for a, node_id in compilation["aliases"].items()}
+    packed = [
+        (e["src"], e["rel"], e["dst"])
+        for e in compilation["edges"]
+        if anchor in (e["src"], e["dst"])
+    ]
+    said = {
+        (rel, src == anchor)
+        for src, rel, dst in packed
+        if any(alias[src] in line and alias[dst] in line for line in answer.splitlines())
+    }
+    alike = {
+        (e["src"], e["rel"], e["dst"])
+        for e in graph["edges"]
+        if anchor in (e["src"], e["dst"]) and (e["rel"], e["src"] == anchor) in said
+    }
+    return len(alike - set(packed))
+
+
 def ask(
     graph: Mapping[str, Any], question: str, cut: Iterable[Iterable[str]] = ()
 ) -> dict[str, Any]:
     """Compile and answer a question on a graph, without the links the visitor has cut."""
     cut = {tuple(edge) for edge in cut}
-    nodes = [Node(n["id"], tuple(n["labels"]), n["props"]) for n in graph["nodes"]]
-    edges = [Edge(e["src"], e["rel"], e["dst"], e["props"]) for e in graph["edges"]]
     db = relate.connect(":memory:")
     try:
-        write_graph(db, Subgraph(nodes, (e for e in edges if e.key not in cut)))
-        db.execute(TEXT_INDEX)
+        _write(db, graph, cut)
         compilation = compile_question(db, question, max_tokens=BUDGET).to_json()
     finally:
         db.close()
@@ -95,4 +141,5 @@ def ask(
         "answer": answer,
         "findings": check(answer, compilation),
         "tricks": tricks(answer, compilation),
+        "left_out": left_out(graph, compilation, answer),
     }

@@ -16,7 +16,7 @@
 intents:
   ownership:
     time_rule: none
-    edge_types: [AFFECTED, CAUSED_BY, DEPENDS_ON, MODIFIED, OWNS, READS, RESOLVED_BY]
+    edge_types: [AFFECTED, CAUSED_BY, DEPENDS_ON, MODIFIED, OWNS, READS, RESOLVED_BY, WROTE]
     phrases:
       - who owns
       - owns
@@ -33,6 +33,13 @@ intents:
       - what team
       - who should be paged
       - escalate
+      # A person behind a change (D-073): through the pull request, never through who reported it.
+      - who fixed
+      - who resolved
+      - who changed
+      - who modified
+      - who worked on
+      - who wrote
 
   remediation:
     time_rule: fix_not_before_incident
@@ -173,3 +180,25 @@ targets:
     - what incidents
     - which outage
     - what outage
+  # A GitHub repository (D-073).
+  Person:
+    - who fixed
+    - who resolved
+    - who changed
+    - who modified
+    - who worked on
+    - who wrote
+    - who opened
+    - who reported
+  Issue:
+    - which issue
+    - what issue
+    - which issues
+    - what issues
+    - which bug
+    - which bugs
+  File:
+    - which file
+    - what file
+    - which files
+    - what files

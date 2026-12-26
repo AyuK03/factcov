@@ -35,6 +35,7 @@ relations:
       - modified
       - modifies
       - modify
+      - change
       - changed
       - changes
       - updated
@@ -80,6 +81,14 @@ relations:
     forward: [owns, own, maintains, maintain, owner of]
     reverse: [owned by, maintained by]
     follow: [OWNS]
+  authorship:
+    forward: [wrote, authored]
+    reverse: [written by, authored by]
+    follow: [WROTE]
+  report:
+    forward: [reported]
+    reverse: [reported by]
+    follow: [REPORTED]
 
 # Change verbs that also say which way a value went.
 up: [raised, increased, by raising, by increasing]

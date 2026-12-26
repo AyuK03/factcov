@@ -67,6 +67,9 @@ def test_default_profile_follows_the_spec_tables():
         "Team",
         "Service",
         "Incident",
+        "Person",
+        "Issue",
+        "File",
     }
 
 
