@@ -38,6 +38,16 @@ for (const width of [1280, 375]) {
   const status = page.locator("#engine");
   const says = (text) => status.filter({ hasText: text }).waitFor({ timeout: 90_000 });
 
+  // A visitor who picks GitHub before the page has loaded must not be sent back to the first example.
+  await page.route("**/examples.json", async (route) => {
+    await page.locator("[name=graph][value=github]").check();
+    await route.continue();
+  }, { times: 1 });
+  await page.reload();
+  await says("Answered in your browser");
+  assert.ok(await page.locator("[name=graph][value=github]").isChecked());
+  await page.locator("[name=graph][value=small]").check();
+
   // Every example: the browser must build the prompt that the command-line tool built.
   await says("identical to the command-line tool");
   for (const graph of ["small", "team"]) {
