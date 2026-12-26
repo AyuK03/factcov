@@ -10,13 +10,13 @@ from pathlib import Path
 
 import pytest
 
-import relatepack
-from relatepack.graph import Edge, Node, Subgraph
-from relatepack.intent import Intent, Query, TimeRule, default_profile
-from relatepack.packer import CANDIDATES, MAX_HOPS, Status, find_bridges, pack
-from relatepack.render import Form
-from relatepack.time_order import PathRule
-from relatepack.tokens import count_tokens
+import factcov
+from factcov.graph import Edge, Node, Subgraph
+from factcov.intent import Intent, Query, TimeRule, default_profile
+from factcov.packer import CANDIDATES, MAX_HOPS, Status, find_bridges, pack
+from factcov.render import Form
+from factcov.time_order import PathRule
+from factcov.tokens import count_tokens
 
 TIMES = {"PR": "merged_at", "Config": "updated_at", "Incident": "occurred_at", "ADR": "decided_at"}
 SCHEMA = [
@@ -218,7 +218,7 @@ def test_moving_every_time_by_the_same_amount_changes_nothing():
 def test_the_package_never_reads_the_clock():
     clocks = {"now", "utcnow", "today", "time_ns", "localtime", "gmtime"}
     for name in ("graph", "intent", "packer", "render", "time_order", "tokens"):
-        source = (Path(relatepack.__file__).parent / f"{name}.py").read_text(encoding="utf-8")
+        source = (Path(factcov.__file__).parent / f"{name}.py").read_text(encoding="utf-8")
         for node in ast.walk(ast.parse(source)):
             assert not (isinstance(node, ast.Attribute) and node.attr in clocks), name
             assert not (isinstance(node, ast.Import) and "time" in {a.name for a in node.names})

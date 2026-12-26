@@ -3,7 +3,7 @@
     uv run python eval/run_benchmark.py D2 --split dev --model qwen2.5:3b --arms A,B,C,D,G,H
 
 Needs Ollama (OLLAMA_HOST, default http://localhost:11434), the dataset's store, its baseline index
-(python -m relatepack.baselines index D2) and its committed aliases (eval/make_aliases.py). Raw
+(python -m factcov.baselines index D2) and its committed aliases (eval/make_aliases.py). Raw
 replies go to eval/results/raw/ as they arrive; a stopped run resumes. The test split runs only
 with --test, under eval/protocol.json, and only once per dataset and model.
 """
@@ -16,13 +16,13 @@ import urllib.request
 
 import relate
 
-from relatepack import bench
-from relatepack.answer import OPTIONS, Generation, generate
-from relatepack.baselines.arms import Sources
-from relatepack.baselines.embed import QUERY, embed
-from relatepack.baselines.index import check_index
-from relatepack.datasets import DATASETS, ROOT
-from relatepack.store import open_store
+from factcov import bench
+from factcov.answer import OPTIONS, Generation, generate
+from factcov.baselines.arms import Sources
+from factcov.baselines.embed import QUERY, embed
+from factcov.baselines.index import check_index
+from factcov.datasets import DATASETS, ROOT
+from factcov.store import open_store
 
 OUT = ROOT / "eval" / "results"
 PROTOCOL = ROOT / "eval" / "protocol.json"

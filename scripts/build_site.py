@@ -23,10 +23,11 @@ from datetime import UTC, datetime
 from io import BytesIO
 from pathlib import Path
 
-from relatepack import github
-from relatepack.answer import build_prompt, generate
-from relatepack.cli import open_source
-from relatepack.explorer import ask, check, read_all
+from factcov import github
+from factcov.answer import build_prompt, generate
+from factcov.cli import open_source
+from factcov.explorer import ask, read_all
+from factcov.verifier import verify
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "build" / "site"
@@ -37,16 +38,13 @@ VENDORED = ROOT / "scripts" / "vendored.json"
 SAVED_REPO = "pallets/click"
 RESULTS = ROOT / "eval" / "results"
 EXAMPLES = ROOT / "site" / "examples.json"
-sys.path.insert(0, str(ROOT / "eval"))
-
-from make_report import verdict
 
 
 def download(url: str, sha256: str) -> bytes:
     """A file the page needs, downloaded once and checked."""
     cached = ROOT / "build" / "downloads" / sha256
     if not cached.exists():
-        request = urllib.request.Request(url, headers={"User-Agent": "relatepack-build"})
+        request = urllib.request.Request(url, headers={"User-Agent": "factcov-build"})
         with urllib.request.urlopen(request, timeout=60) as response:
             data = response.read()
         if hashlib.sha256(data).hexdigest() != sha256:
@@ -91,35 +89,13 @@ def examples(graphs: dict[str, dict]) -> list[dict]:
         compilation, reply = example["result"]["compilation"], example["reply"]
         if reply["sha256"] != compilation["sha256"]:
             raise SystemExit(f"{example['question']}: the prompt changed; run with --record")
-        reply["findings"] = check(reply["answer"], compilation)
+        reply["findings"] = verify(reply["answer"], compilation).to_json()["sentences"]
     return found
 
 
 def results() -> dict[str, object]:
-    """The test-split and verifier results the page shows; no number is typed by hand."""
-    runs = [json.loads(p.read_text("utf-8")) for p in sorted(RESULTS.glob("d*-test-*.json"))]
-    tables = {}
-    for run in runs:
-        tables.setdefault((run["dataset"], run["model"]), []).append(run)
-    return {
-        "tables": [
-            {
-                "model": model,
-                "verdict": verdict(dataset, rows),
-                "rows": [
-                    {
-                        "arm": r["arm_name"],
-                        "ours": r["arm"] in "GH",
-                        "correct": r["summary"]["accuracy"]["run1"],
-                        "tokens": r["summary"]["prompt_tokens"]["median"],
-                    }
-                    for r in rows
-                ],
-            }
-            for (dataset, model), rows in tables.items()
-        ],
-        "verifier": json.loads((RESULTS / "verifier_seed.json").read_text("utf-8"))["total"],
-    }
+    """The regression results the page shows; no number is typed by hand."""
+    return {"total": json.loads((RESULTS / "verifier_seed.json").read_text("utf-8"))["total"]}
 
 
 def main() -> None:
@@ -131,8 +107,8 @@ def main() -> None:
             member.name = member.name.removeprefix("package/")
             if member.name.endswith((".js", ".wasm")):
                 package.extract(member, OUT / "engine", filter="data")
-    with zipfile.ZipFile(OUT / "engine" / "relatepack.zip", "w", zipfile.ZIP_DEFLATED) as code:
-        for path in sorted((ROOT / "src" / "relatepack").rglob("*")):
+    with zipfile.ZipFile(OUT / "engine" / "factcov.zip", "w", zipfile.ZIP_DEFLATED) as code:
+        for path in sorted((ROOT / "src" / "factcov").rglob("*")):
             if path.suffix in (".py", ".yaml", ".gz"):
                 code.write(path, path.relative_to(ROOT / "src"))
     graphs = {}

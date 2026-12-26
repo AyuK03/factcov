@@ -13,8 +13,8 @@ from typing import Any
 import pytest
 import relate
 
-from relatepack.cypher import open_fixture
-from relatepack.store import open_store
+from factcov.cypher import open_fixture
+from factcov.store import open_store
 
 ROOT = Path(__file__).resolve().parents[1]
 QUESTIONS_DIR = ROOT / "eval" / "questions"

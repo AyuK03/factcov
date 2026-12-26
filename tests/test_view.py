@@ -1,11 +1,11 @@
-"""relatepack graph and demo: a judge can see the graph and the whole pipeline with no model."""
+"""factcov graph: a store drawn as a diagram."""
 
 import pytest
 
-from relatepack.cli import main
-from relatepack.cypher import open_fixture
-from relatepack.datasets import ROOT
-from relatepack.view import draw
+from factcov.cli import main
+from factcov.cypher import open_fixture
+from factcov.datasets import ROOT
+from factcov.view import draw
 
 
 def test_committed_d1_diagram_is_current(tmp_path):
@@ -24,11 +24,3 @@ def test_diagram_around_a_node():
         db.close()
     assert text.startswith("# seed\n\n```mermaid\nflowchart LR\n")
     assert "n_INC_88 -->|AFFECTED| n_svc_checkout" in text
-
-
-def test_demo_runs_offline(monkeypatch, capsys):
-    monkeypatch.delenv("OLLAMA_HOST", raising=False)
-    assert main(["demo"]) == 0
-    out = capsys.readouterr().out
-    assert "from the graph itself (no model is running)" in out
-    assert out.count("SUPPORTED ") == 4 and "Grounding score 1.00" in out

@@ -10,9 +10,9 @@ eval/run_benchmark.py --test refuses to run if anything differs.
 import json
 import sys
 
-from relatepack import bench
-from relatepack.answer import SHARED_INSTRUCTION
-from relatepack.datasets import DATASETS, ROOT
+from factcov import bench
+from factcov.answer import SHARED_INSTRUCTION
+from factcov.datasets import DATASETS, ROOT
 
 PROTOCOL = ROOT / "eval" / "protocol.json"
 

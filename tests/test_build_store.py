@@ -8,8 +8,8 @@ from pathlib import Path
 import pytest
 import relate
 
-from relatepack.compiler import text_index
-from relatepack.store import open_store
+from factcov.compiler import text_index
+from factcov.store import open_store
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("build_store", ROOT / "scripts" / "build_store.py")

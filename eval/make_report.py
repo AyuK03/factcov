@@ -1,10 +1,11 @@
-"""Write the benchmark tables from eval/results/*.json into README.md and eval/README.md.
+"""Write the benchmark tables from eval/results/*.json into docs/earlier-experiment.md
+and eval/README.md.
 
     uv run python eval/make_report.py
 
-README.md shows test-split results only; eval/README.md shows every split, including the dev runs
+The experiment page shows test-split results only; eval/README.md shows every split, including the dev runs
 used for tuning. Every number comes from a result file; nothing is typed by hand. Run with --check
-to fail if either README is out of date.
+to fail if either file is out of date.
 """
 
 import json
@@ -16,7 +17,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "eval" / "results"
-MAIN, EVAL = ROOT / "README.md", ROOT / "eval" / "README.md"
+MAIN, EVAL = ROOT / "docs" / "earlier-experiment.md", ROOT / "eval" / "README.md"
 MARK = "benchmark-results"
 UNLOAD_EACH_CALL = "unload-each-call"  # D-056
 CURVE_MARK = "budget-curve"

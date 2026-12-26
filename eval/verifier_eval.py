@@ -1,4 +1,4 @@
-"""Measure the verifier on the answers in verifier_cases.yaml.
+"""Check the sentences in verifier_cases.yaml against the sample records.
 
     uv run python eval/verifier_eval.py
 
@@ -8,16 +8,15 @@ README.md. It needs no model and gives the same files on every run.
 
 import hashlib
 import json
-import re
+from collections import Counter
 from importlib.metadata import version
 from pathlib import Path
 from typing import Any
 
 import yaml
 
-from relatepack.compiler import compile_question, store_aliases
-from relatepack.cypher import FIXTURE, open_fixture
-from relatepack.verifier import FAILING, Check, Verdict, Verifier
+from factcov.cypher import FIXTURE, open_fixture, read_store
+from factcov.verifier import FAILING, Verdict, Verifier
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / "eval" / "verifier_cases.yaml"
@@ -25,77 +24,67 @@ RESULTS = ROOT / "eval" / "results" / "verifier_seed.json"
 README = ROOT / "README.md"
 START, END = "<!-- verifier-results:start -->", "<!-- verifier-results:end -->"
 TITLES = {
-    Check.ID_EXISTS: "ID exists",
-    Check.RELATION: "Relation type and direction",
-    Check.TIME_ORDER: "Time order",
-    Check.VALUES: "Values and numbers",
-    Check.SUPERSESSION: "Supersession",
-    Check.COVERAGE: "Coverage",
-    Check.ABSTENTION: "Abstention",
+    "link": "Who did what to whom",
+    "value": "Numbers and dates",
+    "detail": "Severity, status, author, protocol",
+    "policy": "Rules and limits",
+    "addition": "True link, invented addition",
+    "combination": "Two facts mixed up in one sentence",
 }
 
 
+def outcome(verdict: Verdict) -> str:
+    if verdict in FAILING:
+        return "refuted"
+    return {Verdict.SUPPORTED: "proved", Verdict.PARTIAL: "partly"}.get(verdict, "unchecked")
+
+
 def run() -> dict[str, Any]:
-    """Verify every case and count the outcomes per check."""
+    """Check every sentence and count the outcomes."""
     data = yaml.safe_load(CASES.read_text(encoding="utf-8"))
     db = open_fixture()
     try:
-        aliases = store_aliases(db)
-        compilations = {
-            key: compile_question(db, question, max_tokens=data["max_tokens"]).to_json()
-            for key, question in data["questions"].items()
-        }
+        records = read_store(db)
     finally:
         db.close()
-    verifiers = {key: Verifier(compilation) for key, compilation in compilations.items()}
     cases = []
-    for kind in ("correct", "wrong"):
-        for case in data[kind]:
-            answer = re.sub(r"\{([^}]+)\}", lambda m: f"[{aliases[m[1]]}]", case["answer"])
-            (finding,) = verifiers[case["question"]].verify(answer).findings
-            expected = Verdict(case["verdict"]) if kind == "wrong" else Verdict.SUPPORTED
-            # An uncited claim cannot be refuted: UNDETERMINED is the right verdict for it.
-            caught = finding.verdict in FAILING or finding.verdict is expected
-            cases.append(
-                {
-                    "kind": kind,
-                    "check": str(Check(case["check"])),
-                    "question": data["questions"][case["question"]],
-                    "answer": answer,
-                    "expected": str(expected),
-                    "verdict": str(finding.verdict),
-                    "reason": finding.reason,
-                    "detected" if kind == "wrong" else "rejected": caught
-                    if kind == "wrong"
-                    else finding.verdict in FAILING,
-                }
-            )
-    for verifier in verifiers.values():
-        verifier.close()
+    with Verifier.of_records(records) as checker:
+        for truth in ("true", "false"):
+            for kind, sentences in data[truth == "true"].items():
+                for sentence in sentences:
+                    f = checker.check(sentence)
+                    cases.append(
+                        {
+                            "true": truth == "true",
+                            "kind": kind,
+                            "sentence": sentence,
+                            "verdict": str(f.verdict),
+                            "outcome": outcome(f.verdict),
+                            "reason": f.reason,
+                        }
+                    )
 
-    def rates(check: str | None) -> dict[str, Any]:
-        chosen = [c for c in cases if check in (None, c["check"])]
-        wrong = [c for c in chosen if c["kind"] == "wrong"]
-        correct = [c for c in chosen if c["kind"] == "correct"]
-        detected, rejected = sum(c["detected"] for c in wrong), sum(c["rejected"] for c in correct)
+    def counts(kind: str | None) -> dict[str, dict[str, int]]:
         return {
-            "wrong": len(wrong),
-            "detected": detected,
-            "expected_verdict": sum(c["verdict"] == c["expected"] for c in wrong),
-            "detection_rate": round(detected / len(wrong), 4),
-            "correct": len(correct),
-            "falsely_rejected": rejected,
-            "false_rejection_rate": round(rejected / len(correct), 4),
-            "left_undetermined": sum(c["verdict"] == Verdict.UNDETERMINED for c in correct),
+            name: {
+                "sentences": sum(found.values()),
+                **{o: found[o] for o in ("proved", "partly", "unchecked", "refuted")},
+            }
+            for name, truth in (("true", True), ("false", False))
+            for found in [
+                Counter(
+                    c["outcome"] for c in cases if c["true"] is truth and kind in (None, c["kind"])
+                )
+            ]
         }
 
     return {
-        "dataset": "seed graph (synthetic)",
+        "dataset": "sample records (synthetic)",
         "relate_db": version("relate-db"),
         "cases_sha256": hashlib.sha256(CASES.read_bytes()).hexdigest(),
         "graph_sha256": hashlib.sha256(FIXTURE.read_bytes()).hexdigest(),
-        "total": rates(None),
-        "checks": {str(check): rates(check) for check in Check},
+        "total": counts(None),
+        "kinds": {kind: counts(kind) for kind in TITLES},
         "cases": cases,
     }
 
@@ -103,15 +92,24 @@ def run() -> dict[str, Any]:
 def table(results: dict[str, Any]) -> str:
     """Render the README table."""
     lines = [
-        "| Check | Wrong answers detected | Correct answers rejected | Correct answers left undetermined |",
-        "| --- | --- | --- | --- |",
+        (
+            "| Kind of sentence | False: refuted | False: part or all not checked | False: proved "
+            "| True: proved | True: part or all not checked | True: refuted |"
+        ),
+        "| --- | --- | --- | --- | --- | --- | --- |",
     ]
-    rows = [(TITLES[check], results["checks"][check]) for check in Check]
+    rows = [(TITLES[kind], results["kinds"][kind]) for kind in TITLES]
     for title, r in [*rows, ("**All**", results["total"])]:
+        t, f = r["true"], r["false"]
         lines.append(
-            f"| {title} | {r['detected']} of {r['wrong']} ({r['detection_rate']:.0%}) "
-            f"| {r['falsely_rejected']} of {r['correct']} ({r['false_rejection_rate']:.0%}) "
-            f"| {r['left_undetermined']} |"
+            f"| {title} | {f['refuted']} of {f['sentences']} | {f['partly'] + f['unchecked']} "
+            f"| {f['proved']} | "
+            + (
+                f"{t['proved']} of {t['sentences']} | {t['partly'] + t['unchecked']} "
+                f"| {t['refuted']} |"
+                if t["sentences"]
+                else "– | – | – |"
+            )
         )
     return "\n".join(lines)
 
@@ -127,13 +125,12 @@ def to_text(results: dict[str, Any]) -> str:
 
 def main() -> None:
     results = run()
-    RESULTS.parent.mkdir(exist_ok=True)
     RESULTS.write_text(to_text(results), encoding="utf-8")
     README.write_text(with_table(README.read_text(encoding="utf-8"), results), encoding="utf-8")
     print(table(results))
     for case in results["cases"]:
-        if case["verdict"] != case["expected"]:
-            print(f"{case['kind']}: {case['verdict']}, not {case['expected']}: {case['answer']}")
+        if case["true"] != (case["outcome"] == "proved"):
+            print(f"{case['true']}: {case['verdict']}: {case['sentence']} ({case['reason']})")
 
 
 if __name__ == "__main__":

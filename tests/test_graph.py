@@ -3,7 +3,7 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
-from relatepack.graph import Edge, Node, Subgraph
+from factcov.graph import Edge, Node, Subgraph
 
 NODES = [Node("svc-b", ("Service", "Entity")), Node("cfg-a", ("Config",)), Node("pr-1", ("PR",))]
 EDGES = [

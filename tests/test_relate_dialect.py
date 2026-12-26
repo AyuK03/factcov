@@ -1,7 +1,7 @@
 """Probe tests: which Cypher forms and Relate features relate-db 1.5.0 supports.
 
 This file is the executable record behind docs/relate-dialect-findings.md. Each test pins one
-form that RelatePack relies on. If a pinned form stops working after an upgrade, the test fails
+form that FactCov relies on. If a pinned form stops working after an upgrade, the test fails
 and the findings file must be updated (see CONTRIBUTING.md, golden rule 3).
 """
 

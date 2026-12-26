@@ -3,10 +3,10 @@ import random
 import pytest
 import relate
 
-from relatepack.graph import Edge, Node, Subgraph
-from relatepack.intent import TimeRule
-from relatepack.packer import find_bridges, shortest_bridge
-from relatepack.time_order import PathRule
+from factcov.graph import Edge, Node, Subgraph
+from factcov.intent import TimeRule
+from factcov.packer import find_bridges, shortest_bridge
+from factcov.time_order import PathRule
 
 
 def causal(graph, *anchors):
@@ -332,7 +332,7 @@ def test_causal_direction_matches_brute_force():
 def test_prevention_points_match_brute_force():
     """P12.4: a link is a prevention point exactly when every valid route without CAUSED_BY uses
     it; with a redundant route there is none, and with no route the answer is None."""
-    from relatepack.packer import prevention_points
+    from factcov.packer import prevention_points
 
     rng = random.Random(2)
     time = TimeRule.CAUSE_NOT_AFTER_INCIDENT
@@ -371,7 +371,7 @@ def test_prevention_points_match_brute_force():
 
 
 def test_a_redundant_route_means_no_single_prevention_point():
-    from relatepack.packer import prevention_points
+    from factcov.packer import prevention_points
 
     nodes = [Node(i, ("Service",)) for i in ("a", "b", "c", "d")]
     one = Subgraph(nodes, [Edge("a", "DEPENDS_ON", "b"), Edge("b", "DEPENDS_ON", "d")])

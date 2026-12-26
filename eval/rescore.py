@@ -10,9 +10,9 @@ of numbers can be recorded in DECISIONS.md.
 import json
 import sys
 
-from relatepack import bench
-from relatepack.datasets import DATASETS, ROOT
-from relatepack.scoring import score_reply
+from factcov import bench
+from factcov.datasets import DATASETS, ROOT
+from factcov.scoring import score_reply
 
 
 def rescore(dataset_name: str) -> list[str]:

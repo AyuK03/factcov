@@ -2,7 +2,7 @@ import socket
 
 import pytest
 
-from relatepack import tokens
+from factcov import tokens
 
 
 def test_counts_offline_and_round_trips(monkeypatch):

@@ -1,8 +1,7 @@
 # Data guide (D1 markdown vault)
 
 How to prepare D1: what it must contain, how to write its notes, and how to build the store.
-The schema and trap table it follows are in [SPEC.md](SPEC.md#data-and-schema); the definition of
-done is P4.1 in [PLAN.md](PLAN.md).
+The checker works with this schema; other schemas get only the generic checks.
 
 ## What D1 is
 
@@ -26,14 +25,11 @@ It must contain:
 1. **Design the world:** the 8 services and their dependencies, teams, configs and ADRs, and the
    incident stories.
 2. **Write the trap list first**, in `data/traps/` only. It never leaves your machine and is never
-   shown to Member 1, who writes the questions.
+   shown to whoever writes the questions or the checker's rules.
 3. **Write the notes** as described in the rest of this guide.
 4. **Build** with `scripts/build_store.py` and fix every problem it lists.
 5. **Commit** `data/vault/`, `data/eng_vault.rl` and `data/MANIFEST.json`. Decide Q-010 first:
    whether `.relate/manifest.json` is committed.
-6. **Hand over:** Member 1 writes 60 D1 questions in the format in
-   [eval/questions/README.md](../eval/questions/README.md), without seeing the traps. Then you
-   write the separate trap-probe questions (P7.3).
 
 ## Planted traps
 

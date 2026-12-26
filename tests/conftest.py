@@ -3,11 +3,11 @@ import json
 import pytest
 import relate
 
-from relatepack import d2
-from relatepack.baselines import arms as baseline
-from relatepack.baselines.index import build_index
-from relatepack.cypher import FIXTURE, open_fixture, run_script
-from relatepack.datasets import Dataset
+from factcov import d2
+from factcov.baselines import arms as baseline
+from factcov.baselines.index import build_index
+from factcov.cypher import FIXTURE, open_fixture, run_script
+from factcov.datasets import Dataset
 
 
 @pytest.fixture

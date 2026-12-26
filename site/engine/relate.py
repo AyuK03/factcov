@@ -1,7 +1,7 @@
 """Stands in for the `relate-db` package in the browser.
 
 The engine is the same Relate 1.5.0, in the official WebAssembly build that worker.js loads. This
-module gives it the few calls RelatePack makes, so src/relatepack runs in the browser unchanged.
+module gives it the few calls FactCov makes, so src/factcov runs in the browser unchanged.
 """
 
 import json

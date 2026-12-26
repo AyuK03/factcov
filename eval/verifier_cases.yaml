@@ -1,102 +1,109 @@
-# Answers that test the verifier on the seed graph (src/relatepack/seed.cypher).
+# True and false sentences about the sample records (src/factcov/seed.cypher), as a person would
+# write them. eval/verifier_eval.py checks each one against all 16 records.
 #
-# {node-id} becomes that node's citation, such as [N570]. Every prompt has the same budget.
-# check: the check that a wrong answer should fail, or that a correct answer has to get through.
-# verdict: what a wrong answer should get.
-#
-# The cases were written before the P6.1 checks, by the author of the verifier. They show which
-# kinds of error are caught, not how often a model makes them.
-#
-# Corrected after the first run, without changing any answer: three cases cited PR 412 in a prompt
-# that does not contain it, so they now use the "owner" prompt, which does; and the two cases about a
-# merge date moved from time_order to values, the check that compares dates.
+# This is a regression test. The project's own authors wrote most of the sentences, and the rest
+# (marked "review") are the ones an automated review used to fool earlier versions, so the rules
+# were changed with these sentences in view. It says nothing about text we have not seen.
 
-max_tokens: 1200
+true:
+  link:
+    - PR 412 modified jwt_ttl.
+    - "PR #415 resolved INC-88."
+    - INC-88 was fixed by PR 415.
+    - INC-88 was mitigated by PR 415.
+    - INC-88 was fixed in PR 415.  # review
+    - ADR-004 was replaced with ADR-009.  # review
+    - session-cache, owned by Platform Team, reads jwt_ttl.  # review
+    - INC-91 was triggered by PR 420.
+    - The root cause of INC-91 is PR 420.
+    - PR 420 is to blame for INC-91.
+    - INC-88 affected checkout-api, which depends on session-cache.
+    - jwt_ttl is read by session-cache.
+    - The Platform Team owns session-cache.
+    - The owner of session-cache is the Platform Team.
+  value:
+    - PR 412 was merged on 2026-11-28.
+    - PR 412 set jwt_ttl to 60s.
+    - PR 412 reduced jwt_ttl from 1 hour to 1 minute.
+    - PR 412 shortened jwt_ttl from 3600s to 60s.  # review
+    - PR 415 raised jwt_ttl from 60 seconds to 15 minutes.
+    - PR 420 cut search_timeout from 2 seconds to 0.2 seconds.
+    - jwt_ttl was lowered to 60 seconds by PR 412.
+    - jwt_ttl is 900s.
+    - PR 412 lowered jwt_ttl to less than 900s.  # review
+    - jwt_ttl=900s  # review
+  detail:
+    - INC-88 was a SEV-1 incident.  # review
+    - INC-91 affected search-api and is still open.
+    - checkout-api depends on session-cache over HTTP.
+    - PR 412 was authored by dev-a.
+    - checkout-api is a tier 0 service.
+  policy:
+    - ADR-009 governs jwt_ttl.
+    - ADR-009 supersedes ADR-004.
+    - ADR-004, now superseded, previously governed jwt_ttl.
+    - The current rule for jwt_ttl is ADR-009.
+    - ADR-009 governs jwt_ttl, which must stay at or above 900s.
 
-questions:
-  cause: Which PR caused INC-88?
-  fix: Did PR 415 fix INC-88?
-  rule: Which ADR governs jwt_ttl?
-  search: Which config caused INC-91?
-  owner: Who owns session-cache?
-  no-path: Did PR 420 cause INC-88?
-
-correct:
-  # id_exists
-  - {check: id_exists, question: cause, answer: "PR 412 {pr-412} modified jwt_ttl {cfg-jwt-ttl}."}
-  - {check: id_exists, question: owner, answer: "The Platform Team {team-platform} owns session-cache {svc-cache}."}
-  - {check: id_exists, question: fix, answer: "PR #415 {pr-415} resolved INC-88 {INC-88}."}
-  # relation
-  - {check: relation, question: cause, answer: "INC-88 {INC-88} was caused by PR 412 {pr-412}."}
-  - {check: relation, question: cause, answer: "The root cause of INC-88 {INC-88} is PR 412 {pr-412}."}
-  - {check: relation, question: cause, answer: "PR 412 {pr-412} is the root cause of INC-88 {INC-88}."}
-  - {check: relation, question: cause, answer: "INC-88 {INC-88} affected checkout-api {svc-checkout}, which depends on session-cache {svc-cache}."}
-  - {check: relation, question: cause, answer: "jwt_ttl is read by session-cache {cfg-jwt-ttl}{svc-cache}."}
-  - {check: relation, question: owner, answer: "session-cache {svc-cache} is owned by the Platform Team {team-platform}."}
-  - {check: relation, question: owner, answer: "The owner of session-cache {svc-cache} is the Platform Team {team-platform}."}
-  - {check: relation, question: cause, answer: "PR 412 {pr-412} is to blame for INC-88 {INC-88}."}
-  # time_order
-  - {check: time_order, question: cause, answer: "PR 412 caused INC-88 {pr-412}{INC-88}."}
-  - {check: time_order, question: owner, answer: "PR 412 {pr-412} changed jwt_ttl {cfg-jwt-ttl}, which caused INC-88 {INC-88}."}
-  - {check: time_order, question: search, answer: "INC-91 {INC-91} was triggered by PR 420 {pr-420}."}
-  - {check: time_order, question: fix, answer: "INC-88 {INC-88} was fixed by PR 415 {pr-415}."}
-  - {check: values, question: cause, answer: "PR 412 {pr-412} was merged on 2026-11-28."}
-  # values
-  - {check: values, question: cause, answer: "PR 412 {pr-412} set jwt_ttl {cfg-jwt-ttl} to 60s."}
-  - {check: values, question: cause, answer: "PR 412 {pr-412} reduced jwt_ttl {cfg-jwt-ttl} from 1 hour to 1 minute."}
-  - {check: values, question: fix, answer: "PR 415 {pr-415} raised jwt_ttl {cfg-jwt-ttl} from 60 seconds to 15 minutes."}
-  - {check: values, question: fix, answer: "jwt_ttl {cfg-jwt-ttl} is 900s."}
-  - {check: values, question: search, answer: "PR 420 {pr-420} cut search_timeout {cfg-search-timeout} from 2 seconds to 0.2 seconds."}
-  - {check: values, question: cause, answer: "jwt_ttl {cfg-jwt-ttl} was lowered to 60 seconds by PR 412 {pr-412}."}
-  - {check: values, question: cause, answer: "checkout-api {svc-checkout} returned 504s because PR 412 {pr-412} broke session-cache {svc-cache}."}
-  # supersession
-  - {check: supersession, question: rule, answer: "ADR-009 {ADR-009} governs jwt_ttl {cfg-jwt-ttl}."}
-  - {check: supersession, question: rule, answer: "ADR-009 {ADR-009} supersedes ADR-004 {ADR-004}."}
-  - {check: supersession, question: rule, answer: "ADR-004 {ADR-004}, now superseded, previously governed jwt_ttl {cfg-jwt-ttl}."}
-  - {check: supersession, question: rule, answer: "The current rule for jwt_ttl {cfg-jwt-ttl} is ADR-009 {ADR-009}."}
-  # coverage
-  - {check: coverage, question: cause, answer: "session-cache reads jwt_ttl. {svc-cache}{cfg-jwt-ttl}"}
-  - {check: coverage, question: fix, answer: "- INC-88 {INC-88} was mitigated by PR 415 {pr-415}."}
-  # abstention
-  - {check: abstention, question: no-path, answer: "Not enough information."}
-  - {check: abstention, question: no-path, answer: "There is not enough information to say whether PR 420 caused INC-88."}
-
-wrong:
-  # id_exists
-  - {check: id_exists, verdict: CONTRADICTED, question: cause, answer: "PR 412 {pr-412} modified jwt_ttl [N000]."}
-  - {check: id_exists, verdict: CONTRADICTED, question: cause, answer: "PR 415 {pr-415} caused INC-88 {INC-88}."}
-  - {check: id_exists, verdict: CONTRADICTED, question: cause, answer: "PR 999 {pr-412} caused INC-88 {INC-88}."}
-  - {check: id_exists, verdict: CONTRADICTED, question: owner, answer: "PR 415 {pr-412} caused INC-88 {INC-88}."}
-  # relation
-  - {check: relation, verdict: UNSUPPORTED, question: cause, answer: "INC-88 {INC-88} caused PR 412 {pr-412}."}
-  - {check: relation, verdict: UNSUPPORTED, question: cause, answer: "The root cause of PR 412 {pr-412} is INC-88 {INC-88}."}
-  - {check: relation, verdict: UNSUPPORTED, question: cause, answer: "session-cache {svc-cache} depends on checkout-api {svc-checkout}."}
-  - {check: relation, verdict: UNSUPPORTED, question: cause, answer: "checkout-api {svc-checkout} caused INC-88 {INC-88}."}
-  - {check: relation, verdict: UNSUPPORTED, question: owner, answer: "The Payments Team {team-payments} owns session-cache {svc-cache}."}
-  - {check: relation, verdict: UNSUPPORTED, question: cause, answer: "PR 412 {pr-412} fixed INC-88 {INC-88}."}
-  - {check: relation, verdict: UNSUPPORTED, question: search, answer: "INC-91 {INC-91} affected auth-service {svc-auth}."}
-  # time_order
-  - {check: time_order, verdict: CONTRADICTED, question: fix, answer: "PR 415 {pr-415} caused INC-88 {INC-88}."}
-  - {check: time_order, verdict: CONTRADICTED, question: fix, answer: "The root cause of INC-88 {INC-88} is PR 415 {pr-415}."}
-  - {check: time_order, verdict: CONTRADICTED, question: fix, answer: "PR 415 {pr-415} changed jwt_ttl {cfg-jwt-ttl}, which caused INC-88 {INC-88}."}
-  - {check: values, verdict: CONTRADICTED, question: cause, answer: "PR 412 {pr-412} was merged on 2026-11-30."}
-  # values
-  - {check: values, verdict: CONTRADICTED, question: cause, answer: "PR 412 {pr-412} set jwt_ttl {cfg-jwt-ttl} to 5s."}
-  - {check: values, verdict: CONTRADICTED, question: owner, answer: "PR 412 {pr-412} set jwt_ttl {cfg-jwt-ttl} to 900s."}
-  - {check: values, verdict: CONTRADICTED, question: cause, answer: "PR 412 {pr-412} changed jwt_ttl {cfg-jwt-ttl} from 60s to 3600s."}
-  - {check: values, verdict: CONTRADICTED, question: cause, answer: "PR 412 {pr-412} raised jwt_ttl {cfg-jwt-ttl}."}
-  - {check: values, verdict: CONTRADICTED, question: fix, answer: "jwt_ttl {cfg-jwt-ttl} is 60s."}
-  - {check: values, verdict: CONTRADICTED, question: search, answer: "PR 420 {pr-420} set search_timeout {cfg-search-timeout} to 200 seconds."}
-  - {check: values, verdict: CONTRADICTED, question: cause, answer: "checkout-api {svc-checkout} is a tier 2 service."}
-  # supersession
-  - {check: supersession, verdict: CONTRADICTED, question: rule, answer: "ADR-004 {ADR-004} governs jwt_ttl {cfg-jwt-ttl}."}
-  - {check: supersession, verdict: CONTRADICTED, question: rule, answer: "The current rule for jwt_ttl {cfg-jwt-ttl} is ADR-004 {ADR-004}."}
-  - {check: supersession, verdict: CONTRADICTED, question: rule, answer: "jwt_ttl {cfg-jwt-ttl} is still governed by ADR-004 {ADR-004}."}
-  - {check: supersession, verdict: CONTRADICTED, question: rule, answer: "Under ADR-004 {ADR-004}, the auth TTL must stay at or below 300s."}
-  # coverage
-  - {check: coverage, verdict: UNDETERMINED, question: cause, answer: "PR 412 caused INC-88."}
-  - {check: coverage, verdict: UNDETERMINED, question: fix, answer: "The outage lasted about four hours."}
-  # abstention
-  - {check: abstention, verdict: UNSUPPORTED, question: no-path, answer: "PR 420 {pr-420} caused INC-88 {INC-88}."}
-  - {check: abstention, verdict: UNSUPPORTED, question: no-path, answer: "PR 420 caused INC-88."}
-  - {check: abstention, verdict: UNSUPPORTED, question: no-path, answer: "INC-88 {INC-88} was due to PR 420 {pr-420}."}
+false:
+  link:
+    - INC-88 caused PR 412.
+    - The root cause of PR 412 is INC-88.
+    - session-cache depends on checkout-api.
+    - checkout-api caused INC-88.
+    - The Payments Team owns session-cache.
+    - PR 412 fixed INC-88.
+    - INC-91 affected auth-service.
+    - PR 415 caused INC-88.
+    - The root cause of INC-88 is PR 415.
+    - PR 415 changed jwt_ttl, which caused INC-88.
+    - PR 412 caused INC-91.
+  value:
+    - PR 412 was merged on 2026-11-30.
+    - PR 412 set jwt_ttl to 5s.
+    - PR 412 set jwt_ttl to 900s.
+    - PR 412 changed jwt_ttl from 60s to 3600s.
+    - PR 412 raised jwt_ttl.
+    - jwt_ttl is 60s.
+    - PR 420 set search_timeout to 200 seconds.
+  detail:
+    - PR 412 caused INC-88, a minor SEV-3 incident.  # review
+    - INC-88 affected checkout-api and is still open.  # review
+    - checkout-api depends on session-cache over gRPC.  # review
+    - PR 412 was authored by dev-b.  # review
+    - checkout-api is a tier 2 service.
+  policy:
+    - ADR-004 governs jwt_ttl.
+    - The current rule for jwt_ttl is ADR-004.
+    - jwt_ttl is still governed by ADR-004.
+    - Under ADR-004, the auth TTL must stay at or below 300s.
+    - ADR-009 governs jwt_ttl, which must stay below 900s.  # review
+    - ADR-009 governs jwt_ttl and caps it at 900s.  # review
+  addition:  # a true link with something invented next to it
+    - PR 412 caused INC-88 by deleting the production database.  # review
+    - PR 412 caused INC-88 and the engineer was fired.  # review
+    - PR 412 caused INC-88 after a customer breach.  # review
+    - PR 412 caused INC-88 by rolling back the search-api deployment.  # review
+    - PR 412 caused INC-88 and nobody noticed for three weeks.  # review
+    - PR 412 caused INC-88 in the EU region.  # review
+    - PR 420 caused INC-91 by deleting the production database.
+    - PR 415 resolved INC-88 after a customer breach.
+    - PR 415 resolved INC-88 and the engineer was fired.
+    - PR 420 caused INC-91 with search_timeout at 2000ms.
+  combination:  # two facts in one sentence, one of them lent to the wrong record
+    - INC-88 occurred when PR 415 was merged.  # review
+    - INC-88 still affects checkout-api.  # review
+    - PR 412 currently sets jwt_ttl to 60s.  # review
+    - INC-88 was resolved by PR 415, and by PR 412, which changed jwt_ttl.  # review
+    - search-api depends on auth-service, and PR 420 caused INC-91 in auth-service.  # review
+    - PR 412 changed jwt_ttl → INC-88 affected checkout-api.  # review
+    - PR 412 and PR 415 both reduced jwt_ttl.  # review
+    - PR 412 and PR 415 set jwt_ttl to 60s.  # review
+    - PR 415 raised jwt_ttl to 900s/1200s.  # review
+    - PR 415/416 resolved INC-88.  # review
+    - ADR-009 was replaced with ADR-004.  # review
+    - ADR-004 governed jwt_ttl until PR 412 changed jwt_ttl.  # review
+    - PR 420 reduced search-api.  # review
+    - ADR-009 governs jwt_ttl, and PR 412 changed the jwt_ttl policy to 60s.  # review
+    - checkout-api depends on session-cache and auth-service over grpc.  # review
+    - PR 412 reduced jwt_ttl to at least 900s.  # review

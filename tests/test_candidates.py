@@ -2,10 +2,10 @@
 
 import pytest
 
-from relatepack.graph import Edge, Node, Subgraph
-from relatepack.intent import Intent, classify
-from relatepack.packer import GapReason, Status, find_candidates, pack
-from relatepack.render import Form
+from factcov.graph import Edge, Node, Subgraph
+from factcov.intent import Intent, classify
+from factcov.packer import GapReason, Status, find_candidates, pack
+from factcov.render import Form
 
 TIMES = {"PR": "merged_at", "Config": "updated_at", "Incident": "occurred_at"}
 

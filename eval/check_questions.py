@@ -79,7 +79,7 @@ STOP_WORDS = frozenset(
     ]
 )
 TITLE_FIELDS = ("title", "name", "term")
-# The D2 build copies a name from these when a node has none (relatepack.d2.NAME_FROM). Such a name
+# The D2 build copies a name from these when a node has none (factcov.d2.NAME_FROM). Such a name
 # is a heading or a sentence, not a name, so rule A ignores it.
 DERIVED_FROM = ("title", "term", "word", "flag", "heading", "text")
 OWN_TEXT_FIELDS = ("title", "name", "term", "short", "summary", "description", "problem")

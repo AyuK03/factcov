@@ -3,7 +3,7 @@ from fractions import Fraction
 
 import pytest
 
-from relatepack.quantities import find_days, find_quantities, property_quantities
+from factcov.quantities import find_days, find_quantities, property_quantities
 
 
 @pytest.mark.parametrize(

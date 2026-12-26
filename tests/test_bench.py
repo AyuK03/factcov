@@ -7,15 +7,15 @@ import pytest
 import relate
 from conftest import fake_vector
 
-from relatepack import bench
-from relatepack.abstention import Reply
-from relatepack.answer import NUM_CTX, Generation
-from relatepack.baselines import arms as baseline
-from relatepack.baselines.index import check_index
-from relatepack.cypher import FIXTURE
-from relatepack.scoring import names, node_aliases, score_reply
-from relatepack.search import search_words
-from relatepack.tokens import count_tokens
+from factcov import bench
+from factcov.abstention import Reply
+from factcov.answer import NUM_CTX, Generation
+from factcov.baselines import arms as baseline
+from factcov.baselines.index import check_index
+from factcov.cypher import FIXTURE
+from factcov.scoring import names, node_aliases, score_reply
+from factcov.search import search_words
+from factcov.tokens import count_tokens
 
 
 @pytest.mark.parametrize(
@@ -210,8 +210,8 @@ def test_report_tables_come_from_result_files(bench_dataset, bench_sources, tmp_
 
 
 def test_index_build_resumes_from_its_cache(bench_dataset, tmp_path, monkeypatch):
-    from relatepack.baselines import index
-    from relatepack.baselines.chunks import read_chunks
+    from factcov.baselines import index
+    from factcov.baselines.chunks import read_chunks
 
     monkeypatch.setattr(index, "BATCH", 4)
 
@@ -321,12 +321,12 @@ def test_verdict_puts_prompt_size_beside_accuracy():
         }
         return {"arm": arm, "arm_name": name, "summary": summary}
 
-    rows = [row("B", "Hybrid", 20, 2528), row("C", "Dump", 8, 246), row("G", "RelatePack", 8, 613)]
+    rows = [row("B", "Hybrid", 20, 2528), row("C", "Dump", 8, 246), row("G", "FactCov", 8, 613)]
     assert report.verdict("D2", rows) == (
         "On documentation questions, Hybrid (B) answers more (20 of 32 against 8), while "
         "RelatePack's prompts are about a quarter of the size."
     )
-    rows[2] = row("G", "RelatePack", 21, 613)
+    rows[2] = row("G", "FactCov", 21, 613)
     assert report.verdict("D2", rows).startswith(
         "On documentation questions, RelatePack answers 21"
     )

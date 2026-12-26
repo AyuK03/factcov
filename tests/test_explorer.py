@@ -5,9 +5,10 @@ from pathlib import Path
 
 import pytest
 
-from relatepack.cli import open_source
-from relatepack.compiler import compile_question
-from relatepack.explorer import BUDGET, ask, check, read_all
+from factcov.cli import open_source
+from factcov.compiler import compile_question
+from factcov.explorer import BUDGET, ask, checker, read_all
+from factcov.verifier import verify
 
 ROOT = Path(__file__).resolve().parents[1]
 STORES = {"small": "fixture", "team": str(ROOT / "data" / "eng_vault.rl")}
@@ -31,7 +32,8 @@ def test_every_example_matches_the_command_line_and_no_trick_passes(graphs, exam
     direct = compile_question(db, example["question"], max_tokens=BUDGET).to_json()
     db.close()
     assert result["compilation"]["sha256"] == direct["sha256"]
-    assert {f["verdict"] for f in result["findings"]} == {"SUPPORTED"}
+    for f in result["findings"]:  # a cause that no record names is only possible
+        assert f["verdict"] == "SUPPORTED" or f["not_checked"] == ["caused"], f
     for trick in result["tricks"]:
         verdicts = [f["verdict"] for f in trick["findings"]]
         assert verdicts and "SUPPORTED" not in verdicts, trick
@@ -80,8 +82,9 @@ def test_the_answer_states_the_relationship_the_question_asks_about(
 def test_a_link_copied_in_the_prompts_notation_is_checked(graphs, sentence, verdict):
     """D-070: small models copy the prompt's arrows; the direction and the values still count."""
     compilation = ask(graphs["team"], "What does frontend depend on?")["compilation"]
-    found = check(sentence, compilation)[0]["verdict"]
-    assert found == verdict
+    assert verify(sentence, compilation).findings[0].verdict == verdict
+    with checker(graphs["team"]) as records:
+        assert records.check(sentence).verdict == verdict
 
 
 @pytest.mark.parametrize("graph", ["small", "team"])
@@ -90,5 +93,4 @@ def test_no_line_of_a_prompt_is_called_false(graphs, graph):
     for example in (e for e in EXAMPLES if e["graph"] == graph):
         compilation = ask(graphs[graph], example["question"])["compilation"]
         for line in compilation["ir"].strip().split("\n")[1:]:
-            for finding in check(line, compilation):
-                assert finding["verdict"] not in ("CONTRADICTED", "UNSUPPORTED"), finding
+            assert verify(line, compilation).ok, line

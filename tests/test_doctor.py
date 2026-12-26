@@ -1,9 +1,9 @@
-"""relatepack doctor: every check passes, warns or fails, and only a failure fails the command."""
+"""factcov doctor: every check passes, warns or fails, and only a failure fails the command."""
 
 import pytest
 
-from relatepack import doctor
-from relatepack.cli import main
+from factcov import doctor
+from factcov.cli import main
 
 
 def test_checks_and_report(monkeypatch):

@@ -28,5 +28,9 @@ jobs:
         run: uv run pytest
       - name: Compile, answer and verify on the seed graph
         run: |
-          uv run relatepack compile "Why did checkout-api return 504s after PR 412?" --store fixture --max-tokens 450 --answer answer.txt
-          uv run relatepack verify --answer answer.txt --compilation compilation.json
+          uv run factcov compile "Why did checkout-api return 504s after PR 412?" --store fixture --max-tokens 450 --answer answer.txt
+          uv run factcov verify --answer answer.txt --compilation compilation.json
+      - name: Check the sample report, which holds two false sentences
+        run: |
+          code=0; uv run factcov check || code=$?
+          test "$code" -eq 1
