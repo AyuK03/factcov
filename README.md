@@ -305,7 +305,7 @@ On documentation questions, Relate hybrid search top-8 (B) answers more (20 of 3
 | --- | --- |
 | Compiler: anchors (exact names, then Relate hybrid search), bridge search in Relate, expansion, packing, prompt hash | Working on the seed graph, D1 and D2; every D2 benchmark question compiles in under 2 seconds |
 | Verifier: all seven checks, grounding score, gate | Working; measured on the seed graph |
-| CLI: `compile`, `verify`, `demo`, `doctor`, `graph` | Working, in CI on every push |
+| CLI: `compile`, `verify`, `demo`, `doctor`, `graph`, `github` | Working, in CI on every push |
 | MCP server: `compile_context`, `verify_citations`, schema and node resources | Working, tested through an MCP client |
 | Benchmark: runner, baselines A to E inside Relate, aliases, generated report | Working; D2 measured on 3B and 7B; D1 not run yet |
 | D2, Relate documentation graph; 46 questions frozen | Committed and loading on `relate-db` 1.5.0 |
@@ -319,6 +319,17 @@ On documentation questions, Relate hybrid search top-8 (B) answers more (20 of 3
 | [Live explorer](https://ayuk03.github.io/relatepack/): the compiler and verifier in the browser | Working (D-071); used in Chrome by a workflow before every publish |
 
 [docs/PLAN.md](docs/PLAN.md) has every module, step, owner and status.
+
+## What is in each folder
+
+| Folder | What it holds |
+| --- | --- |
+| `src/relatepack/` | The package: compiler, packer, verifier, MCP server, CLI and the GitHub reader |
+| `site/` | The live explorer; `scripts/build_site.py` builds it and `scripts/check_site.mjs` tests it in Chrome |
+| `tests/` | The test suite, run on every push |
+| `eval/` | Benchmark questions, runner, recorded results and generated report |
+| `data/` | The invented engineering notes and the Relate documentation graph |
+| `docs/` | Specification, plan, decisions, lessons and submission texts |
 
 ## Documentation
 

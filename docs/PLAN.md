@@ -337,9 +337,9 @@ Cut from the top first:
 | 2026-12-11 | P12.4 | pending | Prevention points (D-064) in the compilation file and `compile` output; matches brute force; a redundant route gives none. |
 | 2026-12-11 | P8.2 | pending | D2 test split run once on the 7B model (D-056 timing), verified against the frozen method: 576 of 576 prompt hashes equal the 3B run's (D-065). Local commits `26ebe92`, `da3a75b` and `f38ebb1` carry partial copies of the 7B raw files, staged while the run was writing; all 18 are exact byte prefixes of the final files, so nothing in them disagrees with the committed results. History is not rewritten. |
 | 2026-12-11 | Handover | pending | Work paused and handed to Member 2: pending list under "Handover to Member 2"; video script and Devpost draft moved into `docs/submission/`; a stray empty file `57344` removed. |
-| 2026-12-26 | P5.1, P5.2, P5.3 | pending | Plain questions answered and D1's missing index added (D-067, L-028); document search by meaning and shorter prompts, no accuracy gain on D2 dev (D-068); the relationship asked about comes first (D-069). |
-| 2026-12-26 | P6.2 | pending | The verifier reads copied notation and checks written details (D-070, L-030). |
-| 2026-12-26 | P9.1 | pending | Live explorer in the browser, with a Chrome check before every publish (D-071, L-029). |
-| 2026-12-26 | Plan | pending | Member 1 finishes the project alone; handover withdrawn (D-072). |
-| 2026-12-26 | P4.4, P9.1 | pending | Any public GitHub repository as a graph, in the explorer and the CLI, with its gaps (D-073); both builders credited (D-074). |
-| 2026-12-26 | P9.1 | pending | The explorer carries its own Python and fonts, and loads nothing from other sites (D-075). |
+| 2026-12-26 | P5.1, P5.2, P5.3 | [PR 25](https://github.com/AyuK03/relatepack/pull/25) | Plain questions answered and D1's missing index added (D-067, L-028); document search by meaning and shorter prompts, no accuracy gain on D2 dev (D-068); the relationship asked about comes first (D-069). |
+| 2026-12-26 | P6.2 | [PR 25](https://github.com/AyuK03/relatepack/pull/25) | The verifier reads copied notation and checks written details (D-070, L-030). |
+| 2026-12-26 | P9.1 | [PR 25](https://github.com/AyuK03/relatepack/pull/25) | Live explorer in the browser, with a Chrome check before every publish (D-071, L-029). |
+| 2026-12-26 | Plan | [PR 25](https://github.com/AyuK03/relatepack/pull/25) | Member 1 finishes the project alone; handover withdrawn (D-072). |
+| 2026-12-26 | P4.4, P9.1 | [PR 26](https://github.com/AyuK03/relatepack/pull/26) | Any public GitHub repository as a graph, in the explorer and the CLI, with its gaps (D-073); both builders credited (D-074). |
+| 2026-12-26 | P9.1 | [PR 28](https://github.com/AyuK03/relatepack/pull/28) | The explorer carries its own Python and fonts, and loads nothing from other sites (D-075). |
