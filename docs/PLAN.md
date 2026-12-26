@@ -343,4 +343,4 @@ Cut from the top first:
 | 2026-12-26 | Plan | [PR 25](https://github.com/AyuK03/relatepack/pull/25) | Member 1 finishes the project alone; handover withdrawn (D-072). |
 | 2026-12-26 | P4.4, P9.1 | [PR 26](https://github.com/AyuK03/relatepack/pull/26) | Any public GitHub repository as a graph, in the explorer and the CLI, with its gaps (D-073); both builders credited (D-074). |
 | 2026-12-26 | P9.1 | [PR 28](https://github.com/AyuK03/relatepack/pull/28) | The explorer carries its own Python and fonts, and loads nothing from other sites (D-075). |
-| 2026-12-26 | P6.3, P9.1 | pending | `ask`, the local chat page, the MCP `ask` tool, and the diagrams, from Member 2's branch `m2/wrap-up` (D-076). |
+| 2026-12-26 | P6.3, P9.1 | [PR 30](https://github.com/AyuK03/relatepack/pull/30) | `ask`, the local chat page, the MCP `ask` tool, and the diagrams, from Member 2's branch `m2/wrap-up` (D-076). |
