@@ -55,8 +55,10 @@ async function start() {
 import json
 from factcov import explorer, github
 graphs = json.loads(graphs_json)
+checking = (None, None)  # the graph and cut links last checked against, and their checker
 
 async def handle(text):
+    global checking
     m = json.loads(text)
     if m["type"] in ("repo", "saved"):
         if m["type"] == "repo":
@@ -64,10 +66,14 @@ async def handle(text):
         else:
             out = json.loads(m["text"])
         graphs["github"] = out.pop("graph")
+        checking = (None, None)
     elif m["type"] == "ask":
         out = explorer.ask(graphs[m["graph"]], m["question"], m["cut"])
     else:
-        out = explorer.check(m["answer"], m["compilation"])
+        key = json.dumps([m["graph"], m["cut"]])
+        if checking[0] != key:
+            checking = (key, explorer.checker(graphs[m["graph"]], m["cut"]))
+        out = checking[1].verify(m["answer"]).to_json()["sentences"]
     return json.dumps(out)
 `);
   const handle = py.globals.get("handle");

@@ -1,13 +1,10 @@
-"""FactCov as an MCP server: an agent compiles a small, cited prompt from a Relate store, and
-checks an answer against it.
+"""FactCov as an MCP server: an AI app checks a report against the records of a Relate store.
 
     uv run python -m factcov.mcp_server            # stdio, for an MCP client
-    FACTCOV_STORE=data/d2_docs.rl uv run python -m factcov.mcp_server
+    FACTCOV_STORE=repo.rl uv run python -m factcov.mcp_server
 
-Tools: ask (one question to one checked answer), and compile_context and verify_citations for
-agents that want the parts. Resources: factcov://schema and factcov://node/{id}. Everything is
-read-only. ask calls the model set in FACTCOV_ENDPOINT or OLLAMA_HOST, or answers from the graph
-alone if neither is set; the other tools call no model.
+One tool, check_report. Resources: factcov://schema and factcov://node/{id}, to look up a record.
+Everything is read-only, and no model is called.
 """
 
 import json
@@ -19,15 +16,12 @@ import relate
 from mcp.server.mcpserver import MCPServer
 
 from factcov import adapters
-from factcov.compiler import compile_question
-from factcov.cypher import open_fixture, plain
+from factcov.cypher import open_fixture, plain, read_store
 from factcov.datasets import ROOT
-from factcov.search import search_for
 from factcov.store import open_store
-from factcov.verifier import verify
+from factcov.verifier import Verifier
 
 DEFAULT_STORE = ROOT / "data" / "eng_vault.rl"
-MAX_TOKENS = 450
 NEIGHBOURS = 25
 
 
@@ -47,53 +41,24 @@ def _open() -> relate.Connection:
 server = MCPServer(
     name="factcov",
     instructions=(
-        "Call compile_context with a question to get a small prompt of cited facts from the graph, "
-        "answer from those facts only, citing [N...] references, then call verify_citations with "
-        "your answer and the compilation to see which sentences the graph supports."
+        "Before you hand over an incident report, call check_report with its text. Fix every "
+        "sentence that is CONTRADICTED or UNSUPPORTED, and tell the user which words are in "
+        "not_checked: no record speaks to them."
     ),
 )
 
 
-@server.tool(description="Compile a question into a small prompt of cited graph facts.")
-def compile_context(question: str, max_tokens: int = MAX_TOKENS) -> dict[str, Any]:
-    """Return the prompt text (ir), its hash and status, and the whole compilation, which
-    verify_citations needs."""
-    if not 50 <= max_tokens <= 4000:
-        raise ValueError("max_tokens must be between 50 and 4000")
+@server.tool(description="Check each sentence of a report against the records.")
+def check_report(text: str) -> dict[str, Any]:
+    """Return a verdict per sentence with its reason and the words no record speaks to, and the
+    share of words that records prove."""
     db = _open()
-    search, note = search_for(store_path(), question)
     try:
-        compilation = compile_question(db, question, max_tokens=max_tokens, search=search).to_json()
+        records = read_store(db)
     finally:
         db.close()
-        if search is not None:
-            search.chunks.close()
-    if note:
-        compilation["warnings"].append(note)
-    return {
-        "ir": compilation["ir"],
-        "sha256": compilation["sha256"],
-        "status": compilation["status"],
-        "warnings": compilation["warnings"],
-        "compilation": compilation,
-    }
-
-
-@server.tool(description="Check each sentence of an answer against the facts of a compilation.")
-def verify_citations(answer: str, compilation: dict[str, Any]) -> dict[str, Any]:
-    """Return a verdict per sentence, the grounding score, and the answer without the sentences
-    the graph does not support."""
-    report = verify(answer, compilation)
-    return {
-        "ok": report.ok,
-        "grounding_score": report.grounding_score,
-        "counts": report.counts,
-        "findings": [
-            {"sentence": f.sentence, "verdict": str(f.verdict), "reason": f.reason}
-            for f in report.findings
-        ],
-        "gated_answer": report.gate("drop"),
-    }
+    with Verifier.of_records(records) as checker:
+        return checker.verify(text).to_json()
 
 
 @server.resource("factcov://schema", mime_type="application/json")

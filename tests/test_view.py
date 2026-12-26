@@ -1,4 +1,4 @@
-"""factcov graph and demo: a judge can see the graph and the whole pipeline with no model."""
+"""factcov graph: a store drawn as a diagram."""
 
 import pytest
 
@@ -24,11 +24,3 @@ def test_diagram_around_a_node():
         db.close()
     assert text.startswith("# seed\n\n```mermaid\nflowchart LR\n")
     assert "n_INC_88 -->|AFFECTED| n_svc_checkout" in text
-
-
-def test_demo_runs_offline(monkeypatch, capsys):
-    monkeypatch.delenv("OLLAMA_HOST", raising=False)
-    assert main(["demo"]) == 0
-    out = capsys.readouterr().out
-    assert "from the graph itself (no model is running)" in out
-    assert out.count("SUPPORTED ") == 4 and "Grounding score 1.00" in out

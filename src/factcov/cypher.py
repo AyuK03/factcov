@@ -81,6 +81,12 @@ def read_graph(db: relate.Connection, ids: Iterable[str]) -> Subgraph:
     return Subgraph(read_nodes(db, ids), map(to_edge, rows))
 
 
+def read_store(db: relate.Connection) -> Subgraph:
+    """Return every node and relationship of a store."""
+    rows = db.execute("MATCH (n:Entity) RETURN n.id AS id ORDER BY id").fetchall()
+    return read_graph(db, [row["id"] for row in rows])
+
+
 def write_graph(
     db: relate.Connection, graph: Subgraph, aliases: Mapping[str, str] | None = None
 ) -> None:

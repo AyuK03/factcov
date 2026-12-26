@@ -2,7 +2,8 @@
 
 The two once disagreed on the longest path (L-016 in docs/LESSONS.md), so a correct answer was
 rejected. Here random graphs that follow the D1 schema are compiled, and every proof path is put
-into words: each relationship on its own, and a whole causal path as "X caused Y".
+into words: each relationship on its own, and a whole causal path as "X caused Y", which is only
+proved when a record names the cause.
 """
 
 import random
@@ -127,11 +128,14 @@ def test_every_proof_path_can_be_stated(intent):
                             lengths[len(path)] += 1
                         for text in texts:
                             finding = verifier.check(text)
-                            assert finding.verdict is Verdict.SUPPORTED, (
-                                question,
-                                text,
-                                finding.reason,
-                            )
+                            why = (question, text, finding.reason)
+                            if finding.verdict is Verdict.SUPPORTED:
+                                pass
+                            elif finding.verdict is Verdict.PARTIAL:  # a chain, with no record
+                                assert "possible cause" in finding.reason, why
+                            else:  # the store records another cause
+                                assert "the recorded cause of" in finding.reason, why
+                                assert ends and not verifier._linked(ends[0], "CAUSED_BY", ends[1])
                             claims += 1
         finally:
             db.close()

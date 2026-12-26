@@ -44,9 +44,9 @@ def checker(causal):
         (f"pr-412 {PR412} modified jwt_ttl {TTL}.", Verdict.SUPPORTED),
         (f"jwt_ttl {TTL} was modified by pr-412 {PR412}.", Verdict.SUPPORTED),
         # A typed walk of several hops, and the same walk the wrong way round
-        (f"pr-412 {PR412} caused errors in checkout-api {CHECKOUT}.", Verdict.SUPPORTED),
+        (f"pr-412 {PR412} caused errors in checkout-api {CHECKOUT}.", Verdict.PARTIAL),
         (f"checkout-api {CHECKOUT} caused pr-412 {PR412}.", Verdict.UNSUPPORTED),
-        (f"INC-88 {INC} was caused by jwt_ttl {TTL}.", Verdict.SUPPORTED),
+        (f"INC-88 {INC} was caused by jwt_ttl {TTL}.", Verdict.PARTIAL),
         # Citations at the end, inside one bracket, or after the full stop
         (f"PR 412 modified jwt_ttl {PR412}{TTL}.", Verdict.SUPPORTED),
         (f"jwt_ttl modified PR 412 {PR412}{TTL}.", Verdict.UNSUPPORTED),
@@ -55,7 +55,7 @@ def checker(causal):
         # Several claims in one sentence
         (
             f"INC-88 {INC} affected checkout-api {CHECKOUT} and was caused by jwt_ttl {TTL}.",
-            Verdict.SUPPORTED,
+            Verdict.PARTIAL,
         ),
         (
             f"checkout-api {CHECKOUT} depends on session-cache {CACHE} and auth-service {AUTH}.",
@@ -90,10 +90,17 @@ def test_reasons_name_the_problem(checker):
 def test_abstention_is_right_when_there_is_no_path(seed_db):
     data = compile_question(seed_db, "Did PR 420 cause INC-88?", max_tokens=450).to_json()
     inc, pr = ({v: k for k, v in data["aliases"].items()}[i] for i in ("INC-88", "pr-420"))
-    report = verify(f"Not enough information.\npr-420 [{pr}] caused INC-88 [{inc}].", data)
-    assert [f.verdict for f in report.findings] == [Verdict.SUPPORTED, Verdict.UNSUPPORTED]
+    report = verify(
+        f"Not enough information.\npr-420 [{pr}] caused INC-88 [{inc}].\nPR 420 caused INC-88.\n"
+        "There is not enough information to say whether PR 420 caused INC-88.",
+        data,
+    )
+    assert [f.verdict for f in report.findings] == [
+        *(Verdict.SUPPORTED, Verdict.UNSUPPORTED),
+        *(Verdict.UNSUPPORTED, Verdict.SUPPORTED),
+    ]
     assert not report.ok
-    assert report.counts["SUPPORTED"] == 1
+    assert report.counts["SUPPORTED"] == 2
 
 
 def test_compilations_do_not_share_facts(causal, seed_db):
@@ -148,7 +155,7 @@ def whole(seed_db):
 def test_a_causal_claim_may_use_every_path_the_packer_may_prove(checker, seed_db):
     """The hop mismatch: the packer proved 4 hops and the verifier allowed 3 (L-016)."""
     finding = checker.check(f"PR 412 caused INC-88 {PR412}{INC}.")
-    assert finding.verdict is Verdict.SUPPORTED
+    assert finding.verdict is Verdict.PARTIAL and finding.unchecked == ("caused",)
     assert finding.paths == (("INC-88", "svc-checkout", "svc-cache", "cfg-jwt-ttl", "pr-412"),)
     assert Check.TIME_ORDER in finding.passed
     wrong = checker.check(f"INC-88 {INC} caused PR 412 {PR412}.")
@@ -180,15 +187,12 @@ def test_a_later_fix_is_never_the_cause(seed_db):
 @pytest.mark.parametrize(
     "text",
     [
-        "INC-88 {INC-88} was caused by PR 412 {pr-412}, which changed jwt_ttl {cfg-jwt-ttl} from 3600s to 60s.",
         "PR 412 {pr-412} set jwt_ttl {cfg-jwt-ttl} to 60s and PR 415 {pr-415} set jwt_ttl {cfg-jwt-ttl} to 900s.",
         "PR 415 {pr-415} raised jwt_ttl {cfg-jwt-ttl} to 900s, which resolved INC-88 {INC-88}.",
         "INC-88 {INC-88} was resolved by PR 415 {pr-415} by raising jwt_ttl {cfg-jwt-ttl} to 15 minutes.",
-        "PR 412 {pr-412}, merged on 28 November 2026, caused INC-88 {INC-88}.",
         "jwt_ttl {cfg-jwt-ttl} was changed from 60s to 900s by PR 415 {pr-415}.",
-        "PR 412 {pr-412} caused INC-88 {INC-88} by lowering jwt_ttl {cfg-jwt-ttl} to 60s.",
         "The fix for INC-88 {INC-88} was PR 415 {pr-415}.",
-        "ADR-009 {ADR-009} requires the TTL to stay at 900s and governs jwt_ttl {cfg-jwt-ttl}.",
+        "ADR-009 {ADR-009} requires the TTL to stay at or above 900s and governs jwt_ttl {cfg-jwt-ttl}.",
         "The current policy, ADR-009 {ADR-009}, superseded ADR-004 {ADR-004}.",
         "INC-88 {INC-88} occurred on 2026-11-29 at 02:00.",
         "checkout-api {svc-checkout} is tier 0.",
@@ -198,6 +202,20 @@ def test_a_later_fix_is_never_the_cause(seed_db):
 def test_supported(whole, text):
     finding = whole(text)
     assert finding.verdict is Verdict.SUPPORTED, finding.reason
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "INC-88 {INC-88} was caused by PR 412 {pr-412}, which changed jwt_ttl {cfg-jwt-ttl} from 3600s to 60s.",
+        "PR 412 {pr-412}, merged on 28 November 2026, caused INC-88 {INC-88}.",
+        "PR 412 {pr-412} caused INC-88 {INC-88} by lowering jwt_ttl {cfg-jwt-ttl} to 60s.",
+    ],
+)
+def test_only_the_cause_is_left_unproved(whole, text):
+    """Everything else in the sentence is on record; the cause is only a chain that fits."""
+    finding = whole(text)
+    assert finding.verdict is Verdict.PARTIAL and finding.unchecked == ("caused",), finding
 
 
 @pytest.mark.parametrize(
@@ -211,7 +229,10 @@ def test_supported(whole, text):
         ("PR 415 {pr-415} broke checkout-api {svc-checkout}.", "UNDETERMINED", "time_order"),
         ("session-cache-v2 {svc-cache} reads jwt_ttl {cfg-jwt-ttl}.", "CONTRADICTED", "id_exists"),
         ("auth-service {svc-cache} reads jwt_ttl {cfg-jwt-ttl}.", "CONTRADICTED", "id_exists"),
-        ("PR 415 and PR 412 {pr-412} caused INC-88 {INC-88}.", "UNDETERMINED", "coverage"),
+        ("PR 412 {pr-412} modified jwt_ttl [N000].", "CONTRADICTED", "id_exists"),
+        ("PR 999 {pr-412} caused INC-88 {INC-88}.", "CONTRADICTED", "id_exists"),
+        ("PR 415 {pr-412} caused INC-88 {INC-88}.", "CONTRADICTED", "id_exists"),
+        ("PR 415 and PR 412 {pr-412} caused INC-88 {INC-88}.", "CONTRADICTED", "time_order"),
         ("PR 412 {pr-412} set jwt_ttl {cfg-jwt-ttl} to 60ms.", "CONTRADICTED", "values"),
         (
             "PR 415 {pr-415} resolved INC-88 {INC-88} by lowering jwt_ttl {cfg-jwt-ttl}.",
@@ -220,8 +241,8 @@ def test_supported(whole, text):
         ),
         ("PR 412 {pr-412}, merged on Nov 30, caused INC-88 {INC-88}.", "CONTRADICTED", "values"),
         ("INC-88 {INC-88} occurred at 2026-11-29T05:00:00Z.", "CONTRADICTED", "values"),
-        ("INC-88 {INC-88} occurred on 2026-11-29 at 05:00.", "UNDETERMINED", "values"),
-        ("PR 412 {pr-412} caused INC-88 {INC-88} four hours later.", "UNDETERMINED", "values"),
+        ("INC-88 {INC-88} occurred on 2026-11-29 at 05:00.", "PARTIAL", "coverage"),
+        ("PR 412 {pr-412} caused INC-88 {INC-88} four hours later.", "PARTIAL", "coverage"),
         (
             "The policy for jwt_ttl {cfg-jwt-ttl} is ADR-004 {ADR-004}.",
             "CONTRADICTED",
@@ -240,14 +261,14 @@ def test_supported(whole, text):
         ),
         (
             "PR 412 {pr-412} caused INC-91 {INC-91} by changing jwt_ttl {cfg-jwt-ttl}.",
-            "UNSUPPORTED",
+            "CONTRADICTED",
             "relation",
         ),
         ("INC-88 {INC-88} caused PR 412 {pr-412} by accident.", "UNSUPPORTED", "relation"),
         ("Was INC-88 {INC-88} caused by PR 412 {pr-412}?", "UNDETERMINED", "relation"),
         ("PR 412 {pr-412} may have caused INC-88 {INC-88}.", "UNDETERMINED", "relation"),
         ("PR 415 {pr-415} may have caused INC-88 {INC-88}.", "CONTRADICTED", "time_order"),
-        ("jwt_ttl {cfg-jwt-ttl} is 900s and melts servers.", "UNDETERMINED", "relation"),
+        ("jwt_ttl {cfg-jwt-ttl} is 900s and melts servers.", "PARTIAL", "coverage"),
     ],
 )
 def test_not_supported(whole, text, verdict, check):
@@ -275,7 +296,7 @@ def test_missing_times_do_not_count_against_a_claim_but_the_opposite_link_does()
     edges = [Edge("INC-1", "AFFECTED", "svc"), Edge("PR-1", "MODIFIED", "svc")]
     data = compiled(Subgraph(nodes, edges), "How are PR-1 and INC-1 linked?")
     (finding,) = verify(cite(data, "PR-1 {PR-1} caused INC-1 {INC-1}."), data).findings
-    assert finding.verdict is Verdict.SUPPORTED
+    assert finding.verdict is Verdict.PARTIAL
     edges.append(Edge("INC-1", "RESOLVED_BY", "PR-1"))
     data = compiled(Subgraph(nodes, edges), "How are PR-1 and INC-1 linked?")
     (finding,) = verify(cite(data, "PR-1 {PR-1} caused INC-1 {INC-1}."), data).findings
@@ -310,16 +331,16 @@ def test_superseded_by_status_when_the_new_rule_is_not_in_the_prompt():
 
 
 def test_score_counts_and_gate(causal):
-    answer = f"PR 412 {PR412} caused INC-88 {INC}. INC-88 {INC} caused PR 412 {PR412}. It was a long night."
+    answer = f"PR 412 {PR412} modified jwt_ttl {TTL}. INC-88 {INC} caused PR 412 {PR412}. It was a long night."
     report = verify(answer, causal)
     assert report.grounding_score == pytest.approx(1 / 3)
     assert report.checks["relation"] == {"passed": 1, "stopped": 1}
     assert report.checks["coverage"]["stopped"] == 1
-    assert report.gate("drop") == f"PR 412 {PR412} caused INC-88 {INC}.\nIt was a long night.\n"
+    assert report.gate("drop") == f"PR 412 {PR412} modified jwt_ttl {TTL}.\nIt was a long night.\n"
     flagged = report.gate("flag").splitlines()
-    assert flagged[0].endswith(f"{INC}.")
+    assert flagged[0].endswith(f"{TTL}.")
     assert "(UNSUPPORTED: " in flagged[1]
-    assert "(UNDETERMINED: no citation)" in flagged[2]
+    assert "(UNDETERMINED: names no record)" in flagged[2]
     nothing = verify(f"INC-88 {INC} caused PR 412 {PR412}.", causal)
     assert nothing.gate("drop") == "Not enough information.\n"
     assert verify("", causal).grounding_score == 0

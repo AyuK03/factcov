@@ -1,6 +1,7 @@
-"""The factcov command.
+"""The factcov command. `check` is the one to use; the others prepare its records or belong to the
+earlier experiment (docs/earlier-experiment.md).
 
-Exit codes: 0 done; 1 the answer has an unsupported or contradicted sentence; 2 the command could
+Exit codes: 0 done; 1 the text has an unsupported or contradicted sentence; 2 the command could
 not run (wrong usage, a missing file or store, no model, or not implemented yet).
 """
 
@@ -9,6 +10,7 @@ import json
 import shlex
 import sys
 from collections.abc import Sequence
+from importlib.resources import files
 from pathlib import Path
 
 import relate
@@ -16,9 +18,9 @@ import relate
 from factcov import adapters, doctor, explorer, github, view
 from factcov.answer import AnswererUnavailable, ollama_answer, stub_answer
 from factcov.compiler import FORMAT, compile_question
-from factcov.cypher import open_fixture
+from factcov.cypher import open_fixture, read_store
 from factcov.search import search_for
-from factcov.verifier import verify
+from factcov.verifier import Verdict, Verifier, verify
 
 ANSWERERS = {"stub": stub_answer, "ollama": ollama_answer}
 
@@ -66,11 +68,10 @@ def _github(args: argparse.Namespace) -> int:
     found = github.read(args.repo, args.pulls)
     explorer.write_store(found["graph"], args.out)
     counts = ", ".join(f"{n} {label}" for label, n in sorted(found["counts"].items()))
-    print(f"wrote {args.out}: {found['repo']}, {counts}\n\nTry:")
-    for question in found["questions"]:
-        print(
-            f"  factcov demo --store {shlex.quote(str(args.out))} --question {shlex.quote(question)}"
-        )
+    print(f"wrote {args.out}: {found['repo']}, {counts}")
+    print(
+        f"\nCheck a report against it:\n  factcov check report.md --store {shlex.quote(str(args.out))}"
+    )
     for gap in found["gaps"]:
         print(f"\n{gap['gap']}: {', '.join(gap['examples'][:5])} ({len(gap['examples'])} in all)")
         print(f"  {gap['advice']}")
@@ -95,33 +96,42 @@ def _verify(args: argparse.Namespace) -> int:
     return 0 if report.ok else 1
 
 
-DEMO_QUESTION = "Which PR caused INC-88?"
+# How a verdict reads to someone who has never seen the project.
+LABELS = {
+    Verdict.SUPPORTED: "proved",
+    Verdict.PARTIAL: "partly proved",
+    Verdict.CONTRADICTED: "contradicted",
+    Verdict.UNSUPPORTED: "not on record",
+    Verdict.UNDETERMINED: "not checked",
+}
+SAMPLE = files("factcov").joinpath("sample_report.md")
 
 
-def _demo(args: argparse.Namespace) -> int:
-    """The quick start in one command: compile, answer (local model if running, else the graph's
-    own sentences), then check every sentence against the prompt's facts."""
+def _check(args: argparse.Namespace) -> int:
+    """Check a report against every record of a store."""
+    if args.report is None and args.store != "fixture":
+        raise ValueError("name the report to check, or - to read it from standard input")
+    if args.report is None:
+        text = SAMPLE.read_text(encoding="utf-8")
+    else:
+        text = sys.stdin.read() if args.report == "-" else Path(args.report).read_text("utf-8")
     db = open_source(args.store)
     try:
-        data = compile_question(db, args.question, max_tokens=450).to_json()
+        records = read_store(db)
     finally:
         db.close()
-    print(
-        f"Question: {args.question}\n\n1. The prompt FactCov compiled ({data['used']} of "
-        f"{data['budget']} tokens, hash {data['sha256'][:12]}):\n\n{data['ir']}"
-    )
-    try:
-        answer, source = ollama_answer(data), "the local model"
-    except AnswererUnavailable:
-        answer, source = stub_answer(data), "the graph itself (no model is running)"
-    print(f"2. The answer, from {source}:\n\n{answer}")
-    report = verify(answer, data)
-    print("3. Every sentence checked against the prompt's facts:\n")
-    for finding in report.findings:
-        print(f"   {finding.verdict:<12} {finding.sentence}")
-    print(
-        f"\nGrounding score {report.grounding_score:.2f}: the share of sentences the graph supports."
-    )
+    with Verifier.of_records(records) as checker:
+        report = checker.verify(text)
+    if not report.findings:
+        raise ValueError("the report has no sentences")
+    if args.json:
+        print(json.dumps(report.to_json(), indent=2, ensure_ascii=False))
+        return 0 if report.ok else 1
+    for f in report.findings:
+        print(f"{LABELS[f.verdict]:<14} {f.sentence}")
+        if f.verdict is not Verdict.SUPPORTED:
+            print(f"{'':<15}{f.reason}")
+    print(f"\nRecords prove {report.coverage:.0%} of the words that carry meaning.")
     return 0 if report.ok else 1
 
 
@@ -157,9 +167,16 @@ def _positive(text: str) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="factcov", description="Compile small, cited prompts from a Relate graph."
+        prog="factcov",
+        description="Mark every word of a report as proved, contradicted or not checked.",
     )
     commands = parser.add_subparsers(dest="command", required=True)
+
+    p = commands.add_parser("check", help="check a report against every record of a store")
+    p.add_argument("report", nargs="?", help="a text file, or - for standard input")
+    p.add_argument("--store", default="fixture", help="a Relate store; default: the sample records")
+    p.add_argument("--json", action="store_true", help="print the result as JSON")
+    p.set_defaults(run=_check)
 
     p = commands.add_parser("compile", help="compile a question into a prompt")
     p.add_argument("question")
@@ -182,11 +199,6 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = commands.add_parser("doctor", help="check that this machine can run the README")
     p.set_defaults(run=_doctor)
-
-    p = commands.add_parser("demo", help="ask, answer and check a sample question, offline")
-    p.add_argument("--question", default=DEMO_QUESTION)
-    p.add_argument("--store", default="fixture", help="default: the seed graph")
-    p.set_defaults(run=_demo)
 
     p = commands.add_parser("github", help="build a store from a public GitHub repository")
     p.add_argument("repo", help="owner/name, or the repository's address")

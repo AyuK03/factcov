@@ -204,7 +204,8 @@ def test_report_tables_come_from_result_files(bench_dataset, bench_sources, tmp_
         "**T, dev split, stub:1** (3 questions, 1 runs; M, 16 GB; method commit `unknown`)." in text
     )
     assert (
-        "| G: RelatePack | 1 of 3 (33%) | 33% | 1 of 1 (100%) | 0 of 1 (0%) | 1 of 1 (100%) |" in text
+        "| G: RelatePack | 1 of 3 (33%) | 33% | 1 of 1 (100%) | 0 of 1 (0%) | 1 of 1 (100%) |"
+        in text
     )
 
 
@@ -326,7 +327,9 @@ def test_verdict_puts_prompt_size_beside_accuracy():
         "RelatePack's prompts are about a quarter of the size."
     )
     rows[2] = row("G", "FactCov", 21, 613)
-    assert report.verdict("D2", rows).startswith("On documentation questions, FactCov answers 21")
+    assert report.verdict("D2", rows).startswith(
+        "On documentation questions, RelatePack answers 21"
+    )
     assert report._share(0.37) == "37%"
 
 

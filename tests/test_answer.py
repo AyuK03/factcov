@@ -211,4 +211,5 @@ def test_plain_questions_get_a_supported_answer(store, question, says):
         db.close()
     draft = graph_draft(data)
     assert says in re.sub(r" \[N\d+\]", "", draft)
-    assert {f.verdict for f in verify(draft, data).findings} == {Verdict.SUPPORTED}
+    for f in verify(draft, data).findings:  # a cause that no record names is only possible
+        assert f.verdict is Verdict.SUPPORTED or f.unchecked == ("caused",), f

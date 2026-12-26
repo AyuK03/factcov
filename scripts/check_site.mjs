@@ -61,7 +61,7 @@ for (const width of [1280, 375]) {
     for (let i = 0; i < (await chips.count()); i++) {
       await chips.nth(i).click();
       await says("identical to the command-line tool");
-      assert.equal(await page.locator("#answer li:not(.yes)").count(), 0, "every drafted sentence is backed");
+      assert.equal(await page.locator("#answer li.no").count(), 0, "no drafted sentence is false");
       for (const trick of await page.locator("#tricks button").all()) {
         const honest = (await trick.textContent()).startsWith("Start from the true");
         await trick.click();
@@ -80,6 +80,23 @@ for (const width of [1280, 375]) {
   assert.match(await page.locator("#answer").textContent(), /checkoutservice.*depends on.*currencyservice/);
   await page.fill("#draft", "Service frontend [N164] owns Service currencyservice [N266].");
   await page.locator("#checked li.no").waitFor();
+
+  // The sentences that fooled an earlier version, and the true ones it could not confirm.
+  await page.locator("[name=graph][value=small]").check();
+  await says("identical to the command-line tool");
+  for (const [sentence, kind, words] of [
+    ["PR 412 caused INC-88 by deleting the production database.", "unsure", /possible cause.*not checked: deleting the production database/],
+    ["PR 412 caused INC-88, a minor SEV-3 incident.", "no", /SEV-1/],
+    ["INC-88 was a SEV-1 incident.", "yes", /Proved/],
+    ["PR 415 resolved INC-88.", "yes", /Proved/],
+  ]) {
+    await page.fill("#draft", sentence);
+    const line = page.locator(`#checked li.${kind}`, { hasText: sentence });
+    await line.waitFor();
+    assert.match(await line.textContent(), words);
+  }
+  await page.locator("[name=graph][value=team]").check();
+  await says("identical to the command-line tool");
   await own("What about the thing?");
   await page.locator("#suggest button").first().click();
   await page.locator("#answer li.yes").first().waitFor();

@@ -1,13 +1,18 @@
-"""Check each sentence of an answer against the facts in its prompt, with no model.
+"""Check each sentence of a text against records, with no model.
 
-The packed facts are loaded into their own in-memory Relate store, so compilations cannot affect
-each other. Seven checks apply where they fit the sentence (see Check); the first that fails decides
-the verdict. A sentence is SUPPORTED only if a path, or a stated value or date, was found for it.
+The records are a whole store (Verifier.of_records), or the facts packed into one prompt
+(Verifier). They are loaded into their own in-memory Relate store. Seven checks apply where they fit
+the sentence (see Check); the first that fails decides the verdict.
+
+Every check notes which words it settled. A sentence is SUPPORTED only if no word that carries
+meaning is left over; otherwise it is PARTIAL, and Finding.unchecked holds the words that no record
+speaks to. A word is never skipped because it is unknown: only the short list in _NEUTRAL is.
+
+A chain of links with the right dates shows a possible cause, not a recorded one, so "caused" is
+only settled by a CAUSED_BY record.
 
 The time check uses the same times and the same rule as the packer. What the packer proves, a
 correctly worded claim can therefore state (tests/test_verifier_invariant.py).
-
-Only relationships, values and dates are checked. Other words in a SUPPORTED sentence are not.
 """
 
 import re
@@ -17,6 +22,7 @@ from dataclasses import dataclass, field, replace
 from enum import StrEnum
 from functools import cache
 from importlib.resources import files
+from itertools import pairwise
 from typing import Any, Literal, Self
 
 import relate
@@ -27,9 +33,8 @@ from factcov.graph import Edge, Node, Subgraph
 from factcov.intent import Intent, Query, TimeRule, default_profile
 from factcov.packer import MAX_HOPS, Status
 from factcov.quantities import Quantity, blank, find_days, find_quantities, property_quantities
-from factcov.render import DEFAULT_DISPLAY, Renderer
+from factcov.render import DEFAULT_DISPLAY, Renderer, make_aliases
 from factcov.time_order import (
-    ALL_TIMES,
     CHANGED_BY,
     CLAIM,
     CONFIGS,
@@ -38,12 +43,17 @@ from factcov.time_order import (
     PRS,
     node_time,
     parse_time,
+    reference_time,
 )
 
 ABSTENTION = "Not enough information"
 _CITATION = re.compile(r"\[(N\d+(?:\s*[,;]\s*N\d+)*)\]")
 _SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?!\[N\d)|\n+")  # "... INC-88. [N695]" is one sentence
-_NEGATION = re.compile(r"\b(?:not|never|no|neither|nor|without|cannot)\b|n['’]t\b", re.IGNORECASE)
+_NEGATION = re.compile(
+    r"\b(?:not|never|no|neither|nor|without|cannot|rather than|instead of|unlike|except|false|"
+    r"falsely|untrue|incorrect(?:ly)?|wrong(?:ly)?|failed to)\b|n['’]t\b",
+    re.IGNORECASE,
+)
 _ABSTAINS = re.compile(
     r"not enough information|insufficient information|cannot be determined|no grounded path",
     re.IGNORECASE,
@@ -72,42 +82,121 @@ _OBLIGES = re.compile(r"\b(?:must|shall|requires?|ha(?:s|ve) to)\b", re.IGNORECA
 _NEW = re.compile(r"\bto\s+(?:just\s+|only\s+)?$", re.IGNORECASE)
 _OLD = re.compile(r"\bfrom\s+$", re.IGNORECASE)
 _NOW = re.compile(r"(?:\b(?:is|equals)(?:\s+(?:now|currently|set\s+to))*|=)\s+$", re.IGNORECASE)
-_STATES = re.compile(r"(?:\b(?:to|from|is|was|at|of|equals)|=)\s+$", re.IGNORECASE)
-_INEXACT = re.compile(
-    r"(?:\b(?:lasted|for|after|within|about|around|roughly|approximately|nearly|almost|over)|~)\s*$",
-    re.IGNORECASE,
+# The two ways a rule limits a number, right before it. "strict" leaves out the number itself.
+_LIMITS = tuple(
+    (up, strict, re.compile(rf"(?:{words})\s*$", re.IGNORECASE))
+    for up, strict, words in (
+        (True, False, r">=|≥|\bat least|\bat or above|\bno (?:less|lower|fewer) than"),
+        (True, False, r"\bminimum(?: of)?|\bfloor of|\bnot (?:fall|drop|go) below"),
+        (False, False, r"<=|≤|\bat most|\bat or below|\bno (?:more|higher|greater|longer) than"),
+        (False, False, r"\bmaximum(?: of)?|\bcaps?\s+(?:\w+|\0+)\s+at|\bcap of|\bup to"),
+        (False, False, r"\b(?:not|never) (?:exceed|go above)|\bcapped at|\bceiling of"),
+        (True, True, r"(?<!or )\babove|\bover|\b(?:more|greater|higher|longer) than|>"),
+        (False, True, r"(?<!or )\bbelow|\bunder|\b(?:less|lower|fewer|shorter) than|<"),
+    )
 )
-_RELATIVE = re.compile(r"^\s*(?:later|earlier|before|after|ago)\b", re.IGNORECASE)
 _CLOCK = re.compile(r"(?<![\w:])(\d{1,2}:\d{2})(?::\d{2})?(?![\w:])")
-_STATUS_CODE = re.compile(r"(?<![\w.])([45]\d\d)s(?!\w)")  # "504s" are errors, not seconds
+_STATUS_CODE = re.compile(r"(?<![\w.])[45]\d\ds(?!\w)")  # "504s" are errors, not seconds
 _DIFF = re.compile(r"\s*(?:->|→|=>)\s*")
-# Words that add nothing to a statement of one value or date
-_FILLER = frozenset(
+# The only words that are never reported as unchecked. Each says nothing by itself; a word that could
+# change the meaning ("only", "all", "after", "or", "will") must not be added.
+_NEUTRAL = frozenset(
     [
         "a",
         "an",
-        "and",
-        "at",
-        "by",
-        "currently",
-        "equals",
-        "in",
-        "is",
+        "the",
+        "this",
+        "that",
+        "these",
+        "those",
         "it",
         "its",
-        "now",
+        "they",
+        "their",
+        "our",
+        "we",
+        "which",
+        "who",
+        "whose",
+        "and",
+        "but",
+        "also",
+        "both",
+        "as",
         "of",
+        "in",
         "on",
-        "s",
-        "service",
-        "set",
-        "the",
+        "at",
+        "by",
         "to",
-        "value",
-        "was",
+        "from",
+        "for",
         "with",
+        "into",
+        "via",
+        "when",
+        "while",
+        "is",
+        "are",
+        "was",
+        "were",
+        "be",
+        "been",
+        "being",
+        "has",
+        "have",
+        "had",
+        "did",
+        "does",
+        "do",
+        "there",
+        "now",
+        "currently",
+        "still",
+        "however",
+        "s",
     ]
 )
+# Between two names: "A and B", "A, the B service". Such names share what is said of one of them.
+_LIST = re.compile(
+    r"[\s\0,&/():]*(?:(?:and|the|both|as well as|service|config|incident|pr|team|adr|issue|person|"
+    r"file)\b[\s\0,&/():]*)*",
+    re.IGNORECASE,
+)
+_PREPOSITION = re.compile(
+    r"\b(?:in|on|for|of|to|at|from|with|via|through|during|after|before|under)\s+(?:the\s+)?"
+    r"(?:(?:service|config|incident|pr|team|adr|issue|person|file)[\s:]+)?$",
+    re.IGNORECASE,
+)
+_JOINS = re.compile(r"\b(?:and|but)\b", re.IGNORECASE)
+_PLURAL = re.compile(r"\b(?:are|were|both)\b", re.IGNORECASE)
+_WORD = re.compile(r"[^\W_]\w*(?:(?:['’./-]|(?<=\d):(?=\d))\w+)*")
+# How a sentence may refer to a record of each kind, next to its name.
+_KIND_WORDS = {
+    "PR": {"pr", "pull", "request", "change"},
+    "Config": {"config", "configuration", "setting", "value"},
+    "ADR": {"adr", "rule", "policy", "decision"},
+}
+_STATUS_WORDS = {
+    "open": {"open", "ongoing", "unresolved"},
+    "resolved": {"resolved", "closed"},
+    "closed": {"closed", "resolved"},
+}
+# Properties whose words are not quoted back by a sentence: they are names, or have a check above.
+_NOT_QUOTED = {
+    "id",
+    "name",
+    "key",
+    "value",
+    "prev_value",
+    "status",
+    "state",
+    "sev",
+    "tier",
+    "author",
+}
+# Links that hold for a time. The others record something that happened.
+_LASTING = {"DEPENDS_ON", "READS", "GOVERNS", "OWNS"}
 _PATH = """
 MATCH p = (a:Entity {id: $start})((x)-[r]-(y)
   WHERE (type(r) IN $follow AND startNode(r).id = x.id)
@@ -118,7 +207,8 @@ RETURN [n IN nodes(p) | n.id] AS ids, length(p) AS hops ORDER BY hops, ids LIMIT
 
 
 class Verdict(StrEnum):
-    SUPPORTED = "SUPPORTED"
+    SUPPORTED = "SUPPORTED"  # every word that carries meaning is settled by a record
+    PARTIAL = "PARTIAL"  # a record settles part of it, and nothing contradicts the rest
     UNSUPPORTED = "UNSUPPORTED"
     CONTRADICTED = "CONTRADICTED"
     UNDETERMINED = "UNDETERMINED"
@@ -133,7 +223,7 @@ class Check(StrEnum):
     TIME_ORDER = "time_order"  # the cited change is not after its effect, or before what it fixed
     VALUES = "values"  # numbers, units and dates match the cited facts
     SUPERSESSION = "supersession"  # a superseded node is not described as current
-    COVERAGE = "coverage"  # what is claimed is cited
+    COVERAGE = "coverage"  # every word that carries meaning was compared with a record
     ABSTENTION = "abstention"  # nothing is asserted from a NO_GROUNDED_PATH prompt
 
 
@@ -155,6 +245,7 @@ class Claim:
 
     verb: str
     at: int
+    end: int
     relation: Relation
     reverse: bool  # the subject is the end of the walk
     subjects: tuple[str, ...]
@@ -177,6 +268,9 @@ class Finding:
     passed: tuple[Check, ...] = ()
     cited: tuple[str, ...] = ()  # aliases, in the order written
     paths: tuple[tuple[str, ...], ...] = ()  # node ids of the paths found
+    unchecked: tuple[str, ...] = ()  # the words no record speaks to, when others were settled
+    words: int = 0  # words that carry meaning
+    proved: int = 0  # how many of them a record settles
 
 
 @dataclass(frozen=True)
@@ -203,9 +297,33 @@ class Report:
         return good / len(self.findings) if self.findings else 0.0
 
     @property
+    def coverage(self) -> float:
+        """Return the share of words that a record settles, of those that carry meaning."""
+        words = sum(f.words for f in self.findings)
+        return sum(f.proved for f in self.findings) / words if words else 0.0
+
+    @property
     def ok(self) -> bool:
         """False if a sentence is unsupported or contradicted."""
         return not any(f.verdict in FAILING for f in self.findings)
+
+    def to_json(self) -> dict[str, Any]:
+        """Return what the command, the MCP tool and the page show."""
+        return {
+            "ok": self.ok,
+            "coverage": round(self.coverage, 4),
+            "counts": self.counts,
+            "sentences": [
+                {
+                    "sentence": f.sentence,
+                    "verdict": str(f.verdict),
+                    "check": str(f.check) if f.check else None,
+                    "reason": f.reason,
+                    "not_checked": list(f.unchecked),
+                }
+                for f in self.findings
+            ],
+        }
 
     def gate(self, mode: Literal["drop", "flag"]) -> str:
         """Return the answer as the user should see it, one sentence per line.
@@ -317,33 +435,42 @@ def split_sentences(answer: str) -> list[str]:
     return [part.strip() for part in _SENTENCE_END.split(text) if re.search(r"\w", part)]
 
 
-@dataclass
-class _Values:
-    """The result of comparing the numbers and dates in a sentence with the cited facts."""
-
-    wrong: str | None = None
-    unknown: str | None = None
-    matched: int = 0
-    stated: bool = False  # a value or date is said to be the node's own
-    rest: str = ""  # the sentence without its names, numbers and dates
-
-
 @dataclass(frozen=True)
 class _Names:
-    """Where a sentence names entities."""
+    """Where a sentence names records."""
 
-    places: tuple[tuple[int, str], ...]  # position and id of each cited node
+    places: tuple[tuple[int, int, str], ...]  # start, end and id of each record named or cited
     spans: tuple[tuple[int, int], ...]  # everything that is a name, and so not a value
     foreign: tuple[tuple[int, str, str | None], ...]  # position, text and label; not cited
     unnamed: frozenset[str] = field(default_factory=frozenset)  # cited, but never named
 
 
+@dataclass
+class _Settled:
+    """What the checks have found so far in one sentence."""
+
+    spans: list[tuple[int, int]] = field(default_factory=list)  # words that a record settles
+    records: set[str] = field(default_factory=set)  # records something was proved about
+    words: set[str] = field(default_factory=set)  # more words that go with what was proved
+    wrong: str | None = None
+    values: int = 0  # how many values, dates and details matched
+
+    def add(self, record: str | None, *spans: tuple[int, int], words: Iterable[str] = ()) -> None:
+        self.spans += spans
+        self.words.update(words)
+        if record is not None:
+            self.records.add(record)
+            self.values += 1
+
+
 class Verifier:
-    """Checks answers against one compilation. Use as a context manager, or call close()."""
+    """Checks text against the facts of one compilation, or against a whole store (of_records).
+    Use as a context manager, or call close()."""
 
     def __init__(self, compilation: Mapping[str, Any]) -> None:
         graph = packed_graph(compilation)
         self.sha256 = compilation["sha256"]
+        self.whole = False
         self.grounded = compilation["status"] == Status.GROUNDED
         self.causal = compilation["intent"] == Intent.CAUSAL
         # The facts as the prompt writes them; a model may copy one word for word (D-070).
@@ -351,9 +478,34 @@ class Verifier:
         aliases = {node_id: alias for alias, node_id in compilation["aliases"].items()}
         # A NO_GROUNDED_PATH prompt names nodes but states no facts about them.
         known = {n.id for n in graph.nodes}
-        self.graph = Subgraph(
-            (*graph.nodes, *(Node(i) for i in aliases if i not in known)), graph.edges
+        nodes = (*graph.nodes, *(Node(i) for i in aliases if i not in known))
+        self._load(Subgraph(nodes, graph.edges), aliases)
+
+    @classmethod
+    def of_records(cls, graph: Subgraph) -> Self:
+        """Check against every record of a store, not only those that fit in a prompt."""
+        self = cls.__new__(cls)
+        self.sha256, self.whole, self.grounded, self.causal, self.lines = (
+            "",
+            True,
+            True,
+            False,
+            set(),
         )
+        self._load(graph, make_aliases(n.id for n in graph.nodes))
+        return self
+
+    def _load(self, graph: Subgraph, aliases: Mapping[str, str]) -> None:
+        self.graph, self.aliases = graph, aliases
+        latest = reference_time(graph, ())
+        self._ended = {
+            e.key: str(e.props["valid_to"])[:10]
+            for e in graph.edges
+            if e.rel_type in _LASTING
+            and e.props.get("valid_to")
+            and latest
+            and parse_time(e.props["valid_to"], e.src_id, "valid_to")[0] <= latest
+        }
         self.verbs = load_verbs()
         self._types = {e.rel_type for e in graph.edges}
         self.phrases = dict(self.verbs.phrases)
@@ -374,6 +526,7 @@ class Verifier:
             for n in self.graph.nodes
             if (m := re.fullmatch(r"([A-Za-z]+)-\d+", n.id))
         }
+        self._details = self._detail_patterns()
         self.db = relate.connect(":memory:")
         write_graph(self.db, self.graph, aliases)
         rows = self.db.execute(
@@ -399,36 +552,65 @@ class Verifier:
         cited = tuple(dict.fromkeys(alias for group in groups for alias in group))
         passed: list[Check] = []
         paths: list[tuple[str, ...]] = []
+        settled = _Settled()
 
         def finding(verdict: Verdict, reason: str, check: Check | None = None) -> Finding:
-            return Finding(sentence, verdict, reason, check, tuple(passed), cited, tuple(paths))
+            left, words = self._left_over(sentence, settled, names)
+            if verdict not in (Verdict.SUPPORTED, Verdict.PARTIAL):
+                left, proved = [], 0
+            else:
+                proved = words - len(left)
+            phrases = self._phrases(sentence, left)
+            return Finding(
+                sentence,
+                verdict,
+                reason,
+                check,
+                tuple(passed),
+                cited,
+                tuple(paths),
+                phrases,
+                words,
+                proved,
+            )
 
-        if sentence.strip() in self.lines:
-            return finding(Verdict.SUPPORTED, "copied word for word from the prompt")
         nodes = self._cited_nodes(cited)
         names = self._read_names(sentence, nodes)
-        # Words inside a name or a date are not verbs or negations: "no-cache", "May 5".
+        if sentence.strip() in self.lines:
+            settled.add(None, (0, len(sentence)))
+            return finding(Verdict.SUPPORTED, "copied word for word from the prompt")
+        about = {i for _, _, i in names.places}
+        quotes = self._quotes(sentence, names, about)
+        # Words inside a name, a quoted title or a date are not verbs or negations: "no-cache", "May 5".
         days = [(day.start, day.end) for day in find_days(sentence)]
-        text = _ARROW.sub(
-            lambda m: f"  {m[1]}{m[2] or ''}   ", blank(sentence, [*names.spans, *days])
-        )
-        verbs = list(self._verb.finditer(text))
-        negated = bool(_NEGATION.search(text))
+        quoted = blank(sentence, [*names.spans, *(span for span, _ in quotes)])
+        text = _ARROW.sub(lambda m: f"  {m[1]}{m[2] or ''}   ", blank(quoted, days))
+        details = self._find_details(text)
+        verbs = [
+            v
+            for v in self._verb.finditer(text)
+            if not any(m.start() <= v.start() < m.end() for _, m in details)
+        ]
+        limits = self._find_limits(text)
+        negated = bool(_NEGATION.search(blank(text, [(a, b) for a, b, *_ in limits])))
         if not cited:
             if self._abstains(text, verbs):
                 if self.grounded:
-                    reason = "abstains, but the prompt has a path"
-                    return finding(Verdict.UNDETERMINED, reason, Check.ABSTENTION)
+                    where = "the records were not asked" if self.whole else "the prompt has a path"
+                    return finding(Verdict.UNDETERMINED, f"abstains, but {where}", Check.ABSTENTION)
                 passed.append(Check.ABSTENTION)
+                settled.add(None, (0, len(sentence)))
                 return finding(Verdict.SUPPORTED, "abstains, and the prompt has no grounded path")
             if verbs and not negated and not self.grounded:
                 reason = "the prompt has no grounded path"
                 return finding(Verdict.UNSUPPORTED, reason, Check.ABSTENTION)
-            return finding(Verdict.UNDETERMINED, "no citation", Check.COVERAGE)
+            if not about:
+                return finding(Verdict.UNDETERMINED, "names no record", Check.COVERAGE)
 
         unknown = [alias for alias in cited if alias not in nodes]
         if unknown:
-            reason = f"not in the prompt: {', '.join(unknown)}"
+            where = "records" if self.whole else "prompt"
+            reason = f"not in the {where}: {', '.join(unknown)}"
             return finding(Verdict.CONTRADICTED, reason, Check.ID_EXISTS)
         wrong = self._miscited(names)
         if wrong:
@@ -438,7 +620,7 @@ class Verifier:
             reason = "negated statements are not checked"
             return finding(Verdict.UNDETERMINED, reason, Check.RELATION)
 
-        claims = []
+        claims, possible, guessed = [], [], []
         for claim in self._claims(text, verbs, names.places):
             chosen, found = claim, self._prove(claim)
             if None in found.values() and claim.other_subjects:
@@ -446,14 +628,34 @@ class Verifier:
                 if None not in (proved := self._prove(other)).values():
                     chosen, found = other, proved
             claims.append(chosen)
-            paths += [path for path in found.values() if path]
-            missing = [pair for pair, path in found.items() if path is None]
-            if not missing:
-                continue
             said = f"{' and '.join(claim.subjects)} {claim.verb} {' and '.join(claim.objects)}"
-            if not self.grounded:
+            missing = [pair for pair, path in found.items() if path is None]
+            if missing and not self.grounded:
                 reason = f"{said}: the prompt has no grounded path"
                 return finding(Verdict.UNSUPPORTED, reason, Check.ABSTENTION)
+            if chosen.relation.name == "causal":
+                for effect, cause in chosen.pairs:
+                    known = self._recorded_causes(effect)
+                    if known and cause not in known and not self._part_of(cause, known):
+                        late = self._time_order(chosen.relation, effect, cause, about)
+                        reason = (
+                            late[1]
+                            if late
+                            else f"the recorded cause of {effect} is {' and '.join(known)}"
+                        )
+                        check = Check.TIME_ORDER if late else Check.RELATION
+                        return finding(Verdict.CONTRADICTED, reason, check)
+                    if cause not in known and found[effect, cause]:
+                        possible.append((effect, cause, found[effect, cause]))
+            paths += [path for path in found.values() if path]
+            if not missing:
+                if chosen.pairs:
+                    settled.records.update(i for pair in chosen.pairs for i in pair)
+                    if chosen.relation.name == "causal" and possible:
+                        guessed += claim.verb.split()
+                    else:
+                        settled.spans.append((claim.at, claim.end))
+                continue
             proven = {i for pair, path in found.items() if path for i in pair}
             several = len(claim.subjects) > 1 and len(claim.objects) > 1
             if several and proven == {*claim.subjects, *claim.objects}:
@@ -463,13 +665,11 @@ class Verifier:
             back = self._path(claim.relation, end, start)
             why = "the direction is wrong" if back else f"no such path, {start} to {end}"
             return finding(Verdict.UNSUPPORTED, f"{said}: {why}", Check.RELATION)
-        joined = {i for claim in claims for pair in claim.pairs for i in pair}
-        related = bool(claims) and joined == set(nodes.values()) and all(c.pairs for c in claims)
-        if related:
+        if settled.records:
             passed.append(Check.RELATION)
 
         timed = [
-            self._time_order(claim.relation, start, end, set(nodes.values()))
+            self._time_order(claim.relation, start, end, about)
             for claim in claims
             if claim.relation.time is not TimeRule.NONE
             for start, end in claim.pairs
@@ -479,42 +679,93 @@ class Verifier:
             return finding(verdict, reason, Check.TIME_ORDER)
         if timed:
             passed.append(Check.TIME_ORDER)
+        ended = self._has_ended(claims, text) if self.whole else None
+        if ended:
+            return finding(Verdict.CONTRADICTED, ended, Check.TIME_ORDER)
 
-        values = self._values(sentence, claims, names, set(nodes.values()), paths)
-        if values.wrong:
-            return finding(Verdict.CONTRADICTED, values.wrong, Check.VALUES)
-        stale = self._stale(text, claims, set(nodes.values()))
+        for span, owner in quotes:
+            if owner:
+                settled.add(owner, span, words=("title", "titled", "called", "named", "summary"))
+        self._check_details(text, details, claims, names, settled)
+        self._check_limits(text, limits, claims, names, settled)
+        self._check_days(quoted, claims, names, settled)
+        self._check_values(text, limits, claims, names, settled)
+        settled.wrong = settled.wrong or self._wrong_detail(sentence, nodes, settled)
+        if settled.wrong:
+            return finding(Verdict.CONTRADICTED, settled.wrong, Check.VALUES)
+        stale = self._stale(text, claims, about)
         if stale:
             return finding(Verdict.CONTRADICTED, stale, Check.SUPERSESSION)
-        if self.superseded.intersection(nodes.values()):
+        if self.superseded & about:
             passed.append(Check.SUPERSESSION)
-        if values.unknown:
-            return finding(Verdict.UNDETERMINED, values.unknown, Check.VALUES)
-        if values.matched:
+        if settled.values:
             passed.append(Check.VALUES)
-
-        if names.foreign:
-            reason = f"named but not cited: {', '.join(text for _, text, _ in names.foreign)}"
-            return finding(Verdict.UNDETERMINED, reason, Check.COVERAGE)
-        passed.append(Check.COVERAGE)
         if _TENTATIVE.search(text):
             return finding(Verdict.UNDETERMINED, "asked or supposed, not stated", Check.RELATION)
-        details = self._wrong_detail(sentence, nodes)
-        if details:
-            return finding(Verdict.CONTRADICTED, details, Check.VALUES)
-        if related:
-            return finding(Verdict.SUPPORTED, "; ".join(" - ".join(p) for p in paths))
-        if (
-            not verbs
-            and len(nodes) == 1
-            and values.stated
-            and self._only_states(values.rest, nodes)
-        ):
-            return finding(Verdict.SUPPORTED, "the value is in the prompt")
-        reason = (
-            "a relationship has only one cited side" if claims else "states no known relationship"
-        )
-        return finding(Verdict.UNDETERMINED, reason, Check.RELATION)
+        if not settled.records:
+            reason = (
+                "a relationship has only one side named"
+                if claims
+                else "no record settles any of it"
+            )
+            return finding(Verdict.UNDETERMINED, reason, Check.RELATION)
+        self._settle_history(text, names, settled)
+        proof = "; ".join(dict.fromkeys(" - ".join(p) for p in paths)) or "the detail is on record"
+        left, _ = self._left_over(sentence, settled, names)
+        if not left:
+            passed.append(Check.COVERAGE)
+            return finding(Verdict.SUPPORTED, proof)
+        other = [x for x in self._phrases(sentence, left) if x.lower() not in guessed]
+        reasons = [
+            f"possible cause: {' - '.join(path)}; no record says that {cause} caused {effect}"
+            for effect, cause, path in possible
+        ]
+        if other:
+            reasons.append(f"not checked: {'; '.join(other)}")
+        return finding(Verdict.PARTIAL, ". ".join(reasons), Check.COVERAGE)
+
+    # Coverage
+
+    def _left_over(
+        self, sentence: str, settled: _Settled, names: _Names
+    ) -> tuple[list[tuple[int, int]], int]:
+        """Return the words that carry meaning and that no check settled, and how many carry any."""
+        kinds = {"entity", "node"}
+        for record in settled.records:
+            label = self._label(self.graph.node(record)) or ""
+            kinds |= {label.lower(), *_KIND_WORDS.get(label, ())}
+        spans = [*settled.spans, *((a, b) for a, b, i in names.places if i in settled.records)]
+        text = blank(sentence, spans)
+
+        def says(m: re.Match[str]) -> bool:
+            """False for a word that adds nothing, such as "service" in "the service checkout-api"."""
+            word = m[0].lower()
+            if word in _NEUTRAL or word in settled.words:
+                return False
+            beside = re.search(r"\0[\s,:]*$", text[: m.start()]) or re.match(
+                r"[\s,:]*\0", text[m.end() :]
+            )
+            return not (word in kinds and beside)
+
+        citations = [m.span() for m in _CITATION.finditer(sentence)]
+        words = [m for m in _WORD.finditer(blank(sentence, citations)) if says(m)]
+        left = [m.span() for m in words if not any(a < m.end() and m.start() < b for a, b in spans)]
+        return left, len(words)
+
+    @staticmethod
+    def _phrases(sentence: str, left: Sequence[tuple[int, int]]) -> tuple[str, ...]:
+        """Join words that only neutral words separate: "deleting the production database"."""
+        runs: list[list[int]] = []
+        for start, end in left:
+            between = sentence[runs[-1][1] : start] if runs else ""
+            joined = not re.search(r"[^\w\s'’#-]", between) and all(
+                w.lower() in _NEUTRAL for w in re.findall(r"\w+", between)
+            )
+            if runs and joined:
+                runs[-1][1] = end
+            else:
+                runs.append([start, end])
+        return tuple(dict.fromkeys(sentence[a:b] for a, b in runs))
 
     @staticmethod
     def _abstains(sentence: str, verbs: Sequence[re.Match[str]]) -> bool:
@@ -550,7 +801,7 @@ class Verifier:
         return re.compile(rf"(?<![\w-])(?:{'|'.join(patterns)})(?![\w-])", re.IGNORECASE)
 
     def _read_names(self, sentence: str, nodes: Mapping[str, str]) -> _Names:
-        """Find every entity in the sentence.
+        """Find every record in the sentence.
 
         A cited node is where it is named, else at its citation: models often put every citation at
         the end, where it does not show who did what.
@@ -561,15 +812,14 @@ class Verifier:
         for node in self.graph.nodes:
             found = [m.span() for m in self._names[node.id].finditer(sentence)]
             spans += found
-            if node.id in cited:
-                places.update((start, node.id) for start, _ in found)
-                if not found:
-                    unnamed.add(node.id)
-            else:
+            places.update((start, end, node.id) for start, end in found)
+            if node.id not in cited:
                 foreign += [(a, sentence[a:b], self._label(node)) for a, b in found]
+            elif not found:
+                unnamed.add(node.id)
             # "session-cache-v2" is another entity than session-cache.
             for name in (node.props.get("name"), node.props.get("key")):
-                if name:
+                if name and str(name).lower() in sentence.lower():
                     longer = rf"(?<![\w-]){re.escape(str(name))}-v?\d+(?![\w-])"
                     for m in re.finditer(longer, sentence, re.IGNORECASE):
                         if not any(p.fullmatch(m[0]) for p in self._names.values()):
@@ -585,14 +835,14 @@ class Verifier:
                     spans.append(m.span())
         for alias, node_id in nodes.items():
             if node_id in unnamed:
-                places.update((m.start(), node_id) for m in re.finditer(rf"\b{alias}\b", sentence))
+                places.update((*m.span(), node_id) for m in re.finditer(rf"\b{alias}\b", sentence))
         return _Names(
             tuple(sorted(places)), tuple(spans), tuple(sorted(foreign)), frozenset(unnamed)
         )
 
     def _miscited(self, names: _Names) -> str | None:
         """Report "PR 415 [N570]" when N570 is pr-412: one entity named, another of its kind cited."""
-        for at, node_id in names.places:
+        for at, _, node_id in names.places:
             label = self._label(self.graph.node(node_id))
             if node_id not in names.unnamed or label is None:
                 continue
@@ -607,7 +857,7 @@ class Verifier:
         self,
         sentence: str,
         verbs: Sequence[re.Match[str]],
-        places: Sequence[tuple[int, str]],
+        named: Sequence[tuple[int, int, str]],
     ) -> list[Claim]:
         """Return a claim per verb: the nodes between it and the verbs on either side.
 
@@ -624,6 +874,19 @@ class Verifier:
         def unique(found: Iterable[tuple[int, str]]) -> tuple[str, ...]:
             return tuple(dict.fromkeys(node for _, node in found))
 
+        places = [(start, node) for start, _, node in named]
+        ends = {(start, node): end for start, end, node in named}
+
+        def grouped(found: Sequence[tuple[int, str]]) -> list[list[tuple[int, str]]]:
+            """Split into lists of names that belong together: "A and B"."""
+            groups: list[list[tuple[int, str]]] = []
+            for x in found:
+                if groups and _LIST.fullmatch(sentence, ends[groups[-1][-1]], x[0]):
+                    groups[-1].append(x)
+                else:
+                    groups.append([x])
+            return groups
+
         claims: list[Claim] = []
         for i, verb in enumerate(verbs):
             phrase = verb[0] if verb[0] in self._types else " ".join(verb[0].lower().split())
@@ -638,7 +901,10 @@ class Verifier:
                 after = after[
                     : self._clause_start(sentence, after, right, verb.end()) or len(after)
                 ]
-            subjects, objects, other = unique(before), unique(after), ()
+            # "In A, B caused C in D" is about B and C.
+            who = [g for g in grouped(before) if not _PREPOSITION.search(sentence[left : g[0][0]])]
+            subjects = unique(who[-1] if who else before)
+            objects, other = unique(next(iter(grouped(after)), ())), ()
             since = sentence[before[-1][0] if before else left : verb.start()]
             if claims and re.search(r"\b(?:and|but)\b", since):
                 subjects = claims[-1].subjects
@@ -655,10 +921,14 @@ class Verifier:
                     objects = unique(x for x in after if x[0] < copula.start())
             if relation.name == "change" and not reverse:
                 reverse = bool(_PASSIVE.search(sentence[: verb.start()]))
-            claims.append(Claim(phrase, verb.start(), relation, reverse, subjects, objects, other))
+            claims.append(
+                Claim(phrase, verb.start(), verb.end(), relation, reverse, subjects, objects, other)
+            )
         return claims
 
-    def _wrong_detail(self, sentence: str, nodes: Mapping[str, str]) -> str | None:
+    def _wrong_detail(
+        self, sentence: str, nodes: Mapping[str, str], settled: _Settled
+    ) -> str | None:
         """Check details in the prompt's notation, "tier=p2", against the entity cited just before
         them, or against the link when they are inside its arrow (D-070)."""
         cited, citations = set(nodes.values()), list(_CITATION.finditer(sentence))
@@ -666,7 +936,7 @@ class Verifier:
         for m in _DETAIL.finditer(sentence):
             if any(start < m.start() < end for start, end in arrows):
                 ends = [e for e in self.graph.edges if {e.src_id, e.dst_id} <= cited]
-                owner, props = "the link", [e.props for e in ends]
+                owner, owners, props = "the link", [], [e.props for e in ends]
             else:
                 last = [c[1] for c in citations if c.start() < m.start()][-1:]
                 owners = [nodes[a] for text in last for a in re.findall(r"N\d+", text)]
@@ -674,7 +944,10 @@ class Verifier:
                 props = [n.props for n in self.graph.nodes if n.id in owners]
             rest = sentence[m.start(2) :]
             real = [str(DEFAULT_DISPLAY.value(p[m[1]])) for p in props if m[1] in p]
-            if not any(rest.startswith(v) and not rest[len(v) :][:1].isalnum() for v in real):
+            right = [v for v in real if rest.startswith(v) and not rest[len(v) :][:1].isalnum()]
+            if right:
+                settled.add(owners[0] if owners else None, (m.start(), m.start(2) + len(right[0])))
+            else:
                 said = f"{m[1]}={m[2].strip()}"
                 return f"{said} is not what the prompt says about {owner or 'any entity'}"
         return None
@@ -705,7 +978,35 @@ class Verifier:
         ).fetchall()
         return tuple(rows[0]["ids"]) if rows else None
 
+    def _recorded_causes(self, effect: str) -> list[str]:
+        edges = self.graph.edges_at(effect)
+        return sorted(e.dst_id for e in edges if e.rel_type == "CAUSED_BY" and e.src_id == effect)
+
+    def _part_of(self, change: str, causes: Iterable[str]) -> bool:
+        """True for a PR that changed the config recorded as the cause, or the reverse."""
+        return any(
+            self._linked(change, CHANGED_BY, c) or self._linked(c, CHANGED_BY, change)
+            for c in causes
+        )
+
     # Time order
+
+    def _has_ended(self, claims: Sequence[Claim], text: str) -> str | None:
+        """Report a link that the sentence states as current and that a record has closed."""
+        if _HISTORY.search(text):
+            return None
+        for claim in claims:
+            if claim.relation.name == "causal":
+                continue
+            for start, end in claim.pairs:
+                path = self._path(claim.relation, start, end) or ()
+                for a, b in pairwise(path):
+                    for e in self.graph.edges_at(a):
+                        if {e.src_id, e.dst_id} == {a, b} and e.key in self._ended:
+                            return (
+                                f"{e.src_id} {claim.verb} {e.dst_id} ended on {self._ended[e.key]}"
+                            )
+        return None
 
     def _has(self, node_id: str, props: Mapping[str, str]) -> bool:
         return any(label in props for label in self.graph.node(node_id).labels)
@@ -766,84 +1067,263 @@ class Verifier:
                 )
         return None
 
-    # Values and dates
+    # Values, dates and details
 
-    def _values(
+    def _owners(
         self,
-        sentence: str,
+        start: int,
+        end: int,
+        text: str,
         claims: Sequence[Claim],
         names: _Names,
-        cited: set[str],
-        paths: Iterable[tuple[str, ...]],
-    ) -> _Values:
-        result = _Values()
-        text = blank(sentence, names.spans)
-        text = self._check_days(text, cited, result)
-        if result.wrong:
-            return result
-        for m in _STATUS_CODE.finditer(text):
-            if _STATES.search(text[: m.start()]):
-                continue
-            everything = [
-                q
-                for n in self.graph.nodes
-                for k, v in n.props.items()
-                for q in property_quantities(k, v)
-            ]
-            if not any(q.kind is None and q.number == int(m[1]) for q in everything):
-                result.unknown = f"{m[0]} is not in the prompt"
-            text = blank(text, [m.span()])
+        prop: str,
+        adjective: bool = False,
+    ) -> tuple[str, ...]:
+        """Return the records that the words at start:end describe, if every one has the property.
 
-        on_path = {i for path in paths for i in path} | cited
-        edges = [e for e in self.graph.edges if {e.src_id, e.dst_id} <= on_path]
-        facts = [
-            q
-            for props in [
-                *(self.graph.node(i).props for i in sorted(cited)),
-                *(e.props for e in edges),
-            ]
-            for k, v in props.items()
-            if k != "id"
-            for q in property_quantities(k, v)
-        ]
-        for claim in claims:
-            result.wrong = result.wrong or self._wrong_way(claim)
-        quantities = find_quantities(text)
-        for q in quantities:
-            if result.wrong:
+        - An adjective describes the name right after it: "the SEV-1 incident INC-88".
+        - Else it is the name before: "INC-88, a SEV-1 incident", and with "are" or "were" the whole
+          list, "INC-88 and INC-91 were ...".
+        - After "and", it is the subject again: "INC-88 affected checkout-api and is still open".
+
+        Empty when the grammar does not say, so that a detail is never lent to another record.
+        """
+
+        def having(ids: Iterable[str]) -> tuple[str, ...]:
+            ids = tuple(ids)
+            return ids if all(self.graph.node(i).props.get(prop) is not None for i in ids) else ()
+
+        after = next((x for x in names.places if x[0] >= end), None)
+        if adjective and after:
+            between = text[end : after[0]]
+            if re.fullmatch(
+                r"\s*(?:(?:service|incident|issue|config|pr|adr|rule|policy)\s+)?", between
+            ):
+                return having([after[2]])
+        before = [x for x in names.places if x[1] <= start]
+        if not before:
+            return ()
+        nearest = before[-1]
+        between = text[nearest[1] : start]
+        earlier = [c for c in claims if c.at < start]
+        if _JOINS.search(between) and earlier and earlier[-1].at < nearest[0]:
+            return having(earlier[-1].subjects)
+        group = [nearest]
+        for x in reversed(before[:-1]):
+            if not _LIST.fullmatch(text, x[1], group[-1][0]):
                 break
-            self._check_quantity(q, text, claims, cited, facts, result)
-        result.rest = blank(text, [(q.start, q.end) for q in quantities])
-        return result
+            group.append(x)
+        plural = _PLURAL.search(text[nearest[1] : end])
+        return having(dict.fromkeys(x[2] for x in (group if plural else group[:1])))
 
-    def _check_days(self, text: str, cited: set[str], result: _Values) -> str:
-        """Compare dates and clock times with the cited nodes. Return the text without them."""
-        times = {
-            (i, key): parse_time(node.props[key], i, key)
-            for i in sorted(cited)
-            for node in [self.graph.node(i)]
-            for key in sorted(set(ALL_TIMES.values()))
-            if node.props.get(key) is not None
-        }
-        for day in find_days(text):
-            words = re.findall(r"\w+", text[: day.start].lower())
-            event = next(
-                (self.verbs.events[w] for w in reversed(words) if w in self.verbs.events), None
+    def _quotes(
+        self, sentence: str, names: _Names, about: Iterable[str]
+    ) -> list[tuple[tuple[int, int], str | None]]:
+        """Find titles, summaries and other texts of a record written out in full, and whose they
+        are. Their words are a quotation, not claims."""
+        found, lower = [], sentence.lower()
+        for i in sorted(about):
+            for prop, value in self.graph.node(i).props.items():
+                if prop in _NOT_QUOTED or not isinstance(value, str) or len(value) < 5:
+                    continue
+                if find_days(value) or (at := lower.find(value.lower())) < 0:
+                    continue
+                span = (at, at + len(value))
+                text = blank(sentence, names.spans)
+                mine = i in self._owners(*span, text, (), names, prop, adjective=True)
+                found.append((span, i if mine else None))
+        return found
+
+    def _detail_patterns(self) -> list[tuple[str, re.Pattern[str]]]:
+        """Return how a sentence states a severity, status, tier or author, by property. The
+        statuses and authors are those the records use."""
+
+        def values(*props: str) -> set[str]:
+            return {
+                str(n.props[p]).lower() for n in self.graph.nodes for p in props if n.props.get(p)
+            }
+
+        def either(words: Iterable[str]) -> str:
+            return "|".join(map(re.escape, sorted(words, key=lambda w: (-len(w), w))))
+
+        found = [
+            ("sev", r"\bsev(?:erity)?[\s-]*(?:level\s*)?(?P<v>\d)\b"),
+            ("tier", r"\btier[\s-]*(?:is\s+|of\s+)?(?P<v>p?\d)\b|\b(?P<w>p\d)\b(?=\s+service)"),
+        ]
+        for prop in ("status", "state"):
+            if known := values(prop):
+                words = either(known.union(*(_STATUS_WORDS.get(v, ()) for v in known)))
+                found.append(
+                    (
+                        prop,
+                        (
+                            r"\b(?:(?P<past>was|were)|is|are|remains?|now|still|currently)\s+"
+                            rf"(?:(?:still|now|currently|already)\s+)*(?P<v>{words})\b(?!\s+(?:by|with))"
+                            rf"|\b(?P<w>{words})\s+(?=(?:incident|issue|adr|pr|rule|policy)\b)"
+                        ),
+                    )
+                )
+        if known := values("author"):
+            who = either(known)
+            found.append(
+                (
+                    "author",
+                    (
+                        rf"\b(?:authored|written|opened)\s+by\s+(?P<v>{who})(?![\w-])"
+                        rf"|(?<=\0)\s+by\s+(?P<w>{who})(?![\w-])"
+                        rf"|\bauthor(?:\s+of\s+\0+)?\s+(?:is|was)\s+(?P<x>{who})(?![\w-])"
+                    ),
+                )
             )
-            against = [t for (_, key), t in times.items() if event in (None, key)]
-            if any(day.same(t) for t in against):
-                result.matched += 1
-                result.stated = result.stated or event is not None
-            elif against:
-                result.wrong = f"{day.text} does not match the cited {event or 'times'}"
+        links = {
+            str(e.props["protocol"]).lower() for e in self.graph.edges if e.props.get("protocol")
+        }
+        if links:
+            found.append(("protocol", rf"\b(?:over|via|using|through)\s+(?P<v>{either(links)})\b"))
+        return [(prop, re.compile(pattern, re.IGNORECASE)) for prop, pattern in found]
+
+    def _find_details(self, text: str) -> list[tuple[str, re.Match[str]]]:
+        return [(prop, m) for prop, pattern in self._details for m in pattern.finditer(text)]
+
+    def _check_details(
+        self,
+        text: str,
+        details: Sequence[tuple[str, re.Match[str]]],
+        claims: Sequence[Claim],
+        names: _Names,
+        settled: _Settled,
+    ) -> None:
+        for prop, m in details:
+            said = next(v for k, v in m.groupdict().items() if k != "past" and v).lower()
+            if prop == "protocol":
+                claim = next((c for c in reversed(claims) if c.end <= m.start()), None)
+                ends = claim.pairs if claim and claim.relation.name == "dependency" else []
+                links = [
+                    e for pair in ends for e in self.graph.edges_at(pair[0]) if e.dst_id == pair[1]
+                ]
+                known = {e.src_id: str(e.props.get(prop, "")) for e in links}
+                known = known if len(links) == len(ends) and all(known.values()) else {}
             else:
-                result.unknown = f"no cited time to compare with {day.text}"
-            text = blank(text, [(day.start, day.end)])
-        for m in _CLOCK.finditer(text):
-            if not any(t[0].strftime("%H:%M") == m[1].zfill(5) for t in times.values()):
-                result.unknown = f"{m[0]} is not a cited time"
-            text = blank(text, [m.span()])
-        return text
+                owners = self._owners(*m.span(), text, claims, names, prop, adjective=True)
+                known = {i: str(self.graph.node(i).props[prop]) for i in owners}
+            if not known:
+                continue
+            if prop in ("sev", "tier"):
+                right = {
+                    i for i, v in known.items() if re.sub(r"\D", "", v) == re.sub(r"\D", "", said)
+                }
+            else:
+                right = {
+                    i
+                    for i, v in known.items()
+                    if said in {v.lower(), *_STATUS_WORDS.get(v.lower(), ())}
+                }
+            if len(right) == len(known):
+                settled.add(next(iter(known)), m.span(), words=(prop, "severity", "level"))
+                settled.records.update(known)
+            elif not (m.groupdict().get("past") and said in _STATUS_WORDS["open"]):
+                # "was open" may have been true once.
+                other = next(i for i in known if i not in right)
+                settled.wrong = (
+                    settled.wrong
+                    or f"{m[0].strip()}, but the record of {other} says {known[other]}"
+                )
+
+    def _find_limits(self, text: str) -> list[tuple[int, int, bool, bool, Quantity]]:
+        """Return where a sentence limits a number: start, end, whether from below, and whether the
+        number itself is left out."""
+        found = []
+        for q in find_quantities(text):
+            for up, strict, pattern in _LIMITS:
+                if m := pattern.search(text[: q.start]):
+                    found.append((m.start(), q.end, up, strict, q))
+                    break
+        return found
+
+    def _check_limits(
+        self,
+        text: str,
+        limits: Sequence[tuple[int, int, bool, bool, Quantity]],
+        claims: Sequence[Claim],
+        names: _Names,
+        settled: _Settled,
+    ) -> None:
+        """Compare "must stay at or above 900s" with the rule named, or the one rule in force for
+        the config named."""
+        for start, end, up, strict, q in limits:
+            before = [i for a, _, i in names.places if a < start]
+            rules = [i for i in before if self.graph.node(i).props.get("rule_text")][-1:]
+            if not rules and before:
+                rules = [
+                    e.src_id
+                    for e in self.graph.edges_at(before[-1])
+                    if e.rel_type == "GOVERNS" and e.src_id not in self.superseded
+                ]
+            if len(rules) != 1:
+                continue
+            rule = str(self.graph.node(rules[0]).props.get("rule_text") or "")
+            known = self._find_limits(rule)
+            if len(known) != 1:
+                continue
+            _, _, real_up, real_strict, real = known[0]
+            if (up, strict) == (real_up, real_strict) and q.same(real):
+                words = {w.lower() for w in _WORD.findall(rule)}
+                more = ("must", "stay", "remain", "be", "keep", "requires", "says", "sets")
+                settled.add(rules[0], (start, end), words=(*words, *more))
+            elif up != real_up or not q.same(real):
+                settled.wrong = settled.wrong or f"{text[start:end]}, but {rules[0]} says: {rule}"
+
+    def _check_days(
+        self, text: str, claims: Sequence[Claim], names: _Names, settled: _Settled
+    ) -> None:
+        """Compare dates and clock times with the record they are said of.
+
+        "merged on" names the property, so another date is wrong. After "caused" or "resolved" a date
+        may mean something else, so there it can only be proved."""
+        for m in re.finditer(r"\b[a-z]+\b", text, re.IGNORECASE):
+            prop = self.verbs.events.get(m[0].lower())
+            if not prop or m[0].lower() in self.phrases:
+                continue
+            if owners := self._owners(*m.span(), text, claims, names, prop):
+                settled.add(owners[0], m.span())
+        for day in find_days(text):
+            since = max((b for _, b, _ in names.places if b <= day.start), default=0)
+            words = list(re.finditer(r"\w+", text[since : day.start]))
+            event = next((w for w in reversed(words) if w[0].lower() in self.verbs.events), None)
+            if event:
+                prop = self.verbs.events[event[0].lower()]
+                at = since + event.start()
+                owners = self._owners(at, since + event.end(), text, claims, names, prop)
+            else:
+                claim = next((c for c in reversed(claims) if c.at < day.start and c.pairs), None)
+                ends = [i for pair in claim.pairs for i in pair] if claim else []
+                changed = claim and claim.relation.name in ("change", "resolution")
+                prop = "merged_at" if changed else "occurred_at"
+                label = "PR" if changed else "Incident"
+                owners = tuple(dict.fromkeys(i for i in ends if label in self.graph.node(i).labels))
+                if any(self.graph.node(i).props.get(prop) is None for i in owners):
+                    owners = ()
+            if not owners:
+                continue
+            times = [parse_time(self.graph.node(i).props[prop], i, prop) for i in owners]
+            if all(day.same(t) for t in times):
+                spans = [(day.start, day.end)]
+                clock = _CLOCK.search(text, day.end)
+                if (
+                    clock
+                    and re.fullmatch(r"\s*(?:,|at)?\s*", text[day.end : clock.start()])
+                    and all(t[0].strftime("%H:%M") == clock[1].zfill(5) for t in times)
+                ):
+                    zone = re.match(r"\s*UTC\b", text[clock.end() :])
+                    spans.append((clock.start(), clock.end() + (zone.end() if zone else 0)))
+                if event:
+                    spans.append((since + event.start(), since + event.end()))
+                settled.add(owners[0], *spans)
+                settled.records.update(owners)
+            elif event:
+                settled.wrong = (
+                    settled.wrong or f"{day.text} does not match {prop} of {' and '.join(owners)}"
+                )
 
     def _diffs(self, claim: Claim) -> list[tuple[Quantity, Quantity]]:
         """Return (old, new) for the changes that a claim states, read from "3600s -> 60s"."""
@@ -871,71 +1351,70 @@ class Verifier:
                 return f"{claim.verb}, but the change was {diffs[0][0].text} to {diffs[0][1].text}"
         return None
 
-    def _check_quantity(
+    def _check_values(
         self,
-        q: Quantity,
         text: str,
+        limits: Sequence[tuple[int, int, bool, bool, Quantity]],
         claims: Sequence[Claim],
-        cited: set[str],
-        facts: Sequence[Quantity],
-        result: _Values,
+        names: _Names,
+        settled: _Settled,
     ) -> None:
-        before, after = text[: q.start], text[q.end :]
+        """Compare each number with the value it is said to be. A number whose owner is not clear is
+        left unchecked, even if some record holds the same number."""
+        for claim in claims:
+            if wrong := self._wrong_way(claim):
+                settled.wrong = settled.wrong or wrong
+        text = blank(text, [m.span() for m in _STATUS_CODE.finditer(text)])
+        text = blank(text, [m.span() for m in _CLOCK.finditer(text)])
+        text = blank(text, [(start, end) for start, end, *_ in limits])
+        for q in find_quantities(text):
+            before = text[: q.start]
 
-        def compare(known: Sequence[Quantity], what: str) -> None:
-            if any(q.same(k) for k in known):
-                result.matched += 1
-            else:
-                result.wrong = f"{q.text} is not {what} ({', '.join(k.text for k in known)})"
+            def compare(
+                record: str,
+                known: Sequence[Quantity],
+                what: str,
+                start: int = q.start,
+                q: Quantity = q,
+            ) -> None:
+                if any(q.same(k) for k in known):
+                    settled.add(record, (start, q.end))
+                elif known:
+                    texts = ", ".join(k.text for k in known)
+                    settled.wrong = settled.wrong or f"{q.text} is not {what} ({texts})"
 
-        # "from V" and "to V" are the two sides of the change that the last verb states.
-        claim = next((c for c in reversed(claims) if c.at < q.start), None)
-        diffs = self._diffs(claim) if claim else []
-        if diffs and _OLD.search(before):
-            return compare([old for old, _ in diffs], "the old value")
-        if diffs and _NEW.search(before):
-            return compare([new for _, new in diffs], "the new value")
-        # "X is V" is about the value now, not an earlier one.
-        current = [
-            k
-            for i in sorted(cited)
-            for k in property_quantities("value", self.graph.node(i).props.get("value"))
-        ]
-        if current and _NOW.search(before):
-            result.stated = True
-            return compare(current, "the current value")
-        # "tier 2" names the property.
-        key = re.search(r"(\w+)\s+(?:is\s+|of\s+|=\s+)?$", before)
-        named = (
-            [
-                k
-                for i in sorted(cited)
-                for k in property_quantities(key[1], self.graph.node(i).props.get(key[1].lower()))
-            ]
-            if key
-            else []
-        )
-        if named:
-            result.stated = True
-            return compare(named, f"the {key[1]}")
-        if _INEXACT.search(before) or _RELATIVE.search(after):
-            result.unknown = f"{q.text} cannot be compared"
-        elif any(q.same(k) for k in facts):
-            result.matched += 1
-        elif (q.kind and any(k.kind == q.kind for k in facts)) or (
-            not q.kind and _STATES.search(before) and any(k.kind for k in facts)
-        ):
-            result.wrong = f"{q.text} does not match the cited facts"
-        else:
-            result.unknown = f"{q.text} is not in the cited facts"
-        return None
-
-    def _only_states(self, rest: str, nodes: Mapping[str, str]) -> bool:
-        """Return True if a sentence says nothing besides one node's value or date."""
-        (node_id,) = nodes.values()
-        node = self.graph.node(node_id)
-        own = {*node.props, *self.verbs.events, *(x.lower() for x in node.labels)}
-        return set(re.findall(r"\w+", rest.lower())) <= own | _FILLER
+            # "from V" and "to V" are the two sides of the change that the last verb states.
+            claim = next((c for c in reversed(claims) if c.at < q.start), None)
+            diffs = self._diffs(claim) if claim else []
+            if diffs and (_OLD.search(before) or _NEW.search(before)):
+                old = bool(_OLD.search(before))
+                what = "the old value" if old else "the new value"
+                compare(claim.pairs[0][0], [pair[not old] for pair in diffs], what)
+                continue
+            # "X is V" is about the value now, not an earlier one.
+            if m := _NOW.search(before):
+                for i in self._owners(m.start(), q.end, text, claims, names, "value"):
+                    known = property_quantities("value", self.graph.node(i).props["value"])
+                    compare(i, known, "the current value")
+                continue
+            # "jwt_ttl (900s)" is its value now. An earlier value may fit the story or not, so it is
+            # left unchecked; any other number was never its value.
+            near = next((x for x in reversed(names.places) if x[1] <= q.start), None)
+            if near and re.fullmatch(
+                r"[\s\0]*(?:\(|=|:|of|at|(?:a\s+)?value\s+of)\s*",
+                text[near[1] : q.start],
+                re.IGNORECASE,
+            ):
+                props = self.graph.node(near[2]).props
+                known = [
+                    k
+                    for key in ("value", "prev_value")
+                    for k in property_quantities(key, props.get(key))
+                ]
+                if not any(
+                    q.same(k) for k in property_quantities("prev_value", props.get("prev_value"))
+                ):
+                    compare(near[2], known, f"a recorded value of {near[2]}")
 
     # Supersession
 
@@ -948,6 +1427,14 @@ class Verifier:
             if _CURRENT.search(sentence) or (implied and not _HISTORY.search(sentence)):
                 return f"{node_id} is superseded"
         return None
+
+    def _settle_history(self, text: str, names: _Names, settled: _Settled) -> None:
+        """The words "previously" and "current" agree with a rule that is, or is not, superseded."""
+        rules = [i for _, _, i in names.places if "ADR" in self.graph.node(i).labels]
+        if rules and settled.records.intersection(rules):
+            pattern = _HISTORY if set(rules) <= self.superseded else _CURRENT
+            if rules[0] in self.superseded or pattern is _CURRENT:
+                settled.words.update(m[0].lower() for m in pattern.finditer(text))
 
 
 def verify(answer: str, compilation: Mapping[str, Any]) -> Report:

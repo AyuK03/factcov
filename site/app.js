@@ -158,10 +158,11 @@ async function prove() {
 
 // ---- verdicts ----
 const VERDICTS = {
-  SUPPORTED: ["yes", "Its link or value is on record"],
-  CONTRADICTED: ["no", "False"],
-  UNSUPPORTED: ["no", "Not in the facts"],
-  UNDETERMINED: ["unsure", "Cannot be confirmed"],
+  SUPPORTED: ["yes", "Proved by the records"],
+  PARTIAL: ["unsure", "Partly proved"],
+  CONTRADICTED: ["no", "A record says otherwise"],
+  UNSUPPORTED: ["no", "Not on record"],
+  UNDETERMINED: ["unsure", "Not checked"],
 };
 
 function verdicts(list, findings, own = false) {
@@ -186,9 +187,9 @@ let checking = 0;
 async function checkDraft() {
   const mine = ++checking;
   const answer = $("draft").value;
-  const compilation = shown.result.compilation;
+  const { graph, cut, result: { compilation } } = shown;
   try {
-    const { result } = await call({ type: "check", answer, compilation });
+    const { result } = await call({ type: "check", answer, graph, cut });
     if (mine === checking && compilation === shown.result.compilation) verdicts($("checked"), result);
   } catch {
     if (mine === checking) $("checked").replaceChildren(el("li", { textContent: "This answer could not be checked." }));
@@ -443,23 +444,13 @@ function render() {
   $("hash").textContent = `SHA-256 ${compilation.sha256}. The same question on the same graph always gives this fingerprint.`;
 }
 
-function numbers({ tables, verifier }) {
-  const v = verifier;
+function numbers({ total: { true: right, false: wrong } }) {
   $("numbers").append(
-    el("p", { textContent: "What it misses today. An outside review wrote 16 false sentences to probe for gaps, and 11 were accepted. Most added a made-up detail to a true link; others gave a wrong severity or status. For seven invented incidents it also accepted 16 changes that were not the recorded cause. Fixing this is the current work." }),
-    el("p", { textContent: `On the project’s own test sentences it caught ${v.detected} of ${v.wrong} errors and wrongly rejected ${v.falsely_rejected} of ${v.correct} correct ones. We wrote those sentences ourselves, on a small invented graph, so they show it works as designed and not how accurate it is.` }),
-    el("p", { textContent: `Finding the right facts is also weak. On ${tables[0].rows[0].correct.n} questions about a software manual, plain search with a longer prompt answered more:` }),
-    ...tables.map((t) =>
-      el("div", { className: "scroll", tabIndex: 0 },
-        el("table", {},
-          el("caption", { textContent: `Model: ${t.model}` }),
-          el("thead", {}, el("tr", {}, ...["Method", "Correct", "Prompt tokens"].map((h, i) => el("th", { scope: "col", className: i ? "num" : "", textContent: h })))),
-          el("tbody", {}, ...t.rows.map((r) =>
-            el("tr", { className: r.ours ? "ours" : "" },
-              el("th", { scope: "row", textContent: r.arm }),
-              el("td", { className: "num", textContent: `${r.correct.k} of ${r.correct.n}` }),
-              el("td", { className: "num", textContent: Math.round(r.tokens).toLocaleString("en") }))))))),
-    el("p", { textContent: "Questions on the invented team’s records, where answers need a chain of causes and fixes, have not been scored yet." }),
+    el("p", { textContent: `We check it with ${wrong.sentences} false and ${right.sentences} true sentences about the small invented outage. It called ${wrong.refuted} of the false ones false, and marked the other ${wrong.partly + wrong.unchecked} as not fully checked. It accepted ${wrong.proved}. Of the true ones it proved ${right.proved} and rejected ${right.refuted}.` }),
+    el("p", { textContent: "This is not an accuracy score. We wrote most of these sentences, and changed the rules with all of them in view. An outside review had fooled an earlier version with 11 of its 16 false sentences. A test on sentences and records it has never seen comes next." }),
+    el("p", {},
+      "The project began as a way to find answers in a graph. Plain search did that better, and ",
+      el("a", { href: "https://github.com/AyuK03/factcov/blob/main/docs/earlier-experiment.md", textContent: "that result is published too" }), "."),
   );
 }
 

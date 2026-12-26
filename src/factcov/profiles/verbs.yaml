@@ -19,7 +19,7 @@ relations:
   # points at the services it affected, and those are not its cause.
   causal:
     forward: [caused by, because of, because, due to, triggered by, broken by, result of]
-    reverse: [caused, causes, triggered, led to, broke, root cause of, cause of, responsible for]
+    reverse: [caused, causes, triggered, led to, broke, root cause of, cause of, responsible for, to blame for]
     direction: causal
     last: [CAUSED_BY, READS, MODIFIED]
     max_hops: proof
@@ -43,9 +43,12 @@ relations:
       - sets
       - reduced
       - lowered
+      - shortened
+      - dropped
       - decreased
       - cut
       - raised
+      - extended
       - increased
       - by modifying
       - by changing
@@ -53,6 +56,8 @@ relations:
       - by setting
       - by reducing
       - by lowering
+      - by shortening
+      - by cutting
       - by raising
       - by increasing
     reverse: [modified by, changed by, updated by, set by]
@@ -91,8 +96,8 @@ relations:
     follow: [REPORTED]
 
 # Change verbs that also say which way a value went.
-up: [raised, increased, by raising, by increasing]
-down: [reduced, lowered, decreased, cut, by reducing, by lowering]
+up: [raised, increased, extended, by raising, by increasing]
+down: [reduced, lowered, shortened, dropped, decreased, cut, by reducing, by lowering, by shortening, by cutting]
 
 # Words that date a node, and the property that holds the date.
 events:

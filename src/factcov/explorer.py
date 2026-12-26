@@ -1,4 +1,4 @@
-"""What the live explorer (site/) asks for: compile a question, draft an answer, check any answer.
+"""What the live explorer (site/) asks for: compile a question, draft an answer, check any text.
 
 scripts/build_site.py runs these functions on relate-db to prepare the examples, and the page runs
 them in the visitor's browser, on Relate's WebAssembly build. Both give the same prompt hash.
@@ -15,18 +15,17 @@ import relate
 
 from factcov.answer import graph_draft
 from factcov.compiler import compile_question
-from factcov.cypher import read_graph, write_graph
+from factcov.cypher import read_store, write_graph
 from factcov.graph import Edge, Node, Subgraph
 from factcov.vault import TEXT_INDEX
-from factcov.verifier import verify
+from factcov.verifier import Verifier, verify
 
 BUDGET = 450
 
 
 def read_all(db: relate.Connection) -> dict[str, list[dict[str, Any]]]:
     """The whole store as JSON, which ask() takes."""
-    ids = [r["id"] for r in db.execute("MATCH (n:Entity) RETURN n.id AS id ORDER BY id").fetchall()]
-    graph = read_graph(db, ids)
+    graph = read_store(db)
     return {
         "nodes": [
             {"id": n.id, "labels": list(n.labels), "props": dict(n.props)} for n in graph.nodes
@@ -38,50 +37,45 @@ def read_all(db: relate.Connection) -> dict[str, list[dict[str, Any]]]:
     }
 
 
-def check(answer: str, compilation: Mapping[str, Any]) -> list[dict[str, Any]]:
-    """One verdict per sentence, with its reason."""
-    return [
-        {
-            "sentence": f.sentence,
-            "verdict": str(f.verdict),
-            "check": str(f.check) if f.check else None,
-            "reason": f.reason,
-        }
-        for f in verify(answer, compilation).findings
-    ]
+def checker(graph: Mapping[str, Any], cut: Iterable[Iterable[str]] = ()) -> Verifier:
+    """Check text against every record of a graph, without the links the visitor has cut."""
+    return Verifier.of_records(_subgraph(graph, {tuple(edge) for edge in cut}))
 
 
-def tricks(answer: str, compilation: Mapping[str, Any]) -> list[dict[str, Any]]:
+def tricks(answer: str, records: Verifier) -> list[dict[str, Any]]:
     """Wrong versions of an answer, for the page's "try to fool it" buttons, each with its verdict.
-    The checker must accept none of them (tests/test_explorer.py)."""
+    The checker must accept none of them in full (tests/test_explorer.py)."""
     first = answer.split("\n")[0]
-    fact = re.fullmatch(r"(\S+ \S+ \[N\d+\]) (.+) (\S+ \S+ \[N\d+\])\.", first)
+    fact = re.fullmatch(r"(\S+ \S+) \[N\d+\] (.+) (\S+ \S+) \[N\d+\]\.", first)
     if fact is None:
         return []
     start, says, end = fact.groups()
     wrong = {
+        "Slip in a made-up detail": f"{start} {says} {end} and deleted the customer database.",
         "Swap the two sides": f"{end} {says} {start}.",
         "Invent a number": f"{end} affected 4,200 customers.",
-        "Cite a missing record": f"{start} {says} Service billing-v2 [N0000].",
-        "Leave out the source": re.sub(r" \[N\d+\]", "", first),
+        "Name a missing record": f"{start} {says} PR 99999.",
     }
-    ids = {node_id: alias for alias, node_id in compilation["aliases"].items()}
-    for node in compilation["nodes"]:
-        label = next(x for x in node["labels"] if x != "Entity")
-        other = f"{start} {says} {label} {node['id']} [{ids[node['id']]}]."
-        if node["id"] not in first and check(other, compilation)[0]["verdict"] != "SUPPORTED":
+    for node in records.graph.nodes:
+        label = next((x for x in node.labels if x != "Entity"), "Entity")
+        other = f"{start} {says} {label} {node.id}."
+        if node.id not in first and not records.verify(other).ok:
             wrong["Name something else"] = other
             break
     return [
-        {"name": name, "answer": text, "findings": check(text, compilation)}
+        {"name": name, "answer": text, "findings": records.verify(text).to_json()["sentences"]}
         for name, text in wrong.items()
     ]
 
 
-def _write(db: relate.Connection, graph: Mapping[str, Any], cut: Iterable[Any] = ()) -> None:
+def _subgraph(graph: Mapping[str, Any], cut: Iterable[Any] = ()) -> Subgraph:
     nodes = [Node(n["id"], tuple(n["labels"]), n["props"]) for n in graph["nodes"]]
     edges = [Edge(e["src"], e["rel"], e["dst"], e["props"]) for e in graph["edges"]]
-    write_graph(db, Subgraph(nodes, (e for e in edges if e.key not in cut)))
+    return Subgraph(nodes, (e for e in edges if e.key not in cut))
+
+
+def _write(db: relate.Connection, graph: Mapping[str, Any], cut: Iterable[Any] = ()) -> None:
+    write_graph(db, _subgraph(graph, cut))
     db.execute(TEXT_INDEX)
 
 
@@ -136,10 +130,12 @@ def ask(
     finally:
         db.close()
     answer = graph_draft(compilation)
+    with checker(graph, cut) as records:
+        wrong = tricks(answer, records)
     return {
         "compilation": compilation,
         "answer": answer,
-        "findings": check(answer, compilation),
-        "tricks": tricks(answer, compilation),
+        "findings": verify(answer, compilation).to_json()["sentences"],
+        "tricks": wrong,
         "left_out": left_out(graph, compilation, answer),
     }

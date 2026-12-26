@@ -25,7 +25,7 @@
 <main>
   <section class="hero">
     <h1>AI answers sound right. <mark>See which facts are on record.</mark></h1>
-    <p>FactCov compares the names, links, dates and numbers in an answer with a set of records. No second AI is involved. It does not yet check the other words in a sentence, so a made-up detail can still get past it. Try to find one below.</p>
+    <p>FactCov checks a text against a set of records, word by word. What a record proves is marked proved, what a record contradicts is marked false, and everything else is marked not checked. No second AI is involved. Try to get a false sentence past it below.</p>
   </section>
 
   <section class="bench" aria-label="Demo">
@@ -103,10 +103,10 @@
   <section id="how">
     <h2>How it works</h2>
     <ol class="steps">
-      <li><h3>Find the chain</h3><p>It locates what you asked about, then follows links outward. For a cause, it only follows links that can carry one, and only changes made before the incident.</p></li>
-      <li><h3>Pack a short prompt</h3><p>The chain goes in whole. The nearest other facts fill what is left of a 450-token budget. The same question always gives the same prompt.</p></li>
-      <li><h3>Get an answer</h3><p>On your own machine that is a small open model. On this page, the graph drafts it, so no AI service is involved.</p></li>
-      <li><h3>Check each sentence</h3><p>Names, links, dates and numbers are compared with the facts in the prompt. Other words are not checked yet: “PR 412 caused INC-88 by deleting the database” passes, because only the link is compared.</p></li>
+      <li><h3>Find the records</h3><p>It looks for the names in each sentence: an incident, a change, a service, a setting, a rule. It accepts them as people write them, such as “PR 412”.</p></li>
+      <li><h3>Compare what is said</h3><p>Links and their direction, dates, numbers, severity, status and limits are compared with the records. A cause counts as proved only if a record names it. A chain that merely fits is called a possible cause.</p></li>
+      <li><h3>Count what is left</h3><p>Any other word that carries meaning is listed as not checked. So “PR 412 caused INC-88 by deleting the database” is never called proved.</p></li>
+      <li><h3>Same text, same result</h3><p>The rules are fixed and no AI model is used. This page runs the same Python code as the command line, in your browser.</p></li>
     </ol>
   </section>
 
