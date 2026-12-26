@@ -2,7 +2,7 @@
 reciprocal rank (WRRF). Baseline B and RelatePack's anchor step use this one query (D-048, D-050)."""
 
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -55,6 +55,15 @@ class HybridSearch:
             {"v": vector, "t": words, "n": SOURCE_K, "k": k},
         ).fetchall()
         return [dict(r) for r in rows]
+
+    def similar(self, question: str, ids: Iterable[str]) -> dict[str, float]:
+        """The cosine similarity of the question to each of these chunks."""
+        rows = self.chunks.execute(
+            "MATCH (c:Chunk) WHERE c.id IN $ids "
+            "RETURN c.id AS id, vector.similarity.cosine(c.embedding, $v) AS score ORDER BY id",
+            {"ids": sorted(set(ids)), "v": self.embedder(question)},
+        ).fetchall()
+        return {row["id"]: row["score"] for row in rows}
 
 
 def search_for(store: str, question: str) -> tuple[HybridSearch | None, str | None]:

@@ -39,7 +39,7 @@ from relatepack.time_order import CHANGED_BY, CLAIM, CONFIGS, INCIDENTS, PRS, Pa
 
 FORMAT = 1  # version of the compilation JSON
 MAX_ANCHORS = 3
-TOP_HITS = 5  # search hits shown in the prompt when search found the anchors (D-060)
+TOP_HITS = 3  # search hits shown in the prompt when search found the anchors (D-060, D-068)
 NEAR_HOPS = 2  # candidate graph around each anchor
 CANDIDATE_LIMIT = 200  # nodes per expansion, nearest first
 NO_LIMIT = 2**53
@@ -267,6 +267,10 @@ class AnchorSearch(Protocol):
 
     def top(self, question: str, k: int) -> list[dict[str, Any]]: ...
 
+    def similar(self, question: str, ids: Iterable[str]) -> dict[str, float]:
+        """How close each node is to the question in meaning, higher is closer."""
+        ...
+
 
 def match_anchors(
     db: relate.Connection,
@@ -287,7 +291,9 @@ def match_anchors(
        cause or a fix describes an incident, so incidents are preferred (D-067).
     3. With a search (D-050, D-052): when no exact match is found, the best MAX_ANCHORS hits of
        Relate's hybrid search over the dataset's chunk index are the anchors instead of step 2, and
-       a warning says so.
+       a warning says so. In a store of documents, where names are everyday words such as "JSON",
+       only a word written like a name ("pr-412") comes before the search, and the anchor is the
+       best hit (D-068).
     """
     phrases = _phrases(question)
     profile = profile or default_profile()
@@ -332,8 +338,9 @@ def match_anchors(
         dropped = ", ".join(m.id for m in matches[MAX_ANCHORS:])
         warnings.append(f"more than {MAX_ANCHORS} entities in the question; ignored {dropped}")
         matches = matches[:MAX_ANCHORS]
-    if not matches and search is not None:
-        hits = search.top(question, MAX_ANCHORS)
+    exact = any(_NAME_LIKE.fullmatch(question[start:end]) for start, end, *_ in taken)
+    if search is not None and (not matches or (generic and not exact)):
+        hits = search.top(question, 1 if generic else MAX_ANCHORS)
         if hits:
             matches = [AnchorMatch(str(hit["id"]), "hybrid") for hit in hits]
             found = ", ".join(m.id for m in matches)
@@ -662,7 +669,7 @@ def compile_question(
         ids = {*anchors, *(i for path in bridges.paths for i in path.node_ids), *hits}
         # Candidates can be 4 hops away, and so can the nodes that explain a missing bridge.
         far = bool(target or bridges.missing)
-        for anchor in anchors:
+        for anchor in dict.fromkeys((*anchors, *(hits if documents else ()))):
             scopes = [(NEAR_HOPS, None), *([(MAX_HOPS, types)] if far else [])]
             for hops, allowed in scopes:
                 found = expand(db, anchor, hops, allowed, limit=CANDIDATE_LIMIT)
@@ -694,6 +701,9 @@ def compile_question(
             # not connect get the facts nearest them instead of an early abstention.
             fallback=rules.time_rule is TimeRule.NONE,
             include=hits,
+            # D-068: in a store of documents, the facts closest to the question in meaning fill the
+            # prompt, from around the search hits.
+            relevance=search.similar(question, ids) if documents else None,
         )
         if result.status is Status.UNCONNECTED:
             warnings += ("the anchors do not connect: the prompt holds the facts nearest each one",)
@@ -716,6 +726,7 @@ def compile_question(
     # D-060: when search found the anchors, its top hits also go into the prompt as nodes.
     guessed = bool(matches) and all(m.by == "hybrid" for m in matches)
     hits = tuple(str(h["id"]) for h in search.top(question, TOP_HITS)) if guessed else ()
+    documents = guessed and stats.default_profile
     compilation = build(matches, found_warnings)
     # D-053: anchors that search guessed do not get the budget-floor exemption of a named entity.
     # While the proof joining them is over budget, the lowest-ranked guess is dropped.
