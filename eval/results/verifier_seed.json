@@ -1,29 +1,29 @@
 {
   "dataset": "sample records (synthetic)",
   "relate_db": "1.5.0",
-  "cases_sha256": "c4db5ba7e90035cd13148abc2da2bca039992bf3ac3119faf2e2566392d58e29",
+  "cases_sha256": "102b30d55a8cf2d1987d8067b60dcb2333d4cbb268528fe2ed1397ce94dcffbf",
   "graph_sha256": "4010f45102e21a572978f73711aa6bd7f48ad3038ab9dcd2a95226cbc17817bf",
   "total": {
     "true": {
-      "sentences": 29,
-      "proved": 29,
+      "sentences": 34,
+      "proved": 34,
       "partly": 0,
       "unchecked": 0,
       "refuted": 0
     },
     "false": {
-      "sentences": 39,
+      "sentences": 55,
       "proved": 0,
-      "partly": 10,
+      "partly": 23,
       "unchecked": 0,
-      "refuted": 29
+      "refuted": 32
     }
   },
   "kinds": {
     "link": {
       "true": {
-        "sentences": 11,
-        "proved": 11,
+        "sentences": 14,
+        "proved": 14,
         "partly": 0,
         "unchecked": 0,
         "refuted": 0
@@ -38,8 +38,8 @@
     },
     "value": {
       "true": {
-        "sentences": 8,
-        "proved": 8,
+        "sentences": 10,
+        "proved": 10,
         "partly": 0,
         "unchecked": 0,
         "refuted": 0
@@ -99,6 +99,22 @@
         "unchecked": 0,
         "refuted": 0
       }
+    },
+    "combination": {
+      "true": {
+        "sentences": 0,
+        "proved": 0,
+        "partly": 0,
+        "unchecked": 0,
+        "refuted": 0
+      },
+      "false": {
+        "sentences": 16,
+        "proved": 0,
+        "partly": 13,
+        "unchecked": 0,
+        "refuted": 3
+      }
     }
   },
   "cases": [
@@ -133,6 +149,30 @@
       "verdict": "SUPPORTED",
       "outcome": "proved",
       "reason": "INC-88 - pr-415"
+    },
+    {
+      "true": true,
+      "kind": "link",
+      "sentence": "INC-88 was fixed in PR 415.",
+      "verdict": "SUPPORTED",
+      "outcome": "proved",
+      "reason": "INC-88 - pr-415"
+    },
+    {
+      "true": true,
+      "kind": "link",
+      "sentence": "ADR-004 was replaced with ADR-009.",
+      "verdict": "SUPPORTED",
+      "outcome": "proved",
+      "reason": "ADR-009 - ADR-004"
+    },
+    {
+      "true": true,
+      "kind": "link",
+      "sentence": "session-cache, owned by Platform Team, reads jwt_ttl.",
+      "verdict": "SUPPORTED",
+      "outcome": "proved",
+      "reason": "team-platform - svc-cache; svc-cache - cfg-jwt-ttl"
     },
     {
       "true": true,
@@ -250,6 +290,22 @@
       "true": true,
       "kind": "value",
       "sentence": "jwt_ttl is 900s.",
+      "verdict": "SUPPORTED",
+      "outcome": "proved",
+      "reason": "the detail is on record"
+    },
+    {
+      "true": true,
+      "kind": "value",
+      "sentence": "PR 412 lowered jwt_ttl to less than 900s.",
+      "verdict": "SUPPORTED",
+      "outcome": "proved",
+      "reason": "pr-412 - cfg-jwt-ttl"
+    },
+    {
+      "true": true,
+      "kind": "value",
+      "sentence": "jwt_ttl=900s",
       "verdict": "SUPPORTED",
       "outcome": "proved",
       "reason": "the detail is on record"
@@ -500,7 +556,7 @@
       "sentence": "checkout-api depends on session-cache over gRPC.",
       "verdict": "CONTRADICTED",
       "outcome": "refuted",
-      "reason": "over gRPC, but the record of svc-checkout says http"
+      "reason": "over gRPC, but the record of svc-checkout to svc-cache says http"
     },
     {
       "true": false,
@@ -644,7 +700,135 @@
       "sentence": "PR 420 caused INC-91 with search_timeout at 2000ms.",
       "verdict": "PARTIAL",
       "outcome": "partly",
-      "reason": "not checked: search_timeout at 2000ms"
+      "reason": "not checked: with search_timeout at 2000ms"
+    },
+    {
+      "true": false,
+      "kind": "combination",
+      "sentence": "INC-88 occurred when PR 415 was merged.",
+      "verdict": "PARTIAL",
+      "outcome": "partly",
+      "reason": "not checked: when"
+    },
+    {
+      "true": false,
+      "kind": "combination",
+      "sentence": "INC-88 still affects checkout-api.",
+      "verdict": "PARTIAL",
+      "outcome": "partly",
+      "reason": "not checked: still"
+    },
+    {
+      "true": false,
+      "kind": "combination",
+      "sentence": "PR 412 currently sets jwt_ttl to 60s.",
+      "verdict": "PARTIAL",
+      "outcome": "partly",
+      "reason": "not checked: currently"
+    },
+    {
+      "true": false,
+      "kind": "combination",
+      "sentence": "INC-88 was resolved by PR 415, and by PR 412, which changed jwt_ttl.",
+      "verdict": "PARTIAL",
+      "outcome": "partly",
+      "reason": "not checked: by"
+    },
+    {
+      "true": false,
+      "kind": "combination",
+      "sentence": "search-api depends on auth-service, and PR 420 caused INC-91 in auth-service.",
+      "verdict": "PARTIAL",
+      "outcome": "partly",
+      "reason": "not checked: in auth-service"
+    },
+    {
+      "true": false,
+      "kind": "combination",
+      "sentence": "PR 412 changed jwt_ttl → INC-88 affected checkout-api.",
+      "verdict": "PARTIAL",
+      "outcome": "partly",
+      "reason": "not checked: →"
+    },
+    {
+      "true": false,
+      "kind": "combination",
+      "sentence": "PR 412 and PR 415 both reduced jwt_ttl.",
+      "verdict": "CONTRADICTED",
+      "outcome": "refuted",
+      "reason": "reduced, but the change was 60s to 900s"
+    },
+    {
+      "true": false,
+      "kind": "combination",
+      "sentence": "PR 412 and PR 415 set jwt_ttl to 60s.",
+      "verdict": "PARTIAL",
+      "outcome": "partly",
+      "reason": "not checked: 60s"
+    },
+    {
+      "true": false,
+      "kind": "combination",
+      "sentence": "PR 415 raised jwt_ttl to 900s/1200s.",
+      "verdict": "PARTIAL",
+      "outcome": "partly",
+      "reason": "not checked: 900s/1200s"
+    },
+    {
+      "true": false,
+      "kind": "combination",
+      "sentence": "PR 415/416 resolved INC-88.",
+      "verdict": "PARTIAL",
+      "outcome": "partly",
+      "reason": "not checked: 415/416"
+    },
+    {
+      "true": false,
+      "kind": "combination",
+      "sentence": "ADR-009 was replaced with ADR-004.",
+      "verdict": "UNSUPPORTED",
+      "outcome": "refuted",
+      "reason": "ADR-009 replaced ADR-004: the direction is wrong"
+    },
+    {
+      "true": false,
+      "kind": "combination",
+      "sentence": "ADR-004 governed jwt_ttl until PR 412 changed jwt_ttl.",
+      "verdict": "PARTIAL",
+      "outcome": "partly",
+      "reason": "not checked: until"
+    },
+    {
+      "true": false,
+      "kind": "combination",
+      "sentence": "PR 420 reduced search-api.",
+      "verdict": "PARTIAL",
+      "outcome": "partly",
+      "reason": "not checked: reduced"
+    },
+    {
+      "true": false,
+      "kind": "combination",
+      "sentence": "ADR-009 governs jwt_ttl, and PR 412 changed the jwt_ttl policy to 60s.",
+      "verdict": "PARTIAL",
+      "outcome": "partly",
+      "reason": "not checked: policy"
+    },
+    {
+      "true": false,
+      "kind": "combination",
+      "sentence": "checkout-api depends on session-cache and auth-service over grpc.",
+      "verdict": "PARTIAL",
+      "outcome": "partly",
+      "reason": "not checked: over grpc"
+    },
+    {
+      "true": false,
+      "kind": "combination",
+      "sentence": "PR 412 reduced jwt_ttl to at least 900s.",
+      "verdict": "CONTRADICTED",
+      "outcome": "refuted",
+      "reason": "at least 900s, but the recorded value is 60s"
     }
   ]
 }

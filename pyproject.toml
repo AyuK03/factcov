@@ -1,7 +1,7 @@
 [project]
 name = "factcov"
 version = "0.1.0"
-description = "A small local model answers from a Relate graph, shows the path it used, and every sentence is checked."
+description = "Test coverage for AI writing: shows which parts of a report your records prove, contradict or say nothing about."
 readme = "README.md"
 authors = [
     { name = "Ayushi Kandpal", email = "99130870+AyuK03@users.noreply.github.com" },

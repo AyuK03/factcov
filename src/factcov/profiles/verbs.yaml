@@ -41,6 +41,7 @@ relations:
       - updated
       - set
       - sets
+      - restored
       - reduced
       - lowered
       - shortened
@@ -63,7 +64,7 @@ relations:
     reverse: [modified by, changed by, updated by, set by]
     follow: [MODIFIED]
   impact:
-    forward: [affected, affects, affect, impacted]
+    forward: [affected, affects, affect, affecting, impacted]
     reverse: [affected by, impacted by]
     follow: [AFFECTED]
   dependency:
@@ -105,5 +106,6 @@ events:
   occurred: occurred_at
   happened: occurred_at
   started: occurred_at
+  began: occurred_at
   decided: decided_at
   updated: updated_at

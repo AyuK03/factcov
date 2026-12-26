@@ -1,50 +1,21 @@
 # Contributing to FactCov
 
-How the team builds FactCov: the quality bar, the rules every change follows, and the workflow from
-branch to merge. [docs/SPEC.md](docs/SPEC.md) says what to build; [docs/PLAN.md](docs/PLAN.md) says
-who builds it and what is done.
+The quality bar, the rules every change follows, and the workflow from branch to merge.
+[docs/PLAN.md](docs/PLAN.md) says what is being built and what is done.
 
-## Mission and quality bar
+## Quality bar
 
-FactCov is built for the Relate by Neo4j Hackathon. It has to work end to end, be easy to verify,
-and be honest about its results. The judging criteria shape every step:
+FactCov does one thing: it shows which parts of an AI-written incident report the records prove,
+contradict or say nothing about. Cut anything that does not serve that.
 
-| Criterion | Points | What it asks of us |
-| --- | --- | --- |
-| Relate and connected context | 30 | The graph drives the answer, and anyone can run and explore it |
-| Functionality and completeness | 25 | The core use case works |
-| Usefulness | 20 | A real problem for a clear user, shown clearly |
-| Documentation and reproducibility | 15 | The README explains it, and it runs from a fresh clone |
-| Creativity | 10 | |
-
-Quality bar for every change:
-
-1. **Working beats complete; complete beats polished.** Never leave `main` broken or a feature half
-   wired.
-2. **End to end early.** A path from question to verified answer always works; each stage deepens
-   behind it.
-3. **Reproducible.** Every README command works from a fresh clone with no keys, and CI proves it.
-4. **Honest.** Numbers come only from committed results; misses are reported; nothing is overclaimed.
-5. **Relate at the centre.** Every stage uses Relate in process, and the docs say which feature and
-   why.
-6. **Clear in 60 seconds.** The README, explorer and demo tell the story on their own. README.md and
-   JUDGES.md use plain words and short sentences, explain each technical term the first time, and say
-   what every number means ("7 of 10 answered correctly", not a bare "70%").
-7. **Tested and deterministic.** Same input, same output, same hash.
-8. **Worth it.** A step that moves no judging criterion waits.
-
-Milestones are tracked in [docs/PLAN.md](docs/PLAN.md#milestones). Every step is built in full;
-milestones set the order, not a reduced scope.
-
-## What FactCov is
-
-**A small local model answers from a Relate graph, shows the path it used, and every sentence is checked.**
-
-FactCov lets a small local model (3B by default, 7B as the main model) answer from a local Relate
-graph. The graph supplies the facts and the path that connects them, the model writes the answer,
-and every sentence is checked against those facts. The prompt is small, cited and deterministic; its
-size, and what that does to accuracy and speed, is measured and reported beside each other.
-Incidents are the demo domain, not the product.
+1. **A false "proved" is the worst bug.** When a rule is unsure, the words are reported as not
+   checked. Never add a word to the neutral list to make a sentence pass.
+2. **Few features, each done well.** `main` always works.
+3. **Honest.** Numbers come only from committed results, misses are reported, and a planned feature is
+   never described as built.
+4. **Clear in 60 seconds.** Plain words and short sentences. Say what every number means ("7 of 10
+   answered correctly", not a bare "70%").
+5. **Deterministic.** Same text and records, same result.
 
 ## Commands
 
@@ -54,8 +25,8 @@ uv sync                                                                   # inst
 uv run pytest                                                             # tests
 uv run ruff check .                                                       # lint
 uv run ruff format .                                                      # format
-uv run factcov compile "<question>" --store fixture --answer answer.txt
-uv run factcov verify --answer answer.txt --compilation compilation.json
+uv run factcov check                                                     # the sample report
+uv run factcov check report.md --store data/eng_vault.rl                 # your own report
 uv run python eval/verifier_eval.py                                       # verifier results table
 uv run python scripts/build_site.py                                       # live explorer, in build/site
 uv run python -m factcov.d2 build                                      # build the D2 store
@@ -73,17 +44,14 @@ relate query -d data/eng_vault.rl --read-only                             # insp
    test first and record the result there (see [Cypher rules](#cypher-rules)).
 4. **Determinism.** `ORDER BY` before every `LIMIT`; ties broken on `(src_id, rel_type, dst_id)`;
    anchors resolved through `:Entity(id)`; no unseeded randomness.
-5. **Offline and zero-key.** Compile, verify and MCP run with no network and no keys. The live
+5. **Offline and zero-key.** The check and the MCP tool run with no network and no keys. The live
    explorer loads from the network, then sends nothing (D-071).
    Model steps are optional; keys come only from `.env` and are never committed.
 6. **Every behaviour change ships with tests,** and pytest and ruff pass (see [Tests](#tests)).
-7. **Scope.** P0 modules first; P1 and P2 only when agreed. A new dependency goes into
-   `pyproject.toml` and is recorded in [docs/SPEC.md](docs/SPEC.md) and
-   [docs/DECISIONS.md](docs/DECISIONS.md), after the team agrees.
-8. **Positioning.** Lead with checked answers: a small local model answers from a Relate graph, shows
-   the path it used, and every sentence is checked (D-057). Always give prompt size next to accuracy,
-   never on its own, and never claim a smaller prompt or more right answers than the results show. Incidents are the demo domain: never describe the project as
-   an incident tool or a citation tool. Never present a planned feature as built.
+7. **Scope.** One milestone at a time. A new dependency needs an entry in
+   [docs/DECISIONS.md](docs/DECISIONS.md).
+8. **Positioning.** Say what is different without claiming to be first, and name the closest tools.
+   The regression table is never called accuracy.
 9. **Data honesty.** D1 is synthetic and labelled so. Files in `eval/questions/` are never edited
    once frozen. The trap list is never read or used when writing questions.
 10. **Independence notice.** README.md keeps this line: "FactCov is an independent project built
@@ -102,16 +70,13 @@ Every change ships with its documentation in the same pull request:
 1. List what changed: behaviour, CLI commands or flags, schema, Cypher, data, benchmark, setup or
    dependencies.
 2. Update every file it affects:
-   - `README.md`: status summary, hero and schema diagrams, setup commands, "How it uses Relate",
-     verifier and benchmark tables.
+   - `README.md`: the sample output, commands, regression table and known limits.
    - `docs/ARCHITECTURE.md`: any change to a flow that its diagrams show.
-   - `docs/SPEC.md`: the matching section; move items from "to verify" to "verified".
-   - `docs/PLAN.md`: module table, step status, date, branch, "Now / Next / Blocked" and a changelog
-     line.
+   - `docs/PLAN.md`: milestone status.
    - `docs/DECISIONS.md`: any new decision or changed assumption.
    - `docs/relate-dialect-findings.md`: any newly tested Cypher form.
    - `docs/LESSONS.md`: when a mistake was fixed or a gotcha found.
-   - `JUDGES.md`, `.env.example`, `mcp_config.example.json`, `data/MANIFEST.json`: when commands,
+   - `.env.example`, `mcp_config.example.json`, `data/MANIFEST.json`: when commands,
      configuration or data change.
    - `tests/`: new or changed behaviour.
 3. The pull request description lists each file updated and why, or says why none was needed.
@@ -153,44 +118,35 @@ The suite grows with behaviours, not with examples.
 
 ## Workflow
 
-**Members.** The project is built by Ayushi and Harshit Kandpal (D-074). Member 1, Ayushi, owns every
-open step (D-045, D-072). Member 2, Harshit, built the store
-pipeline and the D1 vault, and no longer works on the project. Until the Stage 1 questions are frozen
-(D-044), Member 1 never opens, reads or quotes anything in `data/traps/`, so the
-questions are written without knowledge of the planted traps.
+The project was built by Ayushi and Harshit Kandpal (D-074); Ayushi now owns all of it (D-072).
+Nothing in `data/traps/` is opened, read or quoted: its planted traps are only useful while the
+rules are written without knowing them.
 
-**Before starting,** read this file, [docs/PLAN.md](docs/PLAN.md), [docs/LESSONS.md](docs/LESSONS.md),
-[docs/DECISIONS.md](docs/DECISIONS.md), [docs/relate-dialect-findings.md](docs/relate-dialect-findings.md)
-and the parts of [docs/SPEC.md](docs/SPEC.md) that the step touches.
+**Before starting,** read this file, [docs/PLAN.md](docs/PLAN.md), [docs/LESSONS.md](docs/LESSONS.md)
+and [docs/DECISIONS.md](docs/DECISIONS.md).
 
-1. **One step at a time,** owned by the member doing it or shared. State the plan and the definition
-   of done before starting.
-2. **Branches** are named `m1/<topic>` or `m2/<topic>` and start from an up-to-date `main`. Nobody
+1. **One step at a time.** State the plan and the definition of done before starting.
+2. **Branches** are named `m1/<topic>` and start from an up-to-date `main`. Nobody
    works on `main` directly.
-3. **Done** means: the definition of done is met, `uv run pytest` and `uv run ruff check .` pass, the
-   docs are synced, and [docs/PLAN.md](docs/PLAN.md) is updated (status, date, branch, changelog line).
+3. **Done** means: the definition of done is met, `uv run pytest` and `uv run ruff check .` pass, the docs are synced.
 4. **Commits and pull requests.** Commit messages start with `feat:`, `fix:`, `docs:`, `test:` or
    `chore:`. Pushed history is never rewritten; the two exceptions are recorded as D-023 and D-037 in
    [docs/DECISIONS.md](docs/DECISIONS.md). Every change reaches `main` through a pull request.
 5. **Ask first** before adding a dependency, changing a recorded decision, or changing scope.
-6. **If a step is blocked** or much larger than expected, say so in [docs/PLAN.md](docs/PLAN.md) and
-   propose a split.
-7. **PLAN.md edits:** each member updates only their own steps; changelog lines are appended. When
-   resolving a conflict in PLAN.md, including its module table, keep both sides.
+6. **If a step is blocked** or much larger than expected, say so and propose a split.
 
 ## Documentation map
 
 | File | Documents |
 | --- | --- |
-| [README.md](README.md) | Pitch, 60-second tour, how it uses Relate, setup, results |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Detailed diagrams and how correctness is checked |
-| [docs/SPEC.md](docs/SPEC.md) | Full technical specification; the source of truth |
-| [docs/PLAN.md](docs/PLAN.md) | Owners, modules, steps, definitions of done, status and changelog |
+| [README.md](README.md) | What it is, how to use it, results and limits |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the checker works and how correctness is checked |
+| [docs/PLAN.md](docs/PLAN.md) | The three milestones and their status |
+| [docs/earlier-experiment.md](docs/earlier-experiment.md) | The question-answering benchmark that search won |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Decisions and open questions, with reasons |
 | [docs/DATA_GUIDE.md](docs/DATA_GUIDE.md) | How to write and build the D1 markdown vault |
 | [docs/relate-dialect-findings.md](docs/relate-dialect-findings.md) | Cypher and CLI forms tested against the pinned `relate-db` |
 | [docs/LESSONS.md](docs/LESSONS.md) | What went wrong, why, and what now prevents it |
-| `JUDGES.md` | Copy-paste commands and expected output per OS |
 | `data/MANIFEST.json` | Store counts, content hash and versions |
 | [.env.example](.env.example) | Local model address and name, and an optional GitHub token |
 | `mcp_config.example.json` | Example MCP client configuration |

@@ -3,6 +3,7 @@
 import json
 
 from factcov.cli import main
+from factcov.datasets import ROOT
 
 
 def test_the_sample_report_shows_every_outcome(capsys):
@@ -15,6 +16,12 @@ def test_the_sample_report_shows_every_outcome(capsys):
     ]
     assert any(line.endswith("not checked: nobody had reviewed") for line in lines)
     assert lines[-1].startswith("Records prove ")
+
+
+def test_the_readme_shows_the_real_output(capsys):
+    main(["check"])
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert f"```text\n{capsys.readouterr().out}```" in readme
 
 
 def test_a_file_as_json(tmp_path, capsys):

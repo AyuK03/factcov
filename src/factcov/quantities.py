@@ -121,7 +121,10 @@ def find_days(text: str) -> list[Day]:
                 number = int(m["d1"] or m["d2"])
                 date(int(year or 2000), month, number)  # ValueError for 31 February
                 parts = (month, number, int(year) if year else None, None)
-        except ValueError:
+        except (
+            ValueError,
+            OverflowError,
+        ):  # also a year 1 or 9999 pushed over the edge by its zone
             continue
         found.append(Day(*parts, m.start(), m.end(), m[0]))
     return found

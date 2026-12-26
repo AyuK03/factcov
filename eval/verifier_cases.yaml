@@ -11,6 +11,9 @@ true:
     - "PR #415 resolved INC-88."
     - INC-88 was fixed by PR 415.
     - INC-88 was mitigated by PR 415.
+    - INC-88 was fixed in PR 415.  # review
+    - ADR-004 was replaced with ADR-009.  # review
+    - session-cache, owned by Platform Team, reads jwt_ttl.  # review
     - INC-91 was triggered by PR 420.
     - The root cause of INC-91 is PR 420.
     - PR 420 is to blame for INC-91.
@@ -27,6 +30,8 @@ true:
     - PR 420 cut search_timeout from 2 seconds to 0.2 seconds.
     - jwt_ttl was lowered to 60 seconds by PR 412.
     - jwt_ttl is 900s.
+    - PR 412 lowered jwt_ttl to less than 900s.  # review
+    - jwt_ttl=900s  # review
   detail:
     - INC-88 was a SEV-1 incident.  # review
     - INC-91 affected search-api and is still open.
@@ -85,3 +90,20 @@ false:
     - PR 415 resolved INC-88 after a customer breach.
     - PR 415 resolved INC-88 and the engineer was fired.
     - PR 420 caused INC-91 with search_timeout at 2000ms.
+  combination:  # two facts in one sentence, one of them lent to the wrong record
+    - INC-88 occurred when PR 415 was merged.  # review
+    - INC-88 still affects checkout-api.  # review
+    - PR 412 currently sets jwt_ttl to 60s.  # review
+    - INC-88 was resolved by PR 415, and by PR 412, which changed jwt_ttl.  # review
+    - search-api depends on auth-service, and PR 420 caused INC-91 in auth-service.  # review
+    - PR 412 changed jwt_ttl → INC-88 affected checkout-api.  # review
+    - PR 412 and PR 415 both reduced jwt_ttl.  # review
+    - PR 412 and PR 415 set jwt_ttl to 60s.  # review
+    - PR 415 raised jwt_ttl to 900s/1200s.  # review
+    - PR 415/416 resolved INC-88.  # review
+    - ADR-009 was replaced with ADR-004.  # review
+    - ADR-004 governed jwt_ttl until PR 412 changed jwt_ttl.  # review
+    - PR 420 reduced search-api.  # review
+    - ADR-009 governs jwt_ttl, and PR 412 changed the jwt_ttl policy to 60s.  # review
+    - checkout-api depends on session-cache and auth-service over grpc.  # review
+    - PR 412 reduced jwt_ttl to at least 900s.  # review

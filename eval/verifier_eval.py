@@ -29,6 +29,7 @@ TITLES = {
     "detail": "Severity, status, author, protocol",
     "policy": "Rules and limits",
     "addition": "True link, invented addition",
+    "combination": "Two facts mixed up in one sentence",
 }
 
 

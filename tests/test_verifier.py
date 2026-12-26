@@ -192,7 +192,7 @@ def test_a_later_fix_is_never_the_cause(seed_db):
         "INC-88 {INC-88} was resolved by PR 415 {pr-415} by raising jwt_ttl {cfg-jwt-ttl} to 15 minutes.",
         "jwt_ttl {cfg-jwt-ttl} was changed from 60s to 900s by PR 415 {pr-415}.",
         "The fix for INC-88 {INC-88} was PR 415 {pr-415}.",
-        "ADR-009 {ADR-009} requires the TTL to stay at or above 900s and governs jwt_ttl {cfg-jwt-ttl}.",
+        "ADR-009 {ADR-009} requires the auth TTL to stay at or above 900s and governs jwt_ttl {cfg-jwt-ttl}.",
         "The current policy, ADR-009 {ADR-009}, superseded ADR-004 {ADR-004}.",
         "INC-88 {INC-88} occurred on 2026-11-29 at 02:00.",
         "checkout-api {svc-checkout} is tier 0.",

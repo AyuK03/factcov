@@ -191,3 +191,73 @@ def test_coverage_counts_the_words_that_carry_meaning(seed):
     assert 0.5 < report.coverage < 1
     assert seed.verify("PR 415 resolved INC-88.").coverage == 1
     assert seed.verify("It was a long night.").coverage == 0
+
+
+@pytest.mark.parametrize(
+    ("sentence", "left"),
+    [
+        # A value said of a list has to be true of all of it.
+        ("PR 530 reduced db-pool-size and catalog-cache-ttl to 10s.", "10s"),
+        # A name proved once is not proved wherever else it stands.
+        ("cartservice reads redis-pool and inc-106 affected cartservice via redis-pool.", "via"),
+        # A word is settled only if all of it is.
+        ('pr-305, "Trim catalog DB pool to 80", caused inc-102.', "80"),
+        ("inc-201 affected prod/checkoutservice.", "prod/checkoutservice"),
+        # Words that place a fact in time carry meaning.
+        ("inc-104 happened when pr-315 was merged.", "when"),
+        ("pr-326 now sets cart-ttl to 7200s.", "now"),
+        # The records do not say which way this value went.
+        ("pr-522 dropped frontend.", "dropped"),
+        # A rule's words belong to the clause that states the rule.
+        (
+            "pr-504 changed cart-ttl to prevent cache stampedes, and adr-002 requires at least 1800s.",
+            "prevent cache stampedes",
+        ),
+    ],
+)
+def test_a_true_part_does_not_carry_the_rest(team, sentence, left):
+    finding = team.check(sentence)
+    assert finding.verdict is Verdict.PARTIAL and left in " ".join(finding.unchecked), finding
+
+
+@pytest.mark.parametrize(
+    ("sentence", "verdict"),
+    [
+        # A broken rule is news, not a contradiction; a limit is compared with the real value.
+        ("pr-504 lowered cart-ttl to under 1800s.", Verdict.SUPPORTED),
+        ("cart-ttl is below 1800s.", Verdict.SUPPORTED),
+        ("pr-504 set cart-ttl to at least 1800s.", Verdict.CONTRADICTED),
+        # In "to 4 and B to 10s", 10s is not said of the first config.
+        ("pr-530 reduced db-pool-size to 4 and catalog-cache-ttl to 10s.", Verdict.PARTIAL),
+        # The nearest name is not always the subject.
+        ("inc-106, caused by pr-325, was resolved by pr-326.", Verdict.SUPPORTED),
+        # "replaced" in one clause does not make another one history.
+        (
+            "adservice depends on productcatalogservice, and adr-002 replaced adr-001.",
+            Verdict.CONTRADICTED,
+        ),
+    ],
+)
+def test_each_clause_is_read_on_its_own(team, sentence, verdict):
+    finding = team.check(sentence)
+    assert finding.verdict is verdict, finding
+
+
+def test_wrapped_lines_are_one_sentence(seed):
+    assert [f.verdict for f in seed.verify("PR 415\nresolved INC-88.").findings] == ["SUPPORTED"]
+    denied = seed.verify("It is not true that\nPR 415 resolved INC-88.").findings
+    assert [f.verdict for f in denied] == ["UNDETERMINED"]
+
+
+@pytest.mark.parametrize(
+    "sentence",
+    [
+        "INC-88 occurred on 0001-01-01T00:00:00+14:00.",  # before the first year, in UTC
+        "PR 415 reſolved INC-88.",  # an old letter that matches "s"
+        "- [ ] PR 415 resolved INC-88",
+        "| PR 415 resolved INC-88 | ❌ |",
+        "~~PR 415 resolved INC-88~~",
+    ],
+)
+def test_odd_input_is_not_proved(seed, sentence):
+    assert all(f.verdict is not Verdict.SUPPORTED for f in seed.verify(sentence).findings)
