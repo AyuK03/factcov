@@ -42,7 +42,7 @@ local model answer from it, and then checks every sentence of the answer against
   version.
 - **Everything local.** Python 3.11, the Relate embedded library, Ollama with Qwen 2.5 3B and 7B, and
   `nomic-embed-text` for the baselines' search. No API key anywhere.
-- **Agent access.** An MCP server exposes `compile_context` and `verify_citations`, so a coding agent
+- **Agent access.** An MCP server exposes `ask`, `compile_context` and `verify_citations`, so a coding agent
   can ask the graph and check its own answer.
 
 ## Results (measured, not hoped for)

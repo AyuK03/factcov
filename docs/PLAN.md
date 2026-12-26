@@ -169,7 +169,7 @@ Audited against the repo on 8 Dec 2026.
 | P3.1 | M1 | None | `src/relatepack/cli.py` has `index`, `compile`, `verify`, `bench`, `report`, `doctor` and `demo`; unimplemented commands exit 2; the console script is `relatepack.cli:main` | [x] | m1/skeleton | 2026-12-08 |
 | P3.2 | M1 (from M2) | P3.1, P1.2 | `doctor` prints a pass/warn/fail table for Python 3.11, the `relate-db` pin, the Relate CLI, the store and MANIFEST hash, and Ollama with `RELATEPACK_MODEL` (localhost only) | [x] | m1/benchmark | 2026-12-10 |
 | P3.3 | M1 | P1.1 | `src/relatepack/mcp_server.py` on MCP SDK 2.x, with names checked in the installed package: `compile_context` and `verify_citations` stubs, resources `relatepack://schema` and `relatepack://node/{id}`, in-memory client tests and `mcp_config.example.json` | [x] | m1/benchmark | 2026-12-10 |
-| P3.4 | M1 | None | `tests/fixtures/seed.cypher` is a small D1-schema graph (every label and relationship type, including `RESOLVED_BY`) that loads into an in-memory Relate database. MS1 runs on it, in CI, without the vault or the built store | [x] | m1/skeleton | 2026-12-08 |
+| P3.4 | M1 | None | `src/relatepack/seed.cypher` is a small D1-schema graph (every label and relationship type, including `RESOLVED_BY`) that loads into an in-memory Relate database. MS1 runs on it, in CI, without the vault or the built store | [x] | m1/skeleton | 2026-12-08 |
 | P3.5 | Both | None | Ollama is installed on both machines, with the 3B and 7B models pulled, and the baselines' embedding model on the benchmark machine; exact tags and digests are recorded for P8.2 | [ ] | | |
 | P3.6 | M1 (from M2) | P3.5 | The Ollama client in `src/relatepack/answer.py`, which M1 built with the stub in the skeleton, also returns the model's own token counts and timings, and is tried with the real 3B model | [x] | m1/benchmark | 2026-12-10 |
 
@@ -343,3 +343,4 @@ Cut from the top first:
 | 2026-12-26 | Plan | [PR 25](https://github.com/AyuK03/relatepack/pull/25) | Member 1 finishes the project alone; handover withdrawn (D-072). |
 | 2026-12-26 | P4.4, P9.1 | [PR 26](https://github.com/AyuK03/relatepack/pull/26) | Any public GitHub repository as a graph, in the explorer and the CLI, with its gaps (D-073); both builders credited (D-074). |
 | 2026-12-26 | P9.1 | [PR 28](https://github.com/AyuK03/relatepack/pull/28) | The explorer carries its own Python and fonts, and loads nothing from other sites (D-075). |
+| 2026-12-26 | P6.3, P9.1 | [PR 30](https://github.com/AyuK03/relatepack/pull/30) | `ask`, the local chat page, the MCP `ask` tool, and the diagrams, from Member 2's branch `m2/wrap-up` (D-076). |

@@ -1,3 +1,5 @@
+![RelatePack: a graph compiler and a sentence checker](docs/diagrams/relatepack-banner.svg)
+
 # RelatePack
 
 **A small local model answers from a Relate graph, shows the path it used, and every sentence is checked.**
@@ -53,7 +55,7 @@ Engineering incidents are the demo domain; the compiler and verifier work on any
 | Time | Do this | What it shows |
 | --- | --- | --- |
 | 0–15 s | Open the [live explorer](https://ayuk03.github.io/relatepack/) | The path that answers a question, a checked answer, and what a small model really wrote from the same facts |
-| 15–40 s | Run the three commands in [Quick start](#quick-start) | A compiled prompt with its hash, a cited answer and a verdict per sentence, offline |
+| 15–40 s | Run `uv sync`, then `uv run relatepack serve`, and open http://localhost:8000 | The same thing as a chat page on your own computer, offline |
 | 40–60 s | Read [Verifier results](#verifier-results) | Which kinds of wrong claim the verifier catches, from a generated table |
 
 The explorer runs this repository's own Python code and Relate's WebAssembly build in your browser, on invented data or on a public GitHub repository. It compiles each example again and shows that the prompt is identical to the command line's (D-071). To run it yourself: `uv run python scripts/build_site.py`, then `python -m http.server -d build/site`.
@@ -68,6 +70,24 @@ The whole pipeline in one command (compile, answer, check):
 uv sync
 uv run relatepack demo
 ```
+
+Ask a question and get one checked answer, or chat in the browser:
+
+```bash
+uv run relatepack ask "Which PR caused INC-88?"
+uv run relatepack serve --store data/eng_vault.rl
+```
+
+```text
+PR #412 caused INC-88. PR #412 modified jwt_ttl. session-cache reads jwt_ttl. ...
+
+[Likely]
+...
+Missing:
+  - No record states the cause directly; the answer is the most strongly linked change.
+```
+
+Every answer has one of four labels: **Confirmed**, **Likely**, **Couldn't establish**, or **Which one did you mean?** With no model set, the graph answers by itself. With a local model, each sentence it writes is checked, and only supported ones are shown; if none is, the graph answers instead (D-076).
 
 Or step by step:
 
@@ -96,13 +116,14 @@ UNSUPPORTED   INC-88 [N695] caused PR 412 [N570].
               relation: INC-88 caused pr-412: the direction is wrong
 ```
 
-- `--store fixture` loads the small synthetic graph in [tests/fixtures/seed.cypher](tests/fixtures/seed.cypher).
+- `--store fixture` loads the small synthetic graph in [src/relatepack/seed.cypher](src/relatepack/seed.cypher).
 - The default answer is a deterministic stub that states the proof as cited sentences. It shows the pipeline working, not how well a model answers. `--answerer ollama` uses a local model instead (settings in [.env.example](.env.example)).
 - `verify` exits with 1 when a sentence is unsupported or contradicted. `--gate drop` prints the answer without those sentences; `--gate flag` marks them.
 - `uv run relatepack github owner/name --out repo.rl` builds a store from any public GitHub repository, and prints questions to ask it; see [Your own repository](#your-own-repository).
 - `uv run relatepack doctor` checks this machine: Python, the Relate pin, the stores, and (optional) Ollama and its models.
 - `uv run relatepack graph --store data/eng_vault.rl` draws the store as a Mermaid diagram; [docs/graph-d1.md](docs/graph-d1.md) is D1, drawn by that command, and GitHub shows it as a picture. `--around <id>` draws one node's neighbourhood.
-- `uv run python -m relatepack.mcp_server` serves `compile_context` and `verify_citations` to an MCP client such as an agent; see [mcp_config.example.json](mcp_config.example.json).
+- `uv run relatepack-mcp` gives an AI app that supports MCP three tools: `ask`, `compile_context` and `verify_citations`. Copy [mcp_config.example.json](mcp_config.example.json) into the app's MCP settings; it needs uv and no clone. Set `RELATEPACK_STORE` to use your own store.
+- `relatepack serve` also answers at `/v1/chat/completions`, so a chat app that takes an OpenAI-style address can use `http://localhost:8000/v1`. It listens on this computer only, and refuses requests from websites.
 - More questions to try: "Did PR 415 fix INC-88?", "Why did checkout-api return 504s after PR 412?", and "Did PR 420 cause INC-88?", which has no grounded path and is answered "Not enough information".
 
 ### Your own repository
@@ -157,6 +178,10 @@ flowchart LR
   ADR -->|"SUPERSEDES"| ADR
 ```
 
+One example from the small graph. PR 412 is found as the cause through four links, and PR 415 cannot be, because it was merged after the incident:
+
+![INC-88 affected checkout-api, which depends on session-cache, which reads jwt_ttl, which PR 412 changed; PR 415 fixed it later](docs/diagrams/causal-chain-example.svg)
+
 ### Relate in every stage
 
 | Stage | Relate feature | Why |
@@ -206,7 +231,7 @@ uv run python eval/make_report.py
 
 | Path | What it is |
 | --- | --- |
-| `tests/fixtures/seed.cypher` | A small synthetic graph with the D1 schema, used by the quick start and the tests |
+| `src/relatepack/seed.cypher` | A small synthetic graph with the D1 schema, used by the quick start and the tests |
 | `data/vault/` and `data/eng_vault.rl` | D1, the synthetic engineering vault and its committed single-file store (in progress) |
 | `data/external/d2/graph.cypher` | D2, the Relate documentation graph, published by the Relate project under Apache-2.0 ([details](data/external/d2/README.md)); built into `data/d2_docs.rl` |
 | `eval/questions/` | Benchmark questions, frozen before any tuning ([format](eval/questions/README.md)) |
@@ -305,8 +330,9 @@ On documentation questions, Relate hybrid search top-8 (B) answers more (20 of 3
 | --- | --- |
 | Compiler: anchors (exact names, then Relate hybrid search), bridge search in Relate, expansion, packing, prompt hash | Working on the seed graph, D1 and D2; every D2 benchmark question compiles in under 2 seconds |
 | Verifier: all seven checks, grounding score, gate | Working; measured on the seed graph |
-| CLI: `compile`, `verify`, `demo`, `doctor`, `graph`, `github` | Working, in CI on every push |
-| MCP server: `compile_context`, `verify_citations`, schema and node resources | Working, tested through an MCP client |
+| CLI: `ask`, `serve`, `compile`, `verify`, `demo`, `doctor`, `graph`, `github` | Working, in CI on every push |
+| MCP server: `ask`, `compile_context`, `verify_citations`, schema and node resources | Working, tested through an MCP client |
+| `ask` and the local chat page | Working (D-076), tried with qwen2.5:3b; how often its labels are right is not measured |
 | Benchmark: runner, baselines A to E inside Relate, aliases, generated report | Working; D2 measured on 3B and 7B; D1 not run yet |
 | D2, Relate documentation graph; 46 questions frozen | Committed and loading on `relate-db` 1.5.0 |
 | D1, synthetic engineering vault (100 notes) | Committed; its 42 questions are written and wait to be confirmed and frozen |
@@ -324,7 +350,7 @@ On documentation questions, Relate hybrid search top-8 (B) answers more (20 of 3
 
 | Folder | What it holds |
 | --- | --- |
-| `src/relatepack/` | The package: compiler, packer, verifier, MCP server, CLI and the GitHub reader |
+| `src/relatepack/` | The package: compiler, packer, verifier, `ask`, chat page, MCP server, CLI and the GitHub reader |
 | `site/` | The live explorer; `scripts/build_site.py` builds it and `scripts/check_site.mjs` tests it in Chrome |
 | `tests/` | The test suite, run on every push |
 | `eval/` | Benchmark questions, runner, recorded results and generated report |
