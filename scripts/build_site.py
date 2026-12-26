@@ -6,7 +6,8 @@
     OLLAMA_HOST=localhost:11434 uv run python scripts/build_site.py --record   # new model replies
 
 It copies site/, adds Relate's official WebAssembly build (checked by SHA-256), this package's own
-source, the two demo graphs, and the examples compiled here, so the page has something to show
+source, the two demo graphs, a saved copy of one real repository (for when GitHub's hourly limit is
+used up; GITHUB_TOKEN is optional here), and the examples compiled here, so the page has something to show
 before the engine has loaded and something to compare it with afterwards.
 """
 
@@ -17,9 +18,11 @@ import sys
 import tarfile
 import urllib.request
 import zipfile
+from datetime import UTC, datetime
 from io import BytesIO
 from pathlib import Path
 
+from relatepack import github
 from relatepack.answer import build_prompt, generate
 from relatepack.cli import open_source
 from relatepack.explorer import ask, check, read_all
@@ -29,6 +32,7 @@ OUT = ROOT / "build" / "site"
 ENGINE = "https://github.com/relatedb/relate/releases/download/v1.5.0/relate-relate-wasm-1.5.0.tgz"
 ENGINE_SHA256 = "e9a50713fa006a5d57601151a59697db828d24205d77616e84e39f7e981a6b98"
 GRAPHS = {"small": "fixture", "team": str(ROOT / "data" / "eng_vault.rl")}
+SAVED_REPO = "pallets/click"
 RESULTS = ROOT / "eval" / "results"
 EXAMPLES = ROOT / "site" / "examples.json"
 sys.path.insert(0, str(ROOT / "eval"))
@@ -127,6 +131,8 @@ def main() -> None:
         db.close()
     if "--record" in sys.argv[1:]:
         record(graphs)
+    today = datetime.now(UTC).strftime("%d %B %Y").lstrip("0")
+    write_json("repo.json", {**github.read(SAVED_REPO), "read_on": today})
     write_json("graphs.json", graphs)
     write_json("examples.json", examples(graphs))
     write_json("results.json", results())

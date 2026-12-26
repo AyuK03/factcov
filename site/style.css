@@ -48,6 +48,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .chips button:hover { background: #dde2e7; }
 .chips button[aria-pressed=true] { background: var(--marker); font-weight: 650; }
 button:disabled { opacity: .5; cursor: default; }
+#repo { margin-bottom: 1.5rem; }
+#gaps { border-top: 1px solid var(--line); margin-top: 1.75rem; padding-top: 1.25rem; }
+#gap-list { padding: 0; margin: .75rem 0 0; list-style: none; display: grid; gap: .75rem; }
+#gap-list li { overflow-wrap: anywhere; max-width: 75ch; }
+#gap-list .why { display: block; font-size: .92rem; color: var(--soft); }
 .engine { margin: 1rem 0 0; color: var(--soft); font-size: .95rem; }
 .engine.ok { color: var(--yes); }
 .engine.bad { color: var(--no); }
@@ -91,6 +96,8 @@ textarea { display: block; }
 .verdicts .why { display: block; font-size: .92rem; color: var(--soft); }
 .verdicts strong { font-weight: 700; }
 .yes strong { color: var(--yes); } .no strong { color: var(--no); } .unsure strong { color: var(--unsure); }
+.records { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .35rem; font-size: .95rem; overflow-wrap: anywhere; }
+.records:empty { display: none; }
 .cite { font: .82em var(--mono); background: var(--marker); border-radius: 3px; padding: .05em .3em; white-space: nowrap; }
 .no .cite, .unsure .cite { background: #dde2e7; }
 

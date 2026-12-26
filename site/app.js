@@ -61,17 +61,58 @@ worker.onmessage = ({ data }) => {
 // ---- state ----
 let examples = [];
 let graphs = {};
+let repo = null; // the GitHub repository the worker holds: { repo, url, counts, questions, gaps, read_on }
 let shown = null; // { graph, question, cut, result, reply }
 let turn = 0;
 
 const same = (a, b) => a.join("\n") === b.join("\n");
 const findExample = (graph, question) => examples.find((e) => e.graph === graph && e.question === question);
 
+function choose(graph) {
+  document.querySelector(`[name=graph][value=${graph}]`).checked = true;
+  $("repo").hidden = graph !== "github";
+}
+
+// Build a graph from the repository named, or open the saved copy.
+async function openRepo(message) {
+  const mine = ++turn;
+  const button = $("repo").querySelector("button");
+  if (engine === "failed") return failed();
+  button.disabled = true; // the worker holds one repository at a time
+  status(
+    engine !== "ready" ? "The repository will open as soon as the engine has loaded."
+      : message.type === "saved" ? "Opening a saved repository"
+      : "Reading issues, pull requests and files from GitHub",
+  );
+  try {
+    const { result, ms } = await call(message);
+    repo = result;
+    const { counts } = repo;
+    const size = [["Issue", "issues"], ["PR", "pull requests"], ["Person", "people"], ["File", "files"]]
+      .map(([label, words]) => `${counts[label] ?? 0} ${words}`).join(", ");
+    $("repo-name").value = repo.repo;
+    $("repo-about").replaceChildren(
+      el("a", { href: repo.url, textContent: repo.repo }),
+      `: ${size}. ${repo.read_on ? `A copy saved on ${repo.read_on}; build the graph again for today’s records.` : `Read from GitHub in ${(ms / 1000).toFixed(1)} s.`} It covers recent issues and pull requests, and the files of ${repo.files_read_for} of them. It does not read the code itself.`,
+    );
+    if (mine !== turn) return;
+    if (repo.questions.length) return await ask("github", repo.questions[0]);
+    $("result").hidden = true;
+    $("chips").replaceChildren();
+    status(`${repo.repo} has no issues or pull requests yet, so there is nothing to ask about. Try another repository.`, "bad");
+  } catch (error) {
+    if (mine === turn && engine !== "failed")
+      status(`${error.message}${repo ? ` You can still ask about ${repo.repo}.` : ""}`, "bad");
+  } finally {
+    button.disabled = false;
+  }
+}
+
 async function ask(graph, question, cut = []) {
   const mine = ++turn;
   const example = cut.length ? null : findExample(graph, question);
   $("question").value = question;
-  document.querySelector(`[name=graph][value=${graph}]`).checked = true;
+  choose(graph);
   if (example) {
     shown = { graph, question, cut, result: example.result, reply: example.reply };
     render();
@@ -122,15 +163,17 @@ const VERDICTS = {
   UNDETERMINED: ["unsure", "Cannot be confirmed"],
 };
 
-function verdicts(list, findings) {
+function verdicts(list, findings, own = false) {
   list.replaceChildren(
     ...findings.map((f) => {
-      const [kind, word] = VERDICTS[f.verdict];
+      // The graph's own draft gives up only when no link says what was asked.
+      const none = own && f.check === "abstention";
+      const [kind, word] = none ? ["unsure", "Nothing on record says it"] : VERDICTS[f.verdict];
       const parts = f.sentence.split(/(\[N\d+(?:, ?N\d+)*\])/).map((part) =>
         /^\[N\d/.test(part) ? el("span", { className: "cite", textContent: part.slice(1, -1) }) : part,
       );
       const gaveUp = f.check === "abstention" && kind !== "yes";
-      const why = kind === "yes" ? "" : gaveUp ? ": it gave up, though the prompt holds a chain that answers" : `: ${f.reason}`;
+      const why = kind === "yes" || none ? "" : gaveUp ? ": it gave up, though the prompt holds a chain that answers" : `: ${f.reason}`;
       return el("li", { className: kind }, ...parts, el("span", { className: "why" }, el("strong", { textContent: word }), why));
     }),
   );
@@ -160,8 +203,9 @@ const kindOf = (node) => node.labels.find((l) => l !== "Entity") ?? "Record";
 const KIND = { ADR: "Policy", PR: "Code change", Config: "Setting" };
 const WORDS = {
   AFFECTED: "affected", CAUSED_BY: "caused by", DEPENDS_ON: "depends on", GOVERNS: "governs", MODIFIED: "modified",
-  OWNS: "owns", READS: "reads", RESOLVED_BY: "resolved by", SUPERSEDES: "supersedes",
+  OWNS: "owns", READS: "reads", REPORTED: "reported", RESOLVED_BY: "resolved by", SUPERSEDES: "supersedes", WROTE: "wrote",
 };
+const tail = (path, n) => (path.length > n ? `…${path.slice(1 - n)}` : path);
 const cut = (text, n) => (text.length > n ? `${text.slice(0, n - 1).trimEnd()}…` : text);
 
 function used(result) {
@@ -304,7 +348,7 @@ function draw() {
     boxes.append(svg("g", { class: `node ${onIds.has(n.id) ? "on" : ""} ${start ? "start" : ""} ${n.id === found ? "found" : ""}`, transform: `translate(${x} ${y})` },
       svg("title", {}, `${kind} ${n.id}${name && name !== n.id ? `: ${name}` : ""}`),
       svg("rect", { width: W, height: H, rx: 6 }),
-      svg("text", { class: "id", x: 11, y: 21 }, cut(n.id, 16)),
+      svg("text", { class: "id", x: 11, y: 21 }, n.labels.includes("File") ? tail(n.id, 16) : cut(n.id, 16)),
       svg("text", { class: "what", x: 11, y: 39 }, cut(name && name !== n.id ? name : kind, 22))));
   }
   box.replaceChildren(picture);
@@ -313,7 +357,7 @@ function draw() {
 // ---- the page ----
 const chip = (text, onclick, props = {}) => el("button", { type: "button", textContent: text, onclick, ...props });
 
-function note(compilation) {
+function note({ compilation, left_out }) {
   const { status: state, intent, candidates, warnings } = compilation;
   if (state === "NO_GROUNDED_PATH")
     return compilation.anchors.length
@@ -322,16 +366,30 @@ function note(compilation) {
   const lines = [];
   if (intent === "causal" && candidates[0]?.path.length > 1)
     lines.push("Links and dates show this change could have caused it. Nobody recorded it as the confirmed cause.");
+  if (left_out) lines.push(`${left_out} more like ${left_out === 1 ? "this" : "these"} did not fit the ${compilation.budget}-token prompt.`);
   if (state === "UNCONNECTED") lines.push("These records are not linked, so it lists what is known near each one.");
   lines.push(...warnings.filter((w) => w.includes("found by its text")).map((w) => `Matched by description: ${w}.`));
   return lines.join(" ");
 }
 
-function suggestions(graph) {
+function suggestions({ graph, question, result }) {
+  // Several records fit the description equally: let the visitor pick one.
+  const tied = result.compilation.warnings.find((w) => w.includes("match about equally"));
+  const ids = tied?.match(/equally\): (.*); name/)?.[1].split(", ") ?? [];
+  if (ids.length) return ids.map((id) => `${question.replace(/\?$/, "")} (${id})?`);
+  if (graph === "github") return repo.questions;
   // Only incidents whose cause is on record.
   const known = graphs[graph].edges.filter((e) => e.rel === "CAUSED_BY").map((e) => e.src);
   const services = graphs[graph].nodes.filter((n) => kindOf(n) === "Service").map((n) => n.id);
   return [...known.slice(0, 4).map((id) => `What caused ${id}?`), ...services.slice(0, 3).map((id) => `Who owns ${id}?`)];
+}
+
+// The issues and pull requests the answer cites, to read on GitHub itself.
+function records({ compilation, findings }) {
+  const cited = new Set(findings.flatMap((f) => f.sentence.match(/N\d+/g) ?? []).map((a) => compilation.aliases[a]));
+  return compilation.nodes
+    .filter((n) => cited.has(n.id) && /^(issue|pr)-\d+$/.test(n.id))
+    .map((n) => el("li", {}, el("a", { href: `${repo.url}/issues/${n.id.split("-")[1]}`, textContent: `${n.id} on GitHub` }), `: ${n.props.title}`));
 }
 
 function render() {
@@ -340,8 +398,8 @@ function render() {
   const { compilation, findings, answer, tricks } = result;
   $("result").hidden = false;
   $("chips").replaceChildren(
-    ...examples.filter((e) => e.graph === graph).map((e) =>
-      chip(e.question, () => ask(graph, e.question), { ariaPressed: String(e.question === question) })),
+    ...(graph === "github" ? repo.questions : examples.filter((e) => e.graph === graph).map((e) => e.question)).map((q) =>
+      chip(q, () => ask(graph, q), { ariaPressed: String(q === question) })),
   );
   const on = used(result).length;
   $("hint").textContent = on
@@ -353,11 +411,19 @@ function render() {
   );
   if (compilation.nodes.length) draw();
   else $("graph").replaceChildren();
-  verdicts($("answer"), findings);
-  $("note").textContent = note(compilation);
+  verdicts($("answer"), findings, true);
+  $("note").textContent = note(result);
   $("suggest").replaceChildren(
-    ...(compilation.anchors.length ? [] : suggestions(graph).map((q) => chip(q, () => ask(graph, q)))),
+    ...(compilation.anchors.length ? [] : suggestions(shown).map((q) => chip(q, () => ask(graph, q)))),
   );
+  $("records").replaceChildren(...(graph === "github" ? records(result) : []));
+  $("gaps").hidden = graph !== "github" || !repo.gaps.length;
+  if (graph === "github")
+    $("gap-list").replaceChildren(
+      ...repo.gaps.map(({ gap, advice, examples: found }) =>
+        el("li", {}, el("strong", { textContent: `${gap}: ${found.length}` }), ` (${found.slice(0, 4).join(", ")}${found.length > 4 ? " and more" : ""})`,
+          el("span", { className: "why", textContent: advice }))),
+    );
   $("reply").hidden = !reply;
   if (reply) {
     $("reply-about").textContent = `Recorded from ${reply.model} running on a laptop, given the prompt below. Unedited.`;
@@ -399,7 +465,16 @@ $("ask").addEventListener("submit", (event) => {
   if (question) ask(document.querySelector("[name=graph]:checked").value, question);
 });
 for (const radio of document.querySelectorAll("[name=graph]"))
-  radio.addEventListener("change", () => ask(radio.value, examples.find((e) => e.graph === radio.value).question));
+  radio.addEventListener("change", () => {
+    choose(radio.value);
+    if (radio.value !== "github") ask(radio.value, examples.find((e) => e.graph === radio.value).question);
+    else if (repo?.questions.length) ask("github", repo.questions[0]);
+    else openRepo({ type: "saved" });
+  });
+$("repo").addEventListener("submit", (event) => {
+  event.preventDefault();
+  openRepo({ type: "repo", name: $("repo-name").value });
+});
 let typing;
 $("draft").addEventListener("input", () => { clearTimeout(typing); typing = setTimeout(checkDraft, 250); });
 let lastWidth = 0;
