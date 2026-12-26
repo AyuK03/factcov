@@ -1,0 +1,70 @@
+{
+  "engine/python/pyodide.mjs": {
+    "url": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.mjs",
+    "sha256": "1bb8cc14f9405aaa7cd4e00c12edd0a8539de9cc026618d6ee5a9663f367dc70"
+  },
+  "engine/python/pyodide-lock.json": {
+    "url": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide-lock.json",
+    "sha256": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010"
+  },
+  "engine/python/pyodide.asm.mjs": {
+    "url": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.asm.mjs",
+    "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+  },
+  "engine/python/pyodide.asm.wasm": {
+    "url": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.asm.wasm",
+    "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+  },
+  "engine/python/python_stdlib.zip": {
+    "url": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/python_stdlib.zip",
+    "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+  },
+  "engine/python/requests-2.33.1-py3-none-any.whl": {
+    "url": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/requests-2.33.1-py3-none-any.whl",
+    "sha256": "6d62c51c4e7707386bfc2ef54845c16cdaeb99606c064357cccfe4d621285175"
+  },
+  "engine/python/charset_normalizer-3.4.7-py3-none-any.whl": {
+    "url": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/charset_normalizer-3.4.7-py3-none-any.whl",
+    "sha256": "9e437ef92fa51f06eedeb1ef092c0a887bd24fe0d40b1e900191117ce1653121"
+  },
+  "engine/python/idna-3.11-py3-none-any.whl": {
+    "url": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/idna-3.11-py3-none-any.whl",
+    "sha256": "1619419bc899f07c7a608a12e8238e5e0bc15bb25fec90cfe20a86bb849ba0d8"
+  },
+  "engine/python/pyyaml-6.0.3-cp314-cp314-pyemscripten_2026_0_wasm32.whl": {
+    "url": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyyaml-6.0.3-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+    "sha256": "a05d2a48c13ed72a8c60c73b30b753a25c3a591bb66c15428b7e95e69a9e806f"
+  },
+  "engine/python/urllib3-2.6.3-py3-none-any.whl": {
+    "url": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/urllib3-2.6.3-py3-none-any.whl",
+    "sha256": "86b7c1af060597b115bcde5e36798039ca50b221afe14aa03d3437ac09b02a75"
+  },
+  "engine/python/certifi-2026.4.22-py3-none-any.whl": {
+    "url": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/certifi-2026.4.22-py3-none-any.whl",
+    "sha256": "c2c0091986db798df5fd84582d289496f31244a898ec032b7015278c2d82c80c"
+  },
+  "engine/python/regex-2026.3.32-cp314-cp314-pyemscripten_2026_0_wasm32.whl": {
+    "url": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/regex-2026.3.32-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+    "sha256": "872e5bbab799991b2c0570c30e20f30404d7b0fd979dadd4f161f91645a0c1ac"
+  },
+  "engine/python/tiktoken-0.12.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl": {
+    "url": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/tiktoken-0.12.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+    "sha256": "e1d6d8fd1142e9ddfe67e78c307fb2a18ae93ed64f1f568a03e0f698da322fcd"
+  },
+  "fonts/schibsted-grotesk.woff2": {
+    "url": "https://cdn.jsdelivr.net/npm/@fontsource-variable/schibsted-grotesk@5.2.8/files/schibsted-grotesk-latin-wght-normal.woff2",
+    "sha256": "4c8b93f431d462c696e12b9d6a033feb3394d36e66e781357c496b95d8a75e05"
+  },
+  "fonts/schibsted-grotesk-LICENSE.txt": {
+    "url": "https://cdn.jsdelivr.net/npm/@fontsource-variable/schibsted-grotesk@5.2.8/LICENSE",
+    "sha256": "15222412a95d70042e66e79bfb3b985653e0693e4d41703bc131bee9c5aa1aa7"
+  },
+  "fonts/spline-sans-mono.woff2": {
+    "url": "https://cdn.jsdelivr.net/npm/@fontsource-variable/spline-sans-mono@5.2.8/files/spline-sans-mono-latin-wght-normal.woff2",
+    "sha256": "46b7dcafe3e51dbe87be1bafaac3fed7646db1fe0a146647a6ffce3699f2752d"
+  },
+  "fonts/spline-sans-mono-LICENSE.txt": {
+    "url": "https://cdn.jsdelivr.net/npm/@fontsource-variable/spline-sans-mono@5.2.8/LICENSE",
+    "sha256": "3127290ccd196ec0c4ffa60296845224a034b92c81de8231b0916278ed7607e1"
+  }
+}

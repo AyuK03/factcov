@@ -33,6 +33,11 @@ for (const width of [1280, 375]) {
   page.on("pageerror", (error) => problems.push(error.message));
   // The browser itself logs the refused requests that the last part below asks for.
   page.on("console", (line) => line.type() === "error" && !line.location().url.startsWith("https://api.github.com/") && problems.push(line.text()));
+  // Everything the page needs comes with it. The only other site it may ask is GitHub's API.
+  await page.context().route((url) => url.origin !== new URL(address).origin && url.protocol.startsWith("http"), (route) => {
+    problems.push(`asked another site: ${route.request().url()}`);
+    return route.abort();
+  });
   await page.context().route("https://api.github.com/**", answerAsGitHub);
   await page.goto(address);
   const status = page.locator("#engine");

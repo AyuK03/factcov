@@ -122,7 +122,7 @@ Nothing, and nothing expires. There is no server, account, API key, trial or pai
 | --- | --- |
 | Graph database, Python packages | Relate (Apache 2.0), tiktoken, PyYAML and MCP (MIT), all run locally |
 | Optional local model | Qwen 2.5 through Ollama, on your own machine: 7B is Apache 2.0; the default 3B is free for research and other non-commercial use. The live explorer runs no model |
-| Live explorer | Static files on GitHub Pages, free for public repositories; Python (Pyodide) and fonts from jsDelivr, a free public CDN |
+| Live explorer | Static files on GitHub Pages, free for public repositories. Python (Pyodide, MPL 2.0) and the fonts (OFL) are published with the page, so it loads nothing from any other site |
 | Reading a repository | GitHub's public API, with each visitor's own free allowance |
 
 ## How it uses Relate

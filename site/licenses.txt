@@ -1,0 +1,12 @@
+Third-party software and fonts included with this page, unmodified.
+
+Pyodide 314.0.8 (Python for the browser): Mozilla Public License 2.0
+  Source: https://github.com/pyodide/pyodide/tree/314.0.8
+  Includes CPython: Python Software Foundation License, https://docs.python.org/3/license.html
+Relate 1.5.0, WebAssembly build: Apache License 2.0
+  Source: https://github.com/relatedb/relate
+Python packages in engine/python/*.whl: each file is a zip archive that holds its own licence.
+  tiktoken, PyYAML, regex, requests, charset-normalizer, idna, urllib3, certifi
+
+Schibsted Grotesk: SIL Open Font License 1.1, fonts/schibsted-grotesk-LICENSE.txt
+Spline Sans Mono: SIL Open Font License 1.1, fonts/spline-sans-mono-LICENSE.txt

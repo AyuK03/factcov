@@ -5,7 +5,8 @@
 
     OLLAMA_HOST=localhost:11434 uv run python scripts/build_site.py --record   # new model replies
 
-It copies site/, adds Relate's official WebAssembly build (checked by SHA-256), this package's own
+It copies site/, adds Relate's official WebAssembly build, Python for the browser and
+the fonts (all checked by SHA-256), this package's own
 source, the two demo graphs, a saved copy of one real repository (for when GitHub's hourly limit is
 used up; GITHUB_TOKEN is optional here), and the examples compiled here, so the page has something to show
 before the engine has loaded and something to compare it with afterwards.
@@ -32,6 +33,7 @@ OUT = ROOT / "build" / "site"
 ENGINE = "https://github.com/relatedb/relate/releases/download/v1.5.0/relate-relate-wasm-1.5.0.tgz"
 ENGINE_SHA256 = "e9a50713fa006a5d57601151a59697db828d24205d77616e84e39f7e981a6b98"
 GRAPHS = {"small": "fixture", "team": str(ROOT / "data" / "eng_vault.rl")}
+VENDORED = ROOT / "scripts" / "vendored.json"
 SAVED_REPO = "pallets/click"
 RESULTS = ROOT / "eval" / "results"
 EXAMPLES = ROOT / "site" / "examples.json"
@@ -40,18 +42,26 @@ sys.path.insert(0, str(ROOT / "eval"))
 from make_report import verdict
 
 
-def engine() -> bytes:
-    """Relate's WebAssembly package, downloaded once."""
-    cached = ROOT / "build" / Path(ENGINE).name
+def download(url: str, sha256: str) -> bytes:
+    """A file the page needs, downloaded once and checked."""
+    cached = ROOT / "build" / "downloads" / sha256
     if not cached.exists():
+        request = urllib.request.Request(url, headers={"User-Agent": "relatepack-build"})
+        with urllib.request.urlopen(request, timeout=60) as response:
+            data = response.read()
+        if hashlib.sha256(data).hexdigest() != sha256:
+            raise SystemExit(f"{url} does not match its expected SHA-256")
         cached.parent.mkdir(parents=True, exist_ok=True)
-        with urllib.request.urlopen(ENGINE, timeout=60) as response:
-            cached.write_bytes(response.read())
-    data = cached.read_bytes()
-    if hashlib.sha256(data).hexdigest() != ENGINE_SHA256:
-        cached.unlink()
-        raise SystemExit(f"{ENGINE} does not match its expected SHA-256")
-    return data
+        cached.write_bytes(data)
+    return cached.read_bytes()
+
+
+def vendored() -> None:
+    """Copy Python (Pyodide) and the fonts into the page, so it loads nothing from other sites."""
+    for name, file in json.loads(VENDORED.read_text("utf-8")).items():
+        path = OUT / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(download(file["url"], file["sha256"]))
 
 
 def write_json(name: str, data: object) -> None:
@@ -115,7 +125,8 @@ def results() -> dict[str, object]:
 def main() -> None:
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(ROOT / "site", OUT)
-    with tarfile.open(fileobj=BytesIO(engine())) as package:
+    vendored()
+    with tarfile.open(fileobj=BytesIO(download(ENGINE, ENGINE_SHA256))) as package:
         for member in package.getmembers():
             member.name = member.name.removeprefix("package/")
             if member.name.endswith((".js", ".wasm")):

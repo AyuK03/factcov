@@ -1,5 +1,5 @@
-@font-face { font-family: "Schibsted Grotesk"; font-weight: 400 900; font-display: swap; src: url("https://cdn.jsdelivr.net/npm/@fontsource-variable/schibsted-grotesk@5.2.8/files/schibsted-grotesk-latin-wght-normal.woff2") format("woff2"); }
-@font-face { font-family: "Spline Sans Mono"; font-weight: 300 700; font-display: swap; src: url("https://cdn.jsdelivr.net/npm/@fontsource-variable/spline-sans-mono@5.2.8/files/spline-sans-mono-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400 900; font-display: swap; src: url("fonts/schibsted-grotesk.woff2") format("woff2"); }
+@font-face { font-family: "Spline Sans Mono"; font-weight: 300 700; font-display: swap; src: url("fonts/spline-sans-mono.woff2") format("woff2"); }
 
 :root {
   color-scheme: light;
