@@ -72,7 +72,7 @@ factcov check report.md --store repo.rl    # exit code 1 if a sentence is contra
 
 **Not measured yet on text we did not write.** That is the next step, and the result will be published whether it is good or bad.
 
-What exists today is a regression test. It holds true and false sentences about the sample records. We wrote most of them, and changed the rules with all of them in view, so this table shows that known mistakes stay fixed. It is not an accuracy score.
+What exists today is a regression test. It holds true and false sentences about the sample records. We wrote many of them, the rest come from the review below, and we changed the rules with all of them in view, so this table shows that known mistakes stay fixed. It is not an accuracy score.
 
 <!-- verifier-results:start -->
 | Kind of sentence | False: refuted | False: part or all not checked | False: proved | True: proved | True: part or all not checked | True: refuted |
@@ -86,7 +86,15 @@ What exists today is a regression test. It holds true and false sentences about 
 | **All** | 32 of 55 | 23 | 0 | 34 of 34 | 0 | 0 |
 <!-- verifier-results:end -->
 
-An outside review fooled an earlier version with 11 of its 16 false sentences. Those sentences are in this test now.
+**Automated adversarial review, 27 December 2026.** A reviewer that had not written the rules, but had attacked an earlier version, tried to get false sentences past them on two sets of invented records (commit `fd89760`):
+
+| Sentences | Called proved | Called false |
+| --- | --- | --- |
+| 149 false, written before reading the code | 0 | 105 |
+| 100 true, written the same way | 71 | 3 |
+| 104 false, written after reading the code, to hit weak rules | 69 | – |
+
+The last row matters most: someone who knows the rules can find sentences that slip through. The causes it found were fixed afterwards, and examples of each became tests, but the new version has not had another round. Expect more gaps of this kind.
 
 ### Known limits
 
@@ -94,7 +102,10 @@ An outside review fooled an earlier version with 11 of its 16 false sentences. T
 - It reads English sentences that name the records: "INC-88", "PR 412", "checkout-api". "It" and "the service" are not followed from one sentence to the next.
 - Unusual wording is reported as not checked, even when it is true.
 - It compares text with records. If a record is wrong, a sentence that repeats it is still "proved".
-@@LIMITS@@
+- Two true statements side by side can suggest a link that no record holds: "INC-88 is resolved: PR 412 changed jwt_ttl" is called proved.
+- Each sentence is read alone. A true sentence under the heading "Rejected ideas" is still "proved".
+- "The value broke the rule" is only partly understood: the numbers are checked, the word "broke" is not.
+
 ## How it differs from similar tools
 
 | Tool | Checks against | Who judges | What it reports |

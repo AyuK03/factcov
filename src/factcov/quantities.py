@@ -31,7 +31,7 @@ _WORDS = dict(
 )
 _UNIT = "|".join(sorted(map(re.escape, UNITS), key=len, reverse=True))
 _QUANTITY = re.compile(
-    rf"(?<![\w.,-])(?:(?P<number>\d{{1,3}}(?:,\d{{3}})+(?:\.\d+)?|\d+(?:\.\d+)?)"
+    rf"(?<![\w.,-])(?:(?P<number>\d{{1,3}}(?:,\d{{3}})+(?:\.\d+)?|\d{{1,30}}(?:\.\d{{1,30}})?)"
     rf"(?:\s*-?(?P<unit>{_UNIT})(?!\w))?|(?P<word>{'|'.join(_WORDS)})\s+(?P<word_unit>{_UNIT})(?!\w))"
     r"(?![\w]|[.,]\d)",
     re.IGNORECASE,

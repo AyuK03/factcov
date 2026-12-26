@@ -48,7 +48,9 @@ from factcov.time_order import (
 
 ABSTENTION = "Not enough information"
 _CITATION = re.compile(r"\[(N\d+(?:\s*[,;]\s*N\d+)*)\]")
-_SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?!\[N\d)|\n+")  # "... INC-88. [N695]" is one sentence
+_SENTENCE_END = re.compile(
+    r"(?<=[.!?])(?<!\bi\.e\.)(?<!\be\.g\.)\s+(?!\[N\d)|\n+"
+)  # "... INC-88. [N695]" is one sentence
 _NEGATION = re.compile(
     r"\b(?:not|never|no|neither|nor|without|cannot|rather than|instead of|unlike|except|false|"
     r"falsely|untrue|incorrect(?:ly)?|wrong(?:ly)?|failed to)\b|n['’]t\b",
@@ -89,7 +91,7 @@ _LIMITS = tuple(
         (True, False, r">=|≥|\bat least|\bat or above|\bno (?:less|lower|fewer) than"),
         (True, False, r"\bminimum(?: of)?|\bfloor of|\bnot (?:fall|drop|go) below"),
         (False, False, r"<=|≤|\bat most|\bat or below|\bno (?:more|higher|greater|longer) than"),
-        (False, False, r"\bmaximum(?: of)?|\bcaps?\s+(?:\w+|\0+)\s+at|\bcap of|\bup to"),
+        (False, False, r"\bmaximum(?: of)?|\bcap(?:s|ped)?\s+(?:\w+|\0+)\s+at|\bcap of|\bup to"),
         (False, False, r"\b(?:not|never) (?:exceed|go above)|\bcapped at|\bceiling of"),
         (True, True, r"(?<!or )\babove|\bover|\b(?:more|greater|higher|longer) than|>"),
         (False, True, r"(?<!or )\bbelow|\bunder|\b(?:less|lower|fewer|shorter) than|<"),
@@ -167,6 +169,14 @@ _LINKING = re.compile(
     r"(?:the\s+)?(?:(?:service|config|incident|pr|team|adr|issue|person|file)[\s:]+)?$",
     re.IGNORECASE,
 )
+_PREDICATE = re.compile(
+    r"\s*(?:is|was|are|were|has|had|occurred|happened|started|began|=|must|shall|requires?|required|"
+    r"says|states|sets|caps?|capped|limits?)(?!\w)",
+    re.IGNORECASE,
+)
+# Before a verb: "frontend, which depends on ..., was affected" is about frontend.
+_ASIDE = re.compile(r",\s*(?:(?:which|who|that)\s+)?(?:(?:is|was|are|were)\s+)?$", re.IGNORECASE)
+_SAME_SUBJECT = {"and", "but", "which", "that", "now", "currently", "value", "config", "setting"}
 _ACTORS = {"by", "in", "with", "during"}
 _SUBORDINATE = re.compile(
     r"\b(?:when|while|after|before|until|because|since|once|if|as|where|so)\b", re.IGNORECASE
@@ -449,13 +459,14 @@ def packed_graph(compilation: Mapping[str, Any]) -> Subgraph:
 # A line that ends like this, or before a line in lower case, was only wrapped.
 _WRAPPED = re.compile(
     r"(?:(?<=\bthat)|(?<=\bthe)|(?<=\bnot)|(?<=\bby)|(?<=\bof)|(?<=\band)|(?<=\bor)|(?<=\bto)|"
+    r"(?<=\bif)|(?<=\bwhether)|(?<=\bclaim)|(?<=\bsay)|(?<=\bwas)|(?<=\bis)|(?<=\bin)|"
     r"(?<=,)|(?<=[^\s.!?:;|])(?=\n[ \t]*[a-z]))[ \t]*\n[ \t]*(?=[^\s\-*•#|>])"
 )
 
 
 def split_sentences(answer: str) -> list[str]:
     """Split on sentence ends and lines, without list markers."""
-    answer = _WRAPPED.sub(" ", answer.replace("\u2011", "-"))
+    answer = _WRAPPED.sub(" ", answer.replace("\u2011", "-").replace("\r\n", "\n"))
     text = re.sub(r"^\s*(?:[-*•]|\d+[.)])\s+", "", answer, flags=re.MULTILINE)
     return [part.strip() for part in _SENTENCE_END.split(text) if re.search(r"\w", part)]
 
@@ -476,15 +487,18 @@ class _Settled:
 
     spans: list[tuple[int, int]] = field(default_factory=list)  # words that a record settles
     records: set[str] = field(default_factory=set)  # records something was proved about
+    described: list[tuple[int, int]] = field(default_factory=list)  # names with a true detail
     links: list[tuple[int, int]] = field(default_factory=list)  # prepositions nothing settles
     wrong: str | None = None
     values: int = 0  # how many values, dates and details matched
 
     def add(self, owners: Iterable[tuple[int, int, str]], *spans: tuple[int, int]) -> None:
-        """Settle words, and the names (start, end, id) that they describe."""
+        """Settle words, and note the names (start, end, id) that they describe. The names
+        themselves are only settled by _settle_described: "PR 415 resolved INC-88 and INC-91
+        (SEV-3)" says more about INC-91 than its severity."""
         self.spans += spans
         for start, end, record in owners:
-            self.spans.append((start, end))
+            self.described.append((start, end))
             self.records.add(record)
             self.values += 1
 
@@ -653,6 +667,10 @@ class Verifier:
             reason = "negated statements are not checked"
             return finding(Verdict.UNDETERMINED, reason, Check.RELATION)
 
+        if re.search(r"\brespectively\b", text, re.IGNORECASE):
+            reason = "it is not clear which goes with which"
+            return finding(Verdict.UNDETERMINED, reason, Check.RELATION)
+
         claims, possible, guessed = [], [], []
         for claim in self._claims(text, verbs, names.places):
             chosen, found = claim, self._prove(claim)
@@ -687,7 +705,7 @@ class Verifier:
                     settled.spans += chosen.named
                     if chosen.relation.name == "causal" and possible:
                         guessed += claim.verb.split()
-                    elif self._way_is_known(chosen):
+                    elif self._says_no_more(chosen, text):
                         settled.spans.append((claim.at, claim.end))
                 continue
             proven = {i for pair, path in found.items() if path for i in pair}
@@ -745,13 +763,14 @@ class Verifier:
             return finding(Verdict.UNDETERMINED, "asked or supposed, not stated", Check.RELATION)
         if not settled.records:
             reason = (
-                "a relationship has only one side named"
+                "the verb does not clearly join two records"
                 if claims
                 else "no record settles any of it"
             )
             return finding(Verdict.UNDETERMINED, reason, Check.RELATION)
         self._settle_history(text, claims, names, settled)
         proof = "; ".join(dict.fromkeys(" - ".join(p) for p in paths)) or "the detail is on record"
+        self._settle_described(text, names, settled)
         self._unsettled_links(text, claims, names, settled)
         left, _ = self._left_over(sentence, settled, names)
         if not left:
@@ -802,6 +821,8 @@ class Verifier:
         whole = [m for m in _WORD.finditer(full) if says(m)]
         rest = [m.span() for m in _WORD.finditer(text) if says(m)]
         rest += [(i, i + 1) for i in range(len(text)) if self._speaks(text, i)]
+        # "It has to be above 900s, and is": the last word repeats the claim before it.
+        rest += [m.span() for m in re.finditer(r"\b(?:is|are|was|were|has|does|did)(?=\W*$)", full)]
         around = {i: w.span() for w in whole for i in range(*w.span())}
         left = {around.get(a, (a, b)) for a, b in rest}
         return sorted(left), len({m.span() for m in whole} | left)
@@ -817,6 +838,20 @@ class Verifier:
         label = self._label(self.graph.node(node_id)) or ""
         words = {label.lower(), "entity", "node", *_KIND_WORDS.get(label, ())}
         return {*words, *(f"{w}s" for w in words)}
+
+    def _settle_described(self, text: str, names: _Names, settled: _Settled) -> None:
+        """Settle a name that only a detail speaks of, if that detail is the statement itself:
+        "INC-88 is ...", "INC-88 and INC-91 were ...", or the only record in the sentence."""
+        alone = len({i for _, _, i in names.places}) == 1
+        for place in settled.described:
+            after = text[place[1] :]
+            listed = _LIST.match(after)
+            if (
+                alone
+                or _PREDICATE.match(after)
+                or (listed and _PREDICATE.match(after, listed.end()))
+            ):
+                settled.spans.append(place)
 
     def _unsettled_links(
         self, text: str, claims: Sequence[Claim], names: _Names, settled: _Settled
@@ -999,7 +1034,27 @@ class Verifier:
             target = next(iter(grouped(after)), [])
             subjects, objects, other = unique(chosen), unique(target), ()
             since = sentence[before[-1][0] if before else left : verb.start()]
-            if claims and re.search(r"\b(?:and|but)\b", since):
+            own = (
+                before
+                and not (
+                    before[-1][0] in claims[-1].object_at
+                    or before[-1][:1] == claims[-1].named[:1]
+                    or _PREPOSITION.search(sentence[left : before[-1][0]])
+                )
+                if claims
+                else False
+            )
+            if (
+                claims
+                and not own
+                and (
+                    re.search(r"\b(?:and|but)\b", since)
+                    or (
+                        _ASIDE.search(sentence[: claims[-1].at])
+                        and re.search(r",\s*(?:\w+\s+)?$", since)
+                    )
+                )
+            ):
                 subjects = claims[-1].subjects
             elif claims and phrase.startswith("by "):
                 subjects = tuple(
@@ -1028,6 +1083,9 @@ class Verifier:
                 )
             if _SUBORDINATE.search(gap) or _LIMIT_NOUN.search(sentence[left : verb.start()]):
                 clear = False
+            if relation.name == "causal":  # "which broke ADR-009" is not about a cause
+                kinds = {self._label(self.graph.node(i)) for i in (*subjects, *objects)}
+                clear = clear and not kinds & {"ADR", "Team"}
             if clear and subjects and objects and not other and relation.name != "causal":
                 fits = self._roles(relation, reverse)
                 if not fits(subjects, objects):
@@ -1037,8 +1095,9 @@ class Verifier:
                     if better:
                         chosen = next((g for g in groups if unique(g) == better), [])
                         subjects = better
-                    elif not verb[0].isupper() and not fits(objects, subjects):
-                        clear = False
+                    elif relation.name in ("impact", "change") and not verb[0].isupper():
+                        # Everyday words: "which affected checkout-api" may be about anything.
+                        clear = fits(objects, subjects)
             if not clear:
                 subjects = objects = other = ()
             near = [
@@ -1095,6 +1154,8 @@ class Verifier:
         for m in _DETAIL.finditer(sentence):
             if any(a <= m.start(1) < b for a, b in names.spans):
                 continue  # "jwt_ttl=900s" is read by _check_values
+            if m[1] == "value" and not citations:
+                continue  # it may be the value that a change set, not the one now
             if any(start < m.start() < end for start, end in arrows):
                 ends = [e for e in self.graph.edges if {e.src_id, e.dst_id} <= cited]
                 owner, owners, props = "the link", [], [e.props for e in ends]
@@ -1283,7 +1344,7 @@ class Verifier:
         nearest = before[-1]
         between = text[nearest[1] : start]
         earlier = [c for c in claims if c.at < start]
-        if _JOINS.search(between) and earlier and earlier[-1].at < nearest[0]:
+        if _JOINS.search(between) and earlier and nearest[0] in earlier[-1].object_at:
             subject = [
                 x for x in before if x[2] in earlier[-1].subjects and x[:2] in earlier[-1].named
             ]
@@ -1473,7 +1534,7 @@ class Verifier:
             since = place[1]
             if any(since <= c.at < start and c.relation.name != "policy" for c in claims):
                 continue
-            if not _RULES.search(text, since, end) or re.search(
+            if not (_RULES if named else _OBLIGES).search(text, since, end) or re.search(
                 r"\bto\s+(?:an?\s+)?$", text[:start]
             ):
                 continue  # "cut it to a minimum of 20" says what was done, not what the rule is
@@ -1491,9 +1552,17 @@ class Verifier:
                     m.span() for m in _WORD.finditer(text, since, start) if m[0].lower() in fine
                 ]
                 governed = [
-                    x for x in before if x[0] >= since and self._linked(rule_id, "GOVERNS", x[2])
+                    x
+                    for x in names.places
+                    if since <= x[0] < end and self._linked(rule_id, "GOVERNS", x[2])
                 ]
-                settled.add([place, *governed], (start, end), *words)
+                settled.spans += [x[:2] for x in (place, *governed)]
+                middle = re.match(r"cap(?:s|ped)?\s+(\S+)\s+at", text[start:end], re.IGNORECASE)
+                spans = [(start, end)]
+                if middle:  # what is capped is a claim of its own
+                    a, b = (start + i for i in middle.span(1))
+                    spans = [(start, a), (b, end)]
+                settled.add([place], *spans, *words)
             elif up != real_up or not q.same(real):
                 settled.wrong = settled.wrong or f"{text[start:end]}, but {rule_id} says: {rule}"
 
@@ -1613,6 +1682,18 @@ class Verifier:
         diffs = self._diffs(claim)
         return not self._way(claim) or (bool(diffs) and all(a.kind == b.kind for a, b in diffs))
 
+    def _says_no_more(self, claim: Claim, text: str) -> bool:
+        """False if the verb says something that the link alone does not record."""
+        if claim.verb == "restored":  # to what it was before
+            return False
+        now = claim.verb in ("affects", "affect") or (
+            claim.verb == "affecting" and _PASSIVE.search(text[: claim.at])
+        )
+        if now:
+            states = [self.graph.node(i).props.get("status") for i, _ in claim.pairs]
+            return all(str(x).lower() in _STATUS_WORDS["open"] for x in states)
+        return self._way_is_known(claim)
+
     def _wrong_way(self, claim: Claim) -> str | None:
         """Report "raised" for a value that went down, or the reverse."""
         for a, b in self._diffs(claim):
@@ -1636,6 +1717,7 @@ class Verifier:
         text = blank(text, [m.span() for m in _STATUS_CODE.finditer(text)])
         text = blank(text, [m.span() for m in _CLOCK.finditer(text)])
         text = blank(text, [(start, end) for start, end, *_ in limits])
+        told = set()  # the sides of each change that a number was given for
         for q in find_quantities(text):
             before = text[: q.start]
 
@@ -1658,13 +1740,21 @@ class Verifier:
             if side := _OLD.search(before) or _NEW.search(before):
                 # In "A cut B to 4 and C to 10s", 10s is not said of B.
                 last = next((x for x in reversed(names.places) if x[1] <= q.start), None)
+                old = side.re is _OLD
+                if (claim, old) in told:
+                    continue  # "from 40 to 8 by A, then from 40 to 4 by B" is two changes
+                told.add((claim, old))
                 if diffs and last and (last[0] < claim.at or last[0] in claim.object_at):
-                    old = side.re is _OLD
                     what = "the old value" if old else "the new value"
                     compare((), [pair[not old] for pair in diffs], what)
                 continue
             # "X is V" is about the value now, not an earlier one.
             if m := _NOW.search(before):
+                said = max((b for _, b, _ in names.places if b <= m.start()), default=0)
+                if set(re.findall(r"\w+", before[said : m.start()].lower())) - _SAME_SUBJECT:
+                    continue  # "cart-ttl is 45s; the floor is 1800s"
+                if any(p[1] == said and p[0] in c.object_at for p in names.places for c in claims):
+                    continue  # "PR 412 set jwt_ttl value=900s" is about what it set
                 for x in self._owners(m.start(), q.end, text, claims, names, "value"):
                     known = property_quantities("value", self.graph.node(x[2]).props["value"])
                     compare([x], known, "the current value", m.start())
@@ -1677,17 +1767,20 @@ class Verifier:
                 text[near[1] : q.start],
                 re.IGNORECASE,
             ):
+                claim = next((c for c in claims if near[0] in c.object_at), None)
+                if claim and claim.relation.name == "change":  # "set it at 60s"
+                    compare((), [new for _, new in self._diffs(claim)], "the new value")
+                    continue
+                if claim and claim.relation.name == "policy":
+                    continue
                 props = self.graph.node(near[2]).props
-                known = [
-                    k
-                    for key in ("value", "prev_value")
-                    for k in property_quantities(key, props.get(key))
-                ]
-                if not any(
-                    q.same(k) for k in property_quantities("prev_value", props.get("prev_value"))
-                ):
-                    now = property_quantities("value", props.get("value"))
-                    compare([near], now or known, f"a recorded value of {near[2]}")
+                now = property_quantities("value", props.get("value"))
+                past = property_quantities("prev_value", props.get("prev_value"))
+                for e in self.graph.edges_at(near[2]):
+                    if e.rel_type == CHANGED_BY and e.dst_id == near[2]:
+                        past += find_quantities(str(e.props.get("diff", "")))
+                if any(q.same(k) for k in now) or not any(q.same(k) for k in past):
+                    compare([near], now, f"a recorded value of {near[2]}")
 
     # Supersession
 

@@ -2,7 +2,7 @@
 # write them. eval/verifier_eval.py checks each one against all 16 records.
 #
 # This is a regression test. The project's own authors wrote most of the sentences, and the rest
-# (marked "review") are the ones an outside review used to fool an earlier version, so the rules
+# (marked "review") are the ones an automated review used to fool earlier versions, so the rules
 # were changed with these sentences in view. It says nothing about text we have not seen.
 
 true:

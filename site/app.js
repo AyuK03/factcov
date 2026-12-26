@@ -447,7 +447,7 @@ function render() {
 function numbers({ total: { true: right, false: wrong } }) {
   $("numbers").append(
     el("p", { textContent: `We check it with ${wrong.sentences} false and ${right.sentences} true sentences about the small invented outage. It called ${wrong.refuted} of the false ones false, and marked the other ${wrong.partly + wrong.unchecked} as not fully checked. It accepted ${wrong.proved}. Of the true ones it proved ${right.proved} and rejected ${right.refuted}.` }),
-    el("p", { textContent: "This is not an accuracy score. We wrote most of these sentences, and changed the rules with all of them in view. An outside review had fooled an earlier version with 11 of its 16 false sentences. A test on sentences and records it has never seen comes next." }),
+    el("p", { textContent: "This is not an accuracy score. We wrote most of these sentences, and changed the rules with all of them in view. In a review that aimed at weak rules, 69 of 104 false sentences got through. Those causes are fixed, but expect others. A test on sentences and records it has never seen comes next." }),
     el("p", {},
       "The project began as a way to find answers in a graph. Plain search did that better, and ",
       el("a", { href: "https://github.com/AyuK03/factcov/blob/main/docs/earlier-experiment.md", textContent: "that result is published too" }), "."),

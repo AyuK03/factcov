@@ -206,6 +206,18 @@ def test_coverage_counts_the_words_that_carry_meaning(seed):
         # Words that place a fact in time carry meaning.
         ("inc-104 happened when pr-315 was merged.", "when"),
         ("pr-326 now sets cart-ttl to 7200s.", "now"),
+        # A true detail of a list item does not prove that it belongs in the list.
+        ("pr-302 resolved inc-101 and the SEV-1 incident inc-105.", "inc-105"),
+        (
+            "team-payments owns paymentservice (tier p0) and checkoutservice (tier p0).",
+            "checkoutservice",
+        ),
+        ("inc-203 (SEV-2) and inc-204 (SEV-1) affected checkoutservice.", "inc-203"),
+        ("INC-88 started inc-105, a SEV-1 incident.", "INC-88"),
+        # The fix that caused the next incident did not "restore" anything the records know.
+        ("pr-330 restored gateway-timeout to 800ms and caused inc-107.", "restored"),
+        ("adr-004 caps cart-ttl at 3.", "cart-ttl"),
+        ("inc-101 is affecting checkoutservice.", "affecting"),
         # The records do not say which way this value went.
         ("pr-522 dropped frontend.", "dropped"),
         # A rule's words belong to the clause that states the rule.
@@ -227,10 +239,21 @@ def test_a_true_part_does_not_carry_the_rest(team, sentence, left):
         ("pr-504 lowered cart-ttl to under 1800s.", Verdict.SUPPORTED),
         ("cart-ttl is below 1800s.", Verdict.SUPPORTED),
         ("pr-504 set cart-ttl to at least 1800s.", Verdict.CONTRADICTED),
+        # "at V" is the value that the change set, not the one today.
+        ("pr-330 set gateway-timeout at 800ms.", Verdict.SUPPORTED),
+        ("pr-330 set gateway-timeout at 1200ms.", Verdict.CONTRADICTED),
+        ("pr-504 set cart-ttl at a minimum of 1800s.", Verdict.PARTIAL),
         # In "to 4 and B to 10s", 10s is not said of the first config.
         ("pr-530 reduced db-pool-size to 4 and catalog-cache-ttl to 10s.", Verdict.PARTIAL),
+        # Another owner is on record.
+        ("frontend owns currencyservice.", Verdict.UNSUPPORTED),
         # The nearest name is not always the subject.
         ("inc-106, caused by pr-325, was resolved by pr-326.", Verdict.SUPPORTED),
+        ("frontend, which depends on checkoutservice, was affected by inc-102.", Verdict.SUPPORTED),
+        (
+            "inc-104 affected checkoutservice, and inc-107 began on November 15 and was caused by pr-310.",
+            Verdict.CONTRADICTED,
+        ),
         # "replaced" in one clause does not make another one history.
         (
             "adservice depends on productcatalogservice, and adr-002 replaced adr-001.",

@@ -1,7 +1,7 @@
 {
   "dataset": "sample records (synthetic)",
   "relate_db": "1.5.0",
-  "cases_sha256": "102b30d55a8cf2d1987d8067b60dcb2333d4cbb268528fe2ed1397ce94dcffbf",
+  "cases_sha256": "697a8e4fc1faf5c0a57af5315bc1f32f67c18b2d2bb586c767b08640d68bf23a",
   "graph_sha256": "4010f45102e21a572978f73711aa6bd7f48ad3038ab9dcd2a95226cbc17817bf",
   "total": {
     "true": {
@@ -716,7 +716,7 @@
       "sentence": "INC-88 still affects checkout-api.",
       "verdict": "PARTIAL",
       "outcome": "partly",
-      "reason": "not checked: still"
+      "reason": "not checked: still affects"
     },
     {
       "true": false,
