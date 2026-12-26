@@ -2,7 +2,7 @@
 
 import pytest
 
-from relatepack.abstention import (
+from factcov.abstention import (
     DENIAL_PHRASES,
     Reply,
     classify,
@@ -10,10 +10,10 @@ from relatepack.abstention import (
     has_marker,
     normalise,
 )
-from relatepack.answer import SHARED_INSTRUCTION, build_prompt
-from relatepack.bench import prepare
-from relatepack.compiler import compile_question
-from relatepack.cypher import open_fixture
+from factcov.answer import SHARED_INSTRUCTION, build_prompt
+from factcov.bench import prepare
+from factcov.compiler import compile_question
+from factcov.cypher import open_fixture
 
 QUESTIONS = (
     "Why did checkout-api return 504s after PR 412?",
@@ -68,7 +68,7 @@ def test_classify(reply, negative, names_gold, expected):
 
 def test_no_arm_context_contains_the_marker_or_a_denial(bench_sources):
     """Each arm's context, without the shared answer instruction, must not prompt an abstention.
-    Arm G (RelatePack) and every baseline arm (A to E) are checked; a new arm is added here."""
+    Arm G (FactCov) and every baseline arm (A to E) are checked; a new arm is added here."""
     for arm, strict in (("A", 0), ("B", 0), ("C", 0), ("D", 0), ("E", 0), ("G", 0), ("G", 1)):
         for question in QUESTIONS:
             prompt = prepare(arm, question, bench_sources, constrained=bool(strict)).prompt

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import yaml
 
-from relatepack.verifier import Check, Verdict
+from factcov.verifier import Check, Verdict
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("verifier_eval", ROOT / "eval" / "verifier_eval.py")

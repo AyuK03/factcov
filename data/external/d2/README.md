@@ -10,9 +10,9 @@ text is in [LICENSE](LICENSE). Copyright Neo4j, Inc. RelatePack is not affiliate
   against Relate 1.6.0; it loads unchanged on the pinned `relate-db` 1.5.0 (4,319 nodes, 9,521
   relationships).
 - **Unchanged here.** The file in this folder is byte for byte the published one.
-- **Changed in our store.** `uv run python -m relatepack.d2 build` loads it into `data/d2_docs.rl`
+- **Changed in our store.** `uv run python -m factcov.d2 build` loads it into `data/d2_docs.rl`
   and then adds the label `:Entity`, a unique id across labels (`label:id` for the 22 ids that two
   labels share), a `name` and a `summary` copied from each node's own properties, and a full-text
-  index. See `src/relatepack/d2.py`.
-- **Updating.** `uv run python -m relatepack.d2 fetch` downloads the file again and refuses it if it
+  index. See `src/factcov/d2.py`.
+- **Updating.** `uv run python -m factcov.d2 fetch` downloads the file again and refuses it if it
   no longer matches the pinned SHA-256; change the pin on purpose.

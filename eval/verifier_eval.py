@@ -15,9 +15,9 @@ from typing import Any
 
 import yaml
 
-from relatepack.compiler import compile_question, store_aliases
-from relatepack.cypher import FIXTURE, open_fixture
-from relatepack.verifier import FAILING, Check, Verdict, Verifier
+from factcov.compiler import compile_question, store_aliases
+from factcov.cypher import FIXTURE, open_fixture
+from factcov.verifier import FAILING, Check, Verdict, Verifier
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / "eval" / "verifier_cases.yaml"

@@ -11,9 +11,9 @@ import json
 import sys
 from pathlib import Path
 
-from relatepack.datasets import DATASETS
-from relatepack.scoring import node_aliases
-from relatepack.store import open_store
+from factcov.datasets import DATASETS
+from factcov.scoring import node_aliases
+from factcov.store import open_store
 
 ROOT = Path(__file__).resolve().parents[1]
 

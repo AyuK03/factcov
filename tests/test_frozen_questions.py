@@ -7,7 +7,7 @@ import hashlib
 
 import pytest
 
-from relatepack.datasets import FROZEN, ROOT
+from factcov.datasets import FROZEN, ROOT
 
 
 @pytest.mark.parametrize("path", sorted(FROZEN))

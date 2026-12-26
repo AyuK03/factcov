@@ -1,13 +1,13 @@
 {
   "mcpServers": {
-    "relatepack": {
+    "factcov": {
       "command": "uvx",
       "args": [
         "--python",
         "3.11",
         "--from",
-        "git+https://github.com/AyuK03/relatepack",
-        "relatepack-mcp"
+        "git+https://github.com/AyuK03/factcov",
+        "factcov-mcp"
       ]
     }
   }

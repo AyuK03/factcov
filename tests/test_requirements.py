@@ -5,7 +5,7 @@ import subprocess
 
 import pytest
 
-from relatepack.datasets import ROOT
+from factcov.datasets import ROOT
 
 COMMAND = [
     "uv",

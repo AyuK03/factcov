@@ -1,11 +1,11 @@
 import hashlib
 import re
 
-from relatepack.graph import Edge, Node, Subgraph
-from relatepack.intent import Intent, Query
-from relatepack.packer import Status, pack
-from relatepack.render import Display, Form, _toon, make_aliases
-from relatepack.tokens import count_tokens
+from factcov.graph import Edge, Node, Subgraph
+from factcov.intent import Intent, Query
+from factcov.packer import Status, pack
+from factcov.render import Display, Form, _toon, make_aliases
+from factcov.tokens import count_tokens
 
 GRAPH = Subgraph(
     [

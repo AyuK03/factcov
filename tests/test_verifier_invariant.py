@@ -12,12 +12,12 @@ from itertools import pairwise
 import pytest
 import relate
 
-from relatepack.answer import SAYS
-from relatepack.compiler import compile_question
-from relatepack.cypher import write_graph
-from relatepack.graph import Edge, Node, Subgraph
-from relatepack.packer import MAX_HOPS
-from relatepack.verifier import Verdict, Verifier
+from factcov.answer import SAYS
+from factcov.compiler import compile_question
+from factcov.cypher import write_graph
+from factcov.graph import Edge, Node, Subgraph
+from factcov.packer import MAX_HOPS
+from factcov.verifier import Verdict, Verifier
 
 QUESTIONS = {
     "causal": ["Did {a} cause {b}?", "Which PR caused {inc}?", "Which config caused {inc}?"],

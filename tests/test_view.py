@@ -1,11 +1,11 @@
-"""relatepack graph and demo: a judge can see the graph and the whole pipeline with no model."""
+"""factcov graph and demo: a judge can see the graph and the whole pipeline with no model."""
 
 import pytest
 
-from relatepack.cli import main
-from relatepack.cypher import open_fixture
-from relatepack.datasets import ROOT
-from relatepack.view import draw
+from factcov.cli import main
+from factcov.cypher import open_fixture
+from factcov.datasets import ROOT
+from factcov.view import draw
 
 
 def test_committed_d1_diagram_is_current(tmp_path):

@@ -1,5 +1,5 @@
 [project]
-name = "relatepack"
+name = "factcov"
 version = "0.1.0"
 description = "A small local model answers from a Relate graph, shows the path it used, and every sentence is checked."
 readme = "README.md"
@@ -16,8 +16,8 @@ dependencies = [
 ]
 
 [project.scripts]
-relatepack = "relatepack.cli:main"
-relatepack-mcp = "relatepack.mcp_server:main"
+factcov = "factcov.cli:main"
+factcov-mcp = "factcov.mcp_server:main"
 
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14.0"]

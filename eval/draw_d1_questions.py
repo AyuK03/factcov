@@ -19,7 +19,7 @@ import sys
 from collections.abc import Callable
 from pathlib import Path
 
-from relatepack.store import open_store
+from factcov.store import open_store
 
 ROOT = Path(__file__).resolve().parents[1]
 STORE, OUT = ROOT / "data" / "eng_vault.rl", ROOT / "eval" / "questions" / "d1.jsonl"

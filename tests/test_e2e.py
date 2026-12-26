@@ -7,8 +7,8 @@ import sys
 import pytest
 import relate
 
-from relatepack.cli import main
-from relatepack.cypher import FIXTURE, run_script
+from factcov.cli import main
+from factcov.cypher import FIXTURE, run_script
 
 CASES = {
     "causal": (
@@ -79,7 +79,7 @@ def test_hash_is_the_same_in_a_new_process(tmp_path):
     command = [
         sys.executable,
         "-c",
-        "import sys; from relatepack.cli import main; sys.exit(main())",
+        "import sys; from factcov.cli import main; sys.exit(main())",
     ]
     command += ["compile", question, "--store", "fixture", "--out", str(other)]
     subprocess.run(command, check=True, capture_output=True, env={"PYTHONHASHSEED": "7"})

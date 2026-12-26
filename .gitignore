@@ -43,10 +43,10 @@ wheels/
 data/traps/*
 !data/traps/README.md
 
-# D2 store, built from data/external/d2/graph.cypher by: uv run python -m relatepack.d2 build
+# D2 store, built from data/external/d2/graph.cypher by: uv run python -m factcov.d2 build
 /data/d2_docs.rl
 
-# Baseline indexes (chunks with embeddings), built by: uv run python -m relatepack.baselines index <dataset>
+# Baseline indexes (chunks with embeddings), built by: uv run python -m factcov.baselines index <dataset>
 /data/*_chunks.rl
 /data/*_chunks.building.rl
 /data/*_chunks.vectors.jsonl

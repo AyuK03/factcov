@@ -5,9 +5,9 @@ from pathlib import Path
 
 import pytest
 
-from relatepack.cli import open_source
-from relatepack.compiler import compile_question
-from relatepack.explorer import BUDGET, ask, check, read_all
+from factcov.cli import open_source
+from factcov.compiler import compile_question
+from factcov.explorer import BUDGET, ask, check, read_all
 
 ROOT = Path(__file__).resolve().parents[1]
 STORES = {"small": "fixture", "team": str(ROOT / "data" / "eng_vault.rl")}

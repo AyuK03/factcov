@@ -1,6 +1,6 @@
 import pytest
 
-from relatepack.intent import (
+from factcov.intent import (
     Intent,
     Query,
     TimeRule,

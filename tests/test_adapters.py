@@ -4,10 +4,10 @@ import shutil
 
 import pytest
 
-from relatepack import adapters
-from relatepack.cli import main
-from relatepack.cypher import open_fixture
-from relatepack.datasets import ROOT
+from factcov import adapters
+from factcov.cli import main
+from factcov.cypher import open_fixture
+from factcov.datasets import ROOT
 
 VAULT = ROOT / "tests" / "fixtures" / "mini_vault"
 

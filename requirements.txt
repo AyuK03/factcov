@@ -42,7 +42,7 @@ jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
     # via jsonschema
 mcp==2.3.0
-    # via relatepack
+    # via factcov
 mcp-types==2.3.0
     # via mcp
 opentelemetry-api==1.46.1
@@ -62,7 +62,7 @@ python-multipart==0.0.34
 pywin32==312 ; sys_platform == 'win32'
     # via mcp
 pyyaml==6.0.4
-    # via relatepack
+    # via factcov
 referencing==0.37.0
     # via
     #   jsonschema
@@ -70,7 +70,7 @@ referencing==0.37.0
 regex==2026.12.6
     # via tiktoken
 relate-db==1.5.0
-    # via relatepack
+    # via factcov
 requests==2.34.2
     # via tiktoken
 rpds-py==2026.9.1
@@ -84,7 +84,7 @@ starlette==1.10.0
     #   mcp
     #   sse-starlette
 tiktoken==0.14.0
-    # via relatepack
+    # via factcov
 truststore==0.10.5 ; sys_platform != 'emscripten'
     # via
     #   httpcore2

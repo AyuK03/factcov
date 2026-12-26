@@ -23,10 +23,10 @@ from datetime import UTC, datetime
 from io import BytesIO
 from pathlib import Path
 
-from relatepack import github
-from relatepack.answer import build_prompt, generate
-from relatepack.cli import open_source
-from relatepack.explorer import ask, check, read_all
+from factcov import github
+from factcov.answer import build_prompt, generate
+from factcov.cli import open_source
+from factcov.explorer import ask, check, read_all
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "build" / "site"
@@ -46,7 +46,7 @@ def download(url: str, sha256: str) -> bytes:
     """A file the page needs, downloaded once and checked."""
     cached = ROOT / "build" / "downloads" / sha256
     if not cached.exists():
-        request = urllib.request.Request(url, headers={"User-Agent": "relatepack-build"})
+        request = urllib.request.Request(url, headers={"User-Agent": "factcov-build"})
         with urllib.request.urlopen(request, timeout=60) as response:
             data = response.read()
         if hashlib.sha256(data).hexdigest() != sha256:
@@ -131,8 +131,8 @@ def main() -> None:
             member.name = member.name.removeprefix("package/")
             if member.name.endswith((".js", ".wasm")):
                 package.extract(member, OUT / "engine", filter="data")
-    with zipfile.ZipFile(OUT / "engine" / "relatepack.zip", "w", zipfile.ZIP_DEFLATED) as code:
-        for path in sorted((ROOT / "src" / "relatepack").rglob("*")):
+    with zipfile.ZipFile(OUT / "engine" / "factcov.zip", "w", zipfile.ZIP_DEFLATED) as code:
+        for path in sorted((ROOT / "src" / "factcov").rglob("*")):
             if path.suffix in (".py", ".yaml", ".gz"):
                 code.write(path, path.relative_to(ROOT / "src"))
     graphs = {}

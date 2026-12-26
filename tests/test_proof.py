@@ -2,9 +2,9 @@ import random
 
 import pytest
 
-from relatepack.graph import Edge, Node, Subgraph
-from relatepack.intent import TimeRule
-from relatepack.packer import (
+from factcov.graph import Edge, Node, Subgraph
+from factcov.intent import TimeRule
+from factcov.packer import (
     GAP_ITEMS,
     GapReason,
     LinkType,
@@ -14,7 +14,7 @@ from relatepack.packer import (
     gaps_report,
     prove,
 )
-from relatepack.time_order import PathRule
+from factcov.time_order import PathRule
 
 
 def count_edges(graph):

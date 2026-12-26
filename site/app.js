@@ -16,7 +16,7 @@ const load = async (name) => {
   return response.json();
 };
 
-// ---- the engine: src/relatepack in a worker ----
+// ---- the engine: src/factcov in a worker ----
 const worker = new Worker("worker.js", { type: "module" });
 const waiting = new Map();
 let calls = 0;

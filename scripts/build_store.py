@@ -2,12 +2,12 @@
 
     uv run python scripts/build_store.py --vault data/vault --out data/eng_vault.rl
 
-The code is in src/relatepack/vault.py, where the vault adapter uses it too.
+The code is in src/factcov/vault.py, where the vault adapter uses it too.
 """
 
 import sys
 
-from relatepack.vault import build_store, check_nodes, content_sha256, main
+from factcov.vault import build_store, check_nodes, content_sha256, main
 
 __all__ = ["build_store", "check_nodes", "content_sha256", "main"]
 

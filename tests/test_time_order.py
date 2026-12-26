@@ -1,9 +1,9 @@
 import pytest
 
-from relatepack.graph import Edge, Node, Subgraph
-from relatepack.intent import TimeRule
-from relatepack.packer import shortest_bridge
-from relatepack.time_order import PathRule, reference_time
+from factcov.graph import Edge, Node, Subgraph
+from factcov.intent import TimeRule
+from factcov.packer import shortest_bridge
+from factcov.time_order import PathRule, reference_time
 
 CAUSAL = TimeRule.CAUSE_NOT_AFTER_INCIDENT
 FIX = TimeRule.FIX_NOT_BEFORE_INCIDENT

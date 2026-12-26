@@ -385,6 +385,37 @@ wheels = [
 ]
 
 [[package]]
+name = "factcov"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "mcp" },
+    { name = "pyyaml" },
+    { name = "relate-db" },
+    { name = "tiktoken" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "pytest" },
+    { name = "ruff" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "mcp", specifier = ">=2.3,<3" },
+    { name = "pyyaml", specifier = ">=6.0" },
+    { name = "relate-db", specifier = "==1.5.0" },
+    { name = "tiktoken", specifier = ">=0.14.0" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pytest", specifier = ">=9.2.0" },
+    { name = "ruff" },
+]
+
+[[package]]
 name = "h11"
 version = "0.16.0"
 source = { registry = "https://pypi.org/simple" }
@@ -994,37 +1025,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/64/4b/9f5d05bbd2002b4aa84af2382e9d7c8f9a24e24b228349abb0bf221ace16/relate_db-1.5.0-cp39-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:22dfb9ebf8513ba26c13b7c25a79e13ac439f081c73548c3440bb95923fa9100", size = 10428452, upload-time = "2026-12-01T08:55:46.317Z" },
     { url = "https://files.pythonhosted.org/packages/aa/a2/1132a6d508f1f60d196c36048de57b34d8ece4390bf5f5ac036add19d227/relate_db-1.5.0-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:db0d10a7d2d059f3d7aaf2a96e0358f40e9c92959a9db2c7aaac0c9bc90a5dd2", size = 11012330, upload-time = "2026-12-01T08:55:48.695Z" },
     { url = "https://files.pythonhosted.org/packages/84/5d/f95b93815422830b4a169568d59b669d8e6170c6baaba1782939ce8f394a/relate_db-1.5.0-cp39-abi3-win_amd64.whl", hash = "sha256:6f062f780d43410f780b4cba29fed40b9cf6cd66d0b45b9a3782810ad4798497", size = 10864578, upload-time = "2026-12-01T08:55:50.926Z" },
-]
-
-[[package]]
-name = "relatepack"
-version = "0.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "mcp" },
-    { name = "pyyaml" },
-    { name = "relate-db" },
-    { name = "tiktoken" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "pytest" },
-    { name = "ruff" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "mcp", specifier = ">=2.3,<3" },
-    { name = "pyyaml", specifier = ">=6.0" },
-    { name = "relate-db", specifier = "==1.5.0" },
-    { name = "tiktoken", specifier = ">=0.14.0" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pytest", specifier = ">=9.2.0" },
-    { name = "ruff" },
 ]
 
 [[package]]

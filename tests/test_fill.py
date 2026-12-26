@@ -2,9 +2,9 @@ from dataclasses import replace
 
 import pytest
 
-from relatepack.graph import Edge, Node, Subgraph
-from relatepack.intent import Intent, Query, default_profile
-from relatepack.packer import Scoring, pack, score_edges
+from factcov.graph import Edge, Node, Subgraph
+from factcov.intent import Intent, Query, default_profile
+from factcov.packer import Scoring, pack, score_edges
 
 CAUSAL = Query(Intent.CAUSAL)
 

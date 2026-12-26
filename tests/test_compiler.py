@@ -8,7 +8,7 @@ import pytest
 import relate
 from test_bridges import AGAINST, FOLLOW, random_graph
 
-from relatepack.compiler import (
+from factcov.compiler import (
     BridgeSearch,
     Stats,
     compile_question,
@@ -19,13 +19,13 @@ from relatepack.compiler import (
     read_timeline,
     resolve_anchors,
 )
-from relatepack.cypher import open_fixture, plain, read_graph, write_graph
-from relatepack.graph import Edge, Node, Subgraph
-from relatepack.intent import Intent, TimeRule, default_profile
-from relatepack.packer import Status, find_bridges, pack
-from relatepack.render import make_aliases
-from relatepack.time_order import PathRule
-from relatepack.verifier import verify
+from factcov.cypher import open_fixture, plain, read_graph, write_graph
+from factcov.graph import Edge, Node, Subgraph
+from factcov.intent import Intent, TimeRule, default_profile
+from factcov.packer import Status, find_bridges, pack
+from factcov.render import make_aliases
+from factcov.time_order import PathRule
+from factcov.verifier import verify
 
 
 def store(graph):
@@ -249,7 +249,7 @@ def test_a_store_without_the_allowed_types_has_no_path():
 
 def test_time_rule_sees_prs_outside_the_candidate_graph(monkeypatch):
     """The config was changed before the incident by a PR that the expansion does not reach."""
-    monkeypatch.setattr("relatepack.compiler.CANDIDATE_LIMIT", 1)
+    monkeypatch.setattr("factcov.compiler.CANDIDATE_LIMIT", 1)
     graph = Subgraph(
         [
             Node("INC-1", ("Incident",), {"occurred_at": "2026-12-03"}),
@@ -444,8 +444,8 @@ def test_unconnected_anchors_get_the_facts_nearest_each_without_a_time_rule():
 
 def test_command_line_search_matches_the_benchmark_or_says_why_not(monkeypatch, tmp_path):
     """Finding 1 of the audit: compile and MCP use the benchmark's hybrid search when they can."""
-    from relatepack import search as search_module
-    from relatepack.datasets import Dataset
+    from factcov import search as search_module
+    from factcov.datasets import Dataset
 
     assert search_module.search_for("fixture", "Which PR?") == (None, None)
     store = tmp_path / "x.rl"

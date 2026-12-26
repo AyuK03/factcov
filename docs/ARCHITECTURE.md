@@ -1,6 +1,6 @@
 # Architecture
 
-How RelatePack works, in diagrams. [SPEC.md](SPEC.md) has the exact rules, and [PLAN.md](PLAN.md) has what is built. Parts marked "(planned)" do not exist yet. Thick borders mark steps that run on Relate.
+How FactCov works, in diagrams. [SPEC.md](SPEC.md) has the exact rules, and [PLAN.md](PLAN.md) has what is built. Parts marked "(planned)" do not exist yet. Thick borders mark steps that run on Relate.
 
 ## Pipeline
 
@@ -31,7 +31,7 @@ flowchart LR
 
 - **One question, one answer (D-076):** `ask.py` runs these stages, drops every model sentence the verifier does not support, falls back to the graph's own draft when none is left, and puts one label on the result. The `ask` command, the chat page (`serve.py`) and the MCP `ask` tool all return this same result, described by [ask-result.json](schema/ask-result.json).
 - **A GitHub repository (D-073):** `github.py` turns GitHub's public records into nodes and links, and the same stages then run on them. The page passes it the browser's `fetch`, the CLI passes `urllib`; everything after that is shared.
-- **In the browser (D-071):** the live explorer runs these same stages from `src/relatepack`, with Relate's WebAssembly build in place of `relate-db`. The page checks that both give the same prompt hash.
+- **In the browser (D-071):** the live explorer runs these same stages from `src/factcov`, with Relate's WebAssembly build in place of `relate-db`. The page checks that both give the same prompt hash.
 - **Prevention points** (D-026, D-064): the links without which no valid route leads from the cause to the effect, found on the full time-valid graph.
 - **Anchors** are exact matches on an id, name or key, then one more from Relate's full-text index when the question describes an entity instead of naming it. A weak or tied text match is reported, not guessed, and a name that is not in the store is never matched by its parts. In a store of documents, hybrid search picks the anchor instead (D-068).
 - **Bridges:** the intent's edge types and time rule are inside the Cypher path pattern. A Python search takes over when Relate's paths do not settle the answer, and the compiler counts how often; see [Where the search runs](SPEC.md#where-the-search-runs).
@@ -137,7 +137,7 @@ Every arm gives the same model a different context for the same questions, and e
 flowchart LR
   D["Datasets"] --> Q["Frozen questions"]
   Q --> B["Baseline contexts"]
-  Q --> R["RelatePack contexts"]
+  Q --> R["FactCov contexts"]
   B --> M["Same local model"]
   R --> M
   M --> S["Score by entity"]

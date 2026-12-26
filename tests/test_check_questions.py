@@ -66,7 +66,7 @@ def test_counts_tables_are_generated_and_current():
 
 
 @pytest.mark.skipif(
-    not D2_STORE.exists(), reason="build D2 first: uv run python -m relatepack.d2 build"
+    not D2_STORE.exists(), reason="build D2 first: uv run python -m factcov.d2 build"
 )
 def test_d2_questions_pass_and_the_readme_is_current():
     db = relate.connect(str(D2_STORE), read_only=True)

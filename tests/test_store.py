@@ -3,7 +3,7 @@
 import pytest
 import relate
 
-from relatepack.store import open_store
+from factcov.store import open_store
 
 IDS = "MATCH (n:Entity) RETURN n.id AS id ORDER BY id"
 

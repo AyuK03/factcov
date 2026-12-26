@@ -6,10 +6,10 @@ from urllib.parse import unquote
 
 import pytest
 
-from relatepack import github
-from relatepack.adapters import open_source
-from relatepack.compiler import compile_question
-from relatepack.explorer import ask, write_store
+from factcov import github
+from factcov.adapters import open_source
+from factcov.compiler import compile_question
+from factcov.explorer import ask, write_store
 
 
 def item(number, title, body="", who="ann", state="closed", merged=None, **more):

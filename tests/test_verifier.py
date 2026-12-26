@@ -4,13 +4,13 @@ import re
 import pytest
 import relate
 
-from relatepack.answer import SAYS, stub_answer
-from relatepack.compiler import compile_question
-from relatepack.cypher import write_graph
-from relatepack.graph import Edge, Node, Subgraph
-from relatepack.intent import Intent, default_profile
-from relatepack.packer import MAX_HOPS
-from relatepack.verifier import (
+from factcov.answer import SAYS, stub_answer
+from factcov.compiler import compile_question
+from factcov.cypher import write_graph
+from factcov.graph import Edge, Node, Subgraph
+from factcov.intent import Intent, default_profile
+from factcov.packer import MAX_HOPS
+from factcov.verifier import (
     FAILING,
     Check,
     Verdict,

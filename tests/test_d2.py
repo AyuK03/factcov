@@ -9,14 +9,14 @@ from pathlib import Path
 import pytest
 import relate
 
-from relatepack import d2
-from relatepack.compiler import BridgeSearch, compile_question
-from relatepack.cypher import read_graph, run_script
-from relatepack.graph import Subgraph
-from relatepack.intent import TimeRule
-from relatepack.packer import shortest_bridge
-from relatepack.time_order import PathRule
-from relatepack.verifier import verify
+from factcov import d2
+from factcov.compiler import BridgeSearch, compile_question
+from factcov.cypher import read_graph, run_script
+from factcov.graph import Subgraph
+from factcov.intent import TimeRule
+from factcov.packer import shortest_bridge
+from factcov.time_order import PathRule
+from factcov.verifier import verify
 
 D2_QUESTIONS = Path(__file__).resolve().parents[1] / "eval" / "questions" / "d2.jsonl"
 

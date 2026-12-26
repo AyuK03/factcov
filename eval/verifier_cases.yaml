@@ -1,4 +1,4 @@
-# Answers that test the verifier on the seed graph (src/relatepack/seed.cypher).
+# Answers that test the verifier on the seed graph (src/factcov/seed.cypher).
 #
 # {node-id} becomes that node's citation, such as [N570]. Every prompt has the same budget.
 # check: the check that a wrong answer should fail, or that a correct answer has to get through.

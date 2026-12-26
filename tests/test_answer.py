@@ -5,7 +5,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import pytest
 
-from relatepack.answer import (
+from factcov.answer import (
     OPTIONS,
     SHARED_INSTRUCTION,
     AnswererUnavailable,
@@ -15,11 +15,11 @@ from relatepack.answer import (
     ollama_host,
     stub_answer,
 )
-from relatepack.cli import open_source
-from relatepack.compiler import compile_question
-from relatepack.cypher import write_graph
-from relatepack.graph import Edge, Node, Subgraph
-from relatepack.verifier import Verdict, verify
+from factcov.cli import open_source
+from factcov.compiler import compile_question
+from factcov.cypher import write_graph
+from factcov.graph import Edge, Node, Subgraph
+from factcov.verifier import Verdict, verify
 
 
 @pytest.fixture
@@ -90,7 +90,7 @@ def test_ollama_request(compilation, monkeypatch):
     threading.Thread(target=server.serve_forever, daemon=True).start()
     try:
         monkeypatch.setenv("OLLAMA_HOST", f"http://127.0.0.1:{server.server_port}/")
-        monkeypatch.setenv("RELATEPACK_MODEL", "test-model")
+        monkeypatch.setenv("FACTCOV_MODEL", "test-model")
         answer = ollama_answer(compilation)
         generation = generate("Say hi.")
     finally:
@@ -154,7 +154,7 @@ def test_constrained_answer_keeps_only_the_prompts_citations(seed_db):
     gives the marker, and output that does not parse falls back to the graph draft."""
     import json as _json
 
-    from relatepack.answer import answer_schema, from_structured, graph_draft
+    from factcov.answer import answer_schema, from_structured, graph_draft
 
     data = compile_question(seed_db, "Which PR caused INC-88?", max_tokens=450).to_json()
     alias = {v: k for k, v in data["aliases"].items()}

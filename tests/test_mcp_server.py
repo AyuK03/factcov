@@ -6,7 +6,7 @@ import anyio
 import pytest
 from mcp.client.client import Client
 
-from relatepack import mcp_server
+from factcov import mcp_server
 
 
 def call(coro_fn):
@@ -15,7 +15,7 @@ def call(coro_fn):
 
 @pytest.fixture(autouse=True)
 def seed_store(monkeypatch):
-    monkeypatch.setenv("RELATEPACK_STORE", "fixture")
+    monkeypatch.setenv("FACTCOV_STORE", "fixture")
 
 
 def test_tools_and_resources_are_listed():
@@ -27,22 +27,9 @@ def test_tools_and_resources_are_listed():
             return tools, templates, resources
 
     tools, templates, resources = call(run)
-    assert tools == {"ask", "compile_context", "verify_citations"}
-    assert [str(r.uri) for r in resources.resources] == ["relatepack://schema"]
-    assert [t.uri_template for t in templates.resource_templates] == ["relatepack://node/{node_id}"]
-
-
-def test_ask_over_mcp(monkeypatch):
-    for name in ("OLLAMA_HOST", "RELATEPACK_ENDPOINT"):
-        monkeypatch.delenv(name, raising=False)
-
-    async def run():
-        async with Client(mcp_server.server) as client:
-            return await client.call_tool("ask", {"question": "Which PR caused INC-91?"})
-
-    data = call(run).structured_content
-    assert data["answer"] == "INC-91 was caused by PR #420."
-    assert data["status"]["label"] == "Confirmed" and data["sources"]
+    assert tools == {"compile_context", "verify_citations"}
+    assert [str(r.uri) for r in resources.resources] == ["factcov://schema"]
+    assert [t.uri_template for t in templates.resource_templates] == ["factcov://node/{node_id}"]
 
 
 def test_compile_then_verify_over_mcp():
@@ -75,8 +62,8 @@ def test_compile_then_verify_over_mcp():
 def test_schema_and_node_resources():
     async def run():
         async with Client(mcp_server.server) as client:
-            schema = await client.read_resource("relatepack://schema")
-            node = await client.read_resource("relatepack://node/INC-88")
+            schema = await client.read_resource("factcov://schema")
+            node = await client.read_resource("factcov://node/INC-88")
             return json.loads(schema.contents[0].text), json.loads(node.contents[0].text)
 
     schema, node = call(run)

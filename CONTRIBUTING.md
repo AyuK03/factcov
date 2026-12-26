@@ -1,12 +1,12 @@
-# Contributing to RelatePack
+# Contributing to FactCov
 
-How the team builds RelatePack: the quality bar, the rules every change follows, and the workflow from
+How the team builds FactCov: the quality bar, the rules every change follows, and the workflow from
 branch to merge. [docs/SPEC.md](docs/SPEC.md) says what to build; [docs/PLAN.md](docs/PLAN.md) says
 who builds it and what is done.
 
 ## Mission and quality bar
 
-RelatePack is built for the Relate by Neo4j Hackathon. It has to work end to end, be easy to verify,
+FactCov is built for the Relate by Neo4j Hackathon. It has to work end to end, be easy to verify,
 and be honest about its results. The judging criteria shape every step:
 
 | Criterion | Points | What it asks of us |
@@ -36,11 +36,11 @@ Quality bar for every change:
 Milestones are tracked in [docs/PLAN.md](docs/PLAN.md#milestones). Every step is built in full;
 milestones set the order, not a reduced scope.
 
-## What RelatePack is
+## What FactCov is
 
 **A small local model answers from a Relate graph, shows the path it used, and every sentence is checked.**
 
-RelatePack lets a small local model (3B by default, 7B as the main model) answer from a local Relate
+FactCov lets a small local model (3B by default, 7B as the main model) answer from a local Relate
 graph. The graph supplies the facts and the path that connects them, the model writes the answer,
 and every sentence is checked against those facts. The prompt is small, cited and deterministic; its
 size, and what that does to accuracy and speed, is measured and reported beside each other.
@@ -54,11 +54,11 @@ uv sync                                                                   # inst
 uv run pytest                                                             # tests
 uv run ruff check .                                                       # lint
 uv run ruff format .                                                      # format
-uv run relatepack compile "<question>" --store fixture --answer answer.txt
-uv run relatepack verify --answer answer.txt --compilation compilation.json
+uv run factcov compile "<question>" --store fixture --answer answer.txt
+uv run factcov verify --answer answer.txt --compilation compilation.json
 uv run python eval/verifier_eval.py                                       # verifier results table
 uv run python scripts/build_site.py                                       # live explorer, in build/site
-uv run python -m relatepack.d2 build                                      # build the D2 store
+uv run python -m factcov.d2 build                                      # build the D2 store
 relate query -d data/eng_vault.rl --read-only                             # inspect the D1 store
 ```
 
@@ -86,7 +86,7 @@ relate query -d data/eng_vault.rl --read-only                             # insp
    an incident tool or a citation tool. Never present a planned feature as built.
 9. **Data honesty.** D1 is synthetic and labelled so. Files in `eval/questions/` are never edited
    once frozen. The trap list is never read or used when writing questions.
-10. **Independence notice.** README.md keeps this line: "RelatePack is an independent project built
+10. **Independence notice.** README.md keeps this line: "FactCov is an independent project built
     on Relate by Neo4j; it is not affiliated with or endorsed by Neo4j."
 11. **Lessons.** Read [docs/LESSONS.md](docs/LESSONS.md) before starting a task. When something goes
     wrong, add an entry and turn it into a rule or a test where possible.

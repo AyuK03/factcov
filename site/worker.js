@@ -1,4 +1,4 @@
-// Runs RelatePack in the browser: Python (Pyodide), the project's own code, and Relate's
+// Runs FactCov in the browser: Python (Pyodide), the project's own code, and Relate's
 // WebAssembly engine. Questions never leave the page. A repository the visitor names is read from
 // GitHub's public API, by their own browser and without an account or key.
 import { loadPyodide } from "./engine/python/pyodide.mjs";
@@ -35,7 +35,7 @@ async function fromGitHub(url) {
 async function start() {
   say("Loading the graph engine");
   const python = loadPyodide({ packages: ["tiktoken", "pyyaml"] });
-  const files = ["engine/relatepack.zip", "engine/relate.py"].map(async (path) => {
+  const files = ["engine/factcov.zip", "engine/relate.py"].map(async (path) => {
     const response = await fetch(new URL(path, import.meta.url));
     if (!response.ok) throw new Error(`${path}: ${response.status}`);
     return response.arrayBuffer();
@@ -44,7 +44,7 @@ async function start() {
   await startEngine();
   say("Loading Python");
   const py = await python;
-  say("Loading RelatePack");
+  say("Loading FactCov");
   const [code, shim] = await Promise.all(files);
   py.registerJsModule("relate_wasm", { open: () => new RelateDb() });
   py.unpackArchive(code, "zip");
@@ -53,7 +53,7 @@ async function start() {
   py.globals.set("from_github", fromGitHub);
   py.runPython(`
 import json
-from relatepack import explorer, github
+from factcov import explorer, github
 graphs = json.loads(graphs_json)
 
 async def handle(text):
