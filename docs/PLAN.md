@@ -342,3 +342,4 @@ Cut from the top first:
 | 2026-12-26 | P9.1 | pending | Live explorer in the browser, with a Chrome check before every publish (D-071, L-029). |
 | 2026-12-26 | Plan | pending | Member 1 finishes the project alone; handover withdrawn (D-072). |
 | 2026-12-26 | P4.4, P9.1 | pending | Any public GitHub repository as a graph, in the explorer and the CLI, with its gaps (D-073); both builders credited (D-074). |
+| 2026-12-26 | P9.1 | pending | The explorer carries its own Python and fonts, and loads nothing from other sites (D-075). |

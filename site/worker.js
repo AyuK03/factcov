@@ -1,7 +1,7 @@
 // Runs RelatePack in the browser: Python (Pyodide), the project's own code, and Relate's
 // WebAssembly engine. Questions never leave the page. A repository the visitor names is read from
 // GitHub's public API, by their own browser and without an account or key.
-import { loadPyodide } from "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.mjs";
+import { loadPyodide } from "./engine/python/pyodide.mjs";
 import startEngine, { RelateDb } from "./engine/relate.js";
 
 const say = (stage) => postMessage({ stage });
