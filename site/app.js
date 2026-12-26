@@ -134,6 +134,7 @@ async function ask(graph, question, cut = []) {
 
 // An example is shown from the file built with the command-line tool; run it again here and compare.
 async function prove() {
+  if (!shown) return;
   const { graph, question, cut, result } = shown;
   if (cut.length || !findExample(graph, question)) return;
   const mine = turn;
@@ -464,13 +465,14 @@ $("ask").addEventListener("submit", (event) => {
   const question = $("question").value.trim();
   if (question) ask(document.querySelector("[name=graph]:checked").value, question);
 });
-for (const radio of document.querySelectorAll("[name=graph]"))
-  radio.addEventListener("change", () => {
-    choose(radio.value);
-    if (radio.value !== "github") ask(radio.value, examples.find((e) => e.graph === radio.value).question);
-    else if (repo?.questions.length) ask("github", repo.questions[0]);
-    else openRepo({ type: "saved" });
-  });
+function open() {
+  const graph = document.querySelector("[name=graph]:checked").value;
+  choose(graph);
+  if (!examples.length) return; // still loading: the end of this file opens what is chosen by then
+  if (graph !== "github") return ask(graph, examples.find((e) => e.graph === graph).question);
+  return repo?.questions.length ? ask("github", repo.questions[0]) : openRepo({ type: "saved" });
+}
+for (const radio of document.querySelectorAll("[name=graph]")) radio.addEventListener("change", open);
 $("repo").addEventListener("submit", (event) => {
   event.preventDefault();
   openRepo({ type: "repo", name: $("repo-name").value });
@@ -487,7 +489,7 @@ try {
   [examples, graphs] = await Promise.all([load("examples.json"), load("graphs.json")]);
   for (const [name, graph] of Object.entries(graphs)) $(`size-${name}`).textContent = `${graph.nodes.length} records`;
   numbers(await load("results.json"));
-  await ask(examples[0].graph, examples[0].question);
+  await open();
 } catch {
   status("The demo files could not be loaded. Reload the page to try again.", "bad");
 }
