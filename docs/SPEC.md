@@ -898,7 +898,7 @@ Confirm before ticking the Devpost box:
 - [ ] The README's "How it uses Relate" section uses the same mode, path and reason.
 - [ ] The CLI runs against the committed store from a fresh clone.
 
-[Edit additional info on Devpost](https://devpost.com/submit-to/32024-relate-by-neo4j-hackathon/manage/submissions/1339596-relatepack/additional-info/edit)
+Additional info: edit it from the submission's page on Devpost.
 
 ### How we differ (for the submission)
 
