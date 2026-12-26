@@ -97,9 +97,12 @@ def test_longest_name_wins_and_ambiguity_is_reported():
         )
     )
     assert resolve_anchors(db, "Is Auth up?") == (("s1",), ())
-    # One ordinary lower-case word is not taken as a name: "command" or "related" would match
-    # pages and sections of the same name in D2 (D-034).
-    assert resolve_anchors(db, "Is auth up?")[0] == ()
+    # One ordinary lower-case word names a service in the incident profile (D-067), but not in a
+    # store of documents: "command" would match pages and sections of the same name in D2 (D-034).
+    assert resolve_anchors(db, "Is auth up?") == (("s1",), ())
+    documents, generic = profile_for_store(db, default_profile())
+    assert generic
+    assert resolve_anchors(db, "Is auth up?", documents)[0] == ()
     anchors, warnings = resolve_anchors(db, "Is the auth gateway up?")
     assert anchors == ("s2",)
     assert "s2, s3" in warnings[0]

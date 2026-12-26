@@ -1,4 +1,5 @@
 import json
+import re
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -9,10 +10,12 @@ from relatepack.answer import (
     SHARED_INSTRUCTION,
     AnswererUnavailable,
     generate,
+    graph_draft,
     ollama_answer,
     ollama_host,
     stub_answer,
 )
+from relatepack.cli import open_source
 from relatepack.compiler import compile_question
 from relatepack.cypher import write_graph
 from relatepack.graph import Edge, Node, Subgraph
@@ -40,6 +43,10 @@ def test_stub_handles_unknown_types_and_single_anchors():
     data = compile_question(db, "How are a-1 and b-1 linked?", max_tokens=450).to_json()
     assert "LINKS_TO" in stub_answer(data)
     assert [f.verdict for f in verify(stub_answer(data), data).findings] == [Verdict.SUPPORTED]
+    # A single anchor without a target: what the prompt says about it (D-067).
+    alone = compile_question(db, "What is a-1?", max_tokens=450).to_json()
+    assert stub_answer(alone) == stub_answer(data)
+    db.execute("MATCH ()-[r]->() DELETE r")
     alone = compile_question(db, "What is a-1?", max_tokens=450).to_json()
     assert stub_answer(alone).startswith("The question is about Node a-1 [N")
 
@@ -133,8 +140,6 @@ def test_a_stream_cut_off_before_its_end_is_an_error(monkeypatch):
 def test_graph_draft_leads_with_a_checkable_answer(seed_db):
     """P12.5 (arm I): the graph's own answer, with no model, names the best candidate first in a
     sentence the verifier supports, then the facts behind it; no path means abstaining."""
-    from relatepack.answer import graph_draft
-
     data = compile_question(seed_db, "Which PR caused INC-88?", max_tokens=450).to_json()
     draft = graph_draft(data)
     first = draft.splitlines()[0]
@@ -173,3 +178,33 @@ def test_constrained_answer_keeps_only_the_prompts_citations(seed_db):
     assert text.splitlines()[1].endswith(f"[{alias['svc-cache']}, {alias['cfg-jwt-ttl']}].")
     assert from_structured('{"abstain": true}', data) == "Not enough information.\n"
     assert from_structured("not json", data) == graph_draft(data)
+
+
+@pytest.mark.parametrize(
+    ("store", "question", "says"),
+    [
+        ("fixture", "What caused INC-88?", "PR pr-412 caused Incident INC-88"),
+        ("fixture", "Why did INC-88 happen?", "PR pr-412 caused Incident INC-88"),
+        ("fixture", "What caused the 504 spike at checkout?", "PR pr-412 caused Incident INC-88"),
+        ("fixture", "What caused INC-91?", "Config cfg-search-timeout caused Incident INC-91"),
+        ("fixture", "What fixed INC-88?", "Incident INC-88 was resolved by PR pr-415"),
+        ("fixture", "Which ADR governs jwt_ttl?", "ADR ADR-004 governed Config cfg-jwt-ttl"),
+        ("vault", "Who owns paymentservice?", "Team team-payments owns Service paymentservice"),
+        (
+            "vault",
+            "Which config does cartservice read?",
+            "Service cartservice reads Config redis-pool",
+        ),
+        ("vault", "Which PR resolved inc-206?", "Not enough information"),
+    ],
+)
+def test_plain_questions_get_a_supported_answer(store, question, says):
+    """D-067: questions as people type them, each answered from the graph in checked sentences."""
+    db = open_source("data/eng_vault.rl" if store == "vault" else store)
+    try:
+        data = compile_question(db, question, max_tokens=450).to_json()
+    finally:
+        db.close()
+    draft = graph_draft(data)
+    assert says in re.sub(r" \[N\d+\]", "", draft)
+    assert {f.verdict for f in verify(draft, data).findings} == {Verdict.SUPPORTED}

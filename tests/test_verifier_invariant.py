@@ -100,7 +100,7 @@ def proof_paths(data):
 def test_every_proof_path_can_be_stated(intent):
     rng = random.Random(11)
     claims, lengths = 0, Counter()
-    for _ in range(150 if intent == "causal" else 40):
+    for _ in range(150 if intent in ("causal", "remediation") else 40):
         graph = random_store(rng)
         db = relate.connect(":memory:")
         write_graph(db, graph)

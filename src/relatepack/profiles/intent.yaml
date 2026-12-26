@@ -36,7 +36,8 @@ intents:
 
   remediation:
     time_rule: fix_not_before_incident
-    edge_types: [AFFECTED, CAUSED_BY, DEPENDS_ON, MODIFIED, READS, RESOLVED_BY]
+    # Only a recorded fix counts, as in verbs.yaml: a later change nearby proves nothing (D-067).
+    edge_types: [CAUSED_BY, RESOLVED_BY]
     phrases:
       - fix
       - fixes
@@ -45,6 +46,7 @@ intents:
       - resolves
       - resolved
       - resolution
+      - closed out
       - remediate
       - remediated
       - remediation

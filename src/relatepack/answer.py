@@ -50,7 +50,8 @@ class AnswererUnavailable(RuntimeError):
 def stub_answer(compilation: Mapping[str, Any]) -> str:
     """State the proof core as cited sentences, one per relationship. No model is involved.
 
-    For a question with a target, only the path to the best candidate is stated. The stub shows that
+    For a question with a target, only the path to the best candidate is stated, or each candidate
+    linked directly to the entity asked about. The stub shows that
     the pipeline works; it says nothing about how well a model answers.
     """
     if compilation["status"] != Status.GROUNDED:
@@ -66,8 +67,10 @@ def stub_answer(compilation: Mapping[str, Any]) -> str:
 
     edges = [(e["src"], e["rel"], e["dst"]) for e in compilation["edges"] if e["part"] == "proof"]
     if compilation["candidates"]:
-        # From the answer back to the entity in the question.
-        edges = [tuple(e) for e in reversed(compilation["candidates"][0]["path"])]
+        # From the answer back to the entity in the question; every answer that is one link away.
+        paths = [c["path"] for c in compilation["candidates"]]
+        direct = [path[0] for path in paths if len(path) == 1]
+        edges = [tuple(e) for e in direct or reversed(paths[0])]
     replaced = {e["dst"] for e in compilation["edges"] if e["rel"] == "SUPERSEDES"}
     replaced |= {n["id"] for n in compilation["nodes"] if n["props"].get("status") == "superseded"}
 
@@ -75,15 +78,19 @@ def stub_answer(compilation: Mapping[str, Any]) -> str:
         return "governed" if rel == "GOVERNS" and src in replaced else SAYS.get(rel, rel)
 
     lines = [f"{name(src)} {says(src, rel)} {name(dst)}." for src, rel, dst in edges]
-    if not lines:  # a single anchor without a target: there is no path to state
+    if not lines:  # a single anchor without a target: state what the prompt says about it
+        anchors = set(compilation["anchors"])
+        about = [e for e in compilation["edges"] if anchors & {e["src"], e["dst"]}]
+        lines = [f"{name(e['src'])} {says(e['src'], e['rel'])} {name(e['dst'])}." for e in about]
+    if not lines:
         lines = [f"The question is about {name(node_id)}." for node_id in compilation["anchors"]]
     return "\n".join(lines) + "\n"
 
 
 def graph_draft(compilation: Mapping[str, Any]) -> str:
     """The graph's own answer, with no model (P12.5, arm I): the best candidate first, as a
-    sentence the verifier can check, then the facts that connect it. With no grounded path it
-    abstains; with anchors that do not connect, it names them."""
+    sentence the verifier can check, then the facts that connect it, from the answer back. With no
+    grounded path it abstains; with anchors that do not connect, it names them."""
     status = compilation["status"]
     if status not in (Status.GROUNDED, Status.UNCONNECTED):
         return f"{ABSTENTION}.\n"
@@ -101,8 +108,6 @@ def graph_draft(compilation: Mapping[str, Any]) -> str:
         best, anchor = compilation["candidates"][0]["id"], compilation["anchors"][0]
         if compilation["intent"] == "causal":
             lead = [f"{name(best)} caused {name(anchor)}."]
-        else:
-            lead = [f"The answer is {name(best)}."]
     body = stub_answer({**compilation, "status": Status.GROUNDED})
     return "\n".join(lead) + ("\n" if lead else "") + body
 

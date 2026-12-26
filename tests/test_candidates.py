@@ -65,8 +65,14 @@ def test_rank_is_length_then_time_then_id():
 
 
 def test_fix_must_not_come_before_the_incident():
-    graph = incident_graph(("early", "2026-12-09"), ("late", "2026-12-12"), ("later", "2026-12-20"))
-    assert found(ask("Which PR fixed INC-88?", graph, "INC-88")) == ["late", "later"]
+    prs = ("early", "2026-12-09"), ("late", "2026-12-12"), ("later", "2026-12-20")
+    links = [Edge("INC-88", "RESOLVED_BY", pr) for pr in ("early", "late")]
+    # "later" changed the same service, but nothing records it as the fix (D-067).
+    assert found(ask("Which PR fixed INC-88?", incident_graph(*prs, edges=links), "INC-88")) == [
+        "late"
+    ]
+    graph = incident_graph(*prs)
+    assert found(ask("Which PR fixed INC-88?", graph, "INC-88")) == []
     assert found(ask("Which PR caused INC-88?", graph, "INC-88")) == ["early"]
 
 
@@ -101,10 +107,13 @@ def test_target_incident_is_compared_with_the_candidate_itself():
             Edge("pr", "MODIFIED", "svc"),
             Edge("before", "AFFECTED", "svc"),
             Edge("after", "AFFECTED", "svc"),
+            Edge("before", "RESOLVED_BY", "pr"),
+            Edge("after", "RESOLVED_BY", "pr"),
         ],
     )
-    assert found(ask("Which incident was caused by pr?", graph, "pr")) == ["after"]
     assert found(ask("Which incident was fixed by pr?", graph, "pr")) == ["before"]
+    graph = Subgraph(graph.nodes, [e for e in graph.edges if e.rel_type != "RESOLVED_BY"])
+    assert found(ask("Which incident was caused by pr?", graph, "pr")) == ["after"]
 
 
 def test_candidates_stop_at_four_hops():
