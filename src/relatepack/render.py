@@ -31,7 +31,12 @@ class Display:
     """Which node properties reach the prompt."""
 
     titles: tuple[str, ...] = ("title", "name", "summary")  # the first one present is the title
-    hidden: frozenset[str] = frozenset({"id", "type", "labels", "body", "embedding"})
+    # Position, lengths and addresses place a node in its source and answer nothing (D-068); the
+    # baselines leave the same ones out (baselines/chunks.py).
+    hidden: frozenset[str] = frozenset(
+        {"id", "type", "labels", "body", "embedding", "position", "length", "level", "tokens"}
+        | {"runnable", "url", "md_url", "schema_url", "anchor"}
+    )
     shared_labels: frozenset[str] = frozenset({"Entity"})
     max_chars: int = 200  # longer values end in "..."
 
@@ -50,10 +55,11 @@ class Display:
         title_key = next(
             (k for k in self.titles if node.props.get(k) not in (None, "", node.id)), None
         )
+        said = (None, "", [], {}, node.id, node.props.get(title_key))
         return {
             k: self.value(v)
             for k, v in node.props.items()
-            if k not in self.hidden and k != title_key and v not in (None, "", [], {}, node.id)
+            if k not in self.hidden and k != title_key and v not in said
         }
 
     def edge_details(self, edge: Edge) -> dict[str, Any]:

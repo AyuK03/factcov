@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 
+from relatepack.compiler import text_index
 from relatepack.store import open_store
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,6 +56,7 @@ def test_d1_store_matches_manifest_read_only():
     try:
         build_store.check_nodes(db)
         assert build_store.content_sha256(db) == manifest["content_sha256"]
+        assert text_index(db) == "entity_text"  # it was missing until D-067
     finally:
         db.close()
 

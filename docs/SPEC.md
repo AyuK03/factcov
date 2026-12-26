@@ -123,7 +123,7 @@ v1.1 succeeds when RelatePack beats the best baseline, not just vector top-8, on
 | Citation validity | Not checked by baselines | 100% of citations checked programmatically |
 | Time to first token, local 7B model | Vector top-8 | At least 4× faster |
 | Compile time, stages 1–5 | None | Under 200 ms on D1, D2 and D3 |
-| Zero-key reproducibility | Hosted vector DB or API key | Compile, verify, explorer and MCP all run offline |
+| Zero-key reproducibility | Hosted vector DB or API key | Compile, verify and MCP all run offline; the live explorer needs the network only to load |
 
 Fallback claim if the accuracy gap on real data is small: equal accuracy at a fraction of the tokens and latency.
 
@@ -246,8 +246,9 @@ Tests compare the Python search with an exhaustive one, and Relate's bridges wit
 `match_anchors` in `src/relatepack/compiler.py` finds up to three anchors (D-024, D-033). No model or embedding is involved.
 
 1. **Exact match.** Every run of up to five words from the question is looked up as an id, in the case written or in lower or upper case, with "PR 412" also read as `pr-412`. Failing that, it is matched against a `name` or `key`, in any case. The longest match wins, so `session-cache-v2` is never taken for `session-cache`.
-2. **Ordinary and unknown words.** One plain lower-case word, such as "command", is never taken as a name, because D2 has pages and sections with such names. A word written like a name (with a digit, `_`, `.` or `/`, such as `session-cache-v2` or `v2`) that is not in the store is reported as "not found in the store". It is never searched for by its parts.
-3. **Full text.** If fewer than three anchors were found, the remaining words are searched with Relate's full-text index on `:Entity` over `name`, `title`, `summary` and `key`. Stop words, and the words of the profile's own phrases such as "caused" or "which PR", are left out first. The best hit becomes one more anchor only if it shares at least two words with the question and scores at least 1.5 times the next hit. Otherwise the candidates are named in a warning, not guessed.
+2. **Ordinary and unknown words.** One plain lower-case word, such as "paymentservice", can be a name, but not in a store of documents, where D2 has pages called "command" (D-067). A word written like a name (with a digit, `_`, `.` or `/`, such as `session-cache-v2` or `v2`) that is not in the store is reported as "not found in the store". It is never searched for by its parts.
+3. **Full text.** If fewer than three anchors were found, the remaining words are searched with Relate's full-text index on `:Entity` over `name`, `title`, `summary` and `key`. Stop words, and the words of the profile's own phrases such as "caused" or "which PR", are left out first. The best hit becomes one more anchor only if it shares at least two words with the question and scores at least 1.5 times the next hit. Otherwise the candidates are named in a warning, not guessed. A question about a cause or a fix prefers incidents.
+4. **Documents (D-068).** In a store of documents with hybrid search available, the best hit is the anchor unless the question holds a word written like an id, and the next hits join the prompt as nodes.
 
 `compilation.json` records how each anchor was found (`anchor_matches`: `id`, `name` or `full_text`, with the shared words). A store without the full-text index uses exact matches only, with a warning.
 
@@ -255,7 +256,7 @@ Tests compare the Python search with an exhaustive one, and Relate's bridges wit
 
 #### Fill score
 
-Weights are unchanged from v1.0 but apply only to frontier edges:
+Links of a type the question names, at an entity it names, come first (D-069). In a store of documents with hybrid search, links are ranked by how close both ends are to the question in meaning (D-068). Otherwise, weights are unchanged from v1.0 but apply only to frontier edges:
 
 ```text
 score(e) = 3.0 * on_bridge_path(e) + 1.5 / hop_distance(e) + 1.0 * recency_norm(e) + 0.75 * policy_node(e)
@@ -331,6 +332,7 @@ The phrases are in `src/relatepack/profiles/verbs.yaml`:
 - **ID exists:** also fails when a sentence names one entity and cites another of the same kind, such as "PR 415 [N570]" when N570 is PR 412.
 - **Time order:** compares the cited PR with the incident. For a config it uses the PRs the sentence also cites. A fix must not be earlier than its incident. A missing time never counts against a claim. In a causal prompt the packer has already applied the rule to configs and services, with the times of the whole store. In other prompts, such a claim is UNDETERMINED unless a change in the prompt came first.
 - **Values:** "from V" and "to V" are compared with the two sides of that PR's `diff`, "is V" with the current `value`, and "tier 2" with the property it names. "Raised" and "lowered" must match the direction of the change. Other numbers must appear in the cited facts. Units are normalised, and dates are compared with the cited nodes' times.
+- **Copied notation (D-070):** `--DEPENDS_ON-->` is read as that relationship, forwards only; a detail such as `tier=p2` must match the entity cited just before it, or the link it is written in; a fact copied word for word is SUPPORTED.
 - **Supersession:** a node is superseded if the prompt has a `SUPERSEDES` edge to it, or its `status` says so. "ADR-004 governs X" then fails, and "ADR-004 governed X" passes.
 - **UNDETERMINED** is also the verdict for a negated sentence, a question or a supposition ("may have caused"), an unknown verb, a relationship with only one cited side, an entity that is named but not cited, and a number that cannot be compared ("four hours later").
 
@@ -458,7 +460,7 @@ The P0 modules make up the hackathon submission; P1 goes in if time allows; P2 c
 | 6 | Benchmark (`eval/`) | P0 | The protocol below; JSON results; a script writes the README tables and the budget curve |
 | 7 | MCP server (`src/relatepack/mcp_server.py`) | P0 | `compile_context` and `verify_citations` over stdio with MCP Python SDK 2.x; resources `relatepack://schema` and `relatepack://node/{id}` |
 | 8 | CLI (`src/relatepack/cli.py`) | P0 | `index`, `compile`, `verify`, `bench`, `report`, `doctor`, `demo` |
-| 9 | Static explorer (`site/`) | P0 | GitHub Pages page with precomputed compilations for 10 questions: flat chunks against the IR, token counts, a graph view, and the verifier on answers with planted errors. Plain JavaScript, no model. |
+| 9 | Live explorer (`site/`, `src/relatepack/explorer.py`) | P0 | GitHub Pages page that runs the compiler and verifier in the browser (D-071): examples, own questions, a graph view whose links can be cut, false answers to check, recorded 3B replies, the exact prompt and its hash. Plain JavaScript; no model runs in the page. |
 | 10 | Text-to-Cypher baseline (arm F) | P1 | Same model writes Cypher; answers from the result |
 | 11 | Relate extension (`extension/`) | P1 | `relate run pack -d ./store.rl --question "..."`, read-only, built on Relate's Python extension support |
 | 12 | One retry when the verifier fails | P1 | The same model is called at most once more, with the failed checks; measured with and without |
@@ -468,7 +470,7 @@ The P0 modules make up the hackathon submission; P1 goes in if time allows; P2 c
 | 16 | `compare_baseline` and `simulate_ablation` MCP tools | P2 | As specified in v1.0 |
 | 17 | React and FastAPI inspector | P2 | Budget slider, RAG diff, Cypher drawer, verifier playground |
 | 18 | Snapshot diff | P2 | `relatepack diff base.rl head.rl` for PR review agents |
-| 19 | Browser runtime | P2 | The explorer runs live on Relate's WebAssembly build with OPFS storage |
+| 19 | Browser runtime | P2 | Done in memory (D-071). Still open: visitors' own notes, kept in OPFS storage |
 | 20 | Time-valid facts | P0 | Validity intervals; causal questions compiled as of the incident |
 | 21 | Prevention points | P0 | Links whose removal leaves no valid route from cause to effect |
 | 22 | Graph-drafted answer | P0 | CAUSE, VIA, EFFECT, RULE and PREVENTION filled from the graph |
@@ -625,7 +627,7 @@ A judge should see the result in 60 seconds without installing anything, and rep
 
 | Time | Do this | What it shows |
 | --- | --- | --- |
-| 0–15 s | Open the live explorer (GitHub Pages link) | The same question: flat chunks (\[measured\] tokens) beside the RelatePack prompt (\[measured\] tokens), with the graph |
+| 0–15 s | Open the live explorer (GitHub Pages link) | The path that answers a question, a checked answer, false answers to try, and a small model's real reply |
 | 15–40 s | `uv run relatepack demo` | Offline compile, an answer (live with Ollama, precomputed without it) and the verifier's verdicts |
 | 40–60 s | Read the results table below the tour | Accuracy, tokens, time to first token and traps for every arm, generated from committed results |
 

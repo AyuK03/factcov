@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RelatePack: checked answers from small AI models</title>
+<meta name="description" content="Ask a question, see the evidence, and try to slip a false answer past the checker. Runs in your browser.">
+<meta property="og:title" content="RelatePack: checked answers from small AI models">
+<meta property="og:description" content="Ask a question, see the evidence, and try to slip a false answer past the checker.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312181f'/%3E%3Cpath d='M7 17h18' stroke='%23ffe45c' stroke-width='9'/%3E%3Cpath d='M7 17h18' stroke='%2312181f' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#ask">Skip to the demo</a>
+<header class="top">
+  <span class="brand">RelatePack</span>
+  <nav aria-label="Page">
+    <a href="#how">How it works</a>
+    <a href="#results">Results</a>
+    <a href="https://github.com/AyuK03/relatepack">Code on GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Small AI models make things up. <mark>RelatePack checks every sentence.</mark></h1>
+    <p>It finds the few facts that matter in a company’s knowledge graph, hands them to a small model, then checks the answer against those facts. Ask a question below and try to get a false answer past it.</p>
+  </section>
+
+  <section class="bench" aria-label="Demo">
+    <form id="ask">
+      <fieldset class="graphs">
+        <legend>Knowledge graph (invented data)</legend>
+        <label><input type="radio" name="graph" value="small" checked> <span>One outage, <span id="size-small"></span></span></label>
+        <label><input type="radio" name="graph" value="team"> <span>A whole team, <span id="size-team"></span></span></label>
+      </fieldset>
+      <label class="q" for="question">Your question</label>
+      <div class="row">
+        <input id="question" name="question" autocomplete="off" maxlength="300" required>
+        <button class="go" type="submit">Ask</button>
+      </div>
+      <div id="chips" class="chips" role="group" aria-label="Example questions"></div>
+    </form>
+    <p id="engine" class="engine" role="status">Loading the examples</p>
+
+    <div id="result" hidden>
+      <figure class="evidence">
+        <figcaption>
+          <h2>The evidence</h2>
+          <p id="hint"></p>
+        </figcaption>
+        <div id="graph"></div>
+        <div id="cuts" class="chips"></div>
+      </figure>
+
+      <div class="cols">
+        <section aria-labelledby="h-answer">
+          <h2 id="h-answer">The graph’s own answer</h2>
+          <ul id="answer" class="verdicts"></ul>
+          <p id="note" class="note"></p>
+          <div id="suggest" class="chips"></div>
+          <div id="reply" hidden>
+            <h2>What a small AI model wrote</h2>
+            <p class="note" id="reply-about"></p>
+            <ul id="reply-answer" class="verdicts"></ul>
+          </div>
+        </section>
+
+        <section aria-labelledby="h-fool">
+          <h2 id="h-fool">Try to fool the checker</h2>
+          <p class="note">Pick a false answer or write your own. Each sentence is checked as you type.</p>
+          <div id="tricks" class="chips"></div>
+          <label class="q" for="draft">Answer to check</label>
+          <textarea id="draft" rows="4" spellcheck="false" maxlength="2000"></textarea>
+          <ul id="checked" class="verdicts" aria-live="polite"></ul>
+        </section>
+      </div>
+
+      <details id="prompt">
+        <summary><span id="prompt-size"></span></summary>
+        <pre id="prompt-text" tabindex="0"></pre>
+        <p class="note" id="hash"></p>
+      </details>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>Find the chain</h3><p>It locates what you asked about, then follows links outward. For a cause, it only follows links that can carry one, and only changes made before the incident.</p></li>
+      <li><h3>Pack a short prompt</h3><p>The chain goes in whole. The nearest other facts fill what is left of a 450-token budget. The same question always gives the same prompt.</p></li>
+      <li><h3>Get an answer</h3><p>On your own machine that is a small open model. On this page, the graph drafts it and nothing is sent anywhere.</p></li>
+      <li><h3>Check each sentence</h3><p>Names, directions, dates and numbers are compared with the facts in the prompt. No second AI is asked for its opinion.</p></li>
+    </ol>
+  </section>
+
+  <section id="results">
+    <h2>Results, including the bad ones</h2>
+    <div id="numbers"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Maintained by Ayushi Kandpal. The page runs the project’s own Python code and the Relate graph database inside your browser; your questions stay on your device.</p>
+  <p>RelatePack is an independent project built on Relate by Neo4j; it is not affiliated with or endorsed by Neo4j.</p>
+</footer>
+<noscript><p class="noscript">This demo needs JavaScript. The project and a written tour are on GitHub: github.com/AyuK03/relatepack</p></noscript>
+</body>
+</html>

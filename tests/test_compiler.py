@@ -97,9 +97,12 @@ def test_longest_name_wins_and_ambiguity_is_reported():
         )
     )
     assert resolve_anchors(db, "Is Auth up?") == (("s1",), ())
-    # One ordinary lower-case word is not taken as a name: "command" or "related" would match
-    # pages and sections of the same name in D2 (D-034).
-    assert resolve_anchors(db, "Is auth up?")[0] == ()
+    # One ordinary lower-case word names a service in the incident profile (D-067), but not in a
+    # store of documents: "command" would match pages and sections of the same name in D2 (D-034).
+    assert resolve_anchors(db, "Is auth up?") == (("s1",), ())
+    documents, generic = profile_for_store(db, default_profile())
+    assert generic
+    assert resolve_anchors(db, "Is auth up?", documents)[0] == ()
     anchors, warnings = resolve_anchors(db, "Is the auth gateway up?")
     assert anchors == ("s2",)
     assert "s2, s3" in warnings[0]
@@ -393,12 +396,15 @@ def test_expansion_matches_a_breadth_first_search_and_keeps_the_nearest():
 
 
 class FakeSearch:
-    def __init__(self, hits):
-        self.hits, self.calls = hits, 0
+    def __init__(self, hits, close=()):
+        self.hits, self.close, self.calls = hits, close, 0
 
     def top(self, question, k):
         self.calls += 1
         return [{"id": h, "text": "", "score": 1.0} for h in self.hits[:k]]
+
+    def similar(self, question, ids):
+        return {i: float(i in self.close) for i in ids}
 
 
 def test_hybrid_search_finds_the_anchor_only_when_no_name_matches(seed_db):
@@ -458,18 +464,18 @@ def test_command_line_search_matches_the_benchmark_or_says_why_not(monkeypatch, 
 def test_search_anchors_are_dropped_until_the_proof_fits_but_named_ones_are_not():
     """D-053: the budget floor protects entities the question names, not search guesses."""
     db = relate.connect(":memory:")
-    long = "a long description of this document " * 3
-    ids = [f"doc-{i}" for i in range(8)]
-    nodes = [Node(i, ("Doc",), {"name": i, "summary": long}) for i in ids]
-    edges = [Edge(a, "LINKS_TO", b) for a, b in itertools.pairwise(ids)]
+    long = "a long description of this service " * 3
+    ids = [f"svc-{i}" for i in range(8)]
+    nodes = [Node(i, ("Service",), {"name": i, "summary": long}) for i in ids]
+    edges = [Edge(a, "DEPENDS_ON", b) for a, b in itertools.pairwise(ids)]
     write_graph(db, Subgraph(nodes, edges))
-    search = FakeSearch(["doc-0", "doc-2", "doc-4"])
-    guessed = compile_question(db, "Which document is it?", max_tokens=150, search=search)
-    assert guessed.result.anchors in {("doc-0", "doc-2"), ("doc-0",)}
+    search = FakeSearch(["svc-0", "svc-2", "svc-4"])
+    guessed = compile_question(db, "Where does it start?", max_tokens=150, search=search)
+    assert guessed.result.anchors in {("svc-0", "svc-2"), ("svc-0",)}
     assert guessed.result.used <= 150
-    assert any(w.startswith("dropped search anchor doc-4") for w in guessed.warnings)
-    named = compile_question(db, "How are doc-0 and doc-4 linked?", max_tokens=150, search=search)
-    assert named.result.anchors == ("doc-0", "doc-4") and named.result.used > 150
+    assert any(w.startswith("dropped search anchor svc-4") for w in guessed.warnings)
+    named = compile_question(db, "How are svc-0 and svc-4 linked?", max_tokens=150, search=search)
+    assert named.result.anchors == ("svc-0", "svc-4") and named.result.used > 150
 
 
 def test_a_change_to_a_service_that_only_depends_on_the_failing_one_is_not_a_cause():
@@ -501,21 +507,40 @@ def test_a_change_to_a_service_that_only_depends_on_the_failing_one_is_not_a_cau
 
 
 def test_search_hits_reach_the_prompt_even_without_a_path():
-    """D-060: when search found the anchors, its top hits join the prompt as nodes while they fit;
-    a question that names its entity is unchanged."""
+    """D-060, D-068: in a store of documents the best hit is the anchor and the other hits join the
+    prompt as nodes; a glossary word in the question does not replace them, an exact id does."""
     db = relate.connect(":memory:")
-    ids = ("doc-a", "doc-b", "doc-c", "lone-answer")
+    ids = ("doc-1", "doc-2", "json", "lone-answer")
     nodes = [Node(i, ("Doc",), {"name": i}) for i in ids]
-    edges = [Edge("doc-a", "LINKS_TO", "doc-b"), Edge("doc-b", "LINKS_TO", "doc-c")]
+    edges = [Edge("doc-1", "LINKS_TO", "doc-2"), Edge("doc-2", "LINKS_TO", "json")]
     write_graph(db, Subgraph(nodes, edges))
-    search = FakeSearch(list(ids))  # the lone node is the 4th hit: not an anchor
-    guessed = compile_question(db, "Which document says so?", max_tokens=450, search=search)
-    assert "lone-answer" not in guessed.result.anchors
+    search = FakeSearch(["doc-1", "lone-answer"])
+    guessed = compile_question(db, "Which document covers JSON?", max_tokens=450, search=search)
+    assert guessed.result.anchors == ("doc-1",)
     assert "lone-answer" in guessed.result.citations.values()
-    named = compile_question(db, "What links to doc-b?", max_tokens=450, search=search)
+    named = compile_question(db, "What links to doc-2?", max_tokens=450, search=search)
+    assert named.result.anchors == ("doc-2",)
     assert "lone-answer" not in named.result.citations.values()
     data = guessed.to_json()
-    assert verify(f"Doc doc-a [{next(iter(guessed.result.citations))}] is here.", data).findings
+    assert verify(f"Doc doc-1 [{next(iter(guessed.result.citations))}] is here.", data).findings
+
+
+def test_the_closest_facts_in_meaning_fill_a_document_prompt():
+    """D-068: around the search hits, links to the nodes closest to the question come first."""
+    db = relate.connect(":memory:")
+    text = "some words that take up room in the prompt " * 4
+    ids = ["hit", *(f"doc-{i}" for i in range(9))]
+    write_graph(
+        db,
+        Subgraph(
+            [Node(i, ("Doc",), {"summary": text}) for i in ids],
+            [Edge("hit", "LINKS_TO", i) for i in ids[1:]],
+        ),
+    )
+    search = FakeSearch(["hit"], close=("hit", "doc-8"))
+    result = compile_question(db, "Where is it?", max_tokens=200, search=search).result
+    assert [e.dst_id for e in result.fill_edges][:1] == ["doc-8"]
+    assert len(result.fill_edges) < len(ids) - 1
 
 
 def test_causal_questions_see_only_facts_valid_at_the_incident():

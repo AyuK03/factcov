@@ -36,18 +36,19 @@ from relatepack.packer import (
 )
 from relatepack.render import make_aliases
 from relatepack.time_order import CHANGED_BY, CLAIM, CONFIGS, INCIDENTS, PRS, PathRule
+from relatepack.verifier import relations_asked
 
 FORMAT = 1  # version of the compilation JSON
 MAX_ANCHORS = 3
-TOP_HITS = 5  # search hits shown in the prompt when search found the anchors (D-060)
+TOP_HITS = 3  # search hits shown in the prompt when search found the anchors (D-060, D-068)
 NEAR_HOPS = 2  # candidate graph around each anchor
 CANDIDATE_LIMIT = 200  # nodes per expansion, nearest first
-NO_LIMIT = 2**53
+NO_LIMIT = 2**31 - 1  # the most that Relate's 32-bit WebAssembly build accepts
 PHRASE_WORDS = 5  # longest entity name looked up, in words
 
 _WORD = re.compile(r"\w(?:[\w./:#-]*\w)?")
 TEXT_FIELDS = ("name", "title", "summary", "key")  # what the full-text index covers
-TEXT_HITS = 5  # full-text results compared
+TEXT_POOL = 25  # full-text results read, so that a preferred label can win
 TEXT_WORDS = 2  # words a full-text match must share with the question
 TEXT_LEAD = 1.5  # how far the best score must be ahead of the next
 # Words written like a name: with a digit, "_", "." or "/" ("session-cache-v2", "pr-999", "jwt_ttl").
@@ -267,12 +268,17 @@ class AnchorSearch(Protocol):
 
     def top(self, question: str, k: int) -> list[dict[str, Any]]: ...
 
+    def similar(self, question: str, ids: Iterable[str]) -> dict[str, float]:
+        """How close each node is to the question in meaning, higher is closer."""
+        ...
+
 
 def match_anchors(
     db: relate.Connection,
     question: str,
     profile: Profile | None = None,
     search: AnchorSearch | None = None,
+    intent: Intent = Intent.LOOKUP,
 ) -> tuple[tuple[AnchorMatch, ...], tuple[str, ...]]:
     """Find up to MAX_ANCHORS entities in the question. Return how each was found, and warnings.
 
@@ -282,12 +288,18 @@ def match_anchors(
     2. Full text, over the words that no exact match used: one more anchor, but only if it shares at
        least TEXT_WORDS words with the question and its score is TEXT_LEAD times the next one. A weak
        or tied result is reported in a warning, never guessed. Words of the profile's own phrases,
-       such as "caused", describe the question, not an entity, and are left out.
+       such as "caused", describe the question, not an entity, and are left out. A question about a
+       cause or a fix describes an incident, so incidents are preferred (D-067).
     3. With a search (D-050, D-052): when no exact match is found, the best MAX_ANCHORS hits of
        Relate's hybrid search over the dataset's chunk index are the anchors instead of step 2, and
-       a warning says so.
+       a warning says so. In a store of documents, where names are everyday words such as "JSON",
+       only a word written like a name ("pr-412") comes before the search, and the anchor is the
+       best hit (D-068).
     """
     phrases = _phrases(question)
+    profile = profile or default_profile()
+    # A generic profile means documents, whose ids can be everyday words such as "index" (D-034).
+    generic = all(rules.edge_types is None for rules in profile.intents.values())
 
     def id_forms(phrase: str) -> list[str]:
         forms = [phrase, phrase.replace(" ", "-")]
@@ -313,8 +325,8 @@ def match_anchors(
     for (start, end), phrase in sorted(phrases.items(), key=lambda x: (x[0][0] - x[0][1], x[0])):
         if any(start < e and s < end for s, e, *_ in taken):
             continue
-        if re.fullmatch(r"[a-z]+", phrase):
-            continue  # one ordinary word, such as "command", is not taken as a name (D-034)
+        if re.fullmatch(r"[a-z]+", phrase) and (generic or phrase in STOP_WORDS):
+            continue  # one ordinary word, such as "command", is not taken as a name (D-034, D-067)
         found = [form for form in id_forms(phrase) if form in ids] or names.get(phrase.lower(), [])
         if found:
             how = "id" if found[0] in ids else "name"
@@ -327,8 +339,9 @@ def match_anchors(
         dropped = ", ".join(m.id for m in matches[MAX_ANCHORS:])
         warnings.append(f"more than {MAX_ANCHORS} entities in the question; ignored {dropped}")
         matches = matches[:MAX_ANCHORS]
-    if not matches and search is not None:
-        hits = search.top(question, MAX_ANCHORS)
+    exact = any(_NAME_LIKE.fullmatch(question[start:end]) for start, end, *_ in taken)
+    if search is not None and (not matches or (generic and not exact)):
+        hits = search.top(question, 1 if generic else MAX_ANCHORS)
         if hits:
             matches = [AnchorMatch(str(hit["id"]), "hybrid") for hit in hits]
             found = ", ".join(m.id for m in matches)
@@ -346,7 +359,10 @@ def match_anchors(
         if unknown:
             names = ", ".join(dict.fromkeys(m[0] for m in unknown))
             warnings.append(f"not found in the store: {names}")
-        text, notes = match_text(db, rest, profile, {m.id for m in matches}, quiet=bool(matches))
+        labels = INCIDENTS if profile.intents[intent].time_rule is not TimeRule.NONE else ()
+        text, notes = match_text(
+            db, rest, profile, {m.id for m in matches}, quiet=bool(matches), prefer=labels
+        )
         matches += [text] if text else []
         warnings += notes
     if not matches and not warnings:
@@ -379,10 +395,11 @@ def match_text(
     exclude: set[str] | frozenset[str] = frozenset(),
     *,
     quiet: bool = False,
+    prefer: Iterable[str] = (),
 ) -> tuple[AnchorMatch | None, tuple[str, ...]]:
     """Find one entity that the text describes, with Relate's full-text index (see match_anchors).
 
-    Return the match and warnings. With quiet, a weak result gives no warning, because other
+    Hits with a preferred label win over the others. Return the match and warnings. With quiet, a weak result gives no warning, because other
     anchors were found.
     """
     profile = profile or default_profile()
@@ -402,10 +419,11 @@ def match_text(
     fields = ", ".join(f"n.{f} AS {f}" for f in TEXT_FIELDS)
     rows = db.execute(
         f"MATCH (n:Entity) SEARCH n IN (FULLTEXT INDEX {index} FOR $text LIMIT $k) SCORE AS score "
-        f"RETURN n.id AS id, score, {fields} ORDER BY score DESC, id",
-        {"text": " ".join(words), "k": TEXT_HITS + len(exclude)},
+        f"RETURN n.id AS id, labels(n) AS labels, score, {fields} ORDER BY score DESC, id",
+        {"text": " ".join(words), "k": TEXT_POOL + len(exclude)},
     ).fetchall()
     hits = [row for row in rows if row["id"] not in exclude]
+    hits = [row for row in hits if {*prefer}.intersection(row["labels"])] or hits
     if not hits:
         return None, ()
 
@@ -440,6 +458,18 @@ def read_timeline(db: relate.Connection) -> Subgraph:
     graph = read_graph(db, [row["id"] for row in rows])
     used = {CHANGED_BY, *CLAIM.values()}
     return Subgraph(graph.nodes, (e for e in graph.edges if e.rel_type in used))
+
+
+def implied_target(timeline: Subgraph, anchor: str, time_rule: TimeRule) -> str | None:
+    """What answers "what caused INC-88?" or "how was it fixed?": the kind of node the graph records
+    as the cause or fix, else a PR. None if the anchor is not an incident (D-067)."""
+    claim = CLAIM.get(time_rule)
+    incidents = {n.id for n in timeline.nodes if INCIDENTS.keys() & {*n.labels}}
+    if claim is None or anchor not in incidents:
+        return None
+    ends = [e.dst_id for e in timeline.edges if (e.src_id, e.rel_type) == (anchor, claim)]
+    labels = [label for i in ends for label in timeline.node(i).labels if label != "Entity"]
+    return min(labels, default=next(iter(PRS)))
 
 
 def expand(
@@ -606,7 +636,7 @@ def compile_question(
         raise ValueError("the store has no :Entity nodes with an id")
     stats.store_nodes = len(aliases)
     query, found_warnings = resolve_query(db, question, profile)
-    matches, notes = match_anchors(db, question, profile, search)
+    matches, notes = match_anchors(db, question, profile, search, query.intent)
     found_warnings += notes
     if stats.default_profile:
         found_warnings += (
@@ -621,8 +651,11 @@ def compile_question(
         rows = db.execute("CALL db.relationshipTypes()").fetchall()
         in_store = frozenset(row["relationshipType"] for row in rows)
         types = None if rules.edge_types is None else rules.edge_types & in_store
-        target = query.target if len(anchors) == 1 else None
         timeline = Subgraph() if rules.time_rule is TimeRule.NONE else read_timeline(db)
+        asked = query
+        if query.target is None and len(anchors) == 1:
+            asked = Query(query.intent, implied_target(timeline, anchors[0], rules.time_rule))
+        target = asked.target if len(anchors) == 1 else None
         rule = PathRule.build(
             timeline,
             anchors,
@@ -637,7 +670,7 @@ def compile_question(
         ids = {*anchors, *(i for path in bridges.paths for i in path.node_ids), *hits}
         # Candidates can be 4 hops away, and so can the nodes that explain a missing bridge.
         far = bool(target or bridges.missing)
-        for anchor in anchors:
+        for anchor in dict.fromkeys((*anchors, *(hits if documents else ()))):
             scopes = [(NEAR_HOPS, None), *([(MAX_HOPS, types)] if far else [])]
             for hops, allowed in scopes:
                 found = expand(db, anchor, hops, allowed, limit=CANDIDATE_LIMIT)
@@ -660,7 +693,7 @@ def compile_question(
             graph,
             anchors,
             max_tokens=max_tokens,
-            query=query,
+            query=asked,
             profile=profile,
             aliases=aliases,
             rule=rule,
@@ -669,6 +702,10 @@ def compile_question(
             # not connect get the facts nearest them instead of an early abstention.
             fallback=rules.time_rule is TimeRule.NONE,
             include=hits,
+            # D-068: in a store of documents, the facts closest to the question in meaning fill the
+            # prompt, from around the search hits.
+            relevance=search.similar(question, ids) if documents else None,
+            asked=relations_asked(question),
         )
         if result.status is Status.UNCONNECTED:
             warnings += ("the anchors do not connect: the prompt holds the facts nearest each one",)
@@ -691,6 +728,7 @@ def compile_question(
     # D-060: when search found the anchors, its top hits also go into the prompt as nodes.
     guessed = bool(matches) and all(m.by == "hybrid" for m in matches)
     hits = tuple(str(h["id"]) for h in search.top(question, TOP_HITS)) if guessed else ()
+    documents = guessed and stats.default_profile
     compilation = build(matches, found_warnings)
     # D-053: anchors that search guessed do not get the budget-floor exemption of a named entity.
     # While the proof joining them is over budget, the lowest-ranked guess is dropped.

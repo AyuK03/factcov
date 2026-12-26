@@ -34,6 +34,7 @@ relations:
     forward:
       - modified
       - modifies
+      - modify
       - changed
       - changes
       - updated
@@ -56,7 +57,7 @@ relations:
     reverse: [modified by, changed by, updated by, set by]
     follow: [MODIFIED]
   impact:
-    forward: [affected, affects, impacted]
+    forward: [affected, affects, affect, impacted]
     reverse: [affected by, impacted by]
     follow: [AFFECTED]
   dependency:
@@ -72,11 +73,11 @@ relations:
     reverse: [governed by]
     follow: [GOVERNS]
   supersession:
-    forward: [supersedes, superseded, replaces, replaced]
+    forward: [supersedes, superseded, supersede, replaces, replaced, replace]
     reverse: [superseded by, replaced by]
     follow: [SUPERSEDES]
   ownership:
-    forward: [owns, own, maintains, owner of]
+    forward: [owns, own, maintains, maintain, owner of]
     reverse: [owned by, maintained by]
     follow: [OWNS]
 

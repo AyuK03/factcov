@@ -447,6 +447,9 @@ class Scoring:
     times: Mapping[str, str] = field(default_factory=lambda: dict(ALL_TIMES))
 
 
+ASKED_FIRST = 10  # more than any sum of the scoring weights
+
+
 def score_edges(
     graph: Subgraph, anchors: Iterable[str], bridge_edges: Iterable[Edge], scoring: Scoring
 ) -> dict[Edge, float]:
@@ -576,6 +579,8 @@ def pack(
     bridges: Bridges | None = None,
     fallback: bool = False,
     include: Sequence[str] = (),
+    relevance: Mapping[str, float] | None = None,
+    asked: frozenset[str] = frozenset(),
 ) -> PackResult:
     """Compile a candidate graph into a prompt of at most max_tokens.
 
@@ -585,7 +590,9 @@ def pack(
     The query comes from intent.classify. Pass aliases made by make_aliases over every id in the
     store, so that a citation means the same node in every prompt; the default covers only this
     graph. The compiler also passes the rule, with times read from the whole store, and the bridges
-    that Relate found with it; by default both come from this graph.
+    that Relate found with it; by default both come from this graph. With a relevance for each node,
+    the fill takes the links whose ends are both most relevant, instead of the nearest ones. Links
+    of an asked type at an anchor come before every other fill link (D-069).
     """
     scoring, anchors = scoring or Scoring(), tuple(anchors)
     intent = (profile or default_profile()).intents[query.intent]
@@ -655,10 +662,18 @@ def pack(
         if renderer.pack(trial, core.edges).tokens <= max_tokens:
             core = packed = trial
     if proof.tokens <= max_tokens:
+        if relevance is None:
+            scores = score_edges(graph, proof.anchors, proof.bridge_edges, scoring)
+            ends = {*proof.anchors}
+            for e in scores:
+                if e.rel_type in asked and ends & {e.src_id, e.dst_id}:
+                    scores[e] += ASKED_FIRST
+        else:
+            scores = {e: min(relevance[e.src_id], relevance[e.dst_id]) for e in graph.edges}
         packed, added = fill(
             graph,
             core,
-            score_edges(graph, proof.anchors, proof.bridge_edges, scoring),
+            scores,
             fits=lambda g, extra: renderer.pack(g, core.edges, extra).tokens <= max_tokens,
             rule=rule,
         )

@@ -88,6 +88,13 @@ from `eval/results/*.json`. Raw replies for every question and run are in `eval/
 
 Arm D's time to first token here is too low: its prompt begins with arm A's chunks, which the model server still had cached. Runs after D-056 unload the model after every call.
 
+**D2, dev split, meaning, qwen2.5:3b** (14 questions, 3 runs; Apple M5, 16 GB; method commit `50f58c7`).
+
+| Arm | Correct, first run | Mean over runs | Questions that need the chain | Unanswerable, declined (strict) | Declined or denied (lenient) | Median prompt tokens | Median time to first token |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| B: Relate hybrid search top-8 | 5 of 14 (36%) | 36% | 0 of 4 (0%) | 3 of 3 (100%) | 3 of 3 (100%) | 331.5 | 266 ms |
+| G: RelatePack | 6 of 14 (43%) | 43% | 1 of 4 (25%) | 3 of 3 (100%) | 3 of 3 (100%) | 611.0 | 457 ms |
+
 **D2, dev split, round1, qwen2.5:3b** (14 questions, 3 runs; Apple M5, 16 GB; method commit `4caeb55`).
 
 | Arm | Correct, first run | Mean over runs | Questions that need the chain | Unanswerable, declined (strict) | Declined or denied (lenient) | Median prompt tokens | Median time to first token |

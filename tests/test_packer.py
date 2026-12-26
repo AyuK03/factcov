@@ -162,6 +162,7 @@ def test_policy_ownership_and_lookup_ignore_time():
         i: pack(graph, ["inc", "late"], max_tokens=450, query=Query(i)).status for i in Intent
     }
     assert status.pop(Intent.CAUSAL) is Status.NO_GROUNDED_PATH
+    assert status.pop(Intent.REMEDIATION) is Status.NO_GROUNDED_PATH  # not a recorded fix (D-067)
     assert set(status.values()) == {Status.GROUNDED}
 
 

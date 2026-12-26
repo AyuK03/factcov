@@ -1,0 +1,74 @@
+[
+  {
+    "graph": "small",
+    "question": "Which PR caused INC-88?",
+    "reply": {
+      "model": "qwen2.5:3b",
+      "answer": "Not enough information",
+      "sha256": "94096ba396ae8d73db0f551ef46440d0583823e2d58f83cfea7852fbaabbbb2b"
+    }
+  },
+  {
+    "graph": "small",
+    "question": "Who owns svc-cache?",
+    "reply": {
+      "model": "qwen2.5:3b",
+      "answer": "Team:team-payments [N921] owns svc-cache [N851].",
+      "sha256": "6baf8f37c51c87248cc69becaf6cb880a30a52ea4da5b5f072afb62ac6957a54"
+    }
+  },
+  {
+    "graph": "small",
+    "question": "How is svc-checkout connected to pr-412?",
+    "reply": {
+      "model": "qwen2.5:3b",
+      "answer": "pr-412 modified Config:cfg-jwt-ttl, which is read by svc-checkout.",
+      "sha256": "94d4a664f5048fc197936256d8e369df246ecb2a4df92818a6d5fe9a1b622d35"
+    }
+  },
+  {
+    "graph": "small",
+    "question": "Which PR resolved INC-88?",
+    "reply": {
+      "model": "qwen2.5:3b",
+      "answer": "PR:pr-415 resolved INC-88.",
+      "sha256": "b28dd017a5099bd7770c4fd76beb8d9d3a376b08d4efdbe2f7fb27068791ebd3"
+    }
+  },
+  {
+    "graph": "team",
+    "question": "What caused inc-107?",
+    "reply": {
+      "model": "qwen2.5:3b",
+      "answer": "Incident:inc-107 was caused by PR:pr-330.",
+      "sha256": "0ab3aa57be3df960cfa26e6aef7b50adab9da111d33be324cfb1a7acb53f24b4"
+    }
+  },
+  {
+    "graph": "team",
+    "question": "What does frontend depend on?",
+    "reply": {
+      "model": "qwen2.5:3b",
+      "answer": "[N164] Service:frontend --DEPENDS_ON--> [N747] Service:adservice (repo=example/adservice, tier=p2)\n[N164] Service:frontend --DEPENDS_ON--> [N083] Service:cartservice (repo=example/cartservice, tier=p0)\n[N164] Service:frontend --DEPENDS_ON--> [N639] Service:checkoutservice (repo=example/checkoutservice, tier=p0)\n[N164] Service:frontend --DEPENDS_ON--> [N266] Service:currencyservice (repo=example/currencyservice, tier=p0)\n[N164] Service:frontend --DEPENDS_ON--> [N091] Service:productcatalogservice (repo=example/productcatalogservice, tier=p0)\n[N164] Service:frontend --DEPENDS_ON--> [N997] Service:shippingservice (repo=example/shippingservice, tier=p1)",
+      "sha256": "89074c1f2f918bcdf450e866b3fe095b0783aa09eb2d11491b2d381da9ca018b"
+    }
+  },
+  {
+    "graph": "team",
+    "question": "What did pr-330 modify?",
+    "reply": {
+      "model": "qwen2.5:3b",
+      "answer": "PR:pr-330 modified the Config:gateway-timeout from 3000ms to 800ms.",
+      "sha256": "05f84ae44200f0de36f2b2752f6184aa16c89e4b33bcc813b039380199eba836"
+    }
+  },
+  {
+    "graph": "team",
+    "question": "Which PR resolved inc-206?",
+    "reply": {
+      "model": "qwen2.5:3b",
+      "answer": "Not enough information",
+      "sha256": "832ae52e4822b9dc7bce9588b8316e38be4537c329cc9f3b8335a6ce8be405a4"
+    }
+  }
+]

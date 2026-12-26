@@ -77,7 +77,7 @@ the checked, cited, small prompt, and we report that trade-off as measured rathe
 ## What's next
 
 Results on the engineering vault (D1), where questions need chains of causes, fixes and policies;
-answers drafted from the graph when no model is available; and a static explorer.
+and a better search on documentation, where RelatePack loses today.
 
 ## Additional info answers
 
