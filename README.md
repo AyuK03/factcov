@@ -4,7 +4,9 @@
 
 [![CI](https://github.com/AyuK03/relatepack/actions/workflows/ci.yml/badge.svg)](https://github.com/AyuK03/relatepack/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg) ![Relate 1.5.0](https://img.shields.io/badge/relate--db-1.5.0-green.svg)
 
-**[Try it in your browser](https://ayuk03.github.io/relatepack/)**: ask a question, cut a link in the evidence, and try to get a false answer past the checker. Nothing to install.
+**[Try it in your browser](https://ayuk03.github.io/relatepack/)**: ask a question, cut a link in the evidence, and try to get a false answer past the checker. Or paste any public GitHub repository and ask who fixed what. Nothing to install, no account, no key.
+
+Built by Ayushi and Harshit Kandpal.
 
 RelatePack gives a small model running on a laptop (3B to 7B) a short, cited prompt built from a local Relate graph: the facts, and the path that connects the question's entities. The model writes the answer from those facts. RelatePack then checks every sentence against them, so you see which claims the graph supports and which it does not, with no second model. The benchmark below is reported as measured, including where Relate's own hybrid search answers more.
 
@@ -54,7 +56,7 @@ Engineering incidents are the demo domain; the compiler and verifier work on any
 | 15–40 s | Run the three commands in [Quick start](#quick-start) | A compiled prompt with its hash, a cited answer and a verdict per sentence, offline |
 | 40–60 s | Read [Verifier results](#verifier-results) | Which kinds of wrong claim the verifier catches, from a generated table |
 
-The explorer runs this repository's own Python code and Relate's WebAssembly build in your browser, on invented data. It compiles each example again and shows that the prompt is identical to the command line's (D-071). To run it yourself: `uv run python scripts/build_site.py`, then `python -m http.server -d build/site`.
+The explorer runs this repository's own Python code and Relate's WebAssembly build in your browser, on invented data or on a public GitHub repository. It compiles each example again and shows that the prompt is identical to the command line's (D-071). To run it yourself: `uv run python scripts/build_site.py`, then `python -m http.server -d build/site`.
 
 ## Quick start
 
@@ -97,10 +99,31 @@ UNSUPPORTED   INC-88 [N695] caused PR 412 [N570].
 - `--store fixture` loads the small synthetic graph in [tests/fixtures/seed.cypher](tests/fixtures/seed.cypher).
 - The default answer is a deterministic stub that states the proof as cited sentences. It shows the pipeline working, not how well a model answers. `--answerer ollama` uses a local model instead (settings in [.env.example](.env.example)).
 - `verify` exits with 1 when a sentence is unsupported or contradicted. `--gate drop` prints the answer without those sentences; `--gate flag` marks them.
+- `uv run relatepack github owner/name --out repo.rl` builds a store from any public GitHub repository, and prints questions to ask it; see [Your own repository](#your-own-repository).
 - `uv run relatepack doctor` checks this machine: Python, the Relate pin, the stores, and (optional) Ollama and its models.
 - `uv run relatepack graph --store data/eng_vault.rl` draws the store as a Mermaid diagram; [docs/graph-d1.md](docs/graph-d1.md) is D1, drawn by that command, and GitHub shows it as a picture. `--around <id>` draws one node's neighbourhood.
 - `uv run python -m relatepack.mcp_server` serves `compile_context` and `verify_citations` to an MCP client such as an agent; see [mcp_config.example.json](mcp_config.example.json).
 - More questions to try: "Did PR 415 fix INC-88?", "Why did checkout-api return 504s after PR 412?", and "Did PR 420 cause INC-88?", which has no grounded path and is answered "Not enough information".
+
+### Your own repository
+
+```bash
+uv run relatepack github pallets/click --out click.rl
+uv run relatepack demo --store click.rl --question "Who changed core.py?"
+```
+
+It reads recent issues, pull requests, people and files from GitHub's public API and keeps only the links GitHub records, so "Which PR fixed #3822?" is answered from a merged pull request that says it fixes that issue. When nothing on record answers a question, it says "Not enough information". It does not read the code, commits without a pull request, or discussions. GitHub allows 60 free requests an hour; one read uses 22, plus 2 searches. A `GITHUB_TOKEN` is optional and only raises that limit. The [live explorer](https://ayuk03.github.io/relatepack/) does the same in your browser.
+
+## What it costs to run
+
+Nothing, and nothing expires. There is no server, account, API key, trial or paid model behind it.
+
+| Part | What it is |
+| --- | --- |
+| Graph database, Python packages | Relate (Apache 2.0), tiktoken, PyYAML and MCP (MIT), all run locally |
+| Optional local model | Qwen 2.5 through Ollama, on your own machine: 7B is Apache 2.0; the default 3B is free for research and other non-commercial use. The live explorer runs no model |
+| Live explorer | Static files on GitHub Pages, free for public repositories; Python (Pyodide) and fonts from jsDelivr, a free public CDN |
+| Reading a repository | GitHub's public API, with each visitor's own free allowance |
 
 ## How it uses Relate
 
@@ -292,6 +315,7 @@ On documentation questions, Relate hybrid search top-8 (B) answers more (20 of 3
 | Graph-drafted answer: the graph's own checked answer, with no model (arm I) | Working (D-062) |
 | Constrained output: the model may cite only the prompt's own facts (arm G on D1; arm J without it) | Built (D-063), tested against a stand-in server; not yet measured on a real model |
 | Prevention points: the links whose removal would cut every valid route from cause to incident | Working (D-064) in the compilation file and `compile` output; not yet benchmarked |
+| Any public GitHub repository as a graph: `relatepack github`, and in the explorer | Working (D-073); reads issues, pull requests, people and files, not code |
 | [Live explorer](https://ayuk03.github.io/relatepack/): the compiler and verifier in the browser | Working (D-071); used in Chrome by a workflow before every publish |
 
 [docs/PLAN.md](docs/PLAN.md) has every module, step, owner and status.

@@ -191,14 +191,14 @@ return ir, sha256(ir), stats
 
 #### Intent and target
 
-`src/relatepack/intent.py` classifies the question with the phrases in `src/relatepack/profiles/intent.yaml`. The earliest matching phrase wins, then the longest; weak words such as "why" count only when nothing clearer matches. The target is the label of the node that would answer the question, from phrases such as "which PR" or "who owns": `PR`, `Config`, `ADR`, `Team`, `Service` or `Incident`. A question that matches nothing is a lookup with no target. The bundled profile fits the D1 schema, and a path can use only the edge types its profile lists. Another schema passes its own file. The compiler drops a target label that the store does not have, with a warning. A store that shares no relationship type with the profile gets a generic one (lookup, all edge types, no time filter), with targets from `db.labels()`; see "Anchors" below.
+`src/relatepack/intent.py` classifies the question with the phrases in `src/relatepack/profiles/intent.yaml`. The earliest matching phrase wins, then the longest; weak words such as "why" count only when nothing clearer matches. The target is the label of the node that would answer the question, from phrases such as "which PR" or "who owns": `PR`, `Config`, `ADR`, `Team`, `Service`, `Incident`, and for a GitHub repository `Person`, `Issue` or `File` (D-073). A question that matches nothing is a lookup with no target. The bundled profile fits the D1 schema, and a path can use only the edge types its profile lists. Another schema passes its own file. The compiler drops a target label that the store does not have, with a warning. A store that shares no relationship type with the profile gets a generic one (lookup, all edge types, no time filter), with targets from `db.labels()`; see "Anchors" below.
 
 | Intent | Example | Time rule | Edge types that bridges and candidate paths may use |
 | --- | --- | --- | --- |
 | `causal` | "Which PR caused INC-88?" | Cause not later than the incident | `CAUSED_BY`, `MODIFIED`, `READS`, `DEPENDS_ON`, `AFFECTED` |
 | `remediation` | "Which PR fixed INC-88?" | Fix not earlier than the incident | The causal types and `RESOLVED_BY` |
 | `policy` | "Which ADR governs jwt_ttl?" | None | The remediation types, `GOVERNS` and `SUPERSEDES` |
-| `ownership` | "Who owns checkout-api?" | None | The remediation types and `OWNS` |
+| `ownership` | "Who owns checkout-api?", "Who fixed issue-12?" | None | The remediation types, `OWNS` and `WROTE` |
 | `lookup` | Anything else | None | All |
 
 **Known problem:** the search walks edges in both directions and checks only type and time. A PR to a service that depends on the failing one is therefore accepted as a cause. P12.1 adds a causal direction per edge type (D-027).
@@ -324,6 +324,7 @@ The phrases are in `src/relatepack/profiles/verbs.yaml`:
 | Policy | governs, governed by, the rule for X is Y | `GOVERNS` |
 | Supersession | supersedes, replaced by | `SUPERSEDES` |
 | Ownership | owns, maintained by, the owner of X is Y | `OWNS` |
+| Authorship, report | wrote, written by; reported, reported by | `WROTE`; `REPORTED` |
 | Impact, dependency, read | affected, depends on, reads | `AFFECTED`; `DEPENDS_ON` (up to three hops); `READS` |
 
 **How it works (D-019, D-022).** The packed facts are loaded into their own `:memory:` database for each compilation, after checking that they render to the same prompt and hash. Ids, paths and supersession are Cypher queries on it. Times are compared in Python with the packer's own functions.
@@ -459,7 +460,7 @@ The P0 modules make up the hackathon submission; P1 goes in if time allows; P2 c
 | 5 | Baselines (`src/relatepack/baselines/`) | P0 | Arms A–E: vector top-8, Relate hybrid search, naive two-hop dump, vector plus one hop, full context |
 | 6 | Benchmark (`eval/`) | P0 | The protocol below; JSON results; a script writes the README tables and the budget curve |
 | 7 | MCP server (`src/relatepack/mcp_server.py`) | P0 | `compile_context` and `verify_citations` over stdio with MCP Python SDK 2.x; resources `relatepack://schema` and `relatepack://node/{id}` |
-| 8 | CLI (`src/relatepack/cli.py`) | P0 | `index`, `compile`, `verify`, `bench`, `report`, `doctor`, `demo` |
+| 8 | CLI (`src/relatepack/cli.py`) | P0 | `index`, `compile`, `verify`, `bench`, `report`, `doctor`, `demo`, `github` |
 | 9 | Live explorer (`site/`, `src/relatepack/explorer.py`) | P0 | GitHub Pages page that runs the compiler and verifier in the browser (D-071): examples, own questions, a graph view whose links can be cut, false answers to check, recorded 3B replies, the exact prompt and its hash. Plain JavaScript; no model runs in the page. |
 | 10 | Text-to-Cypher baseline (arm F) | P1 | Same model writes Cypher; answers from the result |
 | 11 | Relate extension (`extension/`) | P1 | `relate run pack -d ./store.rl --question "..."`, read-only, built on Relate's Python extension support |
@@ -471,6 +472,7 @@ The P0 modules make up the hackathon submission; P1 goes in if time allows; P2 c
 | 17 | React and FastAPI inspector | P2 | Budget slider, RAG diff, Cypher drawer, verifier playground |
 | 18 | Snapshot diff | P2 | `relatepack diff base.rl head.rl` for PR review agents |
 | 19 | Browser runtime | P2 | Done in memory (D-071). Still open: visitors' own notes, kept in OPFS storage |
+| 25 | GitHub repositories (`src/relatepack/github.py`) | P0 | Any public repository as a graph, in the page and the CLI, with what its records leave out (D-073) |
 | 20 | Time-valid facts | P0 | Validity intervals; causal questions compiled as of the incident |
 | 21 | Prevention points | P0 | Links whose removal leaves no valid route from cause to effect |
 | 22 | Graph-drafted answer | P0 | CAUSE, VIA, EFFECT, RULE and PREVENTION filled from the graph |

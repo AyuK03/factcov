@@ -9,7 +9,7 @@
 | Member | Owns |
 | --- | --- |
 | Member 1 (M1) | Ayushi Kandpal. Owns every open step and finishes the project alone (D-045, D-072): engine, data, evaluation, judge experience. Writes the main benchmark questions blind to `data/traps/` (Stage 1), then the trap probes after the Stage 1 freeze (Stage 2, D-044). |
-| Member 2 (M2) | Built the store pipeline (Phase 1) and the D1 vault with its traps (P4.1). On 10 Dec handed every open task to M1 (D-045). |
+| Member 2 (M2) | Harshit Kandpal. Built the store pipeline (Phase 1) and the D1 vault with its traps (P4.1). On 10 Dec handed every open task to M1 (D-045). |
 
 ## How to read this file
 
@@ -341,3 +341,4 @@ Cut from the top first:
 | 2026-12-26 | P6.2 | pending | The verifier reads copied notation and checks written details (D-070, L-030). |
 | 2026-12-26 | P9.1 | pending | Live explorer in the browser, with a Chrome check before every publish (D-071, L-029). |
 | 2026-12-26 | Plan | pending | Member 1 finishes the project alone; handover withdrawn (D-072). |
+| 2026-12-26 | P4.4, P9.1 | pending | Any public GitHub repository as a graph, in the explorer and the CLI, with its gaps (D-073); both builders credited (D-074). |

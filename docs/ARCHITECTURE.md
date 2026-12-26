@@ -27,6 +27,7 @@ flowchart LR
   class S,A,B,E,V relate;
 ```
 
+- **A GitHub repository (D-073):** `github.py` turns GitHub's public records into nodes and links, and the same stages then run on them. The page passes it the browser's `fetch`, the CLI passes `urllib`; everything after that is shared.
 - **In the browser (D-071):** the live explorer runs these same stages from `src/relatepack`, with Relate's WebAssembly build in place of `relate-db`. The page checks that both give the same prompt hash.
 - **Prevention points** (D-026, D-064): the links without which no valid route leads from the cause to the effect, found on the full time-valid graph.
 - **Anchors** are exact matches on an id, name or key, then one more from Relate's full-text index when the question describes an entity instead of naming it. A weak or tied text match is reported, not guessed, and a name that is not in the store is never matched by its parts. In a store of documents, hybrid search picks the anchor instead (D-068).

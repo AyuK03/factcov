@@ -153,7 +153,8 @@ The suite grows with behaviours, not with examples.
 
 ## Workflow
 
-**Members.** Member 1, Ayushi Kandpal, owns every open step (D-045, D-072). Member 2 built the store
+**Members.** The project is built by Ayushi and Harshit Kandpal (D-074). Member 1, Ayushi, owns every
+open step (D-045, D-072). Member 2, Harshit, built the store
 pipeline and the D1 vault, and no longer works on the project. Until the Stage 1 questions are frozen
 (D-044), Member 1 never opens, reads or quotes anything in `data/traps/`, so the
 questions are written without knowledge of the planted traps.

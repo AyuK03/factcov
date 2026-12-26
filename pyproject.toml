@@ -4,7 +4,8 @@ version = "0.1.0"
 description = "A small local model answers from a Relate graph, shows the path it used, and every sentence is checked."
 readme = "README.md"
 authors = [
-    { name = "Ayushi Kandpal", email = "99130870+AyuK03@users.noreply.github.com" }
+    { name = "Ayushi Kandpal", email = "99130870+AyuK03@users.noreply.github.com" },
+    { name = "Harshit Kandpal" },
 ]
 requires-python = ">=3.11"
 dependencies = [
