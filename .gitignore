@@ -50,3 +50,8 @@ data/traps/*
 /data/*_chunks.rl
 /data/*_chunks.building.rl
 /data/*_chunks.vectors.jsonl
+
+# The browser check in the live demo workflow
+node_modules/
+package-lock.json
+package.json

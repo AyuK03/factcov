@@ -186,7 +186,11 @@ def test_constrained_answer_keeps_only_the_prompts_citations(seed_db):
         ("fixture", "What caused INC-88?", "PR pr-412 caused Incident INC-88"),
         ("fixture", "Why did INC-88 happen?", "PR pr-412 caused Incident INC-88"),
         ("fixture", "What caused the 504 spike at checkout?", "PR pr-412 caused Incident INC-88"),
-        ("fixture", "What caused INC-91?", "Incident INC-91 was caused by Config cfg-search-timeout"),
+        (
+            "fixture",
+            "What caused INC-91?",
+            "Incident INC-91 was caused by Config cfg-search-timeout",
+        ),
         ("fixture", "What fixed INC-88?", "Incident INC-88 was resolved by PR pr-415"),
         ("fixture", "Which ADR governs jwt_ttl?", "ADR ADR-004 governed Config cfg-jwt-ttl"),
         ("vault", "Who owns paymentservice?", "Team team-payments owns Service paymentservice"),

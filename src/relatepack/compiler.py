@@ -43,7 +43,7 @@ MAX_ANCHORS = 3
 TOP_HITS = 3  # search hits shown in the prompt when search found the anchors (D-060, D-068)
 NEAR_HOPS = 2  # candidate graph around each anchor
 CANDIDATE_LIMIT = 200  # nodes per expansion, nearest first
-NO_LIMIT = 2**53
+NO_LIMIT = 2**31 - 1  # the most that Relate's 32-bit WebAssembly build accepts
 PHRASE_WORDS = 5  # longest entity name looked up, in words
 
 _WORD = re.compile(r"\w(?:[\w./:#-]*\w)?")

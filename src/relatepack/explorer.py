@@ -48,36 +48,31 @@ def check(answer: str, compilation: Mapping[str, Any]) -> list[dict[str, Any]]:
     ]
 
 
-def tricks(answer: str, compilation: Mapping[str, Any]) -> dict[str, str]:
-    """Wrong versions of an answer, for the page's "try to fool it" buttons. The checker must
-    accept none of them (tests/test_explorer.py)."""
+def tricks(answer: str, compilation: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """Wrong versions of an answer, for the page's "try to fool it" buttons, each with its verdict.
+    The checker must accept none of them (tests/test_explorer.py)."""
     first = answer.split("\n")[0]
     fact = re.fullmatch(r"(\S+ \S+ \[N\d+\]) (.+) (\S+ \S+ \[N\d+\])\.", first)
     if fact is None:
-        return {}
+        return []
     start, says, end = fact.groups()
-    named = set(re.findall(r"N\d+", first))
-    stranger = next(
-        (
-            f"{next(x for x in n['labels'] if x != 'Entity')} {n['id']} [{alias}]"
-            for n in compilation["nodes"]
-            for alias, node_id in compilation["aliases"].items()
-            if node_id == n["id"]
-            and alias not in named
-            and check(f"{start} {says} {n['id']} [{alias}].", compilation)[0]["verdict"]
-            != "SUPPORTED"
-        ),
-        None,
-    )
     wrong = {
         "Swap the two sides": f"{end} {says} {start}.",
         "Invent a number": f"{end} affected 4,200 customers.",
-        "Cite a fact that is not there": f"{start} {says} Service billing-v2 [N0000].",
+        "Cite a missing record": f"{start} {says} Service billing-v2 [N0000].",
         "Leave out the source": re.sub(r" \[N\d+\]", "", first),
     }
-    if stranger:
-        wrong["Name something else"] = f"{start} {says} {stranger}."
-    return wrong
+    ids = {node_id: alias for alias, node_id in compilation["aliases"].items()}
+    for node in compilation["nodes"]:
+        label = next(x for x in node["labels"] if x != "Entity")
+        other = f"{start} {says} {label} {node['id']} [{ids[node['id']]}]."
+        if node["id"] not in first and check(other, compilation)[0]["verdict"] != "SUPPORTED":
+            wrong["Name something else"] = other
+            break
+    return [
+        {"name": name, "answer": text, "findings": check(text, compilation)}
+        for name, text in wrong.items()
+    ]
 
 
 def ask(
