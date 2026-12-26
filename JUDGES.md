@@ -1,7 +1,8 @@
 # For judges: run RelatePack in five minutes
 
 **No time to install?** The [live explorer](https://ayuk03.github.io/relatepack/) runs the same compiler and verifier in your
-browser: ask a question, cut a link, and try to get a false answer past the checker.
+browser: ask a question, cut a link, and try to get a false answer past the checker. Pick "Any public
+GitHub repository" to ask about a project you know.
 
 Everything below runs on a laptop with no keys and no network after the first install. Each step
 shows the command to copy and what you should see. The commands are the same on macOS and Linux;

@@ -23,6 +23,8 @@ jobs:
         run: |
           uv sync
           uv run python scripts/build_site.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}  # the workflow's own, free; reads one public repository
       - name: Use the page in Chrome
         run: |
           npm install --no-save --no-audit --no-fund playwright-core@1.64.1

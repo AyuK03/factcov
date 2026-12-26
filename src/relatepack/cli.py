@@ -6,13 +6,14 @@ not run (wrong usage, a missing file or store, no model, or not implemented yet)
 
 import argparse
 import json
+import shlex
 import sys
 from collections.abc import Sequence
 from pathlib import Path
 
 import relate
 
-from relatepack import adapters, doctor, view
+from relatepack import adapters, doctor, explorer, github, view
 from relatepack.answer import AnswererUnavailable, ollama_answer, stub_answer
 from relatepack.compiler import FORMAT, compile_question
 from relatepack.cypher import open_fixture
@@ -58,6 +59,21 @@ def _compile(args: argparse.Namespace) -> int:
         print(f"warning: {warning}", file=sys.stderr)
     written = [str(p) for p in (args.out, args.answer) if p]
     print(f"wrote {' and '.join(written)}", file=sys.stderr)
+    return 0
+
+
+def _github(args: argparse.Namespace) -> int:
+    found = github.read(args.repo, args.pulls)
+    explorer.write_store(found["graph"], args.out)
+    counts = ", ".join(f"{n} {label}" for label, n in sorted(found["counts"].items()))
+    print(f"wrote {args.out}: {found['repo']}, {counts}\n\nTry:")
+    for question in found["questions"]:
+        print(
+            f"  relatepack demo --store {shlex.quote(str(args.out))} --question {shlex.quote(question)}"
+        )
+    for gap in found["gaps"]:
+        print(f"\n{gap['gap']}: {', '.join(gap['examples'][:5])} ({len(gap['examples'])} in all)")
+        print(f"  {gap['advice']}")
     return 0
 
 
@@ -171,6 +187,17 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--question", default=DEMO_QUESTION)
     p.add_argument("--store", default="fixture", help="default: the seed graph")
     p.set_defaults(run=_demo)
+
+    p = commands.add_parser("github", help="build a store from a public GitHub repository")
+    p.add_argument("repo", help="owner/name, or the repository's address")
+    p.add_argument("--out", type=Path, default=Path("github.rl"), help="default: github.rl")
+    p.add_argument(
+        "--pulls",
+        type=_positive,
+        default=github.PULLS,
+        help=f"pull requests whose files are read, one request each; default: {github.PULLS}",
+    )
+    p.set_defaults(run=_github)
 
     p = commands.add_parser("graph", help="draw a store, or part of it, as a Mermaid diagram")
     p.add_argument("--store", required=True)

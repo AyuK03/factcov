@@ -238,7 +238,16 @@ def resolve_query(
     labels = {row["label"] for row in db.execute("CALL db.labels()").fetchall()}
     if query.target is None or query.target in labels:
         return query, ()
-    return Query(query.intent), (f"the store has no {query.target} nodes; target ignored",)
+    # "who fixed" asks for a person; without people in the store it only asks for the fix (D-073).
+    unusable = set(profile.targets[query.target])
+    intents = {
+        i: replace(r, phrases=tuple(p for p in r.phrases if p not in unusable))
+        for i, r in profile.intents.items()
+    }
+    intent = classify(question, replace(profile, intents=intents)).intent
+    if intent is Intent.LOOKUP:
+        intent = query.intent
+    return Query(intent), (f"the store has no {query.target} nodes; target ignored",)
 
 
 def _phrases(question: str) -> dict[tuple[int, int], str]:
@@ -252,6 +261,9 @@ def _phrases(question: str) -> dict[tuple[int, int], str]:
                 break
             run.append(word)
             phrases[first.start(), word.end()] = " ".join(w[0] for w in run)
+    # A path is read whole, whatever it holds: ".gitignore", "app/[id]/page.tsx" (D-073).
+    for path in re.finditer(r"(?<!\S)(?=\.\w|\S*/)\S*[^\s?!.,;:]", question):
+        phrases.setdefault(path.span(), path[0])
     return phrases
 
 
@@ -271,6 +283,22 @@ class AnchorSearch(Protocol):
     def similar(self, question: str, ids: Iterable[str]) -> dict[str, float]:
         """How close each node is to the question in meaning, higher is closer."""
         ...
+
+
+def _numbered(db: relate.Connection, question: str) -> str:
+    """Write "#412", "issue #412" and "pull request 412" as the id they mean, if the store has it.
+
+    GitHub numbers issues and pull requests in one series, so the number alone decides (D-073)."""
+
+    def name(match: re.Match[str]) -> str:
+        rows = db.execute(
+            "MATCH (n:Entity) WHERE n.id IN $ids RETURN n.id AS id ORDER BY id",
+            {"ids": [f"issue-{match[1]}", f"pr-{match[1]}"]},
+        ).fetchall()
+        return rows[0]["id"] if len(rows) == 1 else match[0]
+
+    words = r"(?<![\w#-])(?:(?:issue|bug|pr|pull request)[ -]?#?|#)(\d+)\b"
+    return re.sub(words, name, question, flags=re.IGNORECASE)
 
 
 def match_anchors(
@@ -296,6 +324,7 @@ def match_anchors(
        only a word written like a name ("pr-412") comes before the search, and the anchor is the
        best hit (D-068).
     """
+    question = _numbered(db, question)
     phrases = _phrases(question)
     profile = profile or default_profile()
     # A generic profile means documents, whose ids can be everyday words such as "index" (D-034).
@@ -359,7 +388,8 @@ def match_anchors(
         if unknown:
             names = ", ".join(dict.fromkeys(m[0] for m in unknown))
             warnings.append(f"not found in the store: {names}")
-        labels = INCIDENTS if profile.intents[intent].time_rule is not TimeRule.NONE else ()
+        events = (*INCIDENTS, "Issue")
+        labels = events if profile.intents[intent].time_rule is not TimeRule.NONE else ()
         text, notes = match_text(
             db, rest, profile, {m.id for m in matches}, quiet=bool(matches), prefer=labels
         )

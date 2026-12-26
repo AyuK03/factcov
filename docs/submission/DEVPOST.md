@@ -69,6 +69,11 @@ produced each number.
 - Keeping the benchmark fair: questions frozen by hash before any run, rules fixed in advance,
   tuning on a dev split only, and the test split run once per model.
 
+## Try it on your own repository
+
+The live demo turns any public GitHub repository into a graph in the visitor's browser: which pull request
+fixed an issue, who changed a file, and what the records leave out. No account, no key, no server.
+
 ## What we learned
 
 On documentation lookups, a good hybrid search is hard to beat on raw accuracy. RelatePack's value is
