@@ -167,6 +167,12 @@ def test_open_is_wrong_even_if_no_record_is_open():
     assert found["verdict"] == "CONTRADICTED"
 
 
+def test_a_severity_in_words_does_not_stop_the_check():
+    incident = {"id": "INC-7", "labels": ["Incident"], "props": {"sev": "major"}}
+    (found,) = said(check({"nodes": [incident], "edges": []}, "INC-7 was a SEV-1 incident."))
+    assert found["verdict"] == "UNDETERMINED"
+
+
 def test_removing_a_link_takes_the_proof_away(shop):
     text = SAMPLE.read_text("utf-8")
     whole, link = check(shop, text), ["update-12", "MODIFIED", "time-to-pay"]

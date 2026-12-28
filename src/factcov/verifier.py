@@ -1490,6 +1490,8 @@ class Verifier:
                 known = {i: str(self.graph.node(i).props[prop]) for _, _, i in owners}
             if not known:
                 continue
+            if prop in ("sev", "tier") and not all(re.search(r"\d", v) for v in known.values()):
+                continue  # "SEV-1" cannot be compared with a record that says "major"
             if prop in ("sev", "tier"):
                 right = {
                     i

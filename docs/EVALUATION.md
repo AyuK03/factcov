@@ -1,0 +1,78 @@
+# How milestone 3 is measured
+
+**Status: a draft, written before any data was collected.** An automated reviewer attacked the first draft, and this version answers what it found.
+
+## The question
+
+An engineer has to sign off an AI-written incident report. How often does FactCov call something proved that is not, and how much of the true text does it prove?
+
+## Order of work
+
+1. The checker, the reader for the records, the prompts, the baselines and the scoring script are finished, tested on `pallets/click` and invented records only, and tagged.
+2. Only then are the records saved, and the reports written.
+3. People label the sentences without seeing any result.
+4. The tagged version is scored once. The result is published whatever it is.
+
+A mistake in the set found after that is listed, not removed.
+
+## The records
+
+| | Source | Result |
+| --- | --- | --- |
+| Main | The last 50 incidents on [GitHub's public status page](https://www.githubstatus.com): name, impact, affected services, start, end, status | "Incident reports" |
+| Second | One GitHub repository with regular releases, named here before the run: issues, pull requests, people, changed files | "Change reports" |
+
+The two results are never merged. Neither source holds recorded causes, old and new values, limits, dependencies or replaced rules, so **this test says nothing about those checks**. The page will say so next to the result. No free public source with those records was found.
+
+## The sentences
+
+- `granite4:micro` (Apache-2.0) writes the reports on a laptop. Each report comes from one excerpt of at most 3,000 tokens, in plain text with the source's own field names, never FactCov's.
+- The labellers, FactCov, both models and the baselines all get that same excerpt and nothing else. If it leaves something out, such as a list of changed files, it says so.
+- At most five sentences per report. 200 are drawn with a fixed random seed, and nothing is rewritten by hand.
+- Published with them: how many sentences the reports held and how many were left out, with the reason. A sentence that names a record that does not exist stays in.
+- The mistakes are the model's own. If there are few, that number is published as it is. Sentences with a swapped name or date may be scored as an extra, never in the main result.
+
+## The labels
+
+Two people who did not build FactCov and have not seen its rules. One labels all 200 in two sittings, the other 50 of them. Their raw agreement and Cohen's kappa are published.
+
+For each sentence, using only the records shown:
+
+| Label | When |
+| --- | --- |
+| True | The records show everything it says. Simple date arithmetic is allowed. |
+| Wrong | At least one part disagrees with the records. Mark those words. |
+| Added | Nothing disagrees, but at least one part is not in the records. Mark those words. |
+| Cannot tell | The sentence is unclear. |
+
+If both Wrong and Added fit, choose Wrong and mark both parts. A missing author, fix or affected service is Wrong. A missing file is Wrong only if the list of files is shown.
+
+## What is reported
+
+- All five verdicts against the four labels.
+- **Should not be proved** means Wrong plus Added. How many of those were called proved?
+- How many true sentences were fully proved, and how many were called false? "Not on record" counts as called false.
+- Of the words that people marked, how many did FactCov leave green?
+- 95% Wilson intervals. They assume that sentences are independent, which sentences of one report are not.
+
+| Target | Met only if |
+| --- | --- |
+| At most 5% of what should not be proved is called proved | the whole interval is at or below 5% |
+| At least 50% of true sentences are fully proved | the whole interval is at or above 50% |
+
+If the interval crosses the line, the result is "not settled". With 100 sentences, that takes 0 mistakes for the first target and at least 60 for the second.
+
+## What it is compared with
+
+| | How it counts |
+| --- | --- |
+| Nothing is proved | Shows what a checker that never commits would score |
+| Word match | Proved if every meaningful word is in the excerpt |
+| [LettuceDetect base](https://huggingface.co/KRLabsOrg/lettucedect-base-modernbert-en-v1) (MIT) | An open model that marks unsupported words. Any marked word means "not proved". Default threshold |
+| `qwen3:8b` as a judge (Apache-2.0) | One saved prompt, temperature 0: supported, contradicted, or not in the records. An unreadable answer means "not proved" |
+
+Everything gets one sentence at a time.
+
+## What happens with the result
+
+If FactCov misses a target, does not beat word match, or a model does better on both (fewer wrong sentences proved and more true ones proved), it is presented as an evaluation study instead of a tool.
