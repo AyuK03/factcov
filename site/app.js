@@ -159,7 +159,8 @@ const nodeOf = (id) => graphOf().nodes.find((n) => n.id === id);
 const called = (id) => {
   const { key, name } = nodeOf(id)?.props ?? {};
   if (kindOf(nodeOf(id) ?? { labels: [] }) === "Person" || kindOf(nodeOf(id) ?? { labels: [] }) === "File") return id;
-  return key ?? name ?? id.replace(/^pr-(\d+)$/, "PR $1").replace(/^issue-(\d+)$/, "issue $1");
+  return key ?? name ?? id.replace(/^pr-(\d+)$/, "PR $1").replace(/^issue-(\d+)$/, "issue $1")
+    .replace(/^(outage|update|rule)-(\d+)$/, (_, word, n) => `${word[0].toUpperCase()}${word.slice(1)} ${n}`); // the sample
 };
 const says = (e) => WORDS[e.rel] ?? e.rel.toLowerCase().replaceAll("_", " ");
 const linkText = (e) => `${called(e.src)} ${says(e)} ${called(e.dst)}`;
@@ -404,7 +405,7 @@ function renderProof() {
   if (!whole.named.length) return;
   const on = draw();
   $("hint").textContent = !on
-    ? whole.named.length > 1 ? "No link joins these records in the way the sentence says." : "This sentence is about one record, so no link is needed."
+    ? kind === "yes" ? "The records themselves prove this sentence, so it needs no link." : whole.named.length > 1 ? "No link joins these records in the way the sentence says." : "This sentence is about one record, so no link is needed."
     : `${kind === "no" ? "The yellow links are on record. The sentence goes wrong elsewhere, as explained above." : "The yellow links carry this sentence."}${canCut() ? " Select one to remove it, and see what changes in the report." : ""}`;
 }
 
@@ -439,8 +440,8 @@ function render() {
 
 function about() {
   const own = shown.text !== (shown.graph === "github" ? repo.report : sample.text);
-  const what = own ? "Your text." : shown.graph === "github" ? "Made from the repository’s records, with mistakes put in." : "An invented report, with mistakes put in on purpose.";
-  if (shown.graph !== "github") return [`${what} It is checked against ${graphOf().nodes.length} invented records. Select a sentence to see why.`];
+  const what = own ? "Your text." : shown.graph === "github" ? "Made from the repository’s records, with mistakes put in." : "An online shop gives customers a limited time to pay. One evening, payments fail. This invented report says why, and some of it is wrong.";
+  if (shown.graph !== "github") return [`${what} Select a sentence to compare it with the shop’s records.`];
   const { counts, read_on: read } = repo;
   const size = [["Issue", "issues"], ["PR", "pull requests"], ["Person", "people"], ["File", "files"]].map(([k, words]) => `${counts[k] ?? 0} ${words}`).join(", ");
   return [`${what} Select a sentence to see why. Records of `, el("a", { href: repo.url, textContent: repo.repo }),

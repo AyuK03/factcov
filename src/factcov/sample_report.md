@@ -1,5 +1,5 @@
-INC-88 was a SEV-1 incident that affected checkout-api on 29 November 2026. checkout-api depends on session-cache, which reads jwt_ttl.
+Outage 7 affected the payment page on 27 November 2026.
 
-PR 412 shortened jwt_ttl from 3600s to 60s, and nobody had reviewed it. PR 412 caused INC-88.
+Update 12 cut the time to pay from 10 minutes to 1 minute, and nobody had tested it. Update 12 caused Outage 7.
 
-PR 415 resolved INC-88 by raising jwt_ttl to 10 minutes. ADR-009 governs jwt_ttl, which must stay at or above 900s. INC-88 is still open.
+Update 15 fixed Outage 7 by raising the time to pay to 30 minutes. Rule 3 says the time to pay must be at least 10 minutes. Outage 7 is still open.

@@ -22,7 +22,7 @@ from pathlib import Path
 
 from factcov import github
 from factcov.cli import SAMPLE
-from factcov.cypher import open_fixture
+from factcov.cypher import SAMPLE_RECORDS, open_fixture
 from factcov.explorer import checker, coloured, read_all
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -79,7 +79,7 @@ def main() -> None:
         for path in sorted((ROOT / "src" / "factcov").rglob("*")):
             if path.suffix in (".py", ".yaml", ".gz"):
                 code.write(path, path.relative_to(ROOT / "src"))
-    db = open_fixture()
+    db = open_fixture(SAMPLE_RECORDS)
     graph = read_all(db)
     db.close()
     text = SAMPLE.read_text("utf-8")

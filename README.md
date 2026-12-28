@@ -20,28 +20,27 @@ A second AI can check the first, but its verdict can be wrong too. FactCov uses 
 uvx --python 3.11 --from git+https://github.com/AyuK03/factcov factcov check
 ```
 
-That checks a [short sample report](src/factcov/sample_report.md) against 16 invented records:
+That checks a [short sample report](src/factcov/sample_report.md) against 10 invented records. An online shop gives customers a limited time to pay, and one evening payments fail:
 
 ```text
-proved         INC-88 was a SEV-1 incident that affected checkout-api on 29 November 2026.
-proved         checkout-api depends on session-cache, which reads jwt_ttl.
-partly proved  PR 412 shortened jwt_ttl from 3600s to 60s, and nobody had reviewed it.
-               not checked: nobody had reviewed
-partly proved  PR 412 caused INC-88.
-               possible cause: INC-88 - svc-checkout - svc-cache - cfg-jwt-ttl - pr-412; no record says that pr-412 caused INC-88
-contradicted   PR 415 resolved INC-88 by raising jwt_ttl to 10 minutes.
-               10 minutes is not the new value (900s)
-proved         ADR-009 governs jwt_ttl, which must stay at or above 900s.
-contradicted   INC-88 is still open.
-               is still open, but the record of INC-88 says resolved
+proved         Outage 7 affected the payment page on 27 November 2026.
+partly proved  Update 12 cut the time to pay from 10 minutes to 1 minute, and nobody had tested it.
+               not checked: nobody had tested
+partly proved  Update 12 caused Outage 7.
+               possible cause: outage-7 - payment-page - time-to-pay - update-12; no record says that update-12 caused outage-7
+contradicted   Update 15 fixed Outage 7 by raising the time to pay to 30 minutes.
+               30 minutes is not the new value (15 minutes)
+proved         Rule 3 says the time to pay must be at least 10 minutes.
+contradicted   Outage 7 is still open.
+               is still open, but the record of outage-7 says resolved
 
-Records prove 68% of the words that carry meaning.
+Records prove 64% of the words that carry meaning.
 ```
 
 Two rules do most of the work:
 
 - **Nothing is skipped in silence.** A sentence is *proved* only when a record settles every word that carries meaning. Anything left over is listed as not checked.
-- **A possible cause is not a recorded cause.** "PR 412 caused INC-88" is proved only if a record names that cause. If the links and dates merely fit, FactCov says so.
+- **A possible cause is not a recorded cause.** "Update 12 caused Outage 7" is proved only if a record names that cause. If the links and dates merely fit, FactCov says so.
 
 ## How it works
 
@@ -72,7 +71,7 @@ factcov check report.md --store repo.rl    # exit code 1 if a sentence is contra
 
 **Not measured yet on text we did not write.** That is the next step, and the result will be published whether it is good or bad.
 
-What exists today is a regression test. It holds true and false sentences about the sample records. We wrote many of them, the rest come from the review below, and we changed the rules with all of them in view, so this table shows that known mistakes stay fixed. It is not an accuracy score.
+What exists today is a regression test. It holds true and false sentences about [invented software records](src/factcov/seed.cypher). We wrote many of them, the rest come from the review below, and we changed the rules with all of them in view, so this table shows that known mistakes stay fixed. It is not an accuracy score.
 
 <!-- verifier-results:start -->
 | Kind of sentence | False: refuted | False: part or all not checked | False: proved | True: proved | True: part or all not checked | True: refuted |
@@ -99,11 +98,11 @@ The last row matters most: someone who knows the rules can find sentences that s
 ### Known limits
 
 - It knows only what is recorded. A true sentence about something nobody recorded is "not checked".
-- It reads English sentences that name the records: "INC-88", "PR 412", "checkout-api". "It" and "the service" are not followed from one sentence to the next.
+- It reads English sentences that name the records: "Outage 7", "PR 412", "checkout-api". "It" and "the service" are not followed from one sentence to the next.
 - Unusual wording is reported as not checked, even when it is true.
 - It compares text with records. If a record is wrong, a sentence that repeats it is still "proved".
-- Two true statements side by side can suggest a link that no record holds: "INC-88 is resolved: PR 412 changed jwt_ttl" is called proved.
-- A wrong date is called contradicted only after a word such as "started" or "merged". In "INC-88 affected checkout-api on 28 November 2026" it is only "not checked".
+- Two true statements side by side can suggest a link that no record holds: "Outage 7 is resolved: Update 12 cut the time to pay" is called proved.
+- A wrong date is called contradicted only after a word such as "started" or "merged". In "Outage 7 affected the payment page on 28 November 2026" it is only "not checked".
 - Each sentence is read alone. A true sentence under the heading "Rejected ideas" is still "proved".
 - "The value broke the rule" is only partly understood: the numbers are checked, the word "broke" is not.
 

@@ -8,7 +8,7 @@ import pytest
 from factcov.answer import graph_draft
 from factcov.cli import SAMPLE, open_source
 from factcov.compiler import compile_question
-from factcov.cypher import open_fixture
+from factcov.cypher import SAMPLE_RECORDS, open_fixture
 from factcov.datasets import ROOT
 from factcov.explorer import checker, coloured, read_all
 from factcov.verifier import verify
@@ -35,6 +35,14 @@ def small():
     db.close()
 
 
+@pytest.fixture(scope="module")
+def shop():
+    """The records behind the sample report."""
+    db = open_fixture(SAMPLE_RECORDS)
+    yield json.loads(json.dumps(read_all(db)))
+    db.close()
+
+
 def compiled(db, question):
     return compile_question(db, question, max_tokens=450).to_json()
 
@@ -51,7 +59,6 @@ def said(result):
 @pytest.mark.parametrize(
     "text",
     [
-        SAMPLE.read_text("utf-8"),
         "# Outage\n\n- PR 415 resolved INC-88.\n- It was bad!\n\n1. INC-88 is resolved.\n",
         "INC-88 is resolved. INC-88 is resolved.",
         "",
@@ -64,6 +71,40 @@ def test_the_parts_put_together_are_the_text(sample, text):
     assert "".join(joined) == text
     for p in (p for p in parts if isinstance(p, dict)):
         assert "".join(words for words, _ in p["phrases"]) == p["sentence"]
+
+
+def test_the_sample_report_reads_in_everyday_words(shop):
+    text = SAMPLE.read_text("utf-8")
+    result = check(shop, text)
+    assert "".join(p if isinstance(p, str) else p["sentence"] for p in result["parts"]) == text
+    apart = {
+        w: s["verdict"] for s in said(result) for w, c in s["phrases"] if c in ("no", "unsure")
+    }
+    assert apart == {
+        "nobody had tested": "PARTIAL",
+        "caused": "PARTIAL",
+        "30 minutes": "CONTRADICTED",
+        "is still open": "CONTRADICTED",
+    }
+
+
+@pytest.mark.parametrize(
+    ("sentence", "verdict"),
+    [
+        ("Update 20 caused Outage 8.", "SUPPORTED"),
+        ("Update 12 caused Outage 8.", "CONTRADICTED"),
+        ("Maya wrote Update 12.", "SUPPORTED"),
+        ("Leo wrote Update 12.", "CONTRADICTED"),
+        ("The time to pay is 900 seconds.", "SUPPORTED"),
+        ("Outage 7 started on 28 November 2026.", "CONTRADICTED"),
+        ("Outage 7 affected the search page.", "UNSUPPORTED"),
+        ("Outage 7 was fixed by Update 99.", "UNSUPPORTED"),
+        ("Update 12 caused Outage 7 by deleting the orders.", "PARTIAL"),
+    ],
+)
+def test_what_a_visitor_may_try_on_the_shop(shop, sentence, verdict):
+    (found,) = said(check(shop, sentence))
+    assert found["verdict"] == verdict, found["reason"]
 
 
 def test_a_wrapped_line_and_a_special_hyphen_are_found(sample):
@@ -126,18 +167,18 @@ def test_open_is_wrong_even_if_no_record_is_open():
     assert found["verdict"] == "CONTRADICTED"
 
 
-def test_removing_a_link_takes_the_proof_away(sample):
+def test_removing_a_link_takes_the_proof_away(shop):
     text = SAMPLE.read_text("utf-8")
-    whole, link = check(sample, text), ["pr-412", "MODIFIED", "cfg-jwt-ttl"]
-    without = check(sample, text, [link])
+    whole, link = check(shop, text), ["update-12", "MODIFIED", "time-to-pay"]
+    without = check(shop, text, [link])
     changed = [
         a["sentence"][:16]
         for a, b in zip(said(whole), said(without), strict=True)
         if a["verdict"] != b["verdict"]
     ]
-    assert changed == ["PR 412 shortened", "PR 412 caused IN"]
+    assert changed == ["Update 12 cut th", "Update 12 caused"]
     assert without["coverage"] < whole["coverage"]
-    assert check(sample, text) == whole
+    assert check(shop, text) == whole
 
 
 @pytest.mark.parametrize(

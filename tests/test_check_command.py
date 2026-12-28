@@ -11,10 +11,10 @@ def test_the_sample_report_shows_every_outcome(capsys):
     lines = capsys.readouterr().out.splitlines()
     marks = [line[:14].strip() for line in lines[:-2] if not line.startswith(" ")]
     assert marks == [
-        *("proved", "proved", "partly proved", "partly proved"),
+        *("proved", "partly proved", "partly proved"),
         *("contradicted", "proved", "contradicted"),
     ]
-    assert any(line.endswith("not checked: nobody had reviewed") for line in lines)
+    assert any(line.endswith("not checked: nobody had tested") for line in lines)
     assert lines[-1].startswith("Records prove ")
 
 
@@ -26,7 +26,7 @@ def test_the_readme_shows_the_real_output(capsys):
 
 def test_a_file_as_json(tmp_path, capsys):
     report = tmp_path / "report.md"
-    report.write_text("- PR 420 caused INC-91.\n- INC-88 is resolved.\n")
+    report.write_text("- Update 20 caused Outage 8.\n- Outage 7 is resolved.\n")
     assert main(["check", str(report), "--json"]) == 0
     found = json.loads(capsys.readouterr().out)
     assert found["ok"] and found["coverage"] == 1

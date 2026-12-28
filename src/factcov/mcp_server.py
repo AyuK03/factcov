@@ -16,7 +16,7 @@ import relate
 from mcp.server.mcpserver import MCPServer
 
 from factcov import adapters
-from factcov.cypher import open_fixture, plain, read_store
+from factcov.cypher import SAMPLE_RECORDS, open_fixture, plain, read_store
 from factcov.datasets import ROOT
 from factcov.store import open_store
 from factcov.verifier import Verifier
@@ -26,15 +26,17 @@ NEIGHBOURS = 25
 
 
 def store_path() -> str:
-    """The store this server reads: FACTCOV_STORE, or D1 when run from a clone, else the seed
-    graph ("fixture"), which ships inside the package so an installed server always answers."""
+    """The store this server reads: FACTCOV_STORE, or D1 when run from a clone, else the
+    sample records, which ship inside the package so an installed server always answers."""
     if chosen := os.environ.get("FACTCOV_STORE"):
         return chosen
-    return str(DEFAULT_STORE) if DEFAULT_STORE.exists() else "fixture"
+    return str(DEFAULT_STORE) if DEFAULT_STORE.exists() else "sample"
 
 
 def _open() -> relate.Connection:
     path = store_path()
+    if path == "sample":
+        return open_fixture(SAMPLE_RECORDS)
     return open_fixture() if path == "fixture" else open_store(Path(path))
 
 
