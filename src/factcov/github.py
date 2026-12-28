@@ -173,22 +173,26 @@ def example_report(graph: Mapping[str, Any]) -> str:
             reverse=True,
         )
 
+    def called(record: str) -> str:
+        return record.replace("pr-", "PR ").replace("issue-", "issue ")
+
     fixes = links("RESOLVED_BY")
     wrote = {dst: src for src, dst in links("WROTE")}
     if not wrote:
         return ""
     issue, pull = fixes[0] if fixes else (None, max(wrote, key=lambda p: int(p[3:])))
+    pull_, issue_ = called(pull), called(issue or "")
     lines = []
     if issue:
         reporter = next(who for who, i in links("REPORTED") if i == issue)
-        lines.append(f"{issue} was resolved by {pull}. {reporter} reported {issue}.")
-    lines.append(f"{wrote[pull]} wrote {pull}, and it was released the same day.")
+        lines.append(f"{pull_} resolved {issue_}. {reporter} reported {issue_}.")
+    lines.append(f"{wrote[pull]} wrote {pull_}, and it was released the same day.")
     if path := next((f for p, f in links("MODIFIED") if p == pull), None):
-        lines.append(f"{pull} modified {path}.")
+        lines.append(f"{pull_} modified {path}.")
     if issue:
         if other := next((p for p in wrote if (issue, p) not in fixes), None):
-            lines.append(f"{other} resolved {issue}.")
-        lines.append(f"{issue} is still open.")
+            lines.append(f"{called(other)} resolved {issue_}.")
+        lines.append(f"{issue_.capitalize()} is still open.")
     return " ".join(lines)
 
 

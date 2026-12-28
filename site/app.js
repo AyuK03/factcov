@@ -48,7 +48,7 @@ worker.onmessage = ({ data }) => {
   if (data.ready) {
     engine = "ready";
     render();
-    return prove();
+    return waiting.size ? undefined : prove(); // the visitor has already asked for something else
   }
   const { resolve, reject } = waiting.get(data.id) ?? {};
   waiting.delete(data.id);
@@ -64,8 +64,9 @@ let repo = null; // the GitHub repository the worker holds: { repo, url, counts,
 // in `cut`; they are the same object while nothing is removed.
 let shown = null; // { graph, text, whole, result, cut, picked }
 let turn = 0;
+let editing = false;
+const drafts = {}; // what the visitor typed and has not checked yet, for each set of records
 
-const LEVEL = { SUPPORTED: 2, PARTIAL: 1, UNDETERMINED: 0, UNSUPPORTED: -1, CONTRADICTED: -1 };
 const VERDICTS = {
   SUPPORTED: ["yes", "Proved"],
   PARTIAL: ["unsure", "Partly proved"],
@@ -76,14 +77,14 @@ const VERDICTS = {
 const sentences = (result) => result.parts.filter((p) => typeof p !== "string");
 const same = (a, b) => a.join("\n") === b.join("\n");
 const canCut = () => engine !== "failed";
-// The sentence to explain first: one that a record contradicts, else one that is only partly proved.
+// The sentence to explain first: the one with the longest chain of records behind it.
 const first = (result) => {
-  const all = sentences(result);
-  const at = (test) => all.findIndex((s) => test(s) && s.paths.length);
-  return Math.max(0, [(s) => LEVEL[s.verdict] < 0, (s) => s.verdict === "PARTIAL", () => true].map(at).find((i) => i >= 0) ?? 0);
+  const chains = sentences(result).map((s) => Math.max(0, ...s.paths.map((p) => p.length)));
+  return Math.max(0, chains.indexOf(Math.max(...chains)));
 };
 
 function show(graph, text, result) {
+  editing = false;
   shown = { graph, text, whole: result, result, cut: [], picked: first(result) };
   render();
 }
@@ -96,6 +97,7 @@ async function check(graph, text) {
   try {
     const { result, ms } = await call({ type: "check", graph, text, cut: [] });
     if (mine !== turn) return;
+    delete drafts[graph];
     show(graph, text, result);
     const known = sentences(result).some((s) => s.named.length);
     if (known) status(`Checked in your browser in ${Math.max(1, Math.round(ms))} ms.`, "ok");
@@ -134,8 +136,8 @@ async function setCut(cut) {
     if (mine !== turn) return;
     shown = { ...shown, cut, result };
     render();
-    status(cut.length ? `Checked again without that link in ${Math.max(1, Math.round(ms))} ms.` : "The link is back, and so is the result.", "ok");
-    $("graph").querySelector(cut.length ? ".link.cut" : ".link[role=button]")?.focus({ preventScroll: true });
+    status(cut.length ? `Checked again without ${cut.length > 1 ? "those links" : "that link"} in ${Math.max(1, Math.round(ms))} ms.` : "Everything is back, and so is the result.", "ok");
+    ($("graph").querySelector(cut.length ? ".link.cut" : ".link[role=button]") ?? $("report").querySelector("[aria-pressed=true]"))?.focus({ preventScroll: true });
   } catch (error) {
     if (mine === turn && engine !== "failed") status(`The link could not be removed: ${error.message}`, "bad");
   }
@@ -157,7 +159,7 @@ const nodeOf = (id) => graphOf().nodes.find((n) => n.id === id);
 const called = (id) => {
   const { key, name } = nodeOf(id)?.props ?? {};
   if (kindOf(nodeOf(id) ?? { labels: [] }) === "Person" || kindOf(nodeOf(id) ?? { labels: [] }) === "File") return id;
-  return key ?? name ?? id.replace(/^pr-(\d+)$/, "PR $1");
+  return key ?? name ?? id.replace(/^pr-(\d+)$/, "PR $1").replace(/^issue-(\d+)$/, "issue $1");
 };
 const says = (e) => WORDS[e.rel] ?? e.rel.toLowerCase().replaceAll("_", " ");
 const linkText = (e) => `${called(e.src)} ${says(e)} ${called(e.dst)}`;
@@ -188,20 +190,21 @@ const linkFact = (e, words) => {
 };
 
 // Why a sentence got its verdict, in the words of the report.
-function why({ verdict, reason, paths }) {
+function why({ verdict, reason, paths, phrases }) {
   const plain = nodesIn(reason).reduce((t, id) => t.replaceAll(id, called(id)), reason);
   if (verdict === "SUPPORTED") return "Every word that carries meaning matches a record.";
   if (verdict === "PARTIAL") {
     const other = plain.match(/not checked: (.*)$/s)?.[1];
     const lines = [];
     if (reason.startsWith("possible cause")) lines.push(`The links and dates make it possible, but no record says “caused”.${paths.length ? " The picture below shows the chain." : ""}`);
-    if (other) lines.push(`No record says anything about “${other.split("; ").join("”, “")}”.`);
+    if (other) lines.push(`The checker found no record that confirms “${other.split("; ").join("” or “")}”.`);
     return lines.join(" ");
   }
   const pair = plain.match(/: no such path, (.*) to (.*)$/s);
   if (pair) return `No record links ${pair[2]} and ${pair[1]} in this way.`;
   if (reason.endsWith("the direction is wrong")) return "The records say it the other way round.";
-  return `${plain[0].toUpperCase()}${plain.slice(1)}.`;
+  const rest = phrases.some(([, colour]) => !colour) ? " The rest of the sentence is not counted as proved." : "";
+  return `${plain[0].toUpperCase()}${plain.slice(1)}.${rest}`;
 }
 const nodesIn = (text) => graphOf().nodes.map((n) => n.id).filter((id) => text.includes(id)).sort((a, b) => b.length - a.length);
 
@@ -367,11 +370,10 @@ function renderReport() {
     ...shown.result.parts.map((part) => {
       if (typeof part === "string") return part;
       const i = index++;
-      const [kind, word] = VERDICTS[part.verdict];
+      const [, word] = VERDICTS[part.verdict];
       const changed = part.verdict !== before[i].verdict;
       const node = el("span", { className: `sentence ${changed ? "changed" : ""}`, role: "button", tabIndex: 0, ariaPressed: String(i === shown.picked) },
-        ...part.phrases.map(([words, checked]) =>
-          el("span", { className: `report-${kind !== "unsure" ? kind : part.verdict === "PARTIAL" && checked ? "yes" : "unsure"}`, textContent: words })));
+        ...part.phrases.map(([words, colour]) => el("span", { className: `report-${colour || "none"}`, textContent: words })));
       node.setAttribute("aria-description", word);
       node.addEventListener("click", () => pick(i, true));
       node.addEventListener("keydown", (k) => {
@@ -387,8 +389,8 @@ function renderReport() {
 
 function renderProof() {
   const whole = sentences(shown.whole)[shown.picked], now = sentences(shown.result)[shown.picked];
-  $("proof").hidden = $("evidence").hidden = !now;
-  if (!now) return;
+  $("proof").hidden = $("evidence").hidden = !now || editing;
+  if (!now || editing) return;
   const [kind, word] = VERDICTS[now.verdict];
   $("said").textContent = now.sentence;
   $("verdict").className = kind;
@@ -403,20 +405,20 @@ function renderProof() {
   const on = draw();
   $("hint").textContent = !on
     ? whole.named.length > 1 ? "No link joins these records in the way the sentence says." : "This sentence is about one record, so no link is needed."
-    : canCut() ? "The yellow links carry the sentence. Select one to remove it and see what is no longer proved." : "The yellow links carry the sentence.";
+    : `${kind === "no" ? "The yellow links are on record. The sentence goes wrong elsewhere, as explained above." : "The yellow links carry this sentence."}${canCut() ? " Select one to remove it, and see what changes in the report." : ""}`;
 }
 
 function renderBroken() {
-  if (!shown.cut.length) return $("broke").replaceChildren();
+  if (!shown.cut.length || editing) return $("broke").replaceChildren();
   const removed = graphOf().edges.filter((e) => shown.cut.some((c) => same(c, [e.src, e.rel, e.dst])));
   const now = sentences(shown.result);
-  const lost = sentences(shown.whole).flatMap((s, i) => (LEVEL[now[i].verdict] < LEVEL[s.verdict] ? [`“${s.sentence}”`] : []));
-  const names = removed.map(linkText).join(", and ");
+  const changed = sentences(shown.whole).flatMap((s, i) => (now[i].verdict !== s.verdict ? [`“${s.sentence}” is now ${VERDICTS[now[i].verdict][1].toLowerCase()}.`] : []));
+  const names = removed.map((e) => `“${linkText(e)}”`).join(" and ");
+  const many = removed.length > 1;
   $("broke").replaceChildren(
-    el("p", { textContent: lost.length
-      ? `Without the record “${names}”, ${lost.length === 1 ? "one sentence loses" : `${lost.length} sentences lose`} proof: ${lost.join(" ")}`
-      : `Without the record “${names}”, every sentence keeps its result.` }),
-    el("div", { className: "chips" }, el("button", { type: "button", textContent: "Put it back", onclick: () => setCut([]) })));
+    el("p", { textContent: `Without the ${many ? "links" : "link"} ${names}, ${changed.length ? `${changed.length === 1 ? "one sentence changes" : `${changed.length} sentences change`}:` : "every sentence keeps its result."}` }),
+    el("ul", {}, ...changed.map((text) => el("li", { textContent: text }))),
+    el("div", { className: "chips" }, el("button", { type: "button", textContent: many ? "Put them back" : "Put it back", onclick: () => setCut([]) })));
 }
 
 function render() {
@@ -424,8 +426,8 @@ function render() {
   const { nodes } = graphOf();
   document.querySelector(`[name=graph][value=${graph}]`).checked = true;
   $("repo").hidden = graph !== "github";
-  $("editor").hidden = true;
-  $("report").hidden = $("score").hidden = $("edit").hidden = false;
+  $("editor").hidden = !editing;
+  $("report").hidden = $("score").hidden = $("edit").hidden = $("about").hidden = editing;
   $("edit").disabled = engine === "failed";
   $("about").replaceChildren(...about());
   renderReport();
@@ -437,8 +439,8 @@ function render() {
 
 function about() {
   const own = shown.text !== (shown.graph === "github" ? repo.report : sample.text);
-  const what = own ? "Your text." : shown.graph === "github" ? "Made from the repository’s records, with mistakes put in." : "Written by an AI about an invented outage, with mistakes put in.";
-  if (shown.graph !== "github") return [`${what} Select a sentence to see why.`];
+  const what = own ? "Your text." : shown.graph === "github" ? "Made from the repository’s records, with mistakes put in." : "An invented report, with mistakes put in on purpose.";
+  if (shown.graph !== "github") return [`${what} It is checked against ${graphOf().nodes.length} invented records. Select a sentence to see why.`];
   const { counts, read_on: read } = repo;
   const size = [["Issue", "issues"], ["PR", "pull requests"], ["Person", "people"], ["File", "files"]].map(([k, words]) => `${counts[k] ?? 0} ${words}`).join(", ");
   return [`${what} Select a sentence to see why. Records of `, el("a", { href: repo.url, textContent: repo.repo }),
@@ -457,9 +459,9 @@ function listAll() {
 
 function edit() {
   ++turn; // an answer still on its way must not close the editor
-  $("draft").value = shown.text;
-  $("editor").hidden = false;
-  $("report").hidden = $("score").hidden = $("edit").hidden = true;
+  editing = true;
+  $("draft").value = drafts[shown.graph] ?? shown.text;
+  render();
   $("draft").focus();
 }
 
@@ -504,11 +506,10 @@ async function openRepo(message) {
 
 function numbers({ total: { true: right, false: wrong } }) {
   $("numbers").append(
-    el("p", { textContent: `We check it with ${wrong.sentences} false and ${right.sentences} true sentences about the small invented outage. It called ${wrong.refuted} of the false ones false, and marked the other ${wrong.partly + wrong.unchecked} as not fully checked. It accepted ${wrong.proved}. Of the true ones it proved ${right.proved} and rejected ${right.refuted}.` }),
-    el("p", { textContent: "This is not an accuracy score. We wrote many of these sentences, and changed the rules with all of them in view. In a review that aimed at weak rules, 69 of 104 false sentences got through. Those causes are fixed, but expect others. A test on sentences and records it has never seen comes next." }),
-    el("p", {},
-      "The project began as a way to find answers in a graph. Plain search did that better, and ",
-      el("a", { href: "https://github.com/AyuK03/factcov/blob/main/docs/earlier-experiment.md", textContent: "that result is published too" }), "."),
+    el("p", { textContent: "An automated reviewer attacked the rules. First it wrote sentences without reading the code. Of 149 false ones, none was called proved. Of 100 true ones, 71 were fully proved and 3 were wrongly called false." }),
+    el("p", { textContent: "Then it read the code and aimed at weak rules: 69 of 104 false sentences got through. Those causes are fixed, but the fixed version has not had another round like that. Expect more gaps." }),
+    el("p", { textContent: `${wrong.sentences + right.sentences} sentences now run as a regression test. They keep known mistakes fixed, and they are not an accuracy score. How well it does on reports and records from elsewhere is not measured yet. That comes next.` }),
+    el("p", {}, el("a", { href: "https://github.com/AyuK03/factcov#how-well-does-it-work", textContent: "All numbers and known limits" })),
   );
 }
 
@@ -516,8 +517,11 @@ $("edit").addEventListener("click", edit);
 $("editor").addEventListener("submit", (event) => {
   event.preventDefault();
   if ($("draft").value.trim()) check(shown.graph, $("draft").value);
+  else status("There is nothing to check yet. Write or paste a report first.", "bad");
 });
-$("reset").addEventListener("click", original);
+$("draft").addEventListener("input", () => { drafts[shown.graph] = $("draft").value; });
+$("cancel").addEventListener("click", () => { editing = false; render(); $("edit").focus(); });
+$("reset").addEventListener("click", () => { delete drafts[shown.graph]; original(); });
 $("all").addEventListener("toggle", () => { if ($("all").open && shown) listAll(); });
 for (const radio of document.querySelectorAll("[name=graph]")) radio.addEventListener("change", () => { if (sample) original(); });
 $("repo").addEventListener("submit", (event) => {

@@ -46,6 +46,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .chips:empty { display: none; }
 .chips button { background: var(--bg); border: 0; border-radius: 6px; padding: .5rem .8rem; min-height: 40px; text-align: left; font-size: .95rem; }
 .chips button:hover { background: #dde2e7; }
+.chips .go { background: var(--ink); padding: .5rem 1.6rem; }
+.chips .go:hover { background: #2c3843; }
 .chips button[aria-pressed=true] { background: var(--marker); font-weight: 650; }
 button:disabled { opacity: .5; cursor: default; }
 #repo { margin-top: 1rem; }
@@ -95,6 +97,7 @@ textarea { display: block; }
 .sentence[aria-pressed=true] { background: var(--marker); }
 .sentence.changed { outline: 2px dashed var(--no); outline-offset: 1px; }
 /* Each result has its own line as well as its own colour. */
+.report-no { background: #fbe3e1; }
 .report-yes, .key .yes { text-decoration: underline 2px solid var(--yes); }
 .report-no, .key .no { text-decoration: underline 2px wavy var(--no); }
 .report-unsure, .key .unsure { text-decoration: underline 3px dotted var(--unsure); }
@@ -119,7 +122,9 @@ textarea { display: block; }
 .facts-soft { color: var(--soft); display: block; font-size: .95rem; }
 #broke:empty { display: none; }
 #broke { margin-top: 1rem; }
-#broke p { margin: 0; max-width: 75ch; }
+#broke p { margin: 0; }
+#broke p, #broke ul { max-width: 75ch; }
+#broke ul { margin: .35rem 0 0; padding-left: 1.25rem; }
 
 details { margin-top: 1.75rem; border-top: 1px solid var(--line); padding-top: 1.25rem; }
 summary { width: fit-content; font-weight: 700; cursor: pointer; }

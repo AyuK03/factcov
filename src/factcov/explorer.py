@@ -16,7 +16,16 @@ import relate
 from factcov.cypher import read_store, write_graph
 from factcov.graph import Edge, Node, Subgraph
 from factcov.vault import TEXT_INDEX
-from factcov.verifier import Verifier
+from factcov.verifier import FAILING, Verdict, Verifier
+
+# The colour of a sentence, and of the words in it that stand apart.
+_COLOURS = {
+    Verdict.SUPPORTED: ("yes", "yes"),
+    Verdict.PARTIAL: ("yes", "unsure"),
+    Verdict.UNDETERMINED: ("unsure", "unsure"),
+    Verdict.UNSUPPORTED: ("no", "no"),
+    Verdict.CONTRADICTED: ("no", "no"),
+}
 
 
 def read_all(db: relate.Connection) -> dict[str, list[dict[str, Any]]]:
@@ -40,7 +49,8 @@ def checker(graph: Mapping[str, Any], cut: Iterable[Iterable[str]] = ()) -> Veri
 
 def coloured(records: Verifier, text: str) -> dict[str, Any]:
     """Check a text and return it in order, ready to colour: each part is the text between two
-    sentences, or a sentence with its verdict and its phrases, [words, whether checked]."""
+    sentences, or a sentence with its verdict and its phrases, [words, colour]. A phrase without a
+    colour stands beside the words that a record contradicts, and is not counted as proved."""
     report = records.verify(text)
     parts: list[Any] = []
     at = 0
@@ -49,11 +59,15 @@ def coloured(records: Verifier, text: str) -> dict[str, Any]:
         words = (re.escape(w).replace(r"\-", "[-\u2011]") for w in f.sentence.split())
         found = re.compile(r"\s+".join(words)).search(text, at)
         start, end = found.span() if found else (at, at)
+        rest, apart = _COLOURS[f.verdict]
+        places = f.unchecked_at
+        if f.verdict in FAILING and f.wrong_at:
+            rest, places = "", (f.wrong_at,)
         phrases, done = [], 0
-        for a, b in f.unchecked_at:
-            phrases += [[f.sentence[done:a], True], [f.sentence[a:b], False]]
+        for a, b in places:
+            phrases += [[f.sentence[done:a], rest], [f.sentence[a:b], apart]]
             done = b
-        phrases.append([f.sentence[done:], True])
+        phrases.append([f.sentence[done:], rest])
         parts += [
             text[at:start],
             {

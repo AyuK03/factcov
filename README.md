@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/AyuK03/factcov/actions/workflows/ci.yml/badge.svg)](https://github.com/AyuK03/factcov/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)
 
-**[Try it in your browser](https://ayuk03.github.io/factcov/).** It opens on a coloured report. Select a sentence to see the records behind it, remove a record to see what loses its proof, or paste your own text. Nothing to install, no account, no key.
+**[Try it in your browser](https://ayuk03.github.io/factcov/).** It opens on a coloured report. Select a sentence to see the records behind it, remove a link to see what loses its proof, or paste your own text. Nothing to install, no account, no key.
 
 Built by Ayushi and Harshit Kandpal.
 
@@ -103,6 +103,7 @@ The last row matters most: someone who knows the rules can find sentences that s
 - Unusual wording is reported as not checked, even when it is true.
 - It compares text with records. If a record is wrong, a sentence that repeats it is still "proved".
 - Two true statements side by side can suggest a link that no record holds: "INC-88 is resolved: PR 412 changed jwt_ttl" is called proved.
+- A wrong date is called contradicted only after a word such as "started" or "merged". In "INC-88 affected checkout-api on 28 November 2026" it is only "not checked".
 - Each sentence is read alone. A true sentence under the heading "Rejected ideas" is still "proved".
 - "The value broke the rule" is only partly understood: the numbers are checked, the word "broke" is not.
 

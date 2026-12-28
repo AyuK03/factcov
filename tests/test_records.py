@@ -100,7 +100,6 @@ def test_contradicted(seed, sentence, said):
         ("four hours later", "PR 415 resolved INC-88 {}."),
         ("only", "PR 420 {} modified search-api."),
         ("DNS failure", "PR 420 and a {} caused INC-91."),
-        ("PR 999", "PR 420 and {} caused INC-91."),
         ("200ms", "PR 420 caused INC-91 in {}."),
         ("60 customers", "PR 415 resolved INC-88 for {}."),
         ("2000ms", "PR 420 caused INC-91 with search_timeout at {}."),
@@ -113,6 +112,21 @@ def test_an_invented_addition_is_named_as_not_checked(seed, addition, sentence):
     found = seed.check(sentence.format(addition))
     assert found.verdict is Verdict.PARTIAL, (found.verdict, found.reason)
     assert addition in " | ".join(found.unchecked), found.unchecked
+
+
+@pytest.mark.parametrize(
+    "sentence", ["PR 999 changed the banner.", "PR 420 and PR 999 caused INC-91."]
+)
+def test_a_record_that_does_not_exist_is_named(seed, sentence):
+    found = seed.check(sentence)
+    assert found.verdict is Verdict.UNSUPPORTED
+    assert found.reason == "PR 999 is not in the records"
+
+
+@pytest.mark.parametrize("term", ["UTF-8", "TLS-1.3", "us-east-1", "top-10", "JIRA-123"])
+def test_an_ordinary_term_is_not_taken_for_a_missing_record(seed, term):
+    found = seed.check(f"PR 412 changed jwt_ttl for {term} users.")
+    assert found.verdict is Verdict.PARTIAL, found.reason
 
 
 def test_a_chain_is_a_possible_cause_not_a_recorded_one(seed):
@@ -134,7 +148,6 @@ def test_a_chain_is_a_possible_cause_not_a_recorded_one(seed):
         "PR 420 did not cause INC-91.",
         "PR 420 may have caused INC-91.",
         "PR 420 caused the outage.",
-        "PR 999 changed the banner.",
         "INC-88 and PR 412.",
     ],
 )
@@ -213,7 +226,6 @@ def test_coverage_counts_the_words_that_carry_meaning(seed):
             "checkoutservice",
         ),
         ("inc-203 (SEV-2) and inc-204 (SEV-1) affected checkoutservice.", "inc-203"),
-        ("INC-88 started inc-105, a SEV-1 incident.", "INC-88"),
         # The fix that caused the next incident did not "restore" anything the records know.
         ("pr-330 restored gateway-timeout to 800ms and caused inc-107.", "restored"),
         ("adr-004 caps cart-ttl at 3.", "cart-ttl"),

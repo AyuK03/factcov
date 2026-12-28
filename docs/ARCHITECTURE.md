@@ -29,7 +29,7 @@ flowchart TD
 | SUPPORTED | Proved | A record settles every word that carries meaning |
 | PARTIAL | Partly proved | Records settle some words; the rest are listed |
 | CONTRADICTED | Contradicted | A record says something else |
-| UNSUPPORTED | Not on record | The stated link is not in the records |
+| UNSUPPORTED | Not on record | The stated link, or a record it names, is not in the records |
 | UNDETERMINED | Not checked | No record settles any of it |
 
 **Coverage works by claiming words.** Each check marks the words it compared with a record. Afterwards, every unmarked word is reported, except for a short closed list of words that carry no claim, such as "the" and "was" (`_NEUTRAL`). An unknown word is therefore reported, never ignored. Proof belongs to a place in the sentence, not to a record: if INC-88 is proved in one clause and named again in another, the second mention still needs its own proof. In a list, a value has to be true of every member. This is the design decision the project rests on: a gap in the rules shows up as "not checked" instead of "proved".

@@ -187,18 +187,18 @@ def test_the_example_report_shows_every_outcome(repo):
     with checker(repo["graph"]) as records:
         parts = coloured(records, repo["report"])["parts"]
     assert [(p["sentence"], p["verdict"]) for p in parts if p != " "] == [
-        ("issue-3 was resolved by pr-14.", "SUPPORTED"),
-        ("@ghost reported issue-3.", "SUPPORTED"),
-        ("@cat wrote pr-14, and it was released the same day.", "PARTIAL"),
-        ("pr-14 modified lib/app.py.", "SUPPORTED"),
-        ("pr-13 resolved issue-3.", "UNSUPPORTED"),
-        ("issue-3 is still open.", "CONTRADICTED"),
+        ("PR 14 resolved issue 3.", "SUPPORTED"),
+        ("@ghost reported issue 3.", "SUPPORTED"),
+        ("@cat wrote PR 14, and it was released the same day.", "PARTIAL"),
+        ("PR 14 modified lib/app.py.", "SUPPORTED"),
+        ("PR 13 resolved issue 3.", "UNSUPPORTED"),
+        ("Issue 3 is still open.", "CONTRADICTED"),
     ]
 
 
 def test_a_repository_without_fixes_or_changes_still_gets_a_report():
     wrote = {"src": "@ann", "rel": "WROTE", "dst": "pr-7", "props": {}}
-    assert github.example_report({"nodes": [], "edges": [wrote]}).startswith("@ann wrote pr-7")
+    assert github.example_report({"nodes": [], "edges": [wrote]}).startswith("@ann wrote PR 7")
     assert github.example_report({"nodes": [], "edges": []}) == ""
 
 

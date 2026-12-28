@@ -63,11 +63,12 @@ for (const width of [1280, 375]) {
   await page.reload();
   await sentence("INC-88 was a SEV-1").waitFor();
   await says("the same result as the command-line tool");
-  await pressed("10 minutes");
-  assert.match(await page.locator("#proof").textContent(), /Contradicted10 minutes is not the new value \(900s\)/);
+  await pressed("PR 412 caused"); // the longest chain
+  await sentence("10 minutes").click();
+  assert.match(await page.locator("#proof").textContent(), /Contradicted10 minutes is not the new value \(900s\)\. The rest/);
   assert.equal(await page.locator("#facts mark").first().textContent(), "900s");
   assert.deepEqual(await colours("nobody had"), ["yes: PR 412 shortened jwt_ttl from 3600s to 60s, and", "unsure: nobody had reviewed", "yes: it."]);
-  assert.deepEqual(await colours("still open"), ["no: INC-88 is still open."]);
+  assert.deepEqual(await colours("10 minutes"), ["none: PR 415 resolved INC-88 by raising jwt_ttl to", "no: 10 minutes", "none: ."]);
   const score = await page.locator("#percent").textContent();
 
   // Remove a link: the picture stays, the page says what lost its proof, and one press undoes it.
@@ -79,18 +80,28 @@ for (const width of [1280, 375]) {
   await says("Checked again without that link");
   assert.equal(await page.locator("#graph .node").count(), boxes, "the picture must not vanish");
   assert.equal(await page.locator("#graph .wire.cut").count(), 1);
-  assert.match(await page.locator("#broke").textContent(), /PR 412 modified jwt_ttl”, 2 sentences lose proof/);
+  assert.match(await page.locator("#broke").textContent(), /PR 412 modified jwt_ttl”, 2 sentences change:.*is now not on record/);
   assert.match(await page.locator("#verdict").textContent(), /Not on record.*No record links/);
   assert.equal(await page.locator(".sentence.changed").count(), 2);
   assert.notEqual(await page.locator("#percent").textContent(), score);
   await page.getByRole("button", { name: "Put it back" }).click();
-  await says("The link is back");
+  await says("back, and so is the result");
   assert.equal(await page.locator("#graph .wire.cut, .sentence.changed").count(), 0);
   assert.equal(await page.locator("#percent").textContent(), score);
   await link("Remove the link: session-cache reads jwt_ttl").click();
   await says("Checked again without that link");
   await link("Put back the link: session-cache reads jwt_ttl").click(); // the picture undoes it too
-  await says("The link is back");
+  await says("back, and so is the result");
+
+  // A sentence that is wrong either way still says that its result changed.
+  await sentence("10 minutes").click();
+  await link("Remove the link: INC-88 resolved by PR 415").click();
+  await says("Checked again without that link");
+  assert.match(await page.locator("#broke").textContent(), /one sentence changes:.*10 minutes.*is now not on record/);
+  await link("Remove the link: PR 415 modified jwt_ttl").click();
+  await says("Checked again without those links");
+  await page.getByRole("button", { name: "Put them back" }).click();
+  await says("back, and so is the result");
 
   // Every sentence can be explained, whatever its result.
   for (const s of await page.locator(".sentence").all()) {
@@ -104,9 +115,20 @@ for (const width of [1280, 375]) {
     await page.fill("#draft", text);
     await page.click("#editor button[type=submit]");
   };
+  await page.click("#edit");
+  const shade = await page.locator("#editor .go").evaluate((b) => [getComputedStyle(b).color, getComputedStyle(b).backgroundColor]);
+  assert.deepEqual(shade, ["rgb(255, 255, 255)", "rgb(18, 24, 31)"], "the button must be readable");
+  await page.fill("#draft", "");
+  await page.click("#editor .go");
+  await says("There is nothing to check yet");
+  await page.fill("#draft", "half a report");
+  await page.click("#cancel");
+  await page.click("#edit");
+  assert.equal(await page.inputValue("#draft"), "half a report", "cancel keeps what was typed");
+  await page.click("#cancel");
   await paste("# Outage\n\n- PR 412 caused INC-88, a minor SEV-3 incident.\n- PR 415 resolved INC-88.\n- <b>INC-88</b> was bad.");
   await says("Checked in your browser");
-  assert.deepEqual(await colours("minor SEV-3"), ["no: PR 412 caused INC-88, a minor SEV-3 incident."]);
+  assert.deepEqual(await colours("minor SEV-3"), ["none: PR 412 caused INC-88, a minor", "no: SEV-3", "none: incident."]);
   assert.deepEqual(await colours("PR 415 resolved"), ["yes: PR 415 resolved INC-88."]);
   assert.match(await page.locator("#report").textContent(), /# Outage\n\n- PR 412.*<b>INC-88<\/b> was bad/s);
   await sentence("# Outage").click();
@@ -131,12 +153,12 @@ for (const width of [1280, 375]) {
   };
   await build("https://github.com/acme/widgets/issues");
   await page.locator("#about", { hasText: "acme/widgets: 2 issues, 1 pull requests, 2 people, 1 files, read from GitHub just now" }).waitFor();
-  assert.deepEqual(await colours("issue-7 was resolved by pr-8"), ["yes: issue-7 was resolved by pr-8."]);
-  assert.deepEqual(await colours("same day"), ["yes: @bob wrote pr-8, and it was", "unsure: released the same day", "yes: ."]);
-  assert.deepEqual(await colours("still open"), ["no: issue-7 is still open."]);
-  await sentence("issue-7 was resolved by pr-8").click();
+  assert.deepEqual(await colours("PR 8 resolved issue 7"), ["yes: PR 8 resolved issue 7."]);
+  assert.deepEqual(await colours("same day"), ["yes: @bob wrote PR 8, and it was", "unsure: released the same day", "yes: ."]);
+  assert.deepEqual(await colours("still open"), ["none: Issue 7", "no: is still open", "none: ."]);
+  await sentence("PR 8 resolved issue 7").click();
   assert.match(await page.locator("#facts").textContent(), /<b>empty<\/b> input \(N1\)/, "a title is shown as text");
-  assert.equal(await page.locator("#facts a").first().getAttribute("href"), "https://github.com/acme/widgets/issues/7");
+  assert.equal(await page.locator('#facts a[href="https://github.com/acme/widgets/issues/7"]').count(), 1);
   await build("acme/none");
   await says("GitHub has no public repository with that name");
   await build("busy/repo");
@@ -144,15 +166,24 @@ for (const width of [1280, 375]) {
   await paste("@bob wrote pr-8.");
   await says("Checked in your browser");
   assert.deepEqual(await colours("@bob"), ["yes: @bob wrote pr-8."], "the last repository is still there");
-  if (process.env.SHOTS) {
-    await page.locator("[name=graph][value=sample]").check();
-    await says("the same result as the command-line tool");
-    await page.evaluate(() => scrollTo(0, 0));
-  }
+  // What is typed while the checker loads is kept, and the sample's own message does not appear.
+  await page.route("**/engine/factcov.zip", async (route) => { await new Promise((r) => setTimeout(r, 1500)); await route.continue(); }, { times: 1 });
+  await page.reload();
+  await page.click("#edit");
+  await page.fill("#draft", "PR 420 caused INC-91.");
+  await says("Checked again in your browser");
+  assert.equal(await page.inputValue("#draft"), "PR 420 caused INC-91.");
+  await page.click("#editor .go");
+  await says("Checked in your browser");
+  assert.deepEqual(await colours("PR 420"), ["yes: PR 420 caused INC-91."]);
 
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   assert.ok(wide <= 0, `the page scrolls sideways by ${wide}px at ${width}px`);
   assert.deepEqual(problems, []);
+  if (process.env.SHOTS) {
+    await page.reload();
+    await says("the same result as the command-line tool");
+  }
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/site-${width}.png`, fullPage: true });
   await page.close();
   console.log(`${width}px wide: ok`);

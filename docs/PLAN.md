@@ -5,12 +5,12 @@ FactCov does one thing: it shows which parts of an AI-written incident report th
 | Milestone | Done when | Status |
 | --- | --- | --- |
 | 1. A checker you can trust | The sentences that fooled the earlier version get the right result, and the page claims nothing false | Done |
-| 2. A demo that explains itself in one minute | Someone who has never seen it can say what it does after a minute, without help | Next |
+| 2. A demo that explains itself in one minute | Someone who has never seen it can say what it does after a minute, without help | Live. Waiting for an outside reviewer and a first-time user |
 | 3. Proof on text we did not write | Results on about 200 frozen sentences are published, good or bad | Not started |
 
 ## Milestone 2
 
-- The page opens with a short AI-written report, already coloured. Clicking a phrase shows the record behind it. Visitors can edit the report or paste their own.
+- The page opens with a short invented report with mistakes put in, already coloured. Selecting a sentence shows the records behind it. Visitors can edit the report or paste their own.
 - Clicking a link in the evidence keeps the picture, shows the removed link as a dashed red line, says what broke, and offers to put it back.
 - An independent reviewer and a first-time user try it, and what they find is fixed.
 

@@ -25,7 +25,7 @@
 <main>
   <section class="hero">
     <h1>AI wrote the incident report. <mark>Can you sign it off?</mark></h1>
-    <p>FactCov checks every word of it against your records. It works like test coverage, but for writing, and no second AI is involved.</p>
+    <p>FactCov compares it with your records and shows which words they prove, which they contradict, and which they say nothing clear about. It is test coverage, but for writing. No second AI is involved.</p>
   </section>
 
   <section id="demo" class="bench" aria-label="Demo">
@@ -41,10 +41,10 @@
           <label class="q" for="draft">Report to check</label>
           <textarea id="draft" rows="11" spellcheck="false" maxlength="5000"></textarea>
           <p class="note">Only the records listed below can prove or contradict it.</p>
-          <div class="chips"><button class="go" type="submit">Check it</button><button id="reset" type="button">Bring back the sample</button></div>
+          <div class="chips"><button class="go" type="submit">Check it</button><button id="cancel" type="button">Cancel</button><button id="reset" type="button">Bring back the sample</button></div>
         </form>
         <div id="score">
-          <p><strong id="percent"></strong> of the words are proved by a record</p>
+          <p><strong id="percent"></strong> of the words that carry meaning are proved by a record</p>
           <div class="bar" aria-hidden="true"><span id="bar"></span></div>
           <ul class="key">
             <li><span class="yes">Proved</span></li>
@@ -98,7 +98,7 @@
     <ol class="steps">
       <li><h3>Find the records</h3><p>It looks for the names in each sentence: an incident, a change, a service, a setting, a rule. It accepts them as people write them, such as “PR 412”.</p></li>
       <li><h3>Compare what is said</h3><p>Links and their direction, dates, numbers, severity, status and limits are compared with the records. A cause counts as proved only if a record names it. A chain that merely fits is called a possible cause.</p></li>
-      <li><h3>Count what is left</h3><p>Any other word that carries meaning is listed as not checked. So “PR 412 caused INC-88 by deleting the database” is never called proved.</p></li>
+      <li><h3>Count what is left</h3><p>Any other word that carries meaning is marked as not checked. So “PR 412 caused INC-88 by deleting the database” is never called proved.</p></li>
       <li><h3>Same text, same result</h3><p>The rules are fixed and no AI model is used. This page runs the same Python code as the command line, in your browser.</p></li>
     </ol>
   </section>

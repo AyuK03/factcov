@@ -76,14 +76,48 @@ def test_a_wrapped_line_and_a_special_hyphen_are_found(sample):
     ]
 
 
-def test_only_the_words_that_no_record_settles_are_marked(sample):
-    text = "PR 412 caused INC-88 by deleting the production database, and PR 412 changed jwt_ttl."
-    (found,) = said(check(sample, text))
-    assert found["verdict"] == "PARTIAL"
-    assert [words for words, checked in found["phrases"] if not checked] == [
-        "caused",
-        "deleting the production database",
-    ]
+@pytest.mark.parametrize(
+    ("sentence", "verdict", "apart"),
+    [
+        (
+            "PR 412 caused INC-88 by deleting the production database, and PR 412 changed jwt_ttl.",
+            "PARTIAL",
+            {"unsure": ["caused", "deleting the production database"]},
+        ),
+        (
+            "PR 415 resolved INC-88 by raising jwt_ttl to 10 minutes.",
+            "CONTRADICTED",
+            {"no": ["10 minutes"]},
+        ),
+        ("PR 412 caused INC-88, a minor SEV-3 incident.", "CONTRADICTED", {"no": ["SEV-3"]}),
+        ("PR 412 raised jwt_ttl.", "CONTRADICTED", {"no": ["raised"]}),
+        ("INC-88 started on 28 November 2026.", "CONTRADICTED", {"no": ["28 November 2026"]}),
+        ("jwt_ttl must stay at or above 300s.", "CONTRADICTED", {"no": ["at or above 300s"]}),
+        ("INC-88 was resolved by PR 999.", "UNSUPPORTED", {"no": ["PR 999"]}),
+        ("PR 999 broke it.", "UNSUPPORTED", {"no": ["PR 999"]}),
+        # No single word is wrong here, so the whole sentence is.
+        ("PR 420 resolved INC-88.", "UNSUPPORTED", {"no": ["PR 420 resolved INC-88."]}),
+    ],
+)
+def test_only_the_words_in_question_stand_apart(sample, sentence, verdict, apart):
+    (found,) = said(check(sample, sentence))
+    assert found["verdict"] == verdict, found["reason"]
+    for colour, words in apart.items():
+        assert [w for w, c in found["phrases"] if c == colour] == words
+
+
+@pytest.mark.parametrize(
+    ("sentence", "verdict"),
+    [
+        ("INC-88 started at 02:00 UTC on 29 November 2026.", "SUPPORTED"),
+        ("INC-88 started at 03:00 UTC on 29 November 2026.", "PARTIAL"),
+        ("PR 999 did not cause INC-88.", "UNDETERMINED"),
+        ("PR 999 may have caused INC-88.", "UNDETERMINED"),
+    ],
+)
+def test_times_before_dates_and_unknown_records(sample, sentence, verdict):
+    (found,) = said(check(sample, sentence))
+    assert found["verdict"] == verdict, found["reason"]
 
 
 def test_open_is_wrong_even_if_no_record_is_open():
