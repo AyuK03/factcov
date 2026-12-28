@@ -115,6 +115,8 @@ events:
   until: resolved_at
   occurred: occurred_at
   happened: occurred_at
+  took place: occurred_at
+  starting: occurred_at
   started: occurred_at
   began: occurred_at
   decided: decided_at

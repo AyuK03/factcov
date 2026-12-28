@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is this sentence true?</title>
+<style>
+  body { font: 1.05rem/1.55 system-ui, sans-serif; color: #12181f; background: #eceff2; margin: 0; }
+  main { max-width: 46rem; margin: 0 auto; padding: 1.25rem; }
+  section, details { background: #fff; border-radius: .6rem; padding: 1rem 1.25rem; margin: 0 0 1rem; }
+  h1 { font-size: 1.3rem; margin: .25rem 0 1rem; } h2 { font-size: 1rem; margin: 0 0 .5rem; }
+  #sentence { font-size: 1.25rem; line-height: 2; }
+  .word { font: inherit; background: none; border: 0; border-bottom: 2px solid transparent; padding: 0 .12em; cursor: pointer; }
+  .word[aria-pressed=true] { background: #ffd9d6; border-color: #b3261e; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font: .95rem/1.5 ui-monospace, monospace; margin: 0; }
+  .answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .6rem; }
+  .answers button, .nav button { font: inherit; text-align: left; padding: .6rem .8rem; border: 2px solid #c5ccd3; border-radius: .5rem; background: #fff; cursor: pointer; }
+  .answers button[aria-pressed=true] { border-color: #12181f; background: #ffe45c; }
+  .answers small { display: block; color: #4b5661; }
+  .nav { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+  .nav button:disabled { opacity: .4; }
+  #say { color: #b3261e; min-height: 1.6em; margin: .5rem 0 0; }
+  :focus-visible { outline: 3px solid #1a5fb4; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Is this sentence true? <span id="count"></span></h1>
+  <details id="help">
+    <summary><strong>How to answer</strong></summary>
+    <p>Use only the records shown, not what you know or can guess. Choose one answer for the sentence:</p>
+    <ul>
+      <li><strong>True:</strong> the records show everything it says. Simple date arithmetic is allowed.</li>
+      <li><strong>Wrong:</strong> at least one part disagrees with the records. Click those words.</li>
+      <li><strong>Added:</strong> nothing disagrees, but at least one part is not in the records. Click those words.</li>
+      <li><strong>Cannot tell:</strong> the sentence is unclear.</li>
+    </ul>
+    <p>If both Wrong and Added fit, choose Wrong and click both parts. If a sentence names an author, a fix, an affected component or a changed file that the records do not list, that is Wrong.</p>
+    <p>Your answers are kept in this browser, so you can stop and come back. Please do not discuss them with the other person.</p>
+  </details>
+  <section><h2>Sentence</h2><div id="sentence"></div></section>
+  <section><h2>Records</h2><pre id="records"></pre></section>
+  <section>
+    <h2>Your answer</h2>
+    <div class="answers" id="answers"></div>
+    <p id="say" role="status"></p>
+    <div class="nav">
+      <button id="back" type="button">Back</button>
+      <button id="next" type="button">Next</button>
+      <button id="save" type="button">Save my answers as a file</button>
+    </div>
+  </section>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const { who, cases } = JSON.parse($("data").textContent);
+const KEY = `factcov-labels-${who}-${cases.length}-${cases[0]?.sentence}`;
+const labels = JSON.parse(localStorage.getItem(KEY) ?? "{}");
+const ANSWERS = [["true", "True", "The records show all of it"], ["wrong", "Wrong", "A part disagrees"], ["added", "Added", "A part is not in the records"], ["unclear", "Cannot tell", "The sentence is unclear"]];
+let at = Math.max(0, cases.findIndex((c) => !done(c)));
+
+function done(c) {
+  const l = labels[c.id];
+  return Boolean(l?.label) && (!["wrong", "added"].includes(l.label) || l.marked.length > 0);
+}
+function set(change) {
+  const id = cases[at].id;
+  labels[id] = { label: null, marked: [], ...labels[id], ...change };
+  if (["true", "unclear"].includes(labels[id].label)) labels[id].marked = [];
+  localStorage.setItem(KEY, JSON.stringify(labels));
+  draw();
+}
+function button(className, pressed, onclick, ...children) {
+  const b = Object.assign(document.createElement("button"), { type: "button", className, onclick });
+  b.setAttribute("aria-pressed", pressed);
+  b.append(...children);
+  return b;
+}
+function draw() {
+  const c = cases[at], l = labels[c.id] ?? { label: null, marked: [] };
+  const left = cases.filter((x) => !done(x)).length;
+  $("count").textContent = `(${at + 1} of ${cases.length}, ${left} left)`;
+  $("records").textContent = c.records;
+  const focus = [...document.querySelectorAll("button")].indexOf(document.activeElement);
+  $("sentence").replaceChildren(...c.sentence.match(/\S+/g).flatMap((w, i) => [
+    button("word", l.marked.includes(i), () => {
+      const marked = l.marked.includes(i) ? l.marked.filter((x) => x !== i) : [...l.marked, i].sort((a, b) => a - b);
+      set({ marked, label: ["wrong", "added"].includes(l.label) ? l.label : null });
+    }, w), " "]));
+  $("answers").replaceChildren(...ANSWERS.map(([value, name, help]) => {
+    const small = Object.assign(document.createElement("small"), { textContent: help });
+    return button("", l.label === value, () => set({ label: value }), name, small);
+  }));
+  if (focus >= 0) document.querySelectorAll("button")[focus]?.focus();
+  $("say").textContent = ["wrong", "added"].includes(l.label) && !l.marked.length ? "Click the words in the sentence that are wrong or added." : l.marked.length && !l.label ? "Now choose Wrong or Added." : "";
+  $("back").disabled = at === 0;
+  $("next").disabled = at === cases.length - 1 || !done(c);
+}
+$("back").onclick = () => { at--; draw(); };
+$("next").onclick = () => { at++; draw(); scrollTo(0, 0); };
+$("save").onclick = () => {
+  const left = cases.filter((c) => !done(c)).length;
+  if (left && !confirm(`${left} sentences have no complete answer yet. Save anyway?`)) return;
+  const file = new Blob([JSON.stringify({ who, labels }, null, 1)], { type: "application/json" });
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(file), download: `labels-${who}.json` });
+  a.click();
+};
+$("help").open = !Object.keys(labels).length;
+draw();
+</script>
+</body>
+</html>

@@ -26,9 +26,12 @@ The two results are never merged. Neither source holds recorded causes, old and 
 
 ## The sentences
 
-- `granite4:micro` (Apache-2.0) writes the reports on a laptop. Each report comes from one excerpt of at most 3,000 tokens, in plain text with the source's own field names, never FactCov's.
-- The labellers, FactCov, both models and the baselines all get that same excerpt and nothing else. If it leaves something out, such as a list of changed files, it says so.
-- At most five sentences per report. 200 are drawn with a fixed random seed, and nothing is rewritten by hand.
+- `granite4:micro` (Apache-2.0) writes 45 incident reports and 15 change reports on a laptop. Each comes from one excerpt: three incidents, or three merged pull requests with the issues they close, drawn with a fixed seed. It is plain text with the source's own field names, never FactCov's.
+- An incident without an affected service, and a pull request with more than eight files or no issue, is not drawn. The text of status updates is not used, because it is not a record.
+- Titles on a status page are not unique, so incidents are numbered from the oldest. People in the change reports get invented names, because a model may write something false about them.
+- The labellers, FactCov, both models and the baselines all get that same excerpt and nothing else.
+- Only a full sentence that names an incident, issue or pull request by its number is used, because "It was fixed quickly" cannot be judged alone. This leaves out much of a report, so the result is not about whole reports.
+- At most five sentences per report. 150 incident sentences and 50 change sentences are drawn with a fixed random seed, and nothing is rewritten by hand.
 - Published with them: how many sentences the reports held and how many were left out, with the reason. A sentence that names a record that does not exist stays in.
 - The mistakes are the model's own. If there are few, that number is published as it is. Sentences with a swapped name or date may be scored as an extra, never in the main result.
 
@@ -45,7 +48,7 @@ For each sentence, using only the records shown:
 | Added | Nothing disagrees, but at least one part is not in the records. Mark those words. |
 | Cannot tell | The sentence is unclear. |
 
-If both Wrong and Added fit, choose Wrong and mark both parts. A missing author, fix or affected service is Wrong. A missing file is Wrong only if the list of files is shown.
+If both Wrong and Added fit, choose Wrong and mark both parts. If the sentence names an author, a fix, an affected service or a changed file that the records do not list, that is Wrong.
 
 ## What is reported
 
@@ -72,6 +75,8 @@ If the interval crosses the line, the result is "not settled". With 100 sentence
 | `qwen3:8b` as a judge (Apache-2.0) | One saved prompt, temperature 0: supported, contradicted, or not in the records. An unreadable answer means "not proved" |
 
 Everything gets one sentence at a time.
+
+The tools are in [`eval/proof/`](../eval/proof/__main__.py).
 
 ## What happens with the result
 

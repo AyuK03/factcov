@@ -225,9 +225,10 @@ def generate(
     model: str | None = None,
     timeout: float = 300,
     schema: Mapping[str, Any] | None = None,
+    think: bool | None = None,
 ) -> Generation:
-    """Stream one answer from Ollama, in the JSON schema if one is given (P12.6). Raises
-    AnswererUnavailable if OLLAMA_HOST is not usable."""
+    """Stream one answer from Ollama, in the JSON schema if one is given (P12.6). `think` turns the
+    thinking of a model on or off; None leaves it to the model. Raises AnswererUnavailable if OLLAMA_HOST is not usable."""
     host = ollama_host()
     if host is None:
         raise AnswererUnavailable("OLLAMA_HOST is not set")
@@ -235,6 +236,8 @@ def generate(
     body = {"model": model, "prompt": prompt, "stream": True, "options": OPTIONS}
     if schema is not None:
         body["format"] = dict(schema)
+    if think is not None:
+        body["think"] = think
     try:
         _request(f"{host}/api/version", None, 2)
         request = urllib.request.Request(

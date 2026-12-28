@@ -1,0 +1,270 @@
+{
+ "page": {
+  "name": "An invented shop"
+ },
+ "incidents": [
+  {
+   "id": "inv15",
+   "name": "Delays in Search",
+   "impact": "minor",
+   "status": "investigating",
+   "created_at": "2026-05-04T13:09:00.000Z",
+   "started_at": "2026-05-04T13:09:00.000Z",
+   "resolved_at": null,
+   "components": [
+    {
+     "name": "Search"
+    }
+   ]
+  },
+  {
+   "id": "inv14",
+   "name": "Delays in Login",
+   "impact": "minor",
+   "status": "resolved",
+   "created_at": "2026-05-02T04:44:00.000Z",
+   "started_at": "2026-05-02T04:44:00.000Z",
+   "resolved_at": "2026-05-02T08:52:00.000Z",
+   "components": [
+    {
+     "name": "Login"
+    },
+    {
+     "name": "Mobile App"
+    },
+    {
+     "name": "Web Checkout"
+    }
+   ]
+  },
+  {
+   "id": "inv13",
+   "name": "Degraded performance for Login",
+   "impact": "major",
+   "status": "resolved",
+   "created_at": "2026-04-23T23:53:00.000Z",
+   "started_at": "2026-04-23T23:53:00.000Z",
+   "resolved_at": "2026-04-24T06:19:00.000Z",
+   "components": [
+    {
+     "name": "Login"
+    },
+    {
+     "name": "Web Checkout"
+    },
+    {
+     "name": "Order History"
+    }
+   ]
+  },
+  {
+   "id": "inv12",
+   "name": "Order History unavailable",
+   "impact": "minor",
+   "status": "resolved",
+   "created_at": "2026-04-21T19:17:00.000Z",
+   "started_at": "2026-04-21T19:17:00.000Z",
+   "resolved_at": "2026-04-22T00:25:00.000Z",
+   "components": [
+    {
+     "name": "Order History"
+    },
+    {
+     "name": "Notifications"
+    }
+   ]
+  },
+  {
+   "id": "inv11",
+   "name": "Elevated error rates",
+   "impact": "none",
+   "status": "resolved",
+   "created_at": "2026-04-15T13:29:00.000Z",
+   "started_at": "2026-04-15T13:29:00.000Z",
+   "resolved_at": "2026-04-15T20:12:00.000Z",
+   "components": [
+    {
+     "name": "Notifications"
+    },
+    {
+     "name": "Web Checkout"
+    },
+    {
+     "name": "Order History"
+    }
+   ]
+  },
+  {
+   "id": "inv10",
+   "name": "Web Checkout unavailable",
+   "impact": "minor",
+   "status": "resolved",
+   "created_at": "2026-04-09T10:54:00.000Z",
+   "started_at": "2026-04-09T10:54:00.000Z",
+   "resolved_at": "2026-04-09T15:28:00.000Z",
+   "components": [
+    {
+     "name": "Web Checkout"
+    }
+   ]
+  },
+  {
+   "id": "inv09",
+   "name": "Degraded performance for Order History",
+   "impact": "critical",
+   "status": "resolved",
+   "created_at": "2026-04-04T00:31:00.000Z",
+   "started_at": "2026-04-04T00:31:00.000Z",
+   "resolved_at": "2026-04-04T03:38:00.000Z",
+   "components": [
+    {
+     "name": "Order History"
+    },
+    {
+     "name": "Notifications"
+    }
+   ]
+  },
+  {
+   "id": "inv08",
+   "name": "Errors in Mobile App",
+   "impact": "minor",
+   "status": "resolved",
+   "created_at": "2026-04-01T14:43:00.000Z",
+   "started_at": "2026-04-01T14:43:00.000Z",
+   "resolved_at": "2026-04-01T21:41:00.000Z",
+   "components": [
+    {
+     "name": "Mobile App"
+    },
+    {
+     "name": "Login"
+    },
+    {
+     "name": "Search"
+    }
+   ]
+  },
+  {
+   "id": "inv07",
+   "name": "Elevated error rates",
+   "impact": "critical",
+   "status": "resolved",
+   "created_at": "2026-03-26T06:47:00.000Z",
+   "started_at": "2026-03-26T06:47:00.000Z",
+   "resolved_at": "2026-03-26T12:47:00.000Z",
+   "components": [
+    {
+     "name": "Notifications"
+    }
+   ]
+  },
+  {
+   "id": "inv06",
+   "name": "Slow responses",
+   "impact": "none",
+   "status": "resolved",
+   "created_at": "2026-03-24T20:14:00.000Z",
+   "started_at": "2026-03-24T20:14:00.000Z",
+   "resolved_at": "2026-03-25T02:30:00.000Z",
+   "components": [
+    {
+     "name": "Order History"
+    }
+   ]
+  },
+  {
+   "id": "inv05",
+   "name": "Elevated error rates",
+   "impact": "none",
+   "status": "resolved",
+   "created_at": "2026-03-20T13:53:00.000Z",
+   "started_at": "2026-03-20T13:53:00.000Z",
+   "resolved_at": "2026-03-20T14:57:00.000Z",
+   "components": [
+    {
+     "name": "Order History"
+    },
+    {
+     "name": "Search"
+    }
+   ]
+  },
+  {
+   "id": "inv04",
+   "name": "Errors in Mobile App",
+   "impact": "none",
+   "status": "resolved",
+   "created_at": "2026-03-18T04:09:00.000Z",
+   "started_at": "2026-03-18T04:09:00.000Z",
+   "resolved_at": "2026-03-18T07:55:00.000Z",
+   "components": [
+    {
+     "name": "Mobile App"
+    }
+   ]
+  },
+  {
+   "id": "inv03",
+   "name": "Order History unavailable",
+   "impact": "minor",
+   "status": "resolved",
+   "created_at": "2026-03-14T03:22:00.000Z",
+   "started_at": "2026-03-14T03:22:00.000Z",
+   "resolved_at": "2026-03-14T08:33:00.000Z",
+   "components": [
+    {
+     "name": "Order History"
+    }
+   ]
+  },
+  {
+   "id": "inv02",
+   "name": "Slow responses",
+   "impact": "none",
+   "status": "resolved",
+   "created_at": "2026-03-11T23:34:00.000Z",
+   "started_at": "2026-03-11T23:34:00.000Z",
+   "resolved_at": "2026-03-12T03:23:00.000Z",
+   "components": [
+    {
+     "name": "Order History"
+    }
+   ]
+  },
+  {
+   "id": "inv01",
+   "name": "Web Checkout unavailable",
+   "impact": "critical",
+   "status": "resolved",
+   "created_at": "2026-03-09T19:28:00.000Z",
+   "started_at": "2026-03-09T19:28:00.000Z",
+   "resolved_at": "2026-03-09T20:24:00.000Z",
+   "components": [
+    {
+     "name": "Web Checkout"
+    }
+   ]
+  },
+  {
+   "id": "inv00",
+   "name": "Slow responses",
+   "impact": "major",
+   "status": "resolved",
+   "created_at": "2026-03-08T10:49:00.000Z",
+   "started_at": "2026-03-08T10:49:00.000Z",
+   "resolved_at": "2026-03-08T15:35:00.000Z",
+   "components": [
+    {
+     "name": "Login"
+    },
+    {
+     "name": "Web Checkout"
+    },
+    {
+     "name": "Order History"
+    }
+   ]
+  }
+ ]
+}

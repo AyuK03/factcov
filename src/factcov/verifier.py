@@ -19,6 +19,7 @@ import re
 from collections import Counter
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
+from datetime import timedelta
 from enum import StrEnum
 from functools import cache
 from importlib.resources import files
@@ -220,6 +221,17 @@ _STATUS_WORDS = {
     "identified": {"open", "ongoing", "unresolved"},
     "monitoring": {"open", "ongoing", "unresolved"},
 }
+# Between a record and its title
+_TITLED = re.compile(
+    r"[\s,(\"“]*(?:which\s+)?(?:(?:is|was|has|with)\s+)?(?:the\s+)?(?:titled?|called|named|known as|"
+    r"summary|involved|involving|about|related to|characterized by)?[\s:,(\"“]*",
+    re.IGNORECASE,
+)
+_INVOLVED = re.compile(
+    r"\b(?:involved|involving|(?:was\s+)?(?:titled|named|known as|characterized by))[\s:,(\"“]*$",
+    re.IGNORECASE,
+)
+_EVENT_WORD = re.compile(r"took place|\w+", re.IGNORECASE)
 _FIXED = r"(?:resolved|fixed|mitigated|closed|addressed)"
 _IMPACTS = {"none", "minor", "major", "critical"}
 # How a report moves through a list. It says nothing about the records: "Lastly, INC-88 ...".
@@ -603,7 +615,8 @@ class Verifier:
         ]
         self._verb = re.compile(rf"(?<![\w-])(?:{'|'.join(words)})(?![\w-])")
         self._names = {n.id: self._name_pattern(n) for n in self.graph.nodes}
-        self._id_labels = {
+        # A pull request that a model made up is noticed even if the records hold none.
+        self._id_labels = ({"pr": "PR"} if self.whole else {}) | {
             m[1].lower(): self._label(n)
             for n in self.graph.nodes
             if (m := re.fullmatch(r"([A-Za-z]+)-\d+", n.id))
@@ -667,6 +680,7 @@ class Verifier:
         about = {i for _, _, i in names.places}
         quotes = self._quotes(sentence, names, about)
         inside = [span for span, owners in quotes if owners]  # a name in a title is not a claim
+        starts = {a for a, _, _ in names.places}  # also of the names in a title: they are known
         places = tuple(
             p for p in names.places if not any(a <= p[0] and p[1] <= b for a, b in inside)
         )
@@ -686,7 +700,6 @@ class Verifier:
         ]
         limits = self._find_limits(text)
         negated = bool(_NEGATION.search(blank(text, [(a, b) for a, b, *_ in limits])))
-        starts = {a for a, _, _ in names.places}
         absent = [(a, x) for a, x, _ in names.foreign if self.whole and a not in starts]
 
         def no_such_record() -> Finding:
@@ -796,12 +809,11 @@ class Verifier:
         for span, owners in quotes:
             if owners:
                 between = text[owners[0][1] : span[0]]
-                titled = re.fullmatch(
-                    r"[\s,(\"“]*(?:(?:is|was|has|with)\s+)?(?:the\s+)?"
-                    r"(?:titled?|called|named|summary|involved|about|related to)?[\s:,(\"“]*",
-                    between,
-                    re.IGNORECASE,
-                )
+                titled = _TITLED.fullmatch(between)
+                said = None if titled else _INVOLVED.search(between)
+                if said:  # "INC-88, which started on May 5, involved <its title>"
+                    at = owners[0][1]
+                    settled.spans += [owners[0][:2], (at + said.start(), at + said.end())]
                 settled.add(owners, span)
                 if titled:  # "INC-88 involved <its title>"
                     settled.spans += [owners[0][:2], (owners[0][1], span[0])]
@@ -1551,7 +1563,7 @@ class Verifier:
                 (
                     "impact",
                     (
-                        rf"\b(?P<v>{words})\s+(?:impact|incident|severity)\b"
+                        rf"\b(?P<v>{words})\s+(?:impact|incident|issue|severity)\b"
                         rf"|\bimpact\s+(?:level\s+)?(?:was|is|of)\s+(?P<w>{words})\b"
                     ),
                 )
@@ -1772,13 +1784,14 @@ class Verifier:
                     return owners, prop
             return (), ""
 
-        for m in re.finditer(r"\b[a-z]+\b", text, re.IGNORECASE):
+        for m in _EVENT_WORD.finditer(text):
             word = m[0].lower()
             if word in events and word not in self.phrases and word != "until":
                 owners, _ = owned(m)
                 if owners:
                     settled.add(owners, m.span())
         days = find_days(text)
+        self._check_period(text, days, claims, names, settled)
         before = 0
         clocks = list(_CLOCK.finditer(text))
         alone = [
@@ -1797,7 +1810,7 @@ class Verifier:
             start, end = (day.start, day.end) if day else when.span()
             since = max([before, *(b for _, b, _ in names.places if b <= start)])
             before = end
-            words = re.finditer(r"\w+", text[since:start])
+            words = _EVENT_WORD.finditer(text[since:start])
             event = next(
                 (
                     w
@@ -1844,9 +1857,14 @@ class Verifier:
                         self.graph.node(i).props.get("occurred_at") or "" for _, _, i in owners
                     ]
                     same = re.match(
-                        r"\s*(?:UTC)?,?\s*(?:on\s+)?the\s+same\s+day\b", text[clock.end() :]
+                        r"\s*(?:UTC)?,?\s*(?:on\s+|of\s+)?the\s+(same|next|following)\s+day\b",
+                        text[clock.end() :],
+                        re.IGNORECASE,
                     )
-                    if same and all(b[:10] == str(t[0].date()) for b, t in zip(began, times)):
+                    later = timedelta(days=0 if same and same[1].lower() == "same" else 1)
+                    if same and all(
+                        b[:10] == str((t[0] - later).date()) for b, t in zip(began, times)
+                    ):
                         spans.append((clock.end(), clock.end() + same.end()))
                 elif event and zone and (lasted or not until):
                     what = f"{clock[0].strip()} UTC does not match {prop} of {who}"
@@ -1858,13 +1876,49 @@ class Verifier:
                 spans.append(lasted.span())
             settled.add(owners, *spans)
 
+    def _check_period(
+        self,
+        text: str,
+        days: Sequence[Day],
+        claims: Sequence[Claim],
+        names: _Names,
+        settled: _Settled,
+    ) -> None:
+        """Prove "from 23:10 UTC to 01:49 UTC on 12 August". Without a second date, it must have ended
+        on the day it started."""
+        clock = _CLOCK.pattern
+        # The groups of the two times are 1 to 2 and 3 to 4.
+        period = rf"\bfrom\s+{clock}(?:\s*UTC)?\s+(?:to|until)\s+{clock}(?:\s*UTC)?"
+        for m in re.finditer(period, text, re.IGNORECASE):
+            owners = self._owners(*m.span(), text, claims, names, "resolved_at")
+            nodes = [self.graph.node(i) for _, _, i in owners]
+            if not nodes or not all(n.props.get("occurred_at") for n in nodes):
+                continue
+            on = re.compile(r"\s*(?:,|on)?\s*(?:the\s+)?")
+            last = next(
+                (d for d in days if d.start >= m.end() and on.fullmatch(text, m.end(), d.start)),
+                None,
+            )
+            first, second = list(_CLOCK.finditer(m[0]))
+            right = []
+            for n in nodes:
+                began = parse_time(n.props["occurred_at"], n.id, "occurred_at")
+                ended = parse_time(n.props["resolved_at"], n.id, "resolved_at")
+                right.append(
+                    f"{began[0]:%H:%M}" == _hours(first)
+                    and f"{ended[0]:%H:%M}" == _hours(second)
+                    and (last.same(ended) if last else began[0].date() == ended[0].date())
+                )
+            if all(right):
+                settled.add(owners, (m.start(), last.end if last else m.end()))
+
     @staticmethod
     def _clock_beside(
         text: str, start: int, end: int, clocks: Sequence[re.Match[str]]
     ) -> re.Match[str] | None:
         """The time next to a date: "29 November at 02:00" or "02:00 UTC on 29 November"."""
         for m in clocks:
-            if m.start() >= end and re.fullmatch(r"\s*(?:,|at)?\s*", text[end : m.start()]):
+            if m.start() >= end and re.fullmatch(r"\s*,?\s*(?:at)?\s*", text[end : m.start()]):
                 return m
             if m.end() <= start and re.fullmatch(
                 r"\s*(?:UTC\s*)?(?:,|on)?\s*", text[m.end() : start]

@@ -78,8 +78,16 @@ TRUE = [
     "The first incident, Incident 1, had a major impact.",
     "Incident 1 started on 2026-03-08 at 10:49 AM UTC and was resolved at 3:35 PM UTC.",
     "Incident 1 had a major impact.",
+    "Incident 3, errors in Login, started on March 10, 2026, at 23:50 UTC.",
+    "Incident 3 began on March 10th at 23:50 UTC and was resolved by 01:20 UTC the next day.",
+    'Incident 3, named "Errors in Login," occurred on March 10, 2026.',
     "Incident 1 was resolved on March 8th.",
     "Incident 2 is still under investigation.",
+    "Incident 1 took place on the 8th of March 2026, starting at 10:49 UTC.",
+    "Incident 1 occurred on 2026-03-08 from 10:49 UTC to 15:35 UTC.",
+    "Incident 3 occurred on 2026-03-10 from 23:50 UTC to 01:20 UTC on 2026-03-11.",
+    "Incident 1, which occurred on March 8th, was characterized by elevated error rates.",
+    "Incident 2, known as Slow responses, was a minor issue.",
     "Issue 5 was opened by @bob on 2026-03-01.",
     "Issue 5 was fixed by @ann in PR 12.",
     "@ann fixed issue 5 in PR 12.",
@@ -94,6 +102,8 @@ WRONG = [
     "Incident 1 started on 2026-03-08 at 10:49 PM UTC.",
     "Incident 1 was resolved on March 9th.",
     "Incident 1 had a minor impact.",
+    "Incident 1 took place on the 9th of March 2026.",
+    "Incident 1 occurred on March 8, 2026, starting at 11:49 UTC.",
     "Incident 1 is still under investigation.",
     "Issue 5 was opened by @ann.",
     "Issue 5 was opened on 2026-03-02.",
@@ -119,6 +129,11 @@ NOT_PROVED = [
     "The first incident of the year, Incident 1, had a major impact.",
     "Search was slow until 15:35 UTC, and Incident 1 followed.",
     "Incident 1 was resolved within an hour.",
+    "Incident 1 occurred on 2026-03-08 from 10:49 UTC to 15:36 UTC.",
+    "Incident 1 occurred on 2026-03-08 from 10:49 UTC to 15:35 UTC on 2026-03-09.",
+    "Incident 3 occurred on 2026-03-10 from 23:50 UTC to 01:20 UTC.",
+    "Incident 2, which started on March 9, 2026, involved elevated error rates.",
+    "Incident 1 started on March 8th and was resolved by 15:35 UTC the next day.",
     "Issue 5 was opened by @bob on 2026-03-02.",
 ]
 UNCERTAIN = [
@@ -163,3 +178,13 @@ def test_what_the_records_do_not_show_is_not_proved(said, sentence):
 def test_what_may_be_true_is_not_called_false(said, sentence):
     verdict, reason = said(sentence)
     assert verdict not in {"CONTRADICTED", "UNSUPPORTED"}, reason
+
+
+def test_a_made_up_pull_request_is_noticed_even_if_there_are_none():
+    nodes = [n for n in GRAPH["nodes"] if n["labels"][0] in {"Incident", "Service"}]
+    edges = [e for e in GRAPH["edges"] if e["rel"] == "AFFECTED"]
+    with checker({"nodes": nodes, "edges": edges}) as records:
+        parts = coloured(records, "Incident 1 was fixed by reverting PR10.")["parts"]
+    (found,) = (p for p in parts if isinstance(p, dict))
+    assert found["verdict"] == "UNSUPPORTED"
+    assert found["reason"] == "PR10 is not in the records"
