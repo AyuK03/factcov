@@ -59,7 +59,7 @@ def _closes(repo: str, pull: Mapping[str, Any]) -> list[int]:
 
 
 async def load(name: str, fetch: Fetch, pulls: int = PULLS) -> dict[str, Any]:
-    """Read a repository. Return its graph, as explorer.ask() takes it, and what was read."""
+    """Read a repository. Return its graph, as explorer.checker() takes it, and what was read."""
     about = json.loads(await fetch(f"{API}/repos/{parse_repo(name)}"))
     repo = about["full_name"]
 
@@ -156,36 +156,44 @@ async def load(name: str, fetch: Fetch, pulls: int = PULLS) -> dict[str, Any]:
         "graph": graph,
         "counts": dict(Counter(n["labels"][0] for n in graph["nodes"])),
         "files_read_for": len(chosen),
-        "questions": questions(graph),
+        "report": example_report(graph),
         "gaps": gaps(graph, done),
     }
 
 
-def questions(graph: Mapping[str, Any]) -> list[str]:
-    """Questions this graph can answer, about its newest records."""
-    by_type: dict[str, list[tuple[str, str]]] = defaultdict(list)
-    for e in graph["edges"]:
-        by_type[e["rel"]].append((e["src"], e["dst"]))
+def example_report(graph: Mapping[str, Any]) -> str:
+    """A short report about the newest fix here, or the newest change. Some of it is true. An
+    unrecorded detail, a wrong status and a wrong fix are put in, for the page to show. Nothing false
+    is said about a person."""
 
-    def newest(pairs: list[tuple[str, str]]) -> tuple[str, str]:
-        return max(pairs, key=lambda p: int(re.sub(r"\D", "", p[0]) or 0))
+    def links(rel: str) -> list[tuple[str, str]]:
+        return sorted(
+            ((e["src"], e["dst"]) for e in graph["edges"] if e["rel"] == rel),
+            key=lambda p: [int(re.sub(r"\D", "", x) or 0) for x in reversed(p)],
+            reverse=True,
+        )
 
-    asked = []
-    if by_type["RESOLVED_BY"]:
-        issue, _ = newest(by_type["RESOLVED_BY"])
-        asked += [f"Which PR fixed {issue}?", f"Who fixed {issue}?"]
-    if by_type["MODIFIED"]:
-        pull, _ = newest(by_type["MODIFIED"])
-        busiest = Counter(path for _, path in by_type["MODIFIED"])
-        notes = (".md", ".rst", ".txt", ".json", ".lock")  # changelogs change with everything
-        path = min(busiest, key=lambda p: (p.endswith(notes), -busiest[p], p))
-        asked += [f"Which files did {pull} change?", f"Who changed {path}?"]
-    elif by_type["WROTE"]:
-        asked += [f"Who wrote {max((p for _, p in by_type['WROTE']), key=lambda p: int(p[3:]))}?"]
-    if by_type["REPORTED"]:
-        issue = max((i for _, i in by_type["REPORTED"]), key=lambda i: int(i[6:]))
-        asked.append(f"Who reported {issue}?")
-    return asked
+    def called(record: str) -> str:
+        return record.replace("pr-", "PR ").replace("issue-", "issue ")
+
+    fixes = links("RESOLVED_BY")
+    wrote = {dst: src for src, dst in links("WROTE")}
+    if not wrote:
+        return ""
+    issue, pull = fixes[0] if fixes else (None, max(wrote, key=lambda p: int(p[3:])))
+    pull_, issue_ = called(pull), called(issue or "")
+    lines = []
+    if issue:
+        reporter = next(who for who, i in links("REPORTED") if i == issue)
+        lines.append(f"{pull_} resolved {issue_}. {reporter} reported {issue_}.")
+    lines.append(f"{wrote[pull]} wrote {pull_}, and it was released the same day.")
+    if path := next((f for p, f in links("MODIFIED") if p == pull), None):
+        lines.append(f"{pull_} modified {path}.")
+    if issue:
+        if other := next((p for p in wrote if (issue, p) not in fixes), None):
+            lines.append(f"{called(other)} resolved {issue_}.")
+        lines.append(f"{issue_.capitalize()} is still open.")
+    return " ".join(lines)
 
 
 def gaps(graph: Mapping[str, Any], done: list[int]) -> list[dict[str, Any]]:

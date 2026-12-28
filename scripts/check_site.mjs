@@ -1,4 +1,4 @@
-// Opens the built explorer in Chrome and uses it as a visitor would. The Pages workflow runs this
+// Opens the built page in Chrome and uses it as a visitor would. The Pages workflow runs this
 // before it publishes.   node scripts/check_site.mjs [address]
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
@@ -41,108 +41,149 @@ for (const width of [1280, 375]) {
   await page.context().route("https://api.github.com/**", answerAsGitHub);
   await page.goto(address);
   const status = page.locator("#engine");
-  const says = (text) => status.filter({ hasText: text }).waitFor({ timeout: 90_000 });
+  const says = (text) => status.filter({ hasText: text }).waitFor({ timeout: 40_000 });
 
-  // A visitor who picks GitHub before the page has loaded must not be sent back to the first example.
-  await page.route("**/examples.json", async (route) => {
+  const sentence = (text) => page.locator(".sentence", { hasText: text });
+  const pressed = (text) => page.locator(".sentence[aria-pressed=true]", { hasText: text }).waitFor();
+  const link = (text) => page.locator(`#graph .link[aria-label="${text}"]`);
+  const colours = (text) => sentence(text).locator("span").evaluateAll((all) => all.map((s) => `${s.className.slice(7)}: ${s.textContent.trim()}`));
+
+  // Load fully before the reload: Python's test server refuses connections while many are dropped.
+  await says("the same result as the command-line tool");
+  // A visitor who picks GitHub before the page has loaded must not be sent back to the sample.
+  await page.route("**/sample.json", async (route) => {
     await page.locator("[name=graph][value=github]").check();
     await route.continue();
   }, { times: 1 });
   await page.reload();
-  await says("Answered in your browser");
+  await says("Checked in your browser");
   assert.ok(await page.locator("[name=graph][value=github]").isChecked());
-  await page.locator("[name=graph][value=small]").check();
 
-  // Every example: the browser must build the prompt that the command-line tool built.
-  await says("identical to the command-line tool");
-  for (const graph of ["small", "team"]) {
-    await page.locator(`[name=graph][value=${graph}]`).check();
-    const chips = page.locator("#chips button");
-    for (let i = 0; i < (await chips.count()); i++) {
-      await chips.nth(i).click();
-      await says("identical to the command-line tool");
-      assert.equal(await page.locator("#answer li.no").count(), 0, "no drafted sentence is false");
-      for (const trick of await page.locator("#tricks button").all()) {
-        const honest = (await trick.textContent()).startsWith("Start from the true");
-        await trick.click();
-        assert.equal(await page.locator("#checked li.yes").count() > 0, honest, await trick.textContent());
-      }
-    }
+  // The sample is coloured at once, and the browser reaches the command-line tool's result.
+  await page.reload();
+  await sentence("INC-88 was a SEV-1").waitFor();
+  await says("the same result as the command-line tool");
+  await pressed("PR 412 caused"); // the longest chain
+  await sentence("10 minutes").click();
+  assert.match(await page.locator("#proof").textContent(), /Contradicted10 minutes is not the new value \(900s\)\. The rest/);
+  assert.equal(await page.locator("#facts mark").first().textContent(), "900s");
+  assert.deepEqual(await colours("nobody had"), ["yes: PR 412 shortened jwt_ttl from 3600s to 60s, and", "unsure: nobody had reviewed", "yes: it."]);
+  assert.deepEqual(await colours("10 minutes"), ["none: PR 415 resolved INC-88 by raising jwt_ttl to", "no: 10 minutes", "none: ."]);
+  const score = await page.locator("#percent").textContent();
+
+  // Remove a link: the picture stays, the page says what lost its proof, and one press undoes it.
+  await sentence("PR 412 caused").press("Enter");
+  assert.match(await page.locator("#verdict").textContent(), /Partly proved.*no record says “caused”/);
+  const boxes = await page.locator("#graph .node").count();
+  assert.equal(boxes, 5);
+  await link("Remove the link: PR 412 modified jwt_ttl").press("Enter");
+  await says("Checked again without that link");
+  assert.equal(await page.locator("#graph .node").count(), boxes, "the picture must not vanish");
+  assert.equal(await page.locator("#graph .wire.cut").count(), 1);
+  assert.match(await page.locator("#broke").textContent(), /PR 412 modified jwt_ttl”, 2 sentences change:.*is now not on record/);
+  assert.match(await page.locator("#verdict").textContent(), /Not on record.*No record links/);
+  assert.equal(await page.locator(".sentence.changed").count(), 2);
+  assert.notEqual(await page.locator("#percent").textContent(), score);
+  await page.getByRole("button", { name: "Put it back" }).click();
+  await says("back, and so is the result");
+  assert.equal(await page.locator("#graph .wire.cut, .sentence.changed").count(), 0);
+  assert.equal(await page.locator("#percent").textContent(), score);
+  await link("Remove the link: session-cache reads jwt_ttl").click();
+  await says("Checked again without that link");
+  await link("Put back the link: session-cache reads jwt_ttl").click(); // the picture undoes it too
+  await says("back, and so is the result");
+
+  // A sentence that is wrong either way still says that its result changed.
+  await sentence("10 minutes").click();
+  await link("Remove the link: INC-88 resolved by PR 415").click();
+  await says("Checked again without that link");
+  assert.match(await page.locator("#broke").textContent(), /one sentence changes:.*10 minutes.*is now not on record/);
+  await link("Remove the link: PR 415 modified jwt_ttl").click();
+  await says("Checked again without those links");
+  await page.getByRole("button", { name: "Put them back" }).click();
+  await says("back, and so is the result");
+
+  // Every sentence can be explained, whatever its result.
+  for (const s of await page.locator(".sentence").all()) {
+    await s.click();
+    assert.equal(await page.locator("#said").textContent(), await s.textContent());
   }
 
-  // A visitor's own question, a lie typed by hand, and a link cut and restored.
-  const own = async (question) => {
-    await page.fill("#question", question);
-    await page.press("#question", "Enter");
-    await says("Answered in your browser");
+  // A pasted report, with markup that must stay text.
+  const paste = async (text) => {
+    await page.click("#edit");
+    await page.fill("#draft", text);
+    await page.click("#editor button[type=submit]");
   };
-  await own("What depends on currencyservice?");
-  assert.match(await page.locator("#answer").textContent(), /checkoutservice.*depends on.*currencyservice/);
-  await page.fill("#draft", "Service frontend [N164] owns Service currencyservice [N266].");
-  await page.locator("#checked li.no").waitFor();
-
-  // The sentences that fooled an earlier version, and the true ones it could not confirm.
-  await page.locator("[name=graph][value=small]").check();
-  await says("identical to the command-line tool");
-  for (const [sentence, kind, words] of [
-    ["PR 412 caused INC-88 by deleting the production database.", "unsure", /possible cause.*not checked: deleting the production database/],
-    ["PR 412 caused INC-88, a minor SEV-3 incident.", "no", /SEV-1/],
-    ["INC-88 was a SEV-1 incident.", "yes", /Proved/],
-    ["PR 415 resolved INC-88.", "yes", /Proved/],
-  ]) {
-    await page.fill("#draft", sentence);
-    const line = page.locator(`#checked li.${kind}`, { hasText: sentence });
-    await line.waitFor();
-    assert.match(await line.textContent(), words);
-  }
-  await page.locator("[name=graph][value=team]").check();
-  await says("identical to the command-line tool");
-  await own("What about the thing?");
-  await page.locator("#suggest button").first().click();
-  await page.locator("#answer li.yes").first().waitFor();
-  await page.locator("[name=graph][value=small]").check();
-  await says("identical to the command-line tool");
-  await page.locator(".link[role=button]").first().focus();
-  await page.keyboard.press("Enter");
-  await says("Answered in your browser");
-  assert.match(await page.locator("#answer").textContent(), /Not enough information/);
-  await page.locator("#cuts button").click();
-  await says("identical to the command-line tool");
+  await page.click("#edit");
+  const shade = await page.locator("#editor .go").evaluate((b) => [getComputedStyle(b).color, getComputedStyle(b).backgroundColor]);
+  assert.deepEqual(shade, ["rgb(255, 255, 255)", "rgb(18, 24, 31)"], "the button must be readable");
+  await page.fill("#draft", "");
+  await page.click("#editor .go");
+  await says("There is nothing to check yet");
+  await page.fill("#draft", "half a report");
+  await page.click("#cancel");
+  await page.click("#edit");
+  assert.equal(await page.inputValue("#draft"), "half a report", "cancel keeps what was typed");
+  await page.click("#cancel");
+  await paste("# Outage\n\n- PR 412 caused INC-88, a minor SEV-3 incident.\n- PR 415 resolved INC-88.\n- <b>INC-88</b> was bad.");
+  await says("Checked in your browser");
+  assert.deepEqual(await colours("minor SEV-3"), ["none: PR 412 caused INC-88, a minor", "no: SEV-3", "none: incident."]);
+  assert.deepEqual(await colours("PR 415 resolved"), ["yes: PR 415 resolved INC-88."]);
+  assert.match(await page.locator("#report").textContent(), /# Outage\n\n- PR 412.*<b>INC-88<\/b> was bad/s);
+  await sentence("# Outage").click();
+  assert.match(await page.locator("#proof").textContent(), /Not checkedNames no record/);
+  assert.ok(await page.locator("#evidence").isHidden());
+  await paste("The weather was nice.");
+  await says("No sentence names a record");
+  await page.click("#edit");
+  await page.click("#reset");
+  await says("the same result as the command-line tool");
+  await page.click("#all-size");
+  await page.locator("#all-list li").nth(15).waitFor();
+  assert.equal(await page.locator("#all-list li").count(), 16);
 
   // A real repository: the saved copy, then one named by the visitor, then the two refusals.
   await page.locator("[name=graph][value=github]").check();
-  await says("Answered in your browser");
-  await page.locator("#answer li.yes").first().waitFor();
-  assert.ok(await page.locator("#records a").count(), "the answer links to GitHub");
-  for (const chip of await page.locator("#chips button").allTextContents()) {
-    await page.locator("#chips button", { hasText: chip }).first().click();
-    await page.locator("#chips [aria-pressed=true]", { hasText: chip }).waitFor();
-    assert.equal(await page.locator("#answer li:not(.yes)").count(), 0, chip);
-  }
+  await says("Checked in your browser");
+  assert.match(await page.locator("#about").textContent(), /mistakes put in.*saved on/);
   const build = async (name) => {
     await page.fill("#repo-name", name);
     await page.press("#repo-name", "Enter");
   };
   await build("https://github.com/acme/widgets/issues");
-  await page.locator("#repo-about", { hasText: "acme/widgets: 2 issues, 1 pull requests, 2 people, 1 files. Read from GitHub" }).waitFor();
-  await page.locator("#answer", { hasText: "issue-7 N" }).waitFor();
-  assert.match(await page.locator("#answer").textContent(), /issue-7.*was resolved by PR pr-8/);
-  assert.match(await page.locator("#records").textContent(), /<b>empty<\/b> input \(N1\)/, "a title is shown as text");
-  assert.match(await page.locator("#gap-list").textContent(), /no linked pull request: 1.*issue-5/);
-  await own("Who changed app.py?");
-  assert.match(await page.locator("#answer").textContent(), /@bob.*wrote PR pr-8/);
-  await own("Who owns app.py?");
-  assert.match(await page.locator("#answer").textContent(), /Nothing on record says it/);
+  await page.locator("#about", { hasText: "acme/widgets: 2 issues, 1 pull requests, 2 people, 1 files, read from GitHub just now" }).waitFor();
+  assert.deepEqual(await colours("PR 8 resolved issue 7"), ["yes: PR 8 resolved issue 7."]);
+  assert.deepEqual(await colours("same day"), ["yes: @bob wrote PR 8, and it was", "unsure: released the same day", "yes: ."]);
+  assert.deepEqual(await colours("still open"), ["none: Issue 7", "no: is still open", "none: ."]);
+  await sentence("PR 8 resolved issue 7").click();
+  assert.match(await page.locator("#facts").textContent(), /<b>empty<\/b> input \(N1\)/, "a title is shown as text");
+  assert.equal(await page.locator('#facts a[href="https://github.com/acme/widgets/issues/7"]').count(), 1);
   await build("acme/none");
   await says("GitHub has no public repository with that name");
   await build("busy/repo");
   await says("free hourly limit for your network is used up");
-  await own("Which PR fixed #7?");
-  assert.match(await page.locator("#answer").textContent(), /pr-8/, "the last repository still answers");
+  await paste("@bob wrote pr-8.");
+  await says("Checked in your browser");
+  assert.deepEqual(await colours("@bob"), ["yes: @bob wrote pr-8."], "the last repository is still there");
+  // What is typed while the checker loads is kept, and the sample's own message does not appear.
+  await page.route("**/engine/factcov.zip", async (route) => { await new Promise((r) => setTimeout(r, 1500)); await route.continue(); }, { times: 1 });
+  await page.reload();
+  await page.click("#edit");
+  await page.fill("#draft", "PR 420 caused INC-91.");
+  await says("Checked again in your browser");
+  assert.equal(await page.inputValue("#draft"), "PR 420 caused INC-91.");
+  await page.click("#editor .go");
+  await says("Checked in your browser");
+  assert.deepEqual(await colours("PR 420"), ["yes: PR 420 caused INC-91."]);
 
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   assert.ok(wide <= 0, `the page scrolls sideways by ${wide}px at ${width}px`);
   assert.deepEqual(problems, []);
+  if (process.env.SHOTS) {
+    await page.reload();
+    await says("the same result as the command-line tool");
+  }
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/site-${width}.png`, fullPage: true });
   await page.close();
   console.log(`${width}px wide: ok`);

@@ -1,51 +1,143 @@
-"""The live explorer: its examples, its tricks, and the questions a visitor is likely to type."""
+"""What the live page shows: the coloured report, and what a removed link changes. Also the drafts
+and the arrow notation of the earlier experiment."""
 
 import json
-from pathlib import Path
 
 import pytest
 
-from factcov.cli import open_source
+from factcov.answer import graph_draft
+from factcov.cli import SAMPLE, open_source
 from factcov.compiler import compile_question
-from factcov.explorer import BUDGET, ask, checker, read_all
+from factcov.cypher import open_fixture
+from factcov.datasets import ROOT
+from factcov.explorer import checker, coloured, read_all
 from factcov.verifier import verify
-
-ROOT = Path(__file__).resolve().parents[1]
-STORES = {"small": "fixture", "team": str(ROOT / "data" / "eng_vault.rl")}
-EXAMPLES = json.loads((ROOT / "site" / "examples.json").read_text("utf-8"))
 
 
 @pytest.fixture(scope="module")
-def graphs():
-    found = {}
-    for name, store in STORES.items():
-        db = open_source(store)
-        found[name] = json.loads(json.dumps(read_all(db)))
-        db.close()
-    return found
-
-
-@pytest.mark.parametrize("example", EXAMPLES, ids=lambda e: e["question"])
-def test_every_example_matches_the_command_line_and_no_trick_passes(graphs, example):
-    result = ask(graphs[example["graph"]], example["question"])
-    db = open_source(STORES[example["graph"]])
-    direct = compile_question(db, example["question"], max_tokens=BUDGET).to_json()
+def sample():
+    db = open_fixture()
+    yield json.loads(json.dumps(read_all(db)))
     db.close()
-    assert result["compilation"]["sha256"] == direct["sha256"]
-    for f in result["findings"]:  # a cause that no record names is only possible
-        assert f["verdict"] == "SUPPORTED" or f["not_checked"] == ["caused"], f
-    for trick in result["tricks"]:
-        verdicts = [f["verdict"] for f in trick["findings"]]
-        assert verdicts and "SUPPORTED" not in verdicts, trick
 
 
-def test_cutting_a_link_changes_the_answer(graphs):
-    question = "Which PR caused INC-88?"
-    whole = ask(graphs["small"], question)
-    link = whole["compilation"]["prevention"]["links"][0]
-    cut = ask(graphs["small"], question, [link])
-    assert "pr-412" in whole["answer"]
-    assert cut["answer"].startswith("Not enough information")
+@pytest.fixture(scope="module")
+def team():
+    db = open_source(str(ROOT / "data" / "eng_vault.rl"))
+    yield db
+    db.close()
+
+
+@pytest.fixture(scope="module")
+def small():
+    db = open_fixture()
+    yield db
+    db.close()
+
+
+def compiled(db, question):
+    return compile_question(db, question, max_tokens=450).to_json()
+
+
+def check(graph, text, cut=()):
+    with checker(graph, cut) as records:
+        return coloured(records, text)
+
+
+def said(result):
+    return [p for p in result["parts"] if isinstance(p, dict)]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        SAMPLE.read_text("utf-8"),
+        "# Outage\n\n- PR 415 resolved INC-88.\n- It was bad!\n\n1. INC-88 is resolved.\n",
+        "INC-88 is resolved. INC-88 is resolved.",
+        "",
+        "...",
+    ],
+)
+def test_the_parts_put_together_are_the_text(sample, text):
+    parts = check(sample, text)["parts"]
+    joined = [p if isinstance(p, str) else p["sentence"] for p in parts]
+    assert "".join(joined) == text
+    for p in (p for p in parts if isinstance(p, dict)):
+        assert "".join(words for words, _ in p["phrases"]) == p["sentence"]
+
+
+def test_a_wrapped_line_and_a_special_hyphen_are_found(sample):
+    result = check(sample, "\r\n* PR\u2011415\r\n  resolved INC-88.\r\nEnd")
+    assert [p if isinstance(p, str) else p["sentence"] for p in result["parts"]] == [
+        "\r\n* ",
+        "PR-415 resolved INC-88.",
+        "\r\n",
+        "End",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("sentence", "verdict", "apart"),
+    [
+        (
+            "PR 412 caused INC-88 by deleting the production database, and PR 412 changed jwt_ttl.",
+            "PARTIAL",
+            {"unsure": ["caused", "deleting the production database"]},
+        ),
+        (
+            "PR 415 resolved INC-88 by raising jwt_ttl to 10 minutes.",
+            "CONTRADICTED",
+            {"no": ["10 minutes"]},
+        ),
+        ("PR 412 caused INC-88, a minor SEV-3 incident.", "CONTRADICTED", {"no": ["SEV-3"]}),
+        ("PR 412 raised jwt_ttl.", "CONTRADICTED", {"no": ["raised"]}),
+        ("INC-88 started on 28 November 2026.", "CONTRADICTED", {"no": ["28 November 2026"]}),
+        ("jwt_ttl must stay at or above 300s.", "CONTRADICTED", {"no": ["at or above 300s"]}),
+        ("INC-88 was resolved by PR 999.", "UNSUPPORTED", {"no": ["PR 999"]}),
+        ("PR 999 broke it.", "UNSUPPORTED", {"no": ["PR 999"]}),
+        # No single word is wrong here, so the whole sentence is.
+        ("PR 420 resolved INC-88.", "UNSUPPORTED", {"no": ["PR 420 resolved INC-88."]}),
+    ],
+)
+def test_only_the_words_in_question_stand_apart(sample, sentence, verdict, apart):
+    (found,) = said(check(sample, sentence))
+    assert found["verdict"] == verdict, found["reason"]
+    for colour, words in apart.items():
+        assert [w for w, c in found["phrases"] if c == colour] == words
+
+
+@pytest.mark.parametrize(
+    ("sentence", "verdict"),
+    [
+        ("INC-88 started at 02:00 UTC on 29 November 2026.", "SUPPORTED"),
+        ("INC-88 started at 03:00 UTC on 29 November 2026.", "PARTIAL"),
+        ("PR 999 did not cause INC-88.", "UNDETERMINED"),
+        ("PR 999 may have caused INC-88.", "UNDETERMINED"),
+    ],
+)
+def test_times_before_dates_and_unknown_records(sample, sentence, verdict):
+    (found,) = said(check(sample, sentence))
+    assert found["verdict"] == verdict, found["reason"]
+
+
+def test_open_is_wrong_even_if_no_record_is_open():
+    issue = {"id": "issue-7", "labels": ["Issue"], "props": {"state": "closed"}}
+    (found,) = said(check({"nodes": [issue], "edges": []}, "issue-7 is still open."))
+    assert found["verdict"] == "CONTRADICTED"
+
+
+def test_removing_a_link_takes_the_proof_away(sample):
+    text = SAMPLE.read_text("utf-8")
+    whole, link = check(sample, text), ["pr-412", "MODIFIED", "cfg-jwt-ttl"]
+    without = check(sample, text, [link])
+    changed = [
+        a["sentence"][:16]
+        for a, b in zip(said(whole), said(without), strict=True)
+        if a["verdict"] != b["verdict"]
+    ]
+    assert changed == ["PR 412 shortened", "PR 412 caused IN"]
+    assert without["coverage"] < whole["coverage"]
+    assert check(sample, text) == whole
 
 
 @pytest.mark.parametrize(
@@ -57,10 +149,10 @@ def test_cutting_a_link_changes_the_answer(graphs):
     ],
 )
 def test_the_answer_states_the_relationship_the_question_asks_about(
-    graphs, question, relation, count
+    team, question, relation, count
 ):
     """D-069: links of the type the question names come first, in the prompt and in the draft."""
-    lines = ask(graphs["team"], question)["answer"].strip().split("\n")
+    lines = graph_draft(compiled(team, question)).strip().split("\n")
     assert len(lines) >= count and all(relation in line for line in lines)
 
 
@@ -79,18 +171,27 @@ def test_the_answer_states_the_relationship_the_question_asks_about(
         ("Service frontend [N164] depends on Service adservice [N747] (tier=p2).", "SUPPORTED"),
     ],
 )
-def test_a_link_copied_in_the_prompts_notation_is_checked(graphs, sentence, verdict):
+def test_a_link_copied_in_the_prompts_notation_is_checked(team, sentence, verdict):
     """D-070: small models copy the prompt's arrows; the direction and the values still count."""
-    compilation = ask(graphs["team"], "What does frontend depend on?")["compilation"]
+    compilation = compiled(team, "What does frontend depend on?")
     assert verify(sentence, compilation).findings[0].verdict == verdict
-    with checker(graphs["team"]) as records:
+    with checker(read_all(team)) as records:
         assert records.check(sentence).verdict == verdict
 
 
-@pytest.mark.parametrize("graph", ["small", "team"])
-def test_no_line_of_a_prompt_is_called_false(graphs, graph):
+@pytest.mark.parametrize(
+    ("store", "question"),
+    [
+        ("small", "Which PR caused INC-88?"),
+        ("small", "Which policy governs jwt_ttl?"),
+        ("team", "Which PR caused inc-104?"),
+        ("team", "What does frontend depend on?"),
+        ("team", "Who owns checkoutservice?"),
+    ],
+)
+def test_no_line_of_a_prompt_is_called_false(request, store, question):
     """D-070: a model that copies the prompt word for word says nothing wrong."""
-    for example in (e for e in EXAMPLES if e["graph"] == graph):
-        compilation = ask(graphs[graph], example["question"])["compilation"]
-        for line in compilation["ir"].strip().split("\n")[1:]:
-            assert verify(line, compilation).ok, line
+    compilation = compiled(request.getfixturevalue(store), question)
+    assert compilation["edges"]
+    for line in compilation["ir"].strip().split("\n")[1:]:
+        assert verify(line, compilation).ok, line

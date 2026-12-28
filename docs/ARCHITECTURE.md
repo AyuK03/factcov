@@ -29,7 +29,7 @@ flowchart TD
 | SUPPORTED | Proved | A record settles every word that carries meaning |
 | PARTIAL | Partly proved | Records settle some words; the rest are listed |
 | CONTRADICTED | Contradicted | A record says something else |
-| UNSUPPORTED | Not on record | The stated link is not in the records |
+| UNSUPPORTED | Not on record | The stated link, or a record it names, is not in the records |
 | UNDETERMINED | Not checked | No record settles any of it |
 
 **Coverage works by claiming words.** Each check marks the words it compared with a record. Afterwards, every unmarked word is reported, except for a short closed list of words that carry no claim, such as "the" and "was" (`_NEUTRAL`). An unknown word is therefore reported, never ignored. Proof belongs to a place in the sentence, not to a record: if INC-88 is proved in one clause and named again in another, the second mention still needs its own proof. In a list, a value has to be true of every member. This is the design decision the project rests on: a gap in the rules shows up as "not checked" instead of "proved".
@@ -59,11 +59,13 @@ flowchart LR
 ```
 
 - **One implementation:** the command, the MCP tool and the page call the same Python. The page runs it with Pyodide and Relate's WebAssembly build (D-071).
+- **The page colours words, not only sentences.** `explorer.coloured` returns the report in order, with the unchecked words of each sentence apart. A sentence that a record contradicts is red as a whole, because the verdict belongs to the sentence.
+- **Removing a link on the page** checks the same report against a second copy of the records without it. The picture is always drawn from the full records, so the missing link stays visible.
 - **The checker works on a copy** of the records in memory, so nothing it does can change a store.
 
 ## The compiler (earlier experiment)
 
-The live page also answers a question from the graph, with code from the [earlier experiment](earlier-experiment.md). It turns a question into a small prompt of cited facts.
+`factcov compile` belongs to the [earlier experiment](earlier-experiment.md). It turns a question into a small prompt of cited facts. The live page no longer uses it (D-078).
 
 ```mermaid
 flowchart LR

@@ -8,8 +8,10 @@ import pytest
 
 from factcov import github
 from factcov.adapters import open_source
+from factcov.answer import graph_draft
 from factcov.compiler import compile_question
-from factcov.explorer import ask, write_store
+from factcov.explorer import checker, coloured, write_store
+from factcov.verifier import verify
 
 
 def item(number, title, body="", who="ann", state="closed", merged=None, **more):
@@ -70,6 +72,20 @@ def repo():
         return json.dumps(answers(url))
 
     return asyncio.run(github.load("acme/widgets", fetch))
+
+
+@pytest.fixture(scope="module")
+def ask(repo, tmp_path_factory):
+    out = tmp_path_factory.mktemp("store") / "widgets.rl"
+    write_store(repo["graph"], out)
+    db = open_source(out)
+
+    def answer(question):
+        compilation = compile_question(db, question, max_tokens=450).to_json()
+        return compilation, graph_draft(compilation)
+
+    yield answer
+    db.close()
 
 
 def links(repo, rel):
@@ -142,15 +158,14 @@ def test_only_the_asked_number_of_pull_requests_is_read_in_detail():
         ("What fixed the crash on empty input?", ["issue-1 was resolved by PR pr-10"]),
     ],
 )
-def test_answers_are_right_and_supported(repo, question, says):
-    result = ask(repo["graph"], question)
-    plain = "\n".join(line for line in result["answer"].splitlines())
-    for alias in result["compilation"]["aliases"]:
+def test_answers_are_right_and_supported(ask, question, says):
+    compilation, answer = ask(question)
+    plain = answer
+    for alias in compilation["aliases"]:
         plain = plain.replace(f" [{alias}]", "")
     for part in says:
         assert part in plain
-    assert {f["verdict"] for f in result["findings"]} == {"SUPPORTED"}
-    assert not any(f["verdict"] == "SUPPORTED" for t in result["tricks"] for f in t["findings"])
+    assert {f.verdict for f in verify(answer, compilation).findings} == {"SUPPORTED"}
 
 
 @pytest.mark.parametrize(
@@ -164,14 +179,27 @@ def test_answers_are_right_and_supported(repo, question, says):
         "Which PR fixed issue-99?",
     ],
 )
-def test_gives_up_when_nothing_on_record_says_it(repo, question):
-    assert ask(repo["graph"], question)["answer"] == "Not enough information.\n"
+def test_gives_up_when_nothing_on_record_says_it(ask, question):
+    assert ask(question)[1] == "Not enough information.\n"
 
 
-def test_suggested_questions_are_all_answered(repo):
-    assert len(repo["questions"]) == 5
-    for question in repo["questions"]:
-        assert "Not enough information" not in ask(repo["graph"], question)["answer"], question
+def test_the_example_report_shows_every_outcome(repo):
+    with checker(repo["graph"]) as records:
+        parts = coloured(records, repo["report"])["parts"]
+    assert [(p["sentence"], p["verdict"]) for p in parts if p != " "] == [
+        ("PR 14 resolved issue 3.", "SUPPORTED"),
+        ("@ghost reported issue 3.", "SUPPORTED"),
+        ("@cat wrote PR 14, and it was released the same day.", "PARTIAL"),
+        ("PR 14 modified lib/app.py.", "SUPPORTED"),
+        ("PR 13 resolved issue 3.", "UNSUPPORTED"),
+        ("Issue 3 is still open.", "CONTRADICTED"),
+    ]
+
+
+def test_a_repository_without_fixes_or_changes_still_gets_a_report():
+    wrote = {"src": "@ann", "rel": "WROTE", "dst": "pr-7", "props": {}}
+    assert github.example_report({"nodes": [], "edges": [wrote]}).startswith("@ann wrote PR 7")
+    assert github.example_report({"nodes": [], "edges": []}) == ""
 
 
 def test_gaps(repo):
@@ -181,15 +209,7 @@ def test_gaps(repo):
     ]
 
 
-def test_says_what_did_not_fit():
-    pulls = [{"id": f"pr-{n}", "labels": ["PR"], "props": {"title": "x" * 80}} for n in range(60)]
-    ann = {"id": "@ann", "labels": ["Person"], "props": {"name": "ann"}}
-    wrote = [{"src": "@ann", "rel": "WROTE", "dst": p["id"], "props": {}} for p in pulls]
-    result = ask({"nodes": [ann, *pulls], "edges": wrote}, "What did @ann write?")
-    assert result["left_out"] == 60 - len(result["answer"].splitlines()) > 0
-
-
-def test_a_store_on_disk_gives_the_same_prompt(repo, tmp_path):
+def test_a_store_is_replaced_and_other_files_are_not(repo, ask, tmp_path):
     out = tmp_path / "widgets.rl"
     for _ in range(2):  # the second replaces the first
         write_store(repo["graph"], out)
@@ -198,8 +218,7 @@ def test_a_store_on_disk_gives_the_same_prompt(repo, tmp_path):
         stored = compile_question(db, "Which PR fixed #1?", max_tokens=450)
     finally:
         db.close()
-    live = ask(repo["graph"], "Which PR fixed #1?")["compilation"]
-    assert stored.to_json()["sha256"] == live["sha256"]
+    assert stored.to_json()["sha256"] == ask("Which PR fixed #1?")[0]["sha256"]
     (tmp_path / "notes.md").write_text("mine")
     with pytest.raises(ValueError, match=r"not a \.rl store"):
         write_store(repo["graph"], tmp_path / "notes.md")

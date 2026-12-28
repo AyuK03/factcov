@@ -296,6 +296,9 @@ class Finding:
     cited: tuple[str, ...] = ()  # aliases, in the order written
     paths: tuple[tuple[str, ...], ...] = ()  # node ids of the paths found
     unchecked: tuple[str, ...] = ()  # the words no record speaks to, when others were settled
+    unchecked_at: tuple[tuple[int, int], ...] = ()  # where they are in the sentence
+    wrong_at: tuple[int, int] | None = None  # the words a record contradicts, if they are known
+    named: tuple[str, ...] = ()  # ids of the records the sentence names, in order
     words: int = 0  # words that carry meaning
     proved: int = 0  # how many of them a record settles
 
@@ -490,7 +493,13 @@ class _Settled:
     described: list[tuple[int, int]] = field(default_factory=list)  # names with a true detail
     links: list[tuple[int, int]] = field(default_factory=list)  # prepositions nothing settles
     wrong: str | None = None
+    wrong_at: tuple[int, int] | None = None
     values: int = 0  # how many values, dates and details matched
+
+    def refute(self, reason: str, at: tuple[int, int]) -> None:
+        """Note the first thing that a record contradicts, and where the sentence says it."""
+        if not self.wrong:
+            self.wrong, self.wrong_at = reason, at
 
     def add(self, owners: Iterable[tuple[int, int, str]], *spans: tuple[int, int]) -> None:
         """Settle words, and note the names (start, end, id) that they describe. The names
@@ -600,7 +609,7 @@ class Verifier:
                 left, proved = [], 0
             else:
                 proved = words - len(left)
-            phrases = self._phrases(sentence, left)
+            named = tuple(dict.fromkeys(i for _, _, i in names.places))
             return Finding(
                 sentence,
                 verdict,
@@ -609,7 +618,10 @@ class Verifier:
                 tuple(passed),
                 cited,
                 tuple(paths),
-                phrases,
+                self._phrases(sentence, left),
+                self._runs(sentence, left),
+                settled.wrong_at,
+                named,
                 words,
                 proved,
             )
@@ -640,6 +652,16 @@ class Verifier:
         ]
         limits = self._find_limits(text)
         negated = bool(_NEGATION.search(blank(text, [(a, b) for a, b, *_ in limits])))
+        starts = {a for a, _, _ in names.places}
+        absent = [(a, x) for a, x, _ in names.foreign if self.whole and a not in starts]
+
+        def no_such_record() -> Finding:
+            settled.wrong_at = (absent[0][0], absent[0][0] + len(absent[0][1]))
+            unknown = list(dict.fromkeys(x for _, x in absent))
+            are = "is" if len(unknown) == 1 else "are"
+            reason = f"{' and '.join(unknown)} {are} not in the records"
+            return finding(Verdict.UNSUPPORTED, reason, Check.ID_EXISTS)
+
         if not cited:
             if self._abstains(text, verbs):
                 if self.grounded:
@@ -652,6 +674,8 @@ class Verifier:
                 reason = "the prompt has no grounded path"
                 return finding(Verdict.UNSUPPORTED, reason, Check.ABSTENTION)
             if not about:
+                if absent and not negated and not _TENTATIVE.search(text):
+                    return no_such_record()
                 return finding(Verdict.UNDETERMINED, "names no record", Check.COVERAGE)
 
         unknown = [alias for alias in cited if alias not in nodes]
@@ -761,6 +785,8 @@ class Verifier:
             passed.append(Check.VALUES)
         if _TENTATIVE.search(text):
             return finding(Verdict.UNDETERMINED, "asked or supposed, not stated", Check.RELATION)
+        if absent:
+            return no_such_record()
         if not settled.records:
             reason = (
                 "the verb does not clearly join two records"
@@ -867,8 +893,12 @@ class Verifier:
             ):
                 settled.links.append(m.span(1))
 
+    @classmethod
+    def _phrases(cls, sentence: str, left: Sequence[tuple[int, int]]) -> tuple[str, ...]:
+        return tuple(dict.fromkeys(sentence[a:b] for a, b in cls._runs(sentence, left)))
+
     @staticmethod
-    def _phrases(sentence: str, left: Sequence[tuple[int, int]]) -> tuple[str, ...]:
+    def _runs(sentence: str, left: Sequence[tuple[int, int]]) -> tuple[tuple[int, int], ...]:
         """Join words that only neutral words separate: "deleting the production database"."""
         runs: list[list[int]] = []
         for start, end in left:
@@ -880,7 +910,7 @@ class Verifier:
                 runs[-1][1] = end
             else:
                 runs.append([start, end])
-        return tuple(dict.fromkeys(sentence[a:b] for a, b in runs))
+        return tuple((a, b) for a, b in runs)
 
     @staticmethod
     def _abstains(sentence: str, verbs: Sequence[re.Match[str]]) -> bool:
@@ -1399,7 +1429,8 @@ class Verifier:
         ]
         for prop in ("status", "state"):
             if known := values(prop):
-                words = either(known.union(*(_STATUS_WORDS.get(v, ()) for v in known)))
+                # Every status word, also one that no record has: all of them may be closed.
+                words = either(known.union(*_STATUS_WORDS.values()))
                 found.append(
                     (
                         prop,
@@ -1484,9 +1515,8 @@ class Verifier:
                 # "was open" may have been true once, and "INC-88 and INC-91 were SEV-1 and SEV-3" is
                 # not wrong because one of them differs.
                 other = next(i for i in known if i not in right)
-                settled.wrong = (
-                    settled.wrong
-                    or f"{m[0].strip()}, but the record of {other} says {known[other]}"
+                settled.refute(
+                    f"{m[0].strip()}, but the record of {other} says {known[other]}", m.span()
                 )
 
     def _find_limits(self, text: str) -> list[tuple[int, int, bool, bool, Quantity]]:
@@ -1564,7 +1594,7 @@ class Verifier:
                     spans = [(start, a), (b, end)]
                 settled.add([place], *spans, *words)
             elif up != real_up or not q.same(real):
-                settled.wrong = settled.wrong or f"{text[start:end]}, but {rule_id} says: {rule}"
+                settled.refute(f"{text[start:end]}, but {rule_id} says: {rule}", (start, end))
 
     def _check_bound(
         self,
@@ -1602,7 +1632,7 @@ class Verifier:
             settled.values += 1
         elif not any(meets(k) for k in known):
             texts = ", ".join(k.text for k in known)
-            settled.wrong = settled.wrong or f"{text[start:end]}, but the recorded value is {texts}"
+            settled.refute(f"{text[start:end]}, but the recorded value is {texts}", (start, end))
         return True
 
     def _check_days(
@@ -1649,12 +1679,15 @@ class Verifier:
                 ):
                     zone = re.match(r"\s*UTC\b", text[clock.end() :])
                     spans.append((clock.start(), clock.end() + (zone.end() if zone else 0)))
+                earlier = re.search(r"(\d{1,2}:\d{2})(?:\s*UTC)?\s+on\s+$", text[: day.start])
+                if earlier and all(t[0].strftime("%H:%M") == earlier[1].zfill(5) for t in times):
+                    spans.append(earlier.span())
                 if event:
                     spans.append((since + event.start(), since + event.end()))
                 settled.add(owners, *spans)
             elif event and not any(day.same(t) for t in times):
                 who = " and ".join(i for _, _, i in owners)
-                settled.wrong = settled.wrong or f"{day.text} does not match {prop} of {who}"
+                settled.refute(f"{day.text} does not match {prop} of {who}", (day.start, day.end))
 
     def _diffs(self, claim: Claim) -> list[tuple[Quantity, Quantity]]:
         """Return (old, new) for each change that a claim states, read from "3600s -> 60s". Empty
@@ -1713,7 +1746,7 @@ class Verifier:
         left unchecked, even if some record holds the same number."""
         for claim in claims:
             if wrong := self._wrong_way(claim):
-                settled.wrong = settled.wrong or wrong
+                settled.refute(wrong, (claim.at, claim.end))
         text = blank(text, [m.span() for m in _STATUS_CODE.finditer(text)])
         text = blank(text, [m.span() for m in _CLOCK.finditer(text)])
         text = blank(text, [(start, end) for start, end, *_ in limits])
@@ -1732,7 +1765,7 @@ class Verifier:
                     settled.add(owners, (start, q.end))
                 elif known and not any(q.same(k) for k in known):
                     texts = ", ".join(k.text for k in known)
-                    settled.wrong = settled.wrong or f"{q.text} is not {what} ({texts})"
+                    settled.refute(f"{q.text} is not {what} ({texts})", (q.start, q.end))
 
             # "from V" and "to V" are the two sides of the change that the last verb states.
             claim = next((c for c in reversed(claims) if c.at < q.start), None)
