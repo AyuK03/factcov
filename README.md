@@ -98,12 +98,12 @@ The last row matters most: someone who knows the rules can find sentences that s
 ### Known limits
 
 - It knows only what is recorded. A true sentence about something nobody recorded is "not checked".
-- It reads English sentences that name the records: "Outage 7", "PR 412", "checkout-api". "It" and "the service" are not followed from one sentence to the next.
+- It reads English sentences that name the records: "Outage 7", "PR 412", "checkout-api". "This incident", "the outage", "the issue" and "this PR" mean the one named last in the same paragraph, and the result says which one it took. "It" and "the service" are not followed.
 - Unusual wording is reported as not checked, even when it is true.
 - It compares text with records. If a record is wrong, a sentence that repeats it is still "proved".
 - Two true statements side by side can suggest a link that no record holds: "Outage 7 is resolved: Update 12 cut the time to pay" is called proved.
 - A wrong date is called contradicted only after a word such as "started" or "merged". In "Outage 7 affected the payment page on 28 November 2026" it is only "not checked".
-- Each sentence is read alone. A true sentence under the heading "Rejected ideas" is still "proved".
+- Headings are not weighed. A true sentence under the heading "Rejected ideas" is still "proved".
 - "The value broke the rule" is only partly understood: the numbers are checked, the word "broke" is not.
 
 ## How it differs from similar tools

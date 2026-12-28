@@ -217,6 +217,7 @@ MEANT = [
     ("Incident 1 began at 10:49 UTC, and the incident was resolved at 15:35 UTC.", "SUPPORTED"),
     ("## Incident 1\n\nThis incident had a major impact.", "SUPPORTED"),
     ("PR 12 closed issue 5. This issue was opened by @bob.", "SUPPORTED"),
+    (f"{ONE} The outage started at 10:49 UTC.", "SUPPORTED"),
     (f"{ONE} This incident affected the Login component.", "UNSUPPORTED"),
     (f"{ONE} This incident had a minor impact.", "CONTRADICTED"),
     (f"{ONE} The issue was resolved by 16:35 UTC on the same day.", "CONTRADICTED"),

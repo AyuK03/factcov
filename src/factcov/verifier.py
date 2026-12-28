@@ -244,6 +244,7 @@ _OPENER = re.compile(
 )
 _SAID_AS = {
     "incident": {"Incident"},
+    "outage": {"Incident"},
     "issue": {"Incident", "Issue"},
     "pr": {"PR"},
     "pull request": {"PR"},
@@ -251,7 +252,7 @@ _SAID_AS = {
 _FULL_STOP = re.compile(r"[.!?][\s\"'”’)*_]*$")
 # "This incident" is the one named last. "The incident report" and "the issue with Search" are not.
 _BACK = re.compile(
-    r"\b(?:this|the)\s+(incident|issue|pr|pull request)\b(?![-\w]|[\s#]*\d|\s+(?:reports?|response|"
+    r"\b(?:this|the)\s+(incident|outage|issue|pr|pull request)\b(?![-\w]|[\s#]*\d|\s+(?:reports?|response|"
     r"reviews?|teams?|trackers?|numbers?|with|of|in|that|where|between|to)\b)",
     re.IGNORECASE,
 )
