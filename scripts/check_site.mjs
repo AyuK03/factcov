@@ -134,6 +134,11 @@ for (const width of [1280, 375]) {
   await sentence("# Outage").click();
   assert.match(await page.locator("#proof").textContent(), /Not checkedNames no record/);
   assert.ok(await page.locator("#evidence").isHidden());
+  await paste("Outage 7 affected the payment page. The outage is still open.");
+  await says("Checked in your browser");
+  await sentence("The outage is still open").click();
+  assert.match(await page.locator("#proof").textContent(), /says resolved\..*“The outage” was read as Outage 7\./);
+  assert.deepEqual(await page.locator("#facts mark").allTextContents(), ["resolved"]);
   await paste("The weather was nice.");
   await says("No sentence names a record");
   await page.click("#edit");

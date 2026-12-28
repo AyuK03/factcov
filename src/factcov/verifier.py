@@ -357,6 +357,7 @@ class Finding:
     named: tuple[str, ...] = ()  # ids of the records the sentence names, in order
     words: int = 0  # words that carry meaning
     proved: int = 0  # how many of them a record settles
+    meant: tuple[tuple[str, str], ...] = ()  # "This incident", and the record it was taken to mean
 
 
 @dataclass(frozen=True)
@@ -406,6 +407,7 @@ class Report:
                     "check": str(f.check) if f.check else None,
                     "reason": f.reason,
                     "not_checked": list(f.unchecked),
+                    "meant": dict(f.meant),
                 }
                 for f in self.findings
             ],
@@ -685,9 +687,6 @@ class Verifier:
             else:
                 proved = words - len(left)
             named = tuple(dict.fromkeys(i for _, _, i in names.places))
-            if meant:
-                words_read = {f'"{sentence[a:b]}" read as {i}' for a, b, i in meant}
-                reason += f" ({', '.join(sorted(words_read))})"
             return Finding(
                 sentence,
                 verdict,
@@ -702,6 +701,7 @@ class Verifier:
                 named,
                 words,
                 proved,
+                tuple(dict.fromkeys((sentence[a:b], i) for a, b, i in meant)),
             )
 
         nodes = self._cited_nodes(cited)

@@ -258,6 +258,8 @@ def test_this_incident_is_not_guessed(report):
     assert verdict != "SUPPORTED", reason
 
 
-def test_the_reason_says_which_incident_was_meant():
-    reason = read(f"{ONE} This incident had a minor impact.")[-1][1]
-    assert reason.endswith('("This incident" read as incident-1)')
+def test_the_result_says_which_incident_was_meant():
+    with checker(GRAPH) as records:
+        report = records.verify(f"{ONE} This incident had a minor impact.")
+    assert [f.meant for f in report.findings] == [(), (("This incident", "incident-1"),)]
+    assert report.to_json()["sentences"][1]["meant"] == {"This incident": "incident-1"}

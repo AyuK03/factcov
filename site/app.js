@@ -395,7 +395,7 @@ function renderProof() {
   const [kind, word] = VERDICTS[now.verdict];
   $("said").textContent = now.sentence;
   $("verdict").className = kind;
-  $("verdict").replaceChildren(el("strong", { textContent: word }), why(now));
+  $("verdict").replaceChildren(el("strong", { textContent: word }), why(now), ...now.meant.map(([said, id]) => ` “${said}” was read as ${called(id)}.`));
   const gone = (e) => shown.cut.some((c) => same(c, [e.src, e.rel, e.dst]));
   const links = edgesOn(whole.paths).filter((e) => !gone(e));
   const words = now.verdict === "CONTRADICTED" ? now.reason.match(/(?:\(| says:? )([^()]+?)\)?$/)?.[1] : null;
