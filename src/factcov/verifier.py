@@ -665,7 +665,7 @@ class Verifier:
         for block in re.split(r"\n\s*\n", answer.replace("\r\n", "\n")):
             for sentence in split_sentences(block):
                 findings.append(self.check(sentence, last))
-                last = self._named_last(sentence, last)
+                last = self._named_last(sentence, last) if self.whole else {}
             if _FULL_STOP.search(block):  # a heading speaks for the paragraph below it
                 last = {}
         return Report(self.sha256, tuple(findings))
@@ -1088,13 +1088,12 @@ class Verifier:
         """Find "this incident": the one record of its kind that the sentence has named so far, or
         else the one named last before it."""
         found = []
-        kinds = {self._label(n) for n in self.graph.nodes} if last or names.places else set()
         unknown = self._unknown(names)
         for m in _BACK.finditer(sentence) if self.whole else ():
             after = [a for a, _, _ in names.places if a >= m.end()]
             if after and re.fullmatch(r"[\s,:(\"“]*", sentence[m.end() : min(after)]):
                 continue  # "the incident, INC-88, ..."
-            said = _SAID_AS[m[1].lower()] & kinds
+            said = _SAID_AS[" ".join(m[1].lower().split())]
             here = {i for a, _, i in names.places if a < m.start() and self._kind(i) in said}
             here |= {x for a, x, kind in unknown if a < m.start() and kind in said}
             here = here or {last[kind] for kind in said if kind in last}
@@ -1115,10 +1114,11 @@ class Verifier:
         """Return the record of each kind that "this incident" means after this sentence. It is
         forgotten as soon as the sentence may speak of another one."""
         names = self._read_names(sentence, {})
+        words = sentence.lower()
         title = {
             n.id
             for n in self.graph.nodes
-            if n.props.get("title") and str(n.props["title"]).lower() in sentence.lower()
+            if n.props.get("title") and str(n.props["title"]).lower() in words
         }
         now = {}
         for kind in _SAID_AS["issue"] | {"PR"}:
@@ -1126,8 +1126,18 @@ class Verifier:
             named |= {x for _, x, label in self._unknown(names) if label == kind}
             unclear = _ANOTHER.search(sentence) or not _FULL_STOP.search(sentence)
             unclear = unclear or title - {last.get(kind)}
+            end = max((b for _, b, i in names.places if i in named), default=0)
+            later = [
+                m
+                for m in _ANOTHER.finditer(sentence, end)
+                if m[0][-1] not in "sS"
+                and not re.search(
+                    r"\b(?:was|is)\s+(?:the\s+|a\s+)?$", sentence[: m.start()], re.IGNORECASE
+                )
+            ]
             if len(named) == 1:
-                now[kind] = named.pop()
+                if not later:  # "INC-88 was followed by another incident"
+                    now[kind] = named.pop()
             elif not named and not unclear and kind in last:
                 now[kind] = last[kind]
         return now

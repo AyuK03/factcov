@@ -43,8 +43,8 @@ The two results are never merged. Neither source holds recorded causes, old and 
 - `granite4:micro` (Apache-2.0) writes 45 incident reports and 15 change reports on a laptop. Each comes from one excerpt: three incidents, or three merged pull requests with the issues they close, drawn with a fixed seed. It is plain text with the source's own field names, never FactCov's.
 - An incident without an affected service, and a pull request with more than eight files or no issue, is not drawn. The text of status updates is not used, because it is not a record.
 - Titles on a status page are not unique, so incidents are numbered from the oldest. People in the change reports get invented names, because a model may write something false about them.
-- The labellers, FactCov, both models and the baselines all get that same excerpt and nothing else.
-- Only a full sentence that names an incident, issue or pull request by its number is used, because "It was fixed quickly" cannot be judged alone. This leaves out much of a report, so the result is not about whole reports.
+- The labellers, FactCov, both models and the baselines all get that same excerpt, and no other record.
+- Any full sentence of a report can be drawn, also "This incident was caused by a misconfiguration". Headings are left out. Everyone who judges a sentence gets the whole report with it, so that "this incident" is clear.
 - At most five sentences per report. 150 incident sentences and 50 change sentences are drawn with a fixed random seed, and nothing is rewritten by hand.
 - Published with them: how many sentences the reports held and how many were left out, with the reason. A sentence that names a record that does not exist stays in.
 - The mistakes are the model's own. If there are few, that number is published as it is. Sentences with a swapped name or date may be scored as an extra, never in the main result.
@@ -60,13 +60,14 @@ For each sentence, using only the records shown:
 | True | The records show everything it says. Simple date arithmetic is allowed. |
 | Wrong | At least one part disagrees with the records. Mark those words. |
 | Added | Nothing disagrees, but at least one part is not in the records. Mark those words. |
-| Cannot tell | The sentence is unclear. |
+| No fact | It only gives advice, an opinion or a plan, such as "We should test more". |
+| Cannot tell | The sentence is unclear, even inside its report. |
 
 If both Wrong and Added fit, choose Wrong and mark both parts. If the sentence names an author, a fix, an affected service or a changed file that the records do not list, that is Wrong.
 
 ## What is reported
 
-- All five verdicts against the four labels.
+- All five verdicts against the five labels. "No fact" and "Cannot tell" are counted, but not scored.
 - **Should not be proved** means Wrong plus Added. How many of those were called proved?
 - How many true sentences were fully proved, and how many were called false? "Not on record" counts as called false.
 - Of the words that people marked, how many did FactCov leave green?
@@ -88,7 +89,7 @@ If the interval crosses the line, the result is "not settled". With 100 sentence
 | [LettuceDetect base](https://huggingface.co/KRLabsOrg/lettucedect-base-modernbert-en-v1) (MIT) | An open model that marks unsupported words. Any marked word means "not proved". Default threshold |
 | `qwen3:8b` as a judge (Apache-2.0) | One saved prompt, temperature 0: supported, contradicted, or not in the records. An unreadable answer means "not proved" |
 
-Everything gets one sentence at a time.
+FactCov and LettuceDetect read the whole report, and what they say of the drawn sentence counts. The judge gets the report and one sentence of it. Word match and "nothing is proved" need only the sentence.
 
 The tools are in [`eval/proof/`](../eval/proof/__main__.py).
 

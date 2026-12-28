@@ -223,6 +223,8 @@ MEANT = [
     (f"{ONE} The issue was resolved by 16:35 UTC on the same day.", "CONTRADICTED"),
     (f"{ONE} The root cause of this issue was a bug in the Search component.", "UNSUPPORTED"),
     ("PR 12 closed issue 5. This issue was opened by @ann.", "UNSUPPORTED"),
+    ("The first incident, Incident 1, was major. This incident is resolved.", "SUPPORTED"),
+    ("Incident 1 was another long incident. This incident is resolved.", "SUPPORTED"),
     ("Incident 2 was minor. Incident 1 followed. This incident was major.", "SUPPORTED"),
 ]
 NOT_MEANT = [
@@ -236,6 +238,8 @@ NOT_MEANT = [
     f"{ONE}\nLogin outage\nThis incident had a major impact.",
     "Incident 2 was minor and incident 1 followed. This incident had a major impact.",
     f"{ONE} The incident, Incident 2, had a major impact.",
+    "Incident 1 was followed by another incident. This incident had a major impact.",
+    "Incident 1 came before the third incident. This incident had a major impact.",
     f"{ONE} The incident report had a major impact.",
     f"{ONE} The issue with colours had a major impact.",
     "PR 12 closed issue 5. This incident had a major impact.",
