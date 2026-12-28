@@ -134,6 +134,8 @@ def _check(args: argparse.Namespace) -> int:
         print(f"{LABELS[f.verdict]:<14} {f.sentence}")
         if f.verdict is not Verdict.SUPPORTED:
             print(f"{'':<15}{f.reason}")
+        for words, record in f.meant:
+            print(f'{"":<15}"{words}" was read as {record}')
     print(f"\nRecords prove {report.coverage:.0%} of the words that carry meaning.")
     return 0 if report.ok else 1
 

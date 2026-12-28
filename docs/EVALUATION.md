@@ -2,19 +2,25 @@
 
 **Status: a draft, written before any data was collected.** An automated reviewer attacked the first draft, and this version answers what it found.
 
-## What the trial run showed
+## What the trial runs showed
 
 Tried on invented incidents and `pallets/click` only, with rough labels by the developer. These numbers are not a result.
 
-| Incident reports the rules had not seen (28 sentences) | Bad sentences called proved | True sentences called proved |
-| --- | --- | --- |
-| FactCov | 0 of 3 | 7 of 25 |
-| LettuceDetect base | 1 of 3 | 19 of 25 |
-| `qwen3:8b` as a judge | 3 of 3 | 25 of 25 |
+The first trial used only sentences that name a record by its number. That dropped three of four incident sentences, and most invented causes with them ("a misconfiguration in the database"), so the design was changed to whole reports. The second trial used it on incidents the rules had not seen, 30 sentences labelled before any answer was looked at:
 
-- **The design below has to change before the run.** Only about one incident sentence in four names a record by its number. The others hold most of the invented causes ("a misconfiguration in the database"), so leaving them out hides the mistakes this project is about.
-- It also leaves too few bad sentences. The first target needs at least 73 of them with no mistake, and this design would give about 26.
-- FactCov will probably miss the second target. The rules cover the wording they were written for, and models word things in many ways.
+| | Bad sentences called proved | True sentences called proved |
+| --- | --- | --- |
+| Nothing is proved | 0 of 23 | 0 of 7 |
+| Word match | 0 of 23 | 1 of 7 |
+| FactCov | 0 of 23 | 0 of 7 |
+| LettuceDetect base | 3 of 23 | 6 of 7 |
+| `qwen3:8b` as a judge | 3 of 23 | 7 of 7 |
+| The same judge, with the report in its prompt | 20 of 23 | 7 of 7 |
+
+- **FactCov will very probably miss the second target.** It proved most parts of several true sentences, but a few words were always left over ("causing users to experience issues"). On whole sentences it did no better here than a checker that never commits. Adding rules for each new wording helped the reports it was written for, not the next ones.
+- **A judge that sees the report believes the report.** The same model approved 20 bad sentences instead of 3 once the report was in its prompt. Two other wordings gave 17 and 19, one of them with the warning that the report proves nothing. The main comparison therefore uses the judge without the report, which is the stronger opponent.
+- On 5 bad sentences about code changes, FactCov approved none, and LettuceDetect and the judge approved 4 each. FactCov also proved none of the 3 true ones.
+- About three of four incident sentences were bad, so 150 should give over 100 of them. That is enough for the first target, but leaves only about 35 true ones, so the second number will be rough.
 
 ## The question
 
@@ -43,8 +49,8 @@ The two results are never merged. Neither source holds recorded causes, old and 
 - `granite4:micro` (Apache-2.0) writes 45 incident reports and 15 change reports on a laptop. Each comes from one excerpt: three incidents, or three merged pull requests with the issues they close, drawn with a fixed seed. It is plain text with the source's own field names, never FactCov's.
 - An incident without an affected service, and a pull request with more than eight files or no issue, is not drawn. The text of status updates is not used, because it is not a record.
 - Titles on a status page are not unique, so incidents are numbered from the oldest. People in the change reports get invented names, because a model may write something false about them.
-- The labellers, FactCov, both models and the baselines all get that same excerpt and nothing else.
-- Only a full sentence that names an incident, issue or pull request by its number is used, because "It was fixed quickly" cannot be judged alone. This leaves out much of a report, so the result is not about whole reports.
+- The labellers, FactCov, both models and the baselines all get that same excerpt, and no other record.
+- Any full sentence of a report can be drawn, also "This incident was caused by a misconfiguration". Headings are left out. The labellers see the sentence inside its report, so that "this incident" is clear.
 - At most five sentences per report. 150 incident sentences and 50 change sentences are drawn with a fixed random seed, and nothing is rewritten by hand.
 - Published with them: how many sentences the reports held and how many were left out, with the reason. A sentence that names a record that does not exist stays in.
 - The mistakes are the model's own. If there are few, that number is published as it is. Sentences with a swapped name or date may be scored as an extra, never in the main result.
@@ -60,13 +66,14 @@ For each sentence, using only the records shown:
 | True | The records show everything it says. Simple date arithmetic is allowed. |
 | Wrong | At least one part disagrees with the records. Mark those words. |
 | Added | Nothing disagrees, but at least one part is not in the records. Mark those words. |
-| Cannot tell | The sentence is unclear. |
+| No fact | It only gives advice, an opinion or a plan, such as "We should test more". |
+| Cannot tell | The sentence is unclear, even inside its report. |
 
 If both Wrong and Added fit, choose Wrong and mark both parts. If the sentence names an author, a fix, an affected service or a changed file that the records do not list, that is Wrong.
 
 ## What is reported
 
-- All five verdicts against the four labels.
+- All five verdicts against the five labels. "No fact" and "Cannot tell" are counted, but not scored.
 - **Should not be proved** means Wrong plus Added. How many of those were called proved?
 - How many true sentences were fully proved, and how many were called false? "Not on record" counts as called false.
 - Of the words that people marked, how many did FactCov leave green?
@@ -88,7 +95,7 @@ If the interval crosses the line, the result is "not settled". With 100 sentence
 | [LettuceDetect base](https://huggingface.co/KRLabsOrg/lettucedect-base-modernbert-en-v1) (MIT) | An open model that marks unsupported words. Any marked word means "not proved". Default threshold |
 | `qwen3:8b` as a judge (Apache-2.0) | One saved prompt, temperature 0: supported, contradicted, or not in the records. An unreadable answer means "not proved" |
 
-Everything gets one sentence at a time.
+FactCov and LettuceDetect read the whole report, and what they say of the drawn sentence counts. The judge gets one sentence, and as a separate row also the report. Word match and "nothing is proved" need only the sentence.
 
 The tools are in [`eval/proof/`](../eval/proof/__main__.py).
 

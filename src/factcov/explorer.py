@@ -74,6 +74,7 @@ def coloured(records: Verifier, text: str) -> dict[str, Any]:
                 "sentence": f.sentence,
                 "verdict": str(f.verdict),
                 "reason": f.reason,
+                "meant": [list(m) for m in f.meant],
                 "phrases": [p for p in phrases if p[0]],
                 "named": list(f.named),
                 "paths": [list(p) for p in f.paths],

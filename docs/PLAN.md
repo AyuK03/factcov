@@ -18,7 +18,7 @@ FactCov does one thing: it shows which parts of an AI-written incident report th
 
 - About 200 sentences, half true and half false, including real AI-written reports, on records the rules were not tuned on. A person confirms the labels, the set is frozen, and it is scored once.
 - The same sentences go to one open text-checking model and one local AI judge.
-- [EVALUATION.md](EVALUATION.md) holds the full test plan, written before any data.
+- [EVALUATION.md](EVALUATION.md) holds the test plan. It is a draft until the records are saved.
 
 **Decision rule:** at most 5% of false sentences marked proved, and at least half of the true ones proved. If it misses either, or the text-checking model wins on both, the project is published as an evaluation study.
 

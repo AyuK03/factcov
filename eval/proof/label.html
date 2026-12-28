@@ -6,14 +6,19 @@
 <title>Is this sentence true?</title>
 <style>
   body { font: 1.05rem/1.55 system-ui, sans-serif; color: #12181f; background: #eceff2; margin: 0; }
-  main { max-width: 46rem; margin: 0 auto; padding: 1.25rem; }
+  main { max-width: 80rem; margin: 0 auto; padding: 1.25rem; }
   section, details { background: #fff; border-radius: .6rem; padding: 1rem 1.25rem; margin: 0 0 1rem; }
   h1 { font-size: 1.3rem; margin: .25rem 0 1rem; } h2 { font-size: 1rem; margin: 0 0 .5rem; }
-  #sentence { font-size: 1.25rem; line-height: 2; }
+  #report { white-space: pre-wrap; overflow-wrap: anywhere; color: #4b5661; }
+  #sentence { color: #12181f; background: #fff6c9; font-size: 1.15rem; line-height: 2; padding: .15rem 0; }
   .word { font: inherit; background: none; border: 0; border-bottom: 2px solid transparent; padding: 0 .12em; cursor: pointer; }
   .word[aria-pressed=true] { background: #ffd9d6; border-color: #b3261e; }
   pre { white-space: pre-wrap; overflow-wrap: anywhere; font: .95rem/1.5 ui-monospace, monospace; margin: 0; }
-  .answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .6rem; }
+  .answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .6rem; }
+  @media (min-width: 60rem) {
+    .both { display: grid; grid-template-columns: 3fr 2fr; gap: 1rem; }
+    .both section { max-height: 58vh; overflow: auto; box-sizing: border-box; }
+  }
   .answers button, .nav button { font: inherit; text-align: left; padding: .6rem .8rem; border: 2px solid #c5ccd3; border-radius: .5rem; background: #fff; cursor: pointer; }
   .answers button[aria-pressed=true] { border-color: #12181f; background: #ffe45c; }
   .answers small { display: block; color: #4b5661; }
@@ -28,18 +33,21 @@
   <h1>Is this sentence true? <span id="count"></span></h1>
   <details id="help">
     <summary><strong>How to answer</strong></summary>
-    <p>Use only the records shown, not what you know or can guess. Choose one answer for the sentence:</p>
+    <p>Judge only the highlighted sentence. The rest of the report shows what it refers to, such as "this incident". Use only the records shown, not what you know or can guess, and choose one answer:</p>
     <ul>
       <li><strong>True:</strong> the records show everything it says. Simple date arithmetic is allowed.</li>
       <li><strong>Wrong:</strong> at least one part disagrees with the records. Click those words.</li>
       <li><strong>Added:</strong> nothing disagrees, but at least one part is not in the records. Click those words.</li>
-      <li><strong>Cannot tell:</strong> the sentence is unclear.</li>
+      <li><strong>No fact:</strong> it only gives advice, an opinion or a plan. Nothing is said to have happened.</li>
+      <li><strong>Cannot tell:</strong> the sentence is unclear, even inside its report.</li>
     </ul>
     <p>If both Wrong and Added fit, choose Wrong and click both parts. If a sentence names an author, a fix, an affected component or a changed file that the records do not list, that is Wrong.</p>
     <p>Your answers are kept in this browser, so you can stop and come back. Please do not discuss them with the other person.</p>
   </details>
-  <section><h2>Sentence</h2><div id="sentence"></div></section>
-  <section><h2>Records</h2><pre id="records"></pre></section>
+  <div class="both">
+  <section tabindex="0"><h2>Report</h2><div id="report"><span id="before"></span><span id="sentence"></span><span id="after"></span></div></section>
+  <section tabindex="0"><h2>Records</h2><pre id="records"></pre></section>
+  </div>
   <section>
     <h2>Your answer</h2>
     <div class="answers" id="answers"></div>
@@ -57,7 +65,7 @@ const $ = (id) => document.getElementById(id);
 const { who, cases } = JSON.parse($("data").textContent);
 const KEY = `factcov-labels-${who}-${cases.length}-${cases[0]?.sentence}`;
 const labels = JSON.parse(localStorage.getItem(KEY) ?? "{}");
-const ANSWERS = [["true", "True", "The records show all of it"], ["wrong", "Wrong", "A part disagrees"], ["added", "Added", "A part is not in the records"], ["unclear", "Cannot tell", "The sentence is unclear"]];
+const ANSWERS = [["true", "True", "The records show all of it"], ["wrong", "Wrong", "A part disagrees"], ["added", "Added", "A part is not in the records"], ["nothing", "No fact", "Only advice, an opinion or a plan"], ["unclear", "Cannot tell", "The sentence is unclear"]];
 let at = Math.max(0, cases.findIndex((c) => !done(c)));
 
 function done(c) {
@@ -67,7 +75,7 @@ function done(c) {
 function set(change) {
   const id = cases[at].id;
   labels[id] = { label: null, marked: [], ...labels[id], ...change };
-  if (["true", "unclear"].includes(labels[id].label)) labels[id].marked = [];
+  if (["true", "nothing", "unclear"].includes(labels[id].label)) labels[id].marked = [];
   localStorage.setItem(KEY, JSON.stringify(labels));
   draw();
 }
@@ -82,6 +90,8 @@ function draw() {
   const left = cases.filter((x) => !done(x)).length;
   $("count").textContent = `(${at + 1} of ${cases.length}, ${left} left)`;
   $("records").textContent = c.records;
+  $("before").textContent = c.report.slice(0, c.start);
+  $("after").textContent = c.report.slice(c.start + c.sentence.length);
   const focus = [...document.querySelectorAll("button")].indexOf(document.activeElement);
   $("sentence").replaceChildren(...c.sentence.match(/\S+/g).flatMap((w, i) => [
     button("word", l.marked.includes(i), () => {
@@ -97,8 +107,13 @@ function draw() {
   $("back").disabled = at === 0;
   $("next").disabled = at === cases.length - 1 || !done(c);
 }
-$("back").onclick = () => { at--; draw(); };
-$("next").onclick = () => { at++; draw(); scrollTo(0, 0); };
+function go(to) {
+  at = to;
+  draw();
+  $("sentence").scrollIntoView({ block: "center" });
+}
+$("back").onclick = () => go(at - 1);
+$("next").onclick = () => go(at + 1);
 $("save").onclick = () => {
   const left = cases.filter((c) => !done(c)).length;
   if (left && !confirm(`${left} sentences have no complete answer yet. Save anyway?`)) return;
