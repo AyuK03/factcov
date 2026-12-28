@@ -25,8 +25,8 @@ relations:
     max_hops: proof
     time: cause_not_after_incident
   resolution:
-    forward: [resolved by, fixed by, mitigated by]
-    reverse: [resolved, resolves, fixed, fixes, mitigated, fix for]
+    forward: [resolved by, fixed by, mitigated by, closed by, addressed by]
+    reverse: [resolved, resolves, fixed, fixes, mitigated, fix for, closed, closes, addressed, addresses]
     follow: [RESOLVED_BY]
     time: fix_not_before_incident
   # "X was set to V by Y" is read as the passive, with or without "by" right after the verb.
@@ -64,7 +64,7 @@ relations:
     reverse: [modified by, changed by, updated by, set by]
     follow: [MODIFIED]
   impact:
-    forward: [affected, affects, affect, affecting, impacted]
+    forward: [affected, affects, affect, affecting, impacted, impacts, impacting]
     reverse: [affected by, impacted by]
     follow: [AFFECTED]
   dependency:
@@ -91,6 +91,11 @@ relations:
     forward: [wrote, authored]
     reverse: [written by, authored by]
     follow: [WROTE]
+  # "Opened" is said of an issue and of a pull request.
+  opening:
+    forward: [opened, created, submitted]
+    reverse: [opened by, created by, submitted by]
+    follow: [WROTE, REPORTED]
   report:
     forward: [reported]
     reverse: [reported by]
@@ -100,11 +105,18 @@ relations:
 up: [raised, increased, extended, by raising, by increasing]
 down: [reduced, lowered, shortened, dropped, decreased, cut, by reducing, by lowering, by shortening, by cutting]
 
-# Words that date a node, and the property that holds the date.
+# Words that date a node, and the property that holds the date: the first one that the node has.
 events:
   merged: merged_at
+  opened: opened_at
+  closed: [closed_at, resolved_at]
+  resolved: [resolved_at, closed_at]
+  ended: resolved_at
+  until: resolved_at
   occurred: occurred_at
   happened: occurred_at
+  took place: occurred_at
+  starting: occurred_at
   started: occurred_at
   began: occurred_at
   decided: decided_at

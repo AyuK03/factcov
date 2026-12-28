@@ -6,7 +6,7 @@ FactCov does one thing: it shows which parts of an AI-written incident report th
 | --- | --- | --- |
 | 1. A checker you can trust | The sentences that fooled the earlier version get the right result, and the page claims nothing false | Done |
 | 2. A demo that explains itself in one minute | Someone who has never seen it can say what it does after a minute, without help | Live. Waiting for an outside reviewer and a first-time user |
-| 3. Proof on text we did not write | Results on about 200 frozen sentences are published, good or bad | Not started |
+| 3. Proof on text we did not write | Results on about 200 frozen sentences are published, good or bad | Tools built and tried on practice data, no real data yet |
 
 ## Milestone 2
 
@@ -17,7 +17,8 @@ FactCov does one thing: it shows which parts of an AI-written incident report th
 ## Milestone 3
 
 - About 200 sentences, half true and half false, including real AI-written reports, on records the rules were not tuned on. A person confirms the labels, the set is frozen, and it is scored once.
-- The same sentences go to one open text-checking model and one local AI judge, for errors, coverage and speed.
+- The same sentences go to one open text-checking model and one local AI judge.
+- [EVALUATION.md](EVALUATION.md) holds the full test plan, written before any data.
 
 **Decision rule:** at most 5% of false sentences marked proved, and at least half of the true ones proved. If it misses either, or the text-checking model wins on both, the project is published as an evaluation study.
 
