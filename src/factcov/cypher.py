@@ -12,6 +12,9 @@ import relate
 from factcov.graph import Edge, Node, Subgraph
 
 FIXTURE = Path(__file__).with_name("seed.cypher")  # inside the package, so an installed copy has it
+SAMPLE_RECORDS = Path(__file__).with_name(
+    "sample.cypher"
+)  # what the sample report is checked against
 ALIAS = "factcov_alias"  # property that holds a node's citation alias in a verifier store
 
 

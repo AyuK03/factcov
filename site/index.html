@@ -81,7 +81,7 @@
 
     <fieldset class="graphs">
       <legend>Records</legend>
-      <label><input type="radio" name="graph" value="sample" checked> <span>One invented outage</span></label>
+      <label><input type="radio" name="graph" value="sample" checked> <span>An invented online shop</span></label>
       <label><input type="radio" name="graph" value="github"> <span>Any public GitHub repository</span></label>
     </fieldset>
     <form id="repo" hidden>
@@ -96,9 +96,9 @@
   <section id="how">
     <h2>How it works</h2>
     <ol class="steps">
-      <li><h3>Find the records</h3><p>It looks for the names in each sentence: an incident, a change, a service, a setting, a rule. It accepts them as people write them, such as “PR 412”.</p></li>
+      <li><h3>Find the records</h3><p>It looks for the names in each sentence: an incident, a change, a service, a setting, a rule. It accepts them as people write them, such as “Update 12”.</p></li>
       <li><h3>Compare what is said</h3><p>Links and their direction, dates, numbers, severity, status and limits are compared with the records. A cause counts as proved only if a record names it. A chain that merely fits is called a possible cause.</p></li>
-      <li><h3>Count what is left</h3><p>Any other word that carries meaning is marked as not checked. So “PR 412 caused INC-88 by deleting the database” is never called proved.</p></li>
+      <li><h3>Count what is left</h3><p>Any other word that carries meaning is marked as not checked. So “Update 12 caused Outage 7 by deleting the orders” is never called proved.</p></li>
       <li><h3>Same text, same result</h3><p>The rules are fixed and no AI model is used. This page runs the same Python code as the command line, in your browser.</p></li>
     </ol>
   </section>

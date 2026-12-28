@@ -61,26 +61,26 @@ for (const width of [1280, 375]) {
 
   // The sample is coloured at once, and the browser reaches the command-line tool's result.
   await page.reload();
-  await sentence("INC-88 was a SEV-1").waitFor();
+  await sentence("Outage 7 affected").waitFor();
   await says("the same result as the command-line tool");
-  await pressed("PR 412 caused"); // the longest chain
-  await sentence("10 minutes").click();
-  assert.match(await page.locator("#proof").textContent(), /Contradicted10 minutes is not the new value \(900s\)\. The rest/);
-  assert.equal(await page.locator("#facts mark").first().textContent(), "900s");
-  assert.deepEqual(await colours("nobody had"), ["yes: PR 412 shortened jwt_ttl from 3600s to 60s, and", "unsure: nobody had reviewed", "yes: it."]);
-  assert.deepEqual(await colours("10 minutes"), ["none: PR 415 resolved INC-88 by raising jwt_ttl to", "no: 10 minutes", "none: ."]);
+  await pressed("Update 12 caused"); // the longest chain
+  await sentence("30 minutes").click();
+  assert.match(await page.locator("#proof").textContent(), /Contradicted30 minutes is not the new value \(15 minutes\)\. The rest/);
+  assert.equal(await page.locator("#facts mark").first().textContent(), "15 minutes");
+  assert.deepEqual(await colours("nobody had"), ["yes: Update 12 cut the time to pay from 10 minutes to 1 minute, and", "unsure: nobody had tested", "yes: it."]);
+  assert.deepEqual(await colours("30 minutes"), ["none: Update 15 fixed Outage 7 by raising the time to pay to", "no: 30 minutes", "none: ."]);
   const score = await page.locator("#percent").textContent();
 
   // Remove a link: the picture stays, the page says what lost its proof, and one press undoes it.
-  await sentence("PR 412 caused").press("Enter");
+  await sentence("Update 12 caused").press("Enter");
   assert.match(await page.locator("#verdict").textContent(), /Partly proved.*no record says “caused”/);
   const boxes = await page.locator("#graph .node").count();
-  assert.equal(boxes, 5);
-  await link("Remove the link: PR 412 modified jwt_ttl").press("Enter");
+  assert.equal(boxes, 4);
+  await link("Remove the link: Update 12 modified time to pay").press("Enter");
   await says("Checked again without that link");
   assert.equal(await page.locator("#graph .node").count(), boxes, "the picture must not vanish");
   assert.equal(await page.locator("#graph .wire.cut").count(), 1);
-  assert.match(await page.locator("#broke").textContent(), /PR 412 modified jwt_ttl”, 2 sentences change:.*is now not on record/);
+  assert.match(await page.locator("#broke").textContent(), /Update 12 modified time to pay”, 2 sentences change:.*is now not on record/);
   assert.match(await page.locator("#verdict").textContent(), /Not on record.*No record links/);
   assert.equal(await page.locator(".sentence.changed").count(), 2);
   assert.notEqual(await page.locator("#percent").textContent(), score);
@@ -88,17 +88,17 @@ for (const width of [1280, 375]) {
   await says("back, and so is the result");
   assert.equal(await page.locator("#graph .wire.cut, .sentence.changed").count(), 0);
   assert.equal(await page.locator("#percent").textContent(), score);
-  await link("Remove the link: session-cache reads jwt_ttl").click();
+  await link("Remove the link: payment page reads time to pay").click();
   await says("Checked again without that link");
-  await link("Put back the link: session-cache reads jwt_ttl").click(); // the picture undoes it too
+  await link("Put back the link: payment page reads time to pay").click(); // the picture undoes it too
   await says("back, and so is the result");
 
   // A sentence that is wrong either way still says that its result changed.
-  await sentence("10 minutes").click();
-  await link("Remove the link: INC-88 resolved by PR 415").click();
+  await sentence("30 minutes").click();
+  await link("Remove the link: Outage 7 resolved by Update 15").click();
   await says("Checked again without that link");
-  assert.match(await page.locator("#broke").textContent(), /one sentence changes:.*10 minutes.*is now not on record/);
-  await link("Remove the link: PR 415 modified jwt_ttl").click();
+  assert.match(await page.locator("#broke").textContent(), /one sentence changes:.*30 minutes.*is now not on record/);
+  await link("Remove the link: Update 15 modified time to pay").click();
   await says("Checked again without those links");
   await page.getByRole("button", { name: "Put them back" }).click();
   await says("back, and so is the result");
@@ -126,11 +126,11 @@ for (const width of [1280, 375]) {
   await page.click("#edit");
   assert.equal(await page.inputValue("#draft"), "half a report", "cancel keeps what was typed");
   await page.click("#cancel");
-  await paste("# Outage\n\n- PR 412 caused INC-88, a minor SEV-3 incident.\n- PR 415 resolved INC-88.\n- <b>INC-88</b> was bad.");
+  await paste("# Outage\n\n- Leo wrote Update 12, a small change.\n- Update 15 resolved Outage 7.\n- <b>Outage 7</b> was bad.");
   await says("Checked in your browser");
-  assert.deepEqual(await colours("minor SEV-3"), ["none: PR 412 caused INC-88, a minor", "no: SEV-3", "none: incident."]);
-  assert.deepEqual(await colours("PR 415 resolved"), ["yes: PR 415 resolved INC-88."]);
-  assert.match(await page.locator("#report").textContent(), /# Outage\n\n- PR 412.*<b>INC-88<\/b> was bad/s);
+  assert.deepEqual(await colours("small change"), ["no: Leo wrote", "none: Update 12, a small change."]);
+  assert.deepEqual(await colours("Update 15 resolved"), ["yes: Update 15 resolved Outage 7."]);
+  assert.match(await page.locator("#report").textContent(), /# Outage\n\n- Leo wrote.*<b>Outage 7<\/b> was bad/s);
   await sentence("# Outage").click();
   assert.match(await page.locator("#proof").textContent(), /Not checkedNames no record/);
   assert.ok(await page.locator("#evidence").isHidden());
@@ -140,8 +140,8 @@ for (const width of [1280, 375]) {
   await page.click("#reset");
   await says("the same result as the command-line tool");
   await page.click("#all-size");
-  await page.locator("#all-list li").nth(15).waitFor();
-  assert.equal(await page.locator("#all-list li").count(), 16);
+  await page.locator("#all-list li").nth(9).waitFor();
+  assert.equal(await page.locator("#all-list li").count(), 10);
 
   // A real repository: the saved copy, then one named by the visitor, then the two refusals.
   await page.locator("[name=graph][value=github]").check();
@@ -170,12 +170,12 @@ for (const width of [1280, 375]) {
   await page.route("**/engine/factcov.zip", async (route) => { await new Promise((r) => setTimeout(r, 1500)); await route.continue(); }, { times: 1 });
   await page.reload();
   await page.click("#edit");
-  await page.fill("#draft", "PR 420 caused INC-91.");
+  await page.fill("#draft", "Update 20 caused Outage 8.");
   await says("Checked again in your browser");
-  assert.equal(await page.inputValue("#draft"), "PR 420 caused INC-91.");
+  assert.equal(await page.inputValue("#draft"), "Update 20 caused Outage 8.");
   await page.click("#editor .go");
   await says("Checked in your browser");
-  assert.deepEqual(await colours("PR 420"), ["yes: PR 420 caused INC-91."]);
+  assert.deepEqual(await colours("Update 20"), ["yes: Update 20 caused Outage 8."]);
 
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   assert.ok(wide <= 0, `the page scrolls sideways by ${wide}px at ${width}px`);

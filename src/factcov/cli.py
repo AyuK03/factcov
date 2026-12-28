@@ -18,7 +18,7 @@ import relate
 from factcov import adapters, doctor, explorer, github, view
 from factcov.answer import AnswererUnavailable, ollama_answer, stub_answer
 from factcov.compiler import FORMAT, compile_question
-from factcov.cypher import open_fixture, read_store
+from factcov.cypher import SAMPLE_RECORDS, open_fixture, read_store
 from factcov.search import search_for
 from factcov.verifier import Verdict, Verifier, verify
 
@@ -26,7 +26,10 @@ ANSWERERS = {"stub": stub_answer, "ollama": ollama_answer}
 
 
 def open_source(store: str) -> relate.Connection:
-    """Open the seed fixture in memory, a store read-only, or a markdown vault (P4.4)."""
+    """Open the sample records or the seed fixture in memory, a store read-only, or a markdown
+    vault (P4.4)."""
+    if store == "sample":
+        return open_fixture(SAMPLE_RECORDS)
     if store == "fixture":
         return open_fixture()
     return adapters.open_source(store)
@@ -109,7 +112,7 @@ SAMPLE = files("factcov").joinpath("sample_report.md")
 
 def _check(args: argparse.Namespace) -> int:
     """Check a report against every record of a store."""
-    if args.report is None and args.store != "fixture":
+    if args.report is None and args.store != "sample":
         raise ValueError("name the report to check, or - to read it from standard input")
     if args.report is None:
         text = SAMPLE.read_text(encoding="utf-8")
@@ -174,7 +177,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = commands.add_parser("check", help="check a report against every record of a store")
     p.add_argument("report", nargs="?", help="a text file, or - for standard input")
-    p.add_argument("--store", default="fixture", help="a Relate store; default: the sample records")
+    p.add_argument("--store", default="sample", help="a Relate store; default: the sample records")
     p.add_argument("--json", action="store_true", help="print the result as JSON")
     p.set_defaults(run=_check)
 
