@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/AyuK03/factcov/actions/workflows/ci.yml/badge.svg)](https://github.com/AyuK03/factcov/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)
 
-**[Try it in your browser](https://ayuk03.github.io/factcov/).** Nothing to install, no account, no key.
+**[Try it in your browser](https://ayuk03.github.io/factcov/).** It opens on a coloured report. Select a sentence to see the records behind it, remove a record to see what loses its proof, or paste your own text. Nothing to install, no account, no key.
 
 Built by Ayushi and Harshit Kandpal.
 

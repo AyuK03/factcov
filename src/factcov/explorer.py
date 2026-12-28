@@ -1,7 +1,7 @@
-"""What the live explorer (site/) asks for: compile a question, draft an answer, check any text.
+"""What the live page (site/) asks for: check a report, and say how to colour each word.
 
-scripts/build_site.py runs these functions on relate-db to prepare the examples, and the page runs
-them in the visitor's browser, on Relate's WebAssembly build. Both give the same prompt hash.
+scripts/build_site.py runs this on relate-db for the sample report, and the page runs it in the
+visitor's browser, on Relate's WebAssembly build. Both must give the same result.
 """
 
 import os
@@ -13,18 +13,14 @@ from typing import Any
 
 import relate
 
-from factcov.answer import graph_draft
-from factcov.compiler import compile_question
 from factcov.cypher import read_store, write_graph
 from factcov.graph import Edge, Node, Subgraph
 from factcov.vault import TEXT_INDEX
-from factcov.verifier import Verifier, verify
-
-BUDGET = 450
+from factcov.verifier import Verifier
 
 
 def read_all(db: relate.Connection) -> dict[str, list[dict[str, Any]]]:
-    """The whole store as JSON, which ask() takes."""
+    """The whole store as JSON, which checker() takes."""
     graph = read_store(db)
     return {
         "nodes": [
@@ -38,34 +34,39 @@ def read_all(db: relate.Connection) -> dict[str, list[dict[str, Any]]]:
 
 
 def checker(graph: Mapping[str, Any], cut: Iterable[Iterable[str]] = ()) -> Verifier:
-    """Check text against every record of a graph, without the links the visitor has cut."""
+    """Check text against every record of a graph, without the links the visitor has removed."""
     return Verifier.of_records(_subgraph(graph, {tuple(edge) for edge in cut}))
 
 
-def tricks(answer: str, records: Verifier) -> list[dict[str, Any]]:
-    """Wrong versions of an answer, for the page's "try to fool it" buttons, each with its verdict.
-    The checker must accept none of them in full (tests/test_explorer.py)."""
-    first = answer.split("\n")[0]
-    fact = re.fullmatch(r"(\S+ \S+) \[N\d+\] (.+) (\S+ \S+) \[N\d+\]\.", first)
-    if fact is None:
-        return []
-    start, says, end = fact.groups()
-    wrong = {
-        "Slip in a made-up detail": f"{start} {says} {end} and deleted the customer database.",
-        "Swap the two sides": f"{end} {says} {start}.",
-        "Invent a number": f"{end} affected 4,200 customers.",
-        "Name a missing record": f"{start} {says} PR 99999.",
-    }
-    for node in records.graph.nodes:
-        label = next((x for x in node.labels if x != "Entity"), "Entity")
-        other = f"{start} {says} {label} {node.id}."
-        if node.id not in first and not records.verify(other).ok:
-            wrong["Name something else"] = other
-            break
-    return [
-        {"name": name, "answer": text, "findings": records.verify(text).to_json()["sentences"]}
-        for name, text in wrong.items()
-    ]
+def coloured(records: Verifier, text: str) -> dict[str, Any]:
+    """Check a text and return it in order, ready to colour: each part is the text between two
+    sentences, or a sentence with its verdict and its phrases, [words, whether checked]."""
+    report = records.verify(text)
+    parts: list[Any] = []
+    at = 0
+    for f in report.findings:
+        # The checker joins wrapped lines and reads a non-breaking hyphen as "-".
+        words = (re.escape(w).replace(r"\-", "[-\u2011]") for w in f.sentence.split())
+        found = re.compile(r"\s+".join(words)).search(text, at)
+        start, end = found.span() if found else (at, at)
+        phrases, done = [], 0
+        for a, b in f.unchecked_at:
+            phrases += [[f.sentence[done:a], True], [f.sentence[a:b], False]]
+            done = b
+        phrases.append([f.sentence[done:], True])
+        parts += [
+            text[at:start],
+            {
+                "sentence": f.sentence,
+                "verdict": str(f.verdict),
+                "reason": f.reason,
+                "phrases": [p for p in phrases if p[0]],
+                "named": list(f.named),
+                "paths": [list(p) for p in f.paths],
+            },
+        ]
+        at = end
+    return {"coverage": round(report.coverage, 4), "parts": [p for p in [*parts, text[at:]] if p]}
 
 
 def _subgraph(graph: Mapping[str, Any], cut: Iterable[Any] = ()) -> Subgraph:
@@ -74,8 +75,8 @@ def _subgraph(graph: Mapping[str, Any], cut: Iterable[Any] = ()) -> Subgraph:
     return Subgraph(nodes, (e for e in edges if e.key not in cut))
 
 
-def _write(db: relate.Connection, graph: Mapping[str, Any], cut: Iterable[Any] = ()) -> None:
-    write_graph(db, _subgraph(graph, cut))
+def _write(db: relate.Connection, graph: Mapping[str, Any]) -> None:
+    write_graph(db, _subgraph(graph))
     db.execute(TEXT_INDEX)
 
 
@@ -92,50 +93,3 @@ def write_store(graph: Mapping[str, Any], out: Path) -> None:
         finally:
             db.close()
         os.replace(staged, out)
-
-
-def left_out(graph: Mapping[str, Any], compilation: Mapping[str, Any], answer: str) -> int:
-    """How many links like the ones the answer states, at the record asked about, did not fit."""
-    if len(compilation["anchors"]) != 1 or compilation["intent"] == "causal":
-        return 0
-    anchor = compilation["anchors"][0]
-    alias = {node_id: f"[{a}]" for a, node_id in compilation["aliases"].items()}
-    packed = [
-        (e["src"], e["rel"], e["dst"])
-        for e in compilation["edges"]
-        if anchor in (e["src"], e["dst"])
-    ]
-    said = {
-        (rel, src == anchor)
-        for src, rel, dst in packed
-        if any(alias[src] in line and alias[dst] in line for line in answer.splitlines())
-    }
-    alike = {
-        (e["src"], e["rel"], e["dst"])
-        for e in graph["edges"]
-        if anchor in (e["src"], e["dst"]) and (e["rel"], e["src"] == anchor) in said
-    }
-    return len(alike - set(packed))
-
-
-def ask(
-    graph: Mapping[str, Any], question: str, cut: Iterable[Iterable[str]] = ()
-) -> dict[str, Any]:
-    """Compile and answer a question on a graph, without the links the visitor has cut."""
-    cut = {tuple(edge) for edge in cut}
-    db = relate.connect(":memory:")
-    try:
-        _write(db, graph, cut)
-        compilation = compile_question(db, question, max_tokens=BUDGET).to_json()
-    finally:
-        db.close()
-    answer = graph_draft(compilation)
-    with checker(graph, cut) as records:
-        wrong = tricks(answer, records)
-    return {
-        "compilation": compilation,
-        "answer": answer,
-        "findings": verify(answer, compilation).to_json()["sentences"],
-        "tricks": wrong,
-        "left_out": left_out(graph, compilation, answer),
-    }

@@ -1,5 +1,5 @@
 // Runs FactCov in the browser: Python (Pyodide), the project's own code, and Relate's
-// WebAssembly engine. Questions never leave the page. A repository the visitor names is read from
+// WebAssembly engine. What a visitor types never leaves the page. A repository the visitor names is read from
 // GitHub's public API, by their own browser and without an account or key.
 import { loadPyodide } from "./engine/python/pyodide.mjs";
 import startEngine, { RelateDb } from "./engine/relate.js";
@@ -55,29 +55,27 @@ async function start() {
 import json
 from factcov import explorer, github
 graphs = json.loads(graphs_json)
-checking = (None, None)  # the graph and cut links last checked against, and their checker
+checkers = {}  # one for each graph and set of removed links used so far
 
 async def handle(text):
-    global checking
     m = json.loads(text)
-    if m["type"] in ("repo", "saved"):
-        if m["type"] == "repo":
-            out = await github.load(m["name"], from_github, pulls=12)  # 4 repositories an hour fit GitHub's limit
-        else:
-            out = json.loads(m["text"])
-        graphs["github"] = out.pop("graph")
-        checking = (None, None)
-    elif m["type"] == "ask":
-        out = explorer.ask(graphs[m["graph"]], m["question"], m["cut"])
-    else:
+    if m["type"] == "check":
         key = json.dumps([m["graph"], m["cut"]])
-        if checking[0] != key:
-            checking = (key, explorer.checker(graphs[m["graph"]], m["cut"]))
-        out = checking[1].verify(m["answer"]).to_json()["sentences"]
+        if key not in checkers:
+            checkers[key] = explorer.checker(graphs[m["graph"]], m["cut"])
+        return json.dumps(explorer.coloured(checkers[key], m["text"]), sort_keys=True)
+    if m["type"] == "repo":
+        out = await github.load(m["name"], from_github, pulls=12)  # 4 repositories an hour fit GitHub's limit
+    else:
+        out = json.loads(m["text"])
+    graphs["github"] = out["graph"]
+    for used in checkers.values():
+        used.close()
+    checkers.clear()
     return json.dumps(out)
 `);
   const handle = py.globals.get("handle");
-  await handle(JSON.stringify({ type: "ask", graph: "small", question: "Which PR caused INC-88?", cut: [] }));
+  await handle(JSON.stringify({ type: "check", graph: "sample", text: "INC-88 is resolved.", cut: [] }));
   return handle;
 }
 

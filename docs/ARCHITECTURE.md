@@ -59,11 +59,13 @@ flowchart LR
 ```
 
 - **One implementation:** the command, the MCP tool and the page call the same Python. The page runs it with Pyodide and Relate's WebAssembly build (D-071).
+- **The page colours words, not only sentences.** `explorer.coloured` returns the report in order, with the unchecked words of each sentence apart. A sentence that a record contradicts is red as a whole, because the verdict belongs to the sentence.
+- **Removing a link on the page** checks the same report against a second copy of the records without it. The picture is always drawn from the full records, so the missing link stays visible.
 - **The checker works on a copy** of the records in memory, so nothing it does can change a store.
 
 ## The compiler (earlier experiment)
 
-The live page also answers a question from the graph, with code from the [earlier experiment](earlier-experiment.md). It turns a question into a small prompt of cited facts.
+`factcov compile` belongs to the [earlier experiment](earlier-experiment.md). It turns a question into a small prompt of cited facts. The live page no longer uses it (D-078).
 
 ```mermaid
 flowchart LR

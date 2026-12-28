@@ -28,7 +28,7 @@ uv run ruff format .                                                      # form
 uv run factcov check                                                     # the sample report
 uv run factcov check report.md --store data/eng_vault.rl                 # your own report
 uv run python eval/verifier_eval.py                                       # verifier results table
-uv run python scripts/build_site.py                                       # live explorer, in build/site
+uv run python scripts/build_site.py                                       # live page, in build/site
 uv run python -m factcov.d2 build                                      # build the D2 store
 relate query -d data/eng_vault.rl --read-only                             # inspect the D1 store
 ```
@@ -45,7 +45,7 @@ relate query -d data/eng_vault.rl --read-only                             # insp
 4. **Determinism.** `ORDER BY` before every `LIMIT`; ties broken on `(src_id, rel_type, dst_id)`;
    anchors resolved through `:Entity(id)`; no unseeded randomness.
 5. **Offline and zero-key.** The check and the MCP tool run with no network and no keys. The live
-   explorer loads from the network, then sends nothing (D-071).
+   page loads from the network, then sends nothing you type (D-071).
    Model steps are optional; keys come only from `.env` and are never committed.
 6. **Every behaviour change ships with tests,** and pytest and ruff pass (see [Tests](#tests)).
 7. **Scope.** One milestone at a time. A new dependency needs an entry in

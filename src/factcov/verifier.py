@@ -296,6 +296,8 @@ class Finding:
     cited: tuple[str, ...] = ()  # aliases, in the order written
     paths: tuple[tuple[str, ...], ...] = ()  # node ids of the paths found
     unchecked: tuple[str, ...] = ()  # the words no record speaks to, when others were settled
+    unchecked_at: tuple[tuple[int, int], ...] = ()  # where they are in the sentence
+    named: tuple[str, ...] = ()  # ids of the records the sentence names, in order
     words: int = 0  # words that carry meaning
     proved: int = 0  # how many of them a record settles
 
@@ -600,7 +602,7 @@ class Verifier:
                 left, proved = [], 0
             else:
                 proved = words - len(left)
-            phrases = self._phrases(sentence, left)
+            named = tuple(dict.fromkeys(i for _, _, i in names.places))
             return Finding(
                 sentence,
                 verdict,
@@ -609,7 +611,9 @@ class Verifier:
                 tuple(passed),
                 cited,
                 tuple(paths),
-                phrases,
+                self._phrases(sentence, left),
+                self._runs(sentence, left),
+                named,
                 words,
                 proved,
             )
@@ -867,8 +871,12 @@ class Verifier:
             ):
                 settled.links.append(m.span(1))
 
+    @classmethod
+    def _phrases(cls, sentence: str, left: Sequence[tuple[int, int]]) -> tuple[str, ...]:
+        return tuple(dict.fromkeys(sentence[a:b] for a, b in cls._runs(sentence, left)))
+
     @staticmethod
-    def _phrases(sentence: str, left: Sequence[tuple[int, int]]) -> tuple[str, ...]:
+    def _runs(sentence: str, left: Sequence[tuple[int, int]]) -> tuple[tuple[int, int], ...]:
         """Join words that only neutral words separate: "deleting the production database"."""
         runs: list[list[int]] = []
         for start, end in left:
@@ -880,7 +888,7 @@ class Verifier:
                 runs[-1][1] = end
             else:
                 runs.append([start, end])
-        return tuple(dict.fromkeys(sentence[a:b] for a, b in runs))
+        return tuple((a, b) for a, b in runs)
 
     @staticmethod
     def _abstains(sentence: str, verbs: Sequence[re.Match[str]]) -> bool:
@@ -1399,7 +1407,8 @@ class Verifier:
         ]
         for prop in ("status", "state"):
             if known := values(prop):
-                words = either(known.union(*(_STATUS_WORDS.get(v, ()) for v in known)))
+                # Every status word, also one that no record has: all of them may be closed.
+                words = either(known.union(*_STATUS_WORDS.values()))
                 found.append(
                     (
                         prop,

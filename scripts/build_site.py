@@ -3,19 +3,16 @@
     uv run python scripts/build_site.py
     python -m http.server -d build/site
 
-    OLLAMA_HOST=localhost:11434 uv run python scripts/build_site.py --record   # new model replies
-
 It copies site/, adds Relate's official WebAssembly build, Python for the browser and
 the fonts (all checked by SHA-256), this package's own
-source, the two demo graphs, a saved copy of one real repository (for when GitHub's hourly limit is
-used up; GITHUB_TOKEN is optional here), and the examples compiled here, so the page has something to show
-before the engine has loaded and something to compare it with afterwards.
+source, the sample records, a saved copy of one real repository (for when GitHub's hourly limit is
+used up; GITHUB_TOKEN is optional here), and the sample report checked here, so the page has something
+to show before the engine has loaded and something to compare it with afterwards.
 """
 
 import hashlib
 import json
 import shutil
-import sys
 import tarfile
 import urllib.request
 import zipfile
@@ -24,20 +21,17 @@ from io import BytesIO
 from pathlib import Path
 
 from factcov import github
-from factcov.answer import build_prompt, generate
-from factcov.cli import open_source
-from factcov.explorer import ask, read_all
-from factcov.verifier import verify
+from factcov.cli import SAMPLE
+from factcov.cypher import open_fixture
+from factcov.explorer import checker, coloured, read_all
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "build" / "site"
 ENGINE = "https://github.com/relatedb/relate/releases/download/v1.5.0/relate-relate-wasm-1.5.0.tgz"
 ENGINE_SHA256 = "e9a50713fa006a5d57601151a59697db828d24205d77616e84e39f7e981a6b98"
-GRAPHS = {"small": "fixture", "team": str(ROOT / "data" / "eng_vault.rl")}
 VENDORED = ROOT / "scripts" / "vendored.json"
 SAVED_REPO = "pallets/click"
 RESULTS = ROOT / "eval" / "results"
-EXAMPLES = ROOT / "site" / "examples.json"
 
 
 def download(url: str, sha256: str) -> bytes:
@@ -67,32 +61,6 @@ def write_json(name: str, data: object) -> None:
     (OUT / name).write_text(text, encoding="utf-8")
 
 
-def record(graphs: dict[str, dict]) -> None:
-    """Ask the local model every example, and keep its words with the hash of the prompt it read."""
-    found = json.loads(EXAMPLES.read_text("utf-8"))
-    for example in found:
-        compilation = ask(graphs[example["graph"]], example["question"])["compilation"]
-        reply = generate(build_prompt(compilation))
-        example["reply"] = {
-            "model": reply.model,
-            "answer": reply.text.strip(),
-            "sha256": compilation["sha256"],
-        }
-    EXAMPLES.write_text(json.dumps(found, indent=2, ensure_ascii=False) + "\n", "utf-8")
-
-
-def examples(graphs: dict[str, dict]) -> list[dict]:
-    """Each example compiled here, with the recorded reply of the local model, checked."""
-    found = json.loads(EXAMPLES.read_text("utf-8"))
-    for example in found:
-        example["result"] = ask(graphs[example["graph"]], example["question"])
-        compilation, reply = example["result"]["compilation"], example["reply"]
-        if reply["sha256"] != compilation["sha256"]:
-            raise SystemExit(f"{example['question']}: the prompt changed; run with --record")
-        reply["findings"] = verify(reply["answer"], compilation).to_json()["sentences"]
-    return found
-
-
 def results() -> dict[str, object]:
     """The regression results the page shows; no number is typed by hand."""
     return {"total": json.loads((RESULTS / "verifier_seed.json").read_text("utf-8"))["total"]}
@@ -111,17 +79,15 @@ def main() -> None:
         for path in sorted((ROOT / "src" / "factcov").rglob("*")):
             if path.suffix in (".py", ".yaml", ".gz"):
                 code.write(path, path.relative_to(ROOT / "src"))
-    graphs = {}
-    for name, store in GRAPHS.items():
-        db = open_source(store)
-        graphs[name] = read_all(db)
-        db.close()
-    if "--record" in sys.argv[1:]:
-        record(graphs)
+    db = open_fixture()
+    graph = read_all(db)
+    db.close()
+    text = SAMPLE.read_text("utf-8")
+    with checker(graph) as records:
+        write_json("sample.json", {"text": text, "result": coloured(records, text)})
+    write_json("graphs.json", {"sample": graph})
     today = datetime.now(UTC).strftime("%d %B %Y").lstrip("0")
     write_json("repo.json", {**github.read(SAVED_REPO), "read_on": today})
-    write_json("graphs.json", graphs)
-    write_json("examples.json", examples(graphs))
     write_json("results.json", results())
     size = sum(p.stat().st_size for p in OUT.rglob("*") if p.is_file())
     print(f"built {OUT.relative_to(ROOT)} ({size / 1e6:.1f} MB)")

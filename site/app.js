@@ -37,18 +37,16 @@ function failed() {
   engine = "failed";
   for (const { reject } of waiting.values()) reject(new Error("engine"));
   waiting.clear();
-  $("draft").disabled = true;
-  status("The live engine could not load, so only the example questions work. Reload the page to try again.", "bad");
-  render();
+  status("The checker could not load here, so this page only shows the sample result. Reload the page to try again.", "bad");
+  if (shown) render();
 }
 
 worker.onerror = failed;
 worker.onmessage = ({ data }) => {
-  if (data.stage) return status(`${data.stage}. The examples already work; your own questions will in a few seconds.`);
+  if (data.stage) return shown?.result.saved ? status(`${data.stage}. The result above was prepared earlier; you can edit the report in a few seconds.`) : undefined;
   if (data.failed) return failed();
   if (data.ready) {
     engine = "ready";
-    status("Ready. Ask anything about this graph.");
     render();
     return prove();
   }
@@ -59,152 +57,93 @@ worker.onmessage = ({ data }) => {
 };
 
 // ---- state ----
-let examples = [];
+let sample = null; // { text, result }, checked by the command-line tool when the page was built
 let graphs = {};
-let repo = null; // the GitHub repository the worker holds: { repo, url, counts, questions, gaps, read_on }
-let shown = null; // { graph, question, cut, result, reply }
+let repo = null; // the GitHub repository the worker holds: { repo, url, counts, graph, report, read_on }
+// What is on screen. `whole` is the result with every record, `result` the one without the links
+// in `cut`; they are the same object while nothing is removed.
+let shown = null; // { graph, text, whole, result, cut, picked }
 let turn = 0;
 
-const same = (a, b) => a.join("\n") === b.join("\n");
-const findExample = (graph, question) => examples.find((e) => e.graph === graph && e.question === question);
-
-function choose(graph) {
-  document.querySelector(`[name=graph][value=${graph}]`).checked = true;
-  $("repo").hidden = graph !== "github";
-}
-
-// Build a graph from the repository named, or open the saved copy.
-async function openRepo(message) {
-  const mine = ++turn;
-  const button = $("repo").querySelector("button");
-  if (engine === "failed") return failed();
-  button.disabled = true; // the worker holds one repository at a time
-  status(
-    engine !== "ready" ? "The repository will open as soon as the engine has loaded."
-      : message.type === "saved" ? "Opening a saved repository"
-      : "Reading issues, pull requests and files from GitHub",
-  );
-  try {
-    const { result, ms } = await call(message);
-    repo = result;
-    const { counts } = repo;
-    const size = [["Issue", "issues"], ["PR", "pull requests"], ["Person", "people"], ["File", "files"]]
-      .map(([label, words]) => `${counts[label] ?? 0} ${words}`).join(", ");
-    $("repo-name").value = repo.repo;
-    $("repo-about").replaceChildren(
-      el("a", { href: repo.url, textContent: repo.repo }),
-      `: ${size}. ${repo.read_on ? `A copy saved on ${repo.read_on}; build the graph again for today’s records.` : `Read from GitHub in ${(ms / 1000).toFixed(1)} s.`} It covers recent issues and pull requests, and the files of ${repo.files_read_for} of them. It does not read the code itself.`,
-    );
-    if (mine !== turn) return;
-    if (repo.questions.length) return await ask("github", repo.questions[0]);
-    $("result").hidden = true;
-    $("chips").replaceChildren();
-    status(`${repo.repo} has no issues or pull requests yet, so there is nothing to ask about. Try another repository.`, "bad");
-  } catch (error) {
-    if (mine === turn && engine !== "failed")
-      status(`${error.message}${repo ? ` You can still ask about ${repo.repo}.` : ""}`, "bad");
-  } finally {
-    button.disabled = false;
-  }
-}
-
-async function ask(graph, question, cut = []) {
-  const mine = ++turn;
-  const example = cut.length ? null : findExample(graph, question);
-  $("question").value = question;
-  choose(graph);
-  if (example) {
-    shown = { graph, question, cut, result: example.result, reply: example.reply };
-    render();
-    if (engine === "ready") prove();
-    return;
-  }
-  if (engine === "failed") return failed();
-  status(engine === "ready" ? "Working" : "Your question will run as soon as the engine has loaded.");
-  try {
-    const { result, ms } = await call({ type: "ask", graph, question, cut });
-    if (mine !== turn) return;
-    shown = { graph, question, cut, result };
-    render();
-    status(`Answered in your browser in ${Math.max(1, Math.round(ms))} ms.`, "ok");
-  } catch (error) {
-    if (mine === turn && engine !== "failed") status(`That question could not be run: ${error.message}`, "bad");
-  }
-}
-
-// An example is shown from the file built with the command-line tool; run it again here and compare.
-async function prove() {
-  if (!shown) return;
-  const { graph, question, cut, result } = shown;
-  if (cut.length || !findExample(graph, question)) return;
-  const mine = turn;
-  status("Running this example again in your browser");
-  let live, ms;
-  try {
-    ({ result: live, ms } = await call({ type: "ask", graph, question, cut }));
-  } catch (error) {
-    if (mine === turn && engine !== "failed") status(`Your browser could not run this example: ${error.message}`, "bad");
-    return;
-  }
-  if (mine !== turn) return;
-  const equal = live.compilation.sha256 === result.compilation.sha256;
-  status(
-    equal
-      ? `Run again in your browser in ${Math.max(1, Math.round(ms))} ms. Its prompt is identical to the command-line tool’s.`
-      : "Your browser built a different prompt from the command-line tool’s. Please report this on GitHub.",
-    equal ? "ok" : "bad",
-  );
-}
-
-// ---- verdicts ----
+const LEVEL = { SUPPORTED: 2, PARTIAL: 1, UNDETERMINED: 0, UNSUPPORTED: -1, CONTRADICTED: -1 };
 const VERDICTS = {
-  SUPPORTED: ["yes", "Proved by the records"],
+  SUPPORTED: ["yes", "Proved"],
   PARTIAL: ["unsure", "Partly proved"],
-  CONTRADICTED: ["no", "A record says otherwise"],
+  CONTRADICTED: ["no", "Contradicted"],
   UNSUPPORTED: ["no", "Not on record"],
   UNDETERMINED: ["unsure", "Not checked"],
 };
+const sentences = (result) => result.parts.filter((p) => typeof p !== "string");
+const same = (a, b) => a.join("\n") === b.join("\n");
+const canCut = () => engine !== "failed";
+// The sentence to explain first: one that a record contradicts, else one that is only partly proved.
+const first = (result) => {
+  const all = sentences(result);
+  const at = (test) => all.findIndex((s) => test(s) && s.paths.length);
+  return Math.max(0, [(s) => LEVEL[s.verdict] < 0, (s) => s.verdict === "PARTIAL", () => true].map(at).find((i) => i >= 0) ?? 0);
+};
 
-function verdicts(list, findings, own = false) {
-  list.replaceChildren(
-    ...findings.map((f) => {
-      // The graph's own draft gives up only when no link says what was asked.
-      const none = own && f.check === "abstention";
-      const [kind, word] = none ? ["unsure", "Nothing on record says it"]
-        : f.reason.startsWith("abstains, and") ? ["yes", "Right: no record answers this"]
-        : VERDICTS[f.verdict];
-      const parts = f.sentence.split(/(\[N\d+(?:, ?N\d+)*\])/).map((part) =>
-        /^\[N\d/.test(part) ? el("span", { className: "cite", textContent: part.slice(1, -1) }) : part,
-      );
-      const gaveUp = f.check === "abstention" && kind !== "yes";
-      const why = kind === "yes" || none ? "" : gaveUp ? ": it gave up, though the prompt holds a chain that answers" : `: ${f.reason}`;
-      return el("li", { className: kind }, ...parts, el("span", { className: "why" }, el("strong", { textContent: word }), why));
-    }),
-  );
+function show(graph, text, result) {
+  shown = { graph, text, whole: result, result, cut: [], picked: first(result) };
+  render();
 }
 
-let checking = 0;
-async function checkDraft() {
-  const mine = ++checking;
-  const answer = $("draft").value;
-  const { graph, cut, result: { compilation } } = shown;
+// Check a text against a graph, with every record in place.
+async function check(graph, text) {
+  const mine = ++turn;
+  if (engine === "failed") return failed();
+  status(engine === "ready" ? "Checking" : "The report will be checked as soon as the checker has loaded.");
   try {
-    const { result } = await call({ type: "check", answer, graph, cut });
-    if (mine === checking && compilation === shown.result.compilation) verdicts($("checked"), result);
-  } catch {
-    if (mine === checking) $("checked").replaceChildren(el("li", { textContent: "This answer could not be checked." }));
+    const { result, ms } = await call({ type: "check", graph, text, cut: [] });
+    if (mine !== turn) return;
+    show(graph, text, result);
+    const known = sentences(result).some((s) => s.named.length);
+    if (known) status(`Checked in your browser in ${Math.max(1, Math.round(ms))} ms.`, "ok");
+    else status("No sentence names a record that this page has. Open the list of records to see what it can check.", "bad");
+  } catch (error) {
+    if (mine === turn && engine !== "failed") status(`The report could not be checked: ${error.message}`, "bad");
   }
 }
 
-function tryAnswer(answer, findings) {
-  ++checking;
-  $("draft").value = answer;
-  verdicts($("checked"), findings);
+// The sample result was made with the command-line tool. Check it again here and compare.
+async function prove() {
+  if (!shown?.result.saved) return;
+  const mine = turn;
+  try {
+    const { result, ms } = await call({ type: "check", graph: "sample", text: sample.text, cut: [] });
+    if (mine !== turn) return;
+    const equal = JSON.stringify(result) === JSON.stringify({ ...sample.result, saved: undefined });
+    status(
+      equal
+        ? `Checked again in your browser in ${Math.max(1, Math.round(ms))} ms: the same result as the command-line tool.`
+        : "Your browser gave a different result from the command-line tool. Please report this on GitHub.",
+      equal ? "ok" : "bad",
+    );
+  } catch (error) {
+    if (mine === turn && engine !== "failed") status(`Your browser could not check the sample: ${error.message}`, "bad");
+  }
 }
 
-// ---- the picture ----
+// Take a link out of the records, or put it back, and check the same report again.
+async function setCut(cut) {
+  const mine = ++turn;
+  const { graph, text } = shown;
+  if (engine !== "ready") status("The link will be removed as soon as the checker has loaded.");
+  try {
+    const { result, ms } = cut.length ? await call({ type: "check", graph, text, cut }) : { result: shown.whole, ms: 0 };
+    if (mine !== turn) return;
+    shown = { ...shown, cut, result };
+    render();
+    status(cut.length ? `Checked again without that link in ${Math.max(1, Math.round(ms))} ms.` : "The link is back, and so is the result.", "ok");
+    $("graph").querySelector(cut.length ? ".link.cut" : ".link[role=button]")?.focus({ preventScroll: true });
+  } catch (error) {
+    if (mine === turn && engine !== "failed") status(`The link could not be removed: ${error.message}`, "bad");
+  }
+}
+
+// ---- names and facts ----
 const kindOf = (node) => node.labels.find((l) => l !== "Entity") ?? "Record";
-const KIND = { ADR: "Policy", PR: "Code change", Config: "Setting" };
+const KIND = { ADR: "Rule", PR: "Code change", Config: "Setting" };
 const WORDS = {
   AFFECTED: "affected", CAUSED_BY: "caused by", DEPENDS_ON: "depends on", GOVERNS: "governs", MODIFIED: "modified",
   OWNS: "owns", READS: "reads", REPORTED: "reported", RESOLVED_BY: "resolved by", SUPERSEDES: "supersedes", WROTE: "wrote",
@@ -212,28 +151,81 @@ const WORDS = {
 const tail = (path, n) => (path.length > n ? `…${path.slice(1 - n)}` : path);
 const cut = (text, n) => (text.length > n ? `${text.slice(0, n - 1).trimEnd()}…` : text);
 
-function used(result) {
-  // The links the answer states: both ends are cited in one sentence.
-  const { aliases, edges } = result.compilation;
-  const pairs = result.findings.map((f) => new Set((f.sentence.match(/N\d+/g) ?? []).map((a) => aliases[a])));
-  return edges.filter((e) => pairs.some((p) => p.has(e.src) && p.has(e.dst)));
-}
+const graphOf = () => (shown.graph === "github" ? repo.graph : graphs[shown.graph]);
+const nodeOf = (id) => graphOf().nodes.find((n) => n.id === id);
+// A record as the report calls it: "checkout-api", not "svc-checkout".
+const called = (id) => {
+  const { key, name } = nodeOf(id)?.props ?? {};
+  if (kindOf(nodeOf(id) ?? { labels: [] }) === "Person" || kindOf(nodeOf(id) ?? { labels: [] }) === "File") return id;
+  return key ?? name ?? id.replace(/^pr-(\d+)$/, "PR $1");
+};
+const says = (e) => WORDS[e.rel] ?? e.rel.toLowerCase().replaceAll("_", " ");
+const linkText = (e) => `${called(e.src)} ${says(e)} ${called(e.dst)}`;
+const FACTS = { sev: "severity", occurred_at: "started", merged_at: "merged", updated_at: "updated", decided_at: "decided", opened_at: "opened", closed_at: "closed", prev_value: "before that", rule_text: "rule", oncall_channel: "on call" };
+const value = (v) => String(v).replace(/^(\d{4}-\d\d-\d\d)T(\d\d:\d\d).*$/, "$1 $2 UTC");
+const LEAD = ["prev_value", "value", "title", "summary"]; // these come first, the last of them at the front
+const details = (props) =>
+  Object.entries(props).filter(([k]) => !["id", "name", "key", "number"].includes(k))
+    .sort(([a], [b]) => LEAD.indexOf(b) - LEAD.indexOf(a))
+    .map(([k, v]) => (k === "title" || k === "summary" ? `“${v}”` : `${FACTS[k] ?? k} ${value(v)}`)).join(", ");
+// The words in which a record contradicts the sentence, marked where the record says them.
+const marked = (text, words) => {
+  const at = words ? text.indexOf(words) : -1;
+  return at < 0 ? [text] : [text.slice(0, at), el("mark", { textContent: words }), text.slice(at + words.length)];
+};
 
-function levels(compilation, on) {
-  // Distance from what was asked about, along the answer's own links first.
-  const depth = new Map(compilation.anchors.slice(0, 1).map((id) => [id, 0]));
-  for (const edges of [on, compilation.edges]) {
+function factOf(node, words) {
+  const kind = KIND[kindOf(node)] ?? kindOf(node);
+  const number = node.id.match(/^(?:issue|pr)-(\d+)$/)?.[1];
+  const name = called(node.id);
+  return el("li", {},
+    shown.graph === "github" && number ? el("a", { href: `${repo.url}/issues/${number}`, textContent: name }) : el("strong", { textContent: name }),
+    ` ${kind.toLowerCase()}`, el("span", { className: "facts-soft" }, ...marked(details(node.props), words)));
+}
+const linkFact = (e, words) => {
+  const more = details(e.props).replace("diff ", "from ").replace(" -> ", " to ");
+  return el("li", {}, el("strong", { textContent: linkText(e) }), ...marked(more ? `, ${more}` : "", words));
+};
+
+// Why a sentence got its verdict, in the words of the report.
+function why({ verdict, reason, paths }) {
+  const plain = nodesIn(reason).reduce((t, id) => t.replaceAll(id, called(id)), reason);
+  if (verdict === "SUPPORTED") return "Every word that carries meaning matches a record.";
+  if (verdict === "PARTIAL") {
+    const other = plain.match(/not checked: (.*)$/s)?.[1];
+    const lines = [];
+    if (reason.startsWith("possible cause")) lines.push(`The links and dates make it possible, but no record says “caused”.${paths.length ? " The picture below shows the chain." : ""}`);
+    if (other) lines.push(`No record says anything about “${other.split("; ").join("”, “")}”.`);
+    return lines.join(" ");
+  }
+  const pair = plain.match(/: no such path, (.*) to (.*)$/s);
+  if (pair) return `No record links ${pair[2]} and ${pair[1]} in this way.`;
+  if (reason.endsWith("the direction is wrong")) return "The records say it the other way round.";
+  return `${plain[0].toUpperCase()}${plain.slice(1)}.`;
+}
+const nodesIn = (text) => graphOf().nodes.map((n) => n.id).filter((id) => text.includes(id)).sort((a, b) => b.length - a.length);
+
+// ---- the picture ----
+const edgesOn = (paths) => {
+  const pairs = paths.flatMap((p) => p.slice(1).map((b, i) => [p[i], b]));
+  return graphOf().edges.filter((e) => pairs.some(([a, b]) => (e.src === a && e.dst === b) || (e.src === b && e.dst === a)));
+};
+
+function levels(ids, edges, on) {
+  // Distance from the first record of the sentence, along the links that carry it first.
+  const depth = new Map([[ids[0], 0]]);
+  for (const links of [on, edges]) {
     for (let grew = true; grew; ) {
       grew = false;
       const next = [];
-      for (const e of edges)
+      for (const e of links)
         for (const [a, b] of [[e.src, e.dst], [e.dst, e.src]])
           if (depth.has(a) && !depth.has(b)) next.push([b, depth.get(a) + 1]);
       for (const [id, d] of next.sort((x, y) => x[1] - y[1]))
         if (!depth.has(id)) { depth.set(id, d); grew = true; }
     }
   }
-  for (const n of compilation.nodes) if (!depth.has(n.id)) depth.set(n.id, 0);
+  for (const id of ids) if (!depth.has(id)) depth.set(id, 0);
   return depth;
 }
 
@@ -274,22 +266,21 @@ function place(nodes, depth, onIds, narrow, width) {
   return { at, width: gap * (columns.length - 1) + W + 8, height: Math.max(...[...at.values()].map((p) => p[1])) + H + 8 };
 }
 
+// The picture always shows the records as they are. A removed link stays in it, dashed, so that
+// the visitor sees what is missing and can put it back.
 function draw() {
   const box = $("graph");
-  const { result } = shown;
-  const compilation = result.compilation;
-  const on = used(result);
-  const onIds = new Set([...compilation.anchors, ...on.flatMap((e) => [e.src, e.dst])]);
+  const whole = sentences(shown.whole)[shown.picked], now = sentences(shown.result)[shown.picked];
+  const on = edgesOn([...whole.paths, ...now.paths]);
+  const ids = [...new Set([...(whole.paths[0] ?? []), ...whole.named, ...on.flatMap((e) => [e.src, e.dst])])];
+  const edges = graphOf().edges.filter((e) => ids.includes(e.src) && ids.includes(e.dst));
+  const nodes = ids.map(nodeOf);
+  const onIds = new Set(on.flatMap((e) => [e.src, e.dst]));
   const width = box.clientWidth;
-  const depth = levels(compilation, on);
+  const depth = levels(ids, edges, on);
   const narrow = !fits(depth, width);
-  const nodes = compilation.nodes.filter((n) => !narrow || onIds.has(n.id));
-  const ids = new Set(nodes.map((n) => n.id));
-  const found = compilation.candidates[0]?.id;
   const order = (e) => Math.min(depth.get(e.src), depth.get(e.dst));
-  const edges = compilation.edges
-    .filter((e) => ids.has(e.src) && ids.has(e.dst) && (!narrow || on.includes(e)))
-    .sort((a, b) => order(a) - order(b));
+  const seen = edges.filter((e) => !narrow || on.includes(e)).sort((a, b) => order(a) - order(b));
   const { at, width: w, height: h } = place(nodes, depth, onIds, narrow, width);
   const picture = svg("svg", { width: w, height: h, viewBox: `0 0 ${w} ${h}`, role: "group", "aria-label": "Records and the links between them" });
   const back = svg("g"), wires = svg("g"), boxes = svg("g"), labels = svg("g");
@@ -297,8 +288,10 @@ function draw() {
 
   let step = 0;
   const drawn = new Map(); // links between the same two records sit under each other
-  for (const e of edges) {
-    const isOn = on.includes(e);
+  for (const e of seen) {
+    const link = [e.src, e.rel, e.dst];
+    const gone = shown.cut.some((c) => same(c, link));
+    const isOn = on.includes(e) && !gone;
     const [a, b] = depth.get(e.src) <= depth.get(e.dst) ? [e.src, e.dst] : [e.dst, e.src];
     const [ax, ay] = at.get(a), [bx, by] = at.get(b);
     let line, lx, ly;
@@ -323,125 +316,190 @@ function draw() {
       stroke.style.setProperty("--i", step++);
       back.append(stroke);
     }
-    wires.append(svg("path", { class: `wire ${isOn ? "on" : ""}`, d: line }));
+    wires.append(svg("path", { class: `wire ${gone ? "cut" : isOn ? "on" : ""}`, d: line }));
     // The arrow in the label shows which way the fact reads.
     const forward = a === e.src;
-    const word = WORDS[e.rel] ?? e.rel.toLowerCase().replaceAll("_", " ");
+    const word = gone ? "removed" : says(e);
     const text = narrow ? (forward ? `↓ ${word}` : `↑ ${word}`) : ax === bx ? `${(ay < by) === forward ? "↓" : "↑"} ${word}` : forward ? `${word} →` : `← ${word}`;
     const size = text.length * 6.4 + 14;
-    const label = svg("g", { class: `link ${isOn ? "on" : ""}`, transform: `translate(${lx - size / 2} ${ly - 12})` },
+    const label = svg("g", { class: `link ${gone ? "cut" : isOn ? "on" : ""}`, transform: `translate(${lx - size / 2} ${ly - 12})` },
       svg("rect", { width: size, height: 24, rx: 4 }),
       svg("text", { x: size / 2, y: 16, "text-anchor": "middle" }, text));
-    if (isOn && engine !== "failed") {
-      const cutIt = () => ask(shown.graph, shown.question, [...shown.cut, [e.src, e.rel, e.dst]]);
+    if ((isOn || gone) && canCut()) {
+      const toggle = () => setCut(gone ? shown.cut.filter((c) => !same(c, link)) : [...shown.cut, link]);
       label.setAttribute("role", "button");
       label.setAttribute("tabindex", "0");
-      label.setAttribute("aria-label", `Cut the link: ${e.src} ${word} ${e.dst}`);
-      label.addEventListener("click", cutIt);
+      label.setAttribute("aria-label", `${gone ? "Put back" : "Remove"} the link: ${linkText(e)}`);
+      label.addEventListener("click", toggle);
       label.addEventListener("keydown", (k) => {
-        if (k.key === "Enter" || k.key === " ") { k.preventDefault(); cutIt(); }
+        if (k.key === "Enter" || k.key === " ") { k.preventDefault(); toggle(); }
       });
     }
     labels.append(label);
   }
   for (const n of nodes) {
     const [x, y] = at.get(n.id);
-    const name = n.props.title ?? n.props.name ?? n.props.key ?? n.props.summary ?? "";
+    const name = called(n.id);
+    const what = n.props.title ?? n.props.summary ?? "";
     const kind = KIND[kindOf(n)] ?? kindOf(n);
-    const start = compilation.anchors.includes(n.id);
-    boxes.append(svg("g", { class: `node ${onIds.has(n.id) ? "on" : ""} ${start ? "start" : ""} ${n.id === found ? "found" : ""}`, transform: `translate(${x} ${y})` },
-      svg("title", {}, `${kind} ${n.id}${name && name !== n.id ? `: ${name}` : ""}`),
+    boxes.append(svg("g", { class: `node ${onIds.has(n.id) || !on.length ? "on" : ""} ${n.id === ids[0] ? "start" : ""}`, transform: `translate(${x} ${y})` },
+      svg("title", {}, `${kind} ${name}${what ? `: ${what}` : ""}`),
       svg("rect", { width: W, height: H, rx: 6 }),
-      svg("text", { class: "id", x: 11, y: 21 }, n.labels.includes("File") ? tail(n.id, 16) : cut(n.id, 16)),
-      svg("text", { class: "what", x: 11, y: 39 }, cut(name && name !== n.id ? name : kind, 22))));
+      svg("text", { class: "id", x: 11, y: 21 }, kindOf(n) === "File" ? tail(name, 16) : cut(name, 16)),
+      svg("text", { class: "what", x: 11, y: 39 }, cut(what || kind, 22))));
   }
   box.replaceChildren(picture);
+  return on.length;
 }
 
 // ---- the page ----
-const chip = (text, onclick, props = {}) => el("button", { type: "button", textContent: text, onclick, ...props });
-
-function note({ compilation, left_out }) {
-  const { status: state, intent, candidates, warnings } = compilation;
-  if (state === "NO_GROUNDED_PATH")
-    return compilation.anchors.length
-      ? "The graph holds no chain that answers this, so it says so instead of guessing."
-      : "It could not tell which record you mean. Use an exact name, or pick one of these.";
-  const lines = [];
-  if (intent === "causal" && candidates[0]?.path.length > 1)
-    lines.push("Links and dates show this change could have caused it. Nobody recorded it as the confirmed cause.");
-  if (left_out) lines.push(`${left_out} more like ${left_out === 1 ? "this" : "these"} did not fit the ${compilation.budget}-token prompt.`);
-  if (state === "UNCONNECTED") lines.push("These records are not linked, so it lists what is known near each one.");
-  lines.push(...warnings.filter((w) => w.includes("found by its text")).map((w) => `Matched by description: ${w}.`));
-  return lines.join(" ");
+function pick(index, scroll) {
+  shown.picked = index;
+  render();
+  $("report").querySelector("[aria-pressed=true]")?.focus({ preventScroll: true });
+  if (scroll && matchMedia("(max-width: 860px)").matches) $("proof").scrollIntoView({ block: "start" });
 }
 
-function suggestions({ graph, question, result }) {
-  // Several records fit the description equally: let the visitor pick one.
-  const tied = result.compilation.warnings.find((w) => w.includes("match about equally"));
-  const ids = tied?.match(/equally\): (.*); name/)?.[1].split(", ") ?? [];
-  if (ids.length) return ids.map((id) => `${question.replace(/\?$/, "")} (${id})?`);
-  if (graph === "github") return repo.questions;
-  // Only incidents whose cause is on record.
-  const known = graphs[graph].edges.filter((e) => e.rel === "CAUSED_BY").map((e) => e.src);
-  const services = graphs[graph].nodes.filter((n) => kindOf(n) === "Service").map((n) => n.id);
-  return [...known.slice(0, 4).map((id) => `What caused ${id}?`), ...services.slice(0, 3).map((id) => `Who owns ${id}?`)];
+function renderReport() {
+  let index = 0;
+  const before = sentences(shown.whole);
+  $("report").replaceChildren(
+    ...shown.result.parts.map((part) => {
+      if (typeof part === "string") return part;
+      const i = index++;
+      const [kind, word] = VERDICTS[part.verdict];
+      const changed = part.verdict !== before[i].verdict;
+      const node = el("span", { className: `sentence ${changed ? "changed" : ""}`, role: "button", tabIndex: 0, ariaPressed: String(i === shown.picked) },
+        ...part.phrases.map(([words, checked]) =>
+          el("span", { className: `report-${kind !== "unsure" ? kind : part.verdict === "PARTIAL" && checked ? "yes" : "unsure"}`, textContent: words })));
+      node.setAttribute("aria-description", word);
+      node.addEventListener("click", () => pick(i, true));
+      node.addEventListener("keydown", (k) => {
+        if (k.key === "Enter" || k.key === " ") { k.preventDefault(); pick(i, true); }
+      });
+      return node;
+    }),
+  );
+  const percent = `${Math.round(shown.result.coverage * 100)}%`;
+  $("percent").textContent = percent;
+  $("bar").style.width = percent;
 }
 
-// The issues and pull requests the answer cites, to read on GitHub itself.
-function records({ compilation, findings }) {
-  const cited = new Set(findings.flatMap((f) => f.sentence.match(/N\d+/g) ?? []).map((a) => compilation.aliases[a]));
-  return compilation.nodes
-    .filter((n) => cited.has(n.id) && /^(issue|pr)-\d+$/.test(n.id))
-    .map((n) => el("li", {}, el("a", { href: `${repo.url}/issues/${n.id.split("-")[1]}`, textContent: `${n.id} on GitHub` }), `: ${n.props.title}`));
+function renderProof() {
+  const whole = sentences(shown.whole)[shown.picked], now = sentences(shown.result)[shown.picked];
+  $("proof").hidden = $("evidence").hidden = !now;
+  if (!now) return;
+  const [kind, word] = VERDICTS[now.verdict];
+  $("said").textContent = now.sentence;
+  $("verdict").className = kind;
+  $("verdict").replaceChildren(el("strong", { textContent: word }), why(now));
+  const gone = (e) => shown.cut.some((c) => same(c, [e.src, e.rel, e.dst]));
+  const links = edgesOn(whole.paths).filter((e) => !gone(e));
+  const words = now.verdict === "CONTRADICTED" ? now.reason.match(/(?:\(| says:? )([^()]+?)\)?$/)?.[1] : null;
+  $("facts").replaceChildren(...links.map((e) => linkFact(e, words)), ...now.named.map((id) => factOf(nodeOf(id), words)));
+  if (!now.named.length) $("facts").replaceChildren(el("li", { textContent: "Nothing. The sentence names no record." }));
+  $("evidence").hidden = !whole.named.length;
+  if (!whole.named.length) return;
+  const on = draw();
+  $("hint").textContent = !on
+    ? whole.named.length > 1 ? "No link joins these records in the way the sentence says." : "This sentence is about one record, so no link is needed."
+    : canCut() ? "The yellow links carry the sentence. Select one to remove it and see what is no longer proved." : "The yellow links carry the sentence.";
+}
+
+function renderBroken() {
+  if (!shown.cut.length) return $("broke").replaceChildren();
+  const removed = graphOf().edges.filter((e) => shown.cut.some((c) => same(c, [e.src, e.rel, e.dst])));
+  const now = sentences(shown.result);
+  const lost = sentences(shown.whole).flatMap((s, i) => (LEVEL[now[i].verdict] < LEVEL[s.verdict] ? [`“${s.sentence}”`] : []));
+  const names = removed.map(linkText).join(", and ");
+  $("broke").replaceChildren(
+    el("p", { textContent: lost.length
+      ? `Without the record “${names}”, ${lost.length === 1 ? "one sentence loses" : `${lost.length} sentences lose`} proof: ${lost.join(" ")}`
+      : `Without the record “${names}”, every sentence keeps its result.` }),
+    el("div", { className: "chips" }, el("button", { type: "button", textContent: "Put it back", onclick: () => setCut([]) })));
 }
 
 function render() {
-  if (!shown) return;
-  const { graph, question, cut: cuts, result, reply } = shown;
-  const { compilation, findings, answer, tricks } = result;
-  $("result").hidden = false;
-  $("chips").replaceChildren(
-    ...(graph === "github" ? repo.questions : examples.filter((e) => e.graph === graph).map((e) => e.question)).map((q) =>
-      chip(q, () => ask(graph, q), { ariaPressed: String(q === question) })),
+  const { graph } = shown;
+  const { nodes } = graphOf();
+  document.querySelector(`[name=graph][value=${graph}]`).checked = true;
+  $("repo").hidden = graph !== "github";
+  $("editor").hidden = true;
+  $("report").hidden = $("score").hidden = $("edit").hidden = false;
+  $("edit").disabled = engine === "failed";
+  $("about").replaceChildren(...about());
+  renderReport();
+  renderProof();
+  renderBroken();
+  $("all-size").textContent = `All ${nodes.length} records it was checked against`;
+  if ($("all").open) listAll();
+}
+
+function about() {
+  const own = shown.text !== (shown.graph === "github" ? repo.report : sample.text);
+  const what = own ? "Your text." : shown.graph === "github" ? "Made from the repository’s records, with mistakes put in." : "Written by an AI about an invented outage, with mistakes put in.";
+  if (shown.graph !== "github") return [`${what} Select a sentence to see why.`];
+  const { counts, read_on: read } = repo;
+  const size = [["Issue", "issues"], ["PR", "pull requests"], ["Person", "people"], ["File", "files"]].map(([k, words]) => `${counts[k] ?? 0} ${words}`).join(", ");
+  return [`${what} Select a sentence to see why. Records of `, el("a", { href: repo.url, textContent: repo.repo }),
+    `: ${size}, ${read ? `saved on ${read}. Read them again for today’s.` : "read from GitHub just now."} The code itself is not read.`];
+}
+
+function listAll() {
+  const { nodes, edges } = graphOf();
+  $("all-list").replaceChildren(...nodes.map((n) => {
+    const item = factOf(n);
+    const links = edges.filter((e) => e.src === n.id).map((e) => linkText(e));
+    if (links.length) item.append(el("span", { className: "facts-soft", textContent: `${links.join("; ")}` }));
+    return item;
+  }));
+}
+
+function edit() {
+  ++turn; // an answer still on its way must not close the editor
+  $("draft").value = shown.text;
+  $("editor").hidden = false;
+  $("report").hidden = $("score").hidden = $("edit").hidden = true;
+  $("draft").focus();
+}
+
+const original = () => (document.querySelector("[name=graph]:checked").value === "github" ? openRepo({ type: "saved" }) : openSample());
+
+function openSample() {
+  ++turn;
+  show("sample", sample.text, sample.result);
+  if (engine === "ready") return prove();
+  if (engine === "failed") return failed();
+  status("Loading the checker. The result above was prepared earlier; you can edit the report in a few seconds.");
+}
+
+// Read the records of the repository named, or open the saved copy, and check a report about it.
+async function openRepo(message) {
+  const mine = ++turn;
+  const button = $("repo").querySelector("button");
+  $("repo").hidden = false;
+  if (engine === "failed") return failed();
+  if (message.type === "saved" && repo) return check("github", repo.report);
+  button.disabled = true; // the worker holds one repository at a time
+  status(
+    engine !== "ready" ? "The repository will open as soon as the checker has loaded."
+      : message.type === "saved" ? "Opening a saved repository"
+      : "Reading issues, pull requests and files from GitHub",
   );
-  const on = used(result).length;
-  $("hint").textContent = on
-    ? `The highlighted links carry the answer.${engine === "failed" ? "" : " Select one to cut it, and see whether the answer survives."}`
-    : "Nothing here answers the question.";
-  $("cuts").replaceChildren(
-    ...cuts.map((c) =>
-      chip(`Restore: ${c[0]} ${WORDS[c[1]] ?? c[1]} ${c[2]}`, () => ask(graph, question, cuts.filter((x) => !same(x, c))))),
-  );
-  if (compilation.nodes.length) draw();
-  else $("graph").replaceChildren();
-  verdicts($("answer"), findings, true);
-  $("note").textContent = note(result);
-  $("suggest").replaceChildren(
-    ...(compilation.anchors.length ? [] : suggestions(shown).map((q) => chip(q, () => ask(graph, q)))),
-  );
-  $("records").replaceChildren(...(graph === "github" ? records(result) : []));
-  $("gaps").hidden = graph !== "github" || !repo.gaps.length;
-  if (graph === "github")
-    $("gap-list").replaceChildren(
-      ...repo.gaps.map(({ gap, advice, examples: found }) =>
-        el("li", {}, el("strong", { textContent: `${gap}: ${found.length}` }), ` (${found.slice(0, 4).join(", ")}${found.length > 4 ? " and more" : ""})`,
-          el("span", { className: "why", textContent: advice }))),
-    );
-  $("reply").hidden = !reply;
-  if (reply) {
-    $("reply-about").textContent = `Recorded from ${reply.model} running on a laptop, given the prompt below. Unedited.`;
-    verdicts($("reply-answer"), reply.findings);
+  try {
+    const { result } = await call(message);
+    repo = result;
+    $("repo-name").value = repo.repo;
+    if (mine !== turn && shown.graph !== "github") return;
+    if (repo.report) return await check("github", repo.report);
+    show("github", "", { coverage: 0, parts: [] });
+    status(`${repo.repo} has no pull requests yet, so there is nothing to check. Try another repository.`, "bad");
+  } catch (error) {
+    if (mine === turn && engine !== "failed")
+      status(`${error.message}${repo ? ` The records of ${repo.repo} are still here.` : ""}`, "bad");
+  } finally {
+    button.disabled = false;
   }
-  $("tricks").replaceChildren(
-    ...tricks.map((trick) => chip(trick.name, () => tryAnswer(trick.answer, trick.findings))),
-    chip("Start from the true answer", () => tryAnswer(answer.trim(), findings)),
-  );
-  const first = tricks[0] ?? { answer: answer.trim(), findings };
-  tryAnswer(first.answer, first.findings);
-  $("prompt-size").textContent = `The exact prompt: ${compilation.used} tokens`;
-  $("prompt-text").textContent = compilation.ir;
-  $("hash").textContent = `SHA-256 ${compilation.sha256}. The same question on the same graph always gives this fingerprint.`;
 }
 
 function numbers({ total: { true: right, false: wrong } }) {
@@ -454,36 +512,31 @@ function numbers({ total: { true: right, false: wrong } }) {
   );
 }
 
-$("ask").addEventListener("submit", (event) => {
+$("edit").addEventListener("click", edit);
+$("editor").addEventListener("submit", (event) => {
   event.preventDefault();
-  const question = $("question").value.trim();
-  if (question) ask(document.querySelector("[name=graph]:checked").value, question);
+  if ($("draft").value.trim()) check(shown.graph, $("draft").value);
 });
-function open() {
-  const graph = document.querySelector("[name=graph]:checked").value;
-  choose(graph);
-  if (!examples.length) return; // still loading: the end of this file opens what is chosen by then
-  if (graph !== "github") return ask(graph, examples.find((e) => e.graph === graph).question);
-  return repo?.questions.length ? ask("github", repo.questions[0]) : openRepo({ type: "saved" });
-}
-for (const radio of document.querySelectorAll("[name=graph]")) radio.addEventListener("change", open);
+$("reset").addEventListener("click", original);
+$("all").addEventListener("toggle", () => { if ($("all").open && shown) listAll(); });
+for (const radio of document.querySelectorAll("[name=graph]")) radio.addEventListener("change", () => { if (sample) original(); });
 $("repo").addEventListener("submit", (event) => {
   event.preventDefault();
   openRepo({ type: "repo", name: $("repo-name").value });
 });
-let typing;
-$("draft").addEventListener("input", () => { clearTimeout(typing); typing = setTimeout(checkDraft, 250); });
 let lastWidth = 0;
 new ResizeObserver(([entry]) => {
-  if (shown?.result.compilation.nodes.length && Math.abs(entry.contentRect.width - lastWidth) > 1) draw();
+  if (entry.contentRect.width && shown && !$("evidence").hidden && Math.abs(entry.contentRect.width - lastWidth) > 1) draw();
   lastWidth = entry.contentRect.width;
 }).observe($("graph"));
 
 try {
-  [examples, graphs] = await Promise.all([load("examples.json"), load("graphs.json")]);
-  for (const [name, graph] of Object.entries(graphs)) $(`size-${name}`).textContent = `${graph.nodes.length} records`;
+  [sample, graphs] = await Promise.all([load("sample.json"), load("graphs.json")]);
+  sample.result.saved = true;
+  const wanted = document.querySelector("[name=graph]:checked").value;
+  openSample();
+  if (wanted === "github") openRepo({ type: "saved" }); // chosen while the page was loading
   numbers(await load("results.json"));
-  await open();
 } catch {
   status("The demo files could not be loaded. Reload the page to try again.", "bad");
 }

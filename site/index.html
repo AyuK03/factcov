@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FactCov: which facts in an AI answer are on record?</title>
-<meta name="description" content="Ask a question about any public GitHub repository, see the evidence, and try to slip a false answer past the checker. Runs in your browser.">
-<meta property="og:title" content="FactCov: which facts in an AI answer are on record?">
-<meta property="og:description" content="Ask a question, see the evidence, and try to slip a false answer past the checker.">
+<title>FactCov: test coverage for AI-written incident reports</title>
+<meta name="description" content="See which words of an AI-written incident report your records prove, contradict or say nothing about. Runs in your browser.">
+<meta property="og:title" content="FactCov: test coverage for AI-written incident reports">
+<meta property="og:description" content="See which words of an AI-written incident report your records prove, contradict or say nothing about. Runs in your browser.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312181f'/%3E%3Cpath d='M7 17h18' stroke='%23ffe45c' stroke-width='9'/%3E%3Cpath d='M7 17h18' stroke='%2312181f' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
 </head>
 <body>
-<a class="skip" href="#ask">Skip to the demo</a>
+<a class="skip" href="#demo">Skip to the demo</a>
 <header class="top">
   <span class="brand">FactCov</span>
   <nav aria-label="Page">
@@ -24,80 +24,73 @@
 
 <main>
   <section class="hero">
-    <h1>AI answers sound right. <mark>See which facts are on record.</mark></h1>
-    <p>FactCov checks a text against a set of records, word by word. What a record proves is marked proved, what a record contradicts is marked false, and everything else is marked not checked. No second AI is involved. Try to get a false sentence past it below.</p>
+    <h1>AI wrote the incident report. <mark>Can you sign it off?</mark></h1>
+    <p>FactCov checks every word of it against your records. It works like test coverage, but for writing, and no second AI is involved.</p>
   </section>
 
-  <section class="bench" aria-label="Demo">
+  <section id="demo" class="bench" aria-label="Demo">
+    <div class="cols">
+      <section aria-labelledby="h-report">
+        <div class="head">
+          <h2 id="h-report">The report</h2>
+          <button id="edit" class="plain" type="button">Edit or paste your own</button>
+        </div>
+        <p id="about" class="note"></p>
+        <div id="report"></div>
+        <form id="editor" hidden>
+          <label class="q" for="draft">Report to check</label>
+          <textarea id="draft" rows="11" spellcheck="false" maxlength="5000"></textarea>
+          <p class="note">Only the records listed below can prove or contradict it.</p>
+          <div class="chips"><button class="go" type="submit">Check it</button><button id="reset" type="button">Bring back the sample</button></div>
+        </form>
+        <div id="score">
+          <p><strong id="percent"></strong> of the words are proved by a record</p>
+          <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+          <ul class="key">
+            <li><span class="yes">Proved</span></li>
+            <li><span class="no">Contradicted, or not on record</span></li>
+            <li><span class="unsure">Not checked</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="proof" aria-labelledby="h-proof" aria-live="polite">
+        <h2 id="h-proof">Why</h2>
+        <blockquote id="said"></blockquote>
+        <p id="verdict"></p>
+        <h3>What the records say</h3>
+        <ul id="facts"></ul>
+      </section>
+    </div>
+
+    <figure id="evidence" class="evidence">
+      <figcaption>
+        <h2>The records behind that sentence</h2>
+        <p id="hint"></p>
+      </figcaption>
+      <div id="graph"></div>
+      <div id="broke" role="status"></div>
+    </figure>
+
+    <p id="engine" class="engine" role="status">Loading the report</p>
+
+    <details id="all">
+      <summary id="all-size"></summary>
+      <ul id="all-list"></ul>
+    </details>
+
     <fieldset class="graphs">
-      <legend>Knowledge graph</legend>
-      <label><input type="radio" name="graph" value="small" checked> <span>One invented outage, <span id="size-small"></span></span></label>
-      <label><input type="radio" name="graph" value="team"> <span>An invented team, <span id="size-team"></span></span></label>
+      <legend>Records</legend>
+      <label><input type="radio" name="graph" value="sample" checked> <span>One invented outage</span></label>
       <label><input type="radio" name="graph" value="github"> <span>Any public GitHub repository</span></label>
     </fieldset>
     <form id="repo" hidden>
       <label class="q" for="repo-name">Public GitHub repository</label>
       <div class="row">
         <input id="repo-name" name="repo" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="owner/name, or paste its link" required>
-        <button class="go" type="submit">Build graph</button>
+        <button class="go" type="submit">Read its records</button>
       </div>
-      <p id="repo-about" class="note"></p>
     </form>
-    <form id="ask">
-      <label class="q" for="question">Your question</label>
-      <div class="row">
-        <input id="question" name="question" autocomplete="off" maxlength="300" required>
-        <button class="go" type="submit">Ask</button>
-      </div>
-      <div id="chips" class="chips" role="group" aria-label="Example questions"></div>
-    </form>
-    <p id="engine" class="engine" role="status">Loading the examples</p>
-
-    <div id="result" hidden>
-      <figure class="evidence">
-        <figcaption>
-          <h2>The evidence</h2>
-          <p id="hint"></p>
-        </figcaption>
-        <div id="graph"></div>
-        <div id="cuts" class="chips"></div>
-      </figure>
-
-      <div class="cols">
-        <section aria-labelledby="h-answer">
-          <h2 id="h-answer">The graph’s own answer</h2>
-          <ul id="answer" class="verdicts"></ul>
-          <p id="note" class="note"></p>
-          <ul id="records" class="records"></ul>
-          <div id="suggest" class="chips"></div>
-          <div id="reply" hidden>
-            <h2>What a small AI model wrote</h2>
-            <p class="note" id="reply-about"></p>
-            <ul id="reply-answer" class="verdicts"></ul>
-          </div>
-        </section>
-
-        <section aria-labelledby="h-fool">
-          <h2 id="h-fool">Try to fool the checker</h2>
-          <p class="note">Pick a false answer or write your own. Each sentence is checked as you type.</p>
-          <div id="tricks" class="chips"></div>
-          <label class="q" for="draft">Answer to check</label>
-          <textarea id="draft" rows="4" spellcheck="false" maxlength="2000"></textarea>
-          <ul id="checked" class="verdicts" aria-live="polite"></ul>
-        </section>
-      </div>
-
-      <section id="gaps" aria-labelledby="h-gaps" hidden>
-        <h2 id="h-gaps">What this repository’s records leave out</h2>
-        <ul id="gap-list"></ul>
-      </section>
-
-      <details id="prompt">
-        <summary><span id="prompt-size"></span></summary>
-        <pre id="prompt-text" tabindex="0"></pre>
-        <p class="note" id="hash"></p>
-      </details>
-    </div>
   </section>
 
   <section id="how">
@@ -117,7 +110,7 @@
 </main>
 
 <footer>
-  <p>Built by Ayushi and Harshit Kandpal. The page runs the project’s own Python code and the Relate graph database inside your browser. Your questions stay on your device; a repository you name is read straight from GitHub.</p>
+  <p>Built by Ayushi and Harshit Kandpal. The page runs the project’s own Python code and the Relate graph database inside your browser. What you type stays on your device; a repository you name is read straight from GitHub.</p>
   <p>FactCov is an independent project built on Relate by Neo4j; it is not affiliated with or endorsed by Neo4j. <a href="licenses.txt">Third-party licences</a></p>
 </footer>
 <noscript><p class="noscript">This demo needs JavaScript. The project and a written tour are on GitHub: github.com/AyuK03/factcov</p></noscript>
