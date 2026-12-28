@@ -13,16 +13,12 @@ from factcov.explorer import checker, coloured
 from factcov.verifier import _NEUTRAL, _WORD, FAILING, Verdict
 
 JUDGE = "qwen3:8b"
-JUDGE_PROMPT = """Compare one sentence of a report with the records. Use only the records. The report \
-only shows what the sentence refers to.
+JUDGE_PROMPT = """Compare the sentence with the records. Use only the records.
 
 Records:
 {records}
 
-Report:
-{report}
-
-Sentence: {sentence}
+{report}Sentence: {sentence}
 
 Answer "supported" if the records show everything the sentence says, "contradicted" if a part of it \
 disagrees with the records, and "not in the records" if a part of it is not in the records."""
@@ -59,12 +55,16 @@ def word_match(text: str, sentences: Sequence[str]) -> list[dict[str, Any]]:
     return rows
 
 
-def judge(text: str, report: str, sentence: str) -> dict[str, Any]:
+def judge(text: str, sentence: str, report: str = "") -> dict[str, Any]:
+    """Ask the local model. With the report in the prompt it approves far more of what the report
+    made up (docs/EVALUATION.md), so that is a system of its own."""
     schema = {
         "type": "object",
         "properties": {"answer": {"type": "string", "enum": list(ANSWERS)}},
         "required": ["answer"],
     }
+    if report:
+        report = f"The report, which only shows what the sentence refers to:\n{report}\n\n"
     prompt = JUDGE_PROMPT.format(records=text, report=report, sentence=sentence)
     said = generate(prompt, model=JUDGE, schema=schema, think=False).text
     try:

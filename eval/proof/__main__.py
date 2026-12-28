@@ -152,7 +152,10 @@ def judge(folder: Path, lettuce: Path) -> None:
             }
         )
     said["lettucedetect"] = systems.lettucedetect(lettuce, texts)
-    said["qwen3 judge"] = [systems.judge(t["text"], t["report"], t["sentence"]) for t in texts]
+    said["qwen3 judge"] = [systems.judge(t["text"], t["sentence"]) for t in texts]
+    said["qwen3 judge, sees the report"] = [
+        systems.judge(t["text"], t["sentence"], t["report"]) for t in texts
+    ]
     save(folder / "said.json", said)
 
 

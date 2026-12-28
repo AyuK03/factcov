@@ -100,6 +100,7 @@ TRUE = [
     "Incident 1 was major in nature and affected the Search component.",
     "Incident 3 was a critical problem that started on March 10, 2026.",
     "Incident 1 was classified as major.",
+    "Incident 2 was a minor outage.",
     "The impact of Incident 2 was minor.",
 ]
 WRONG = [

@@ -1668,7 +1668,7 @@ class Verifier:
                 (
                     "impact",
                     (
-                        rf"\b(?P<v>{words})\s+(?:impact|incident|issue|severity|problem|one|in\s+nature)\b"
+                        rf"\b(?P<v>{words})\s+(?:impact|incident|outage|issue|severity|problem|one|in\s+nature)\b"
                         rf"|\bimpact\s+(?:level\s+)?(?:was|is|of)\s+(?P<w>{words})\b"
                         rf"|\b(?:was|is)\s+(?:(?:classified|rated|categorized)\s+as\s+)?(?P<x>{words})"
                         r"(?=\s*(?:[,.;)]|and\b|$))"
