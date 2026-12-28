@@ -1513,9 +1513,12 @@ class Verifier:
             for prop, value in self.graph.node(i).props.items():
                 if prop in _NOT_QUOTED or not isinstance(value, str) or len(value) < 5:
                     continue
-                m = re.search(
-                    rf"(?<!\w){re.escape(value)}(?![\w%+]|[.,]\d)", sentence, re.IGNORECASE
-                )
+                words = re.escape(value)
+                if prop == "title" and self._has(i, INCIDENTS):
+                    # "a connectivity issue" for "Connectivity issues"
+                    words = re.sub(r"\b([a-z]{4,}?)s?\b", r"\1s?", words, flags=re.IGNORECASE)
+                    words += r"(?:\s+(?:issue|problem))?"
+                m = re.search(rf"(?<!\w){words}(?![\w%+]|[.,]\d)", sentence, re.IGNORECASE)
                 if find_days(value) or not m:
                     continue
                 text = blank(sentence, names.spans)

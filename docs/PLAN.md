@@ -6,7 +6,7 @@ FactCov does one thing: it shows which parts of an AI-written incident report th
 | --- | --- | --- |
 | 1. A checker you can trust | The sentences that fooled the earlier version get the right result, and the page claims nothing false | Done |
 | 2. A demo that explains itself in one minute | Someone who has never seen it can say what it does after a minute, without help | Live. Waiting for an outside reviewer and a first-time user |
-| 3. Proof on text we did not write | Results on about 200 frozen sentences are published, good or bad | Test plan written, no data yet |
+| 3. Proof on text we did not write | Results on about 200 frozen sentences are published, good or bad | Tools built and tried on practice data, no real data yet |
 
 ## Milestone 2
 

@@ -2,6 +2,20 @@
 
 **Status: a draft, written before any data was collected.** An automated reviewer attacked the first draft, and this version answers what it found.
 
+## What the trial run showed
+
+Tried on invented incidents and `pallets/click` only, with rough labels by the developer. These numbers are not a result.
+
+| Incident reports the rules had not seen (28 sentences) | Bad sentences called proved | True sentences called proved |
+| --- | --- | --- |
+| FactCov | 0 of 3 | 7 of 25 |
+| LettuceDetect base | 1 of 3 | 19 of 25 |
+| `qwen3:8b` as a judge | 3 of 3 | 25 of 25 |
+
+- **The design below has to change before the run.** Only about one incident sentence in four names a record by its number. The others hold most of the invented causes ("a misconfiguration in the database"), so leaving them out hides the mistakes this project is about.
+- It also leaves too few bad sentences. The first target needs at least 73 of them with no mistake, and this design would give about 26.
+- FactCov will probably miss the second target. The rules cover the wording they were written for, and models word things in many ways.
+
 ## The question
 
 An engineer has to sign off an AI-written incident report. How often does FactCov call something proved that is not, and how much of the true text does it prove?

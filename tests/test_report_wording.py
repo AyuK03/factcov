@@ -88,6 +88,7 @@ TRUE = [
     "Incident 3 occurred on 2026-03-10 from 23:50 UTC to 01:20 UTC on 2026-03-11.",
     "Incident 1, which occurred on March 8th, was characterized by elevated error rates.",
     "Incident 2, known as Slow responses, was a minor issue.",
+    "Incident 2, a slow response issue, started on March 9, 2026.",
     "Issue 5 was opened by @bob on 2026-03-01.",
     "Issue 5 was fixed by @ann in PR 12.",
     "@ann fixed issue 5 in PR 12.",
@@ -133,6 +134,8 @@ NOT_PROVED = [
     "Incident 1 occurred on 2026-03-08 from 10:49 UTC to 15:35 UTC on 2026-03-09.",
     "Incident 3 occurred on 2026-03-10 from 23:50 UTC to 01:20 UTC.",
     "Incident 2, which started on March 9, 2026, involved elevated error rates.",
+    "Incident 2, a slow response issue for all users, started on March 9, 2026.",
+    "Incident 2, a slow issue, started on March 9, 2026.",
     "Incident 1 started on March 8th and was resolved by 15:35 UTC the next day.",
     "Issue 5 was opened by @bob on 2026-03-02.",
 ]
