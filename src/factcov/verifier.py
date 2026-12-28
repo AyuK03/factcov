@@ -32,7 +32,7 @@ from factcov.cypher import ALIAS, write_graph
 from factcov.graph import Edge, Node, Subgraph
 from factcov.intent import Intent, Query, TimeRule, default_profile
 from factcov.packer import MAX_HOPS, Status
-from factcov.quantities import Quantity, blank, find_days, find_quantities, property_quantities
+from factcov.quantities import Day, Quantity, blank, find_days, find_quantities, property_quantities
 from factcov.render import DEFAULT_DISPLAY, Renderer, make_aliases
 from factcov.time_order import (
     CHANGED_BY,
@@ -97,7 +97,9 @@ _LIMITS = tuple(
         (False, True, r"(?<!or )\bbelow|\bunder|\b(?:less|lower|fewer|shorter) than|<"),
     )
 )
-_CLOCK = re.compile(r"(?<![\w:])(\d{1,2}:\d{2})(?::\d{2})?(?![\w:])")
+_CLOCK = re.compile(
+    r"(?<![\w:])(\d{1,2}:\d{2})(?::\d{2})?(?:\s*([ap])\.?m\b\.?)?(?![\w:])", re.IGNORECASE
+)
 _STATUS_CODE = re.compile(r"(?<![\w.])[45]\d\ds(?!\w)")  # "504s" are errors, not seconds
 _DIFF = re.compile(r"\s*(?:->|→|=>)\s*")
 # The only words that are never reported as unchecked. Each says nothing by itself; a word that could
@@ -201,15 +203,37 @@ _KIND_WORDS = {
     "PR": {"pr", "pull", "request", "change"},
     "Config": {"config", "configuration", "setting", "value"},
     "ADR": {"adr", "rule", "policy", "decision"},
+    "Service": {"component", "feature", "system"},
 }
 _STATUS_WORDS = {
     "open": {"open", "ongoing", "unresolved"},
     "resolved": {"resolved", "closed"},
     "closed": {"closed", "resolved"},
+    # The other states of a public status page
+    "investigating": {
+        "open",
+        "ongoing",
+        "unresolved",
+        "under investigation",
+        "being investigated",
+    },
+    "identified": {"open", "ongoing", "unresolved"},
+    "monitoring": {"open", "ongoing", "unresolved"},
 }
+_FIXED = r"(?:resolved|fixed|mitigated|closed|addressed)"
+_IMPACTS = {"none", "minor", "major", "critical"}
+# How a report moves through a list. It says nothing about the records: "Lastly, INC-88 ...".
+_OPENER = re.compile(
+    r"^\s*(?:(?:first|firstly|second|secondly|third|thirdly|next|finally|last|lastly|additionally|"
+    r"furthermore|moreover|in addition|moving on|following this),\s*|moving on to\s+)?"
+    r"(?:the\s+(?:first|second|third|fourth|fifth|next|last|final)\s+"
+    r"(?:incident|issue|pr|pull request|change|one),\s*(?=\0))?",
+    re.IGNORECASE,
+)
 # Properties whose words are not quoted back by a sentence: they are names, or have a check above.
 _NOT_QUOTED = {
     "id",
+    "impact",
     "name",
     "key",
     "value",
@@ -381,7 +405,7 @@ class Verbs:
     phrases: Mapping[str, tuple[Relation, bool]]  # phrase -> relation, and whether it is reversed
     up: frozenset[str]
     down: frozenset[str]
-    events: Mapping[str, str]
+    events: Mapping[str, tuple[str, ...]]
 
 
 def relations_asked(question: str) -> frozenset[str]:
@@ -431,7 +455,8 @@ def load_verbs() -> Verbs:
                 if phrase in phrases:
                     raise ValueError(f"{name}: {phrase!r} is already used")
                 phrases[phrase] = (relation, reverse)
-    return Verbs(phrases, frozenset(data["up"]), frozenset(data["down"]), dict(data["events"]))
+    events = {w: (p,) if isinstance(p, str) else tuple(p) for w, p in data["events"].items()}
+    return Verbs(phrases, frozenset(data["up"]), frozenset(data["down"]), events)
 
 
 def packed_graph(compilation: Mapping[str, Any]) -> Subgraph:
@@ -482,6 +507,14 @@ class _Names:
     spans: tuple[tuple[int, int], ...]  # everything that is a name, and so not a value
     foreign: tuple[tuple[int, str, str | None], ...]  # position, text and label; not cited
     unnamed: frozenset[str] = field(default_factory=frozenset)  # cited, but never named
+
+
+def _hours(clock: re.Match[str]) -> str:
+    """A time as "15:05", also if it was written "3:05 PM"."""
+    hour, minute = clock[1].split(":")
+    if clock[2]:
+        hour = int(hour) % 12 + (12 if clock[2].lower() == "p" else 0)
+    return f"{int(hour):02}:{minute}"
 
 
 @dataclass
@@ -643,6 +676,7 @@ class Verifier:
         quoted = blank(sentence, [*names.spans, *(span for span, _ in quotes)])
         text = _ARROW.sub(lambda m: f"  {m[1]}{m[2] or ''}   ", blank(quoted, days))
         settled.spans += [(m.end() - 3, m.end()) for m in _ARROW.finditer(quoted)]
+        settled.spans.append(_OPENER.match(quoted).span())
         details = self._find_details(text)
         verbs = [
             v
@@ -696,7 +730,7 @@ class Verifier:
             return finding(Verdict.UNDETERMINED, reason, Check.RELATION)
 
         claims, possible, guessed = [], [], []
-        for claim in self._claims(text, verbs, names.places):
+        for claim in self._claims(text, verbs, self._acting(text, names.places, settled)):
             chosen, found = claim, self._prove(claim)
             if None in found.values() and claim.other_subjects:
                 other = replace(claim, subjects=claim.other_subjects)
@@ -764,11 +798,14 @@ class Verifier:
                 between = text[owners[0][1] : span[0]]
                 titled = re.fullmatch(
                     r"[\s,(\"“]*(?:(?:is|was|has|with)\s+)?(?:the\s+)?"
-                    r"(?:titled?|called|named|summary)?[\s:,(\"“]*",
+                    r"(?:titled?|called|named|summary|involved|about|related to)?[\s:,(\"“]*",
                     between,
                     re.IGNORECASE,
                 )
-                settled.add(owners, span, *([(owners[0][1], span[0])] if titled else []))
+                settled.add(owners, span)
+                if titled:  # "INC-88 involved <its title>"
+                    settled.spans += [owners[0][:2], (owners[0][1], span[0])]
+                self._check_where(text, span[1], owners, names, settled)
         self._check_details(text, details, claims, names, settled)
         self._check_limits(text, limits, claims, names, settled)
         self._check_days(quoted, claims, names, settled)
@@ -1116,6 +1153,11 @@ class Verifier:
             if relation.name == "causal":  # "which broke ADR-009" is not about a cause
                 kinds = {self._label(self.graph.node(i)) for i in (*subjects, *objects)}
                 clear = clear and not kinds & {"ADR", "Team"}
+                # "Search was slow because of INC-88" is what AFFECTED records, not a cause of INC-88
+                causes, effects = (subjects, objects) if reverse else (objects, subjects)
+                clear = clear and not any(
+                    self._linked(a, "AFFECTED", b) for a in causes for b in effects
+                )
             if clear and subjects and objects and not other and relation.name != "causal":
                 fits = self._roles(relation, reverse)
                 if not fits(subjects, objects):
@@ -1125,6 +1167,11 @@ class Verifier:
                     if better:
                         chosen = next((g for g in groups if unique(g) == better), [])
                         subjects = better
+                    elif relation.name == "resolution":
+                        # A person may be said to have fixed it. A file or a service may not: the
+                        # sentence is about something else.
+                        kinds = {self._label(self.graph.node(i)) for i in (*subjects, *objects)}
+                        clear = kinds <= {"PR", "Person", "Incident", "Issue"}
                     elif relation.name in ("impact", "change") and not verb[0].isupper():
                         # Everyday words: "which affected checkout-api" may be about anything.
                         clear = fits(objects, subjects)
@@ -1221,7 +1268,64 @@ class Verifier:
         return sum(at < starts[-1] for at, _ in between) if starts else 0
 
     def _prove(self, claim: Claim) -> dict[tuple[str, str], tuple[str, ...] | None]:
-        return {(a, b): self._path(claim.relation, a, b) for a, b in claim.pairs}
+        by_person = claim.relation.name == "resolution"
+        return {
+            (a, b): self._path(claim.relation, a, b)
+            or (self._fixed_by_person(a, b) if by_person else None)
+            for a, b in claim.pairs
+        }
+
+    def _fixed_by_person(self, issue: str, person: str) -> tuple[str, ...] | None:
+        """A person resolved an issue if they wrote a change that did."""
+        for e in self.graph.edges_at(issue):
+            if e.rel_type == "RESOLVED_BY" and self._linked(person, "WROTE", e.dst_id):
+                return (issue, e.dst_id, person)
+        return None
+
+    def _acting(
+        self, text: str, places: Sequence[tuple[int, int, str]], settled: _Settled
+    ) -> tuple[tuple[int, int, str], ...]:
+        """In "fixed by @ann in PR 12" and "@ann fixed issue 5 in PR 12", the pull request acts for
+        the person who wrote it, so it takes their place."""
+        found = list(places)
+        for i, (start, end, change) in enumerate(places):
+            link = re.search(r"\b(?:in|with|via|through)\s+$", text[:start])
+            if not link or not self._has(change, PRS):
+                continue
+            for k in range(i - 1, max(-1, i - 3), -1):
+                person = places[k]
+                between = text[person[1] : link.start()]
+                acts = re.match(rf"\s+{_FIXED}\b[^,;]*$", between) or (
+                    not between.strip() and re.search(rf"\b{_FIXED}\s+by\s+$", text[: person[0]])
+                )
+                if acts and self._linked(person[2], "WROTE", change):
+                    found[k] = (person[0], person[1], change)
+                    found[i] = None
+                    settled.spans.append((link.start(), end))
+                    break
+        return tuple(x for x in found if x)
+
+    def _check_where(
+        self,
+        text: str,
+        at: int,
+        owners: Sequence[tuple[int, int, str]],
+        names: _Names,
+        settled: _Settled,
+    ) -> None:
+        """In "INC-88 involved slow responses in checkout-api and search-api", "in" says where: it is
+        proved if every service named there was affected."""
+        link = re.match(r"\s+(?:in|for|on|across|with)\s+(?:(?:the|our)\s+)?", text[at:])
+        first = next((k for k, x in enumerate(names.places) if x[0] >= at), None)
+        if not link or first is None or names.places[first][0] != at + link.end():
+            return
+        listed = [names.places[first]]
+        for x in names.places[first + 1 :]:
+            if not _LIST.fullmatch(text, listed[-1][1], x[0]):
+                break
+            listed.append(x)
+        if all(self._linked(i, "AFFECTED", x[2]) for _, _, i in owners for x in listed):
+            settled.spans += [(at, at + link.end()), *(x[:2] for x in listed)]
 
     def _path(self, relation: Relation, start: str, end: str) -> tuple[str, ...] | None:
         rows = self.db.execute(
@@ -1441,6 +1545,17 @@ class Verifier:
                         ),
                     )
                 )
+        if known := values("impact"):
+            words = either(known | _IMPACTS)
+            found.append(
+                (
+                    "impact",
+                    (
+                        rf"\b(?P<v>{words})\s+(?:impact|incident|severity)\b"
+                        rf"|\bimpact\s+(?:level\s+)?(?:was|is|of)\s+(?P<w>{words})\b"
+                    ),
+                )
+            )
         if known := values("author"):
             who = either(known)
             alone = r"(?![\w-]|\s*(?:,|and|or|&)\s*\0)"  # not "by dev-a and PR 415"
@@ -1644,52 +1759,118 @@ class Verifier:
 
         "merged on" names the property, so another date is wrong. After "caused" or "resolved" a date
         may mean something else, so there it can only be proved."""
+        events = self.verbs.events
+        # A verb that joins two records says who did it, not when: "PR 415 resolved INC-88 on ...".
+        joining = [
+            (c.at, c.end) for c in claims if c.pairs and c.relation.name in ("change", "resolution")
+        ]
+
+        def owned(m: re.Match[str], since: int = 0) -> tuple[Any, str]:
+            for prop in events[m[0].lower()]:
+                span = (since + m.start(), since + m.end())
+                if owners := self._owners(*span, text, claims, names, prop):
+                    return owners, prop
+            return (), ""
+
         for m in re.finditer(r"\b[a-z]+\b", text, re.IGNORECASE):
-            prop = self.verbs.events.get(m[0].lower())
-            if not prop or m[0].lower() in self.phrases:
-                continue
-            if owners := self._owners(*m.span(), text, claims, names, prop):
-                settled.add(owners, m.span())
-        for day in find_days(text):
-            since = max((b for _, b, _ in names.places if b <= day.start), default=0)
-            words = list(re.finditer(r"\w+", text[since : day.start]))
-            event = next((w for w in reversed(words) if w[0].lower() in self.verbs.events), None)
+            word = m[0].lower()
+            if word in events and word not in self.phrases and word != "until":
+                owners, _ = owned(m)
+                if owners:
+                    settled.add(owners, m.span())
+        days = find_days(text)
+        before = 0
+        clocks = list(_CLOCK.finditer(text))
+        alone = [
+            c
+            for c in clocks
+            if not any(
+                c is self._clock_beside(text, d.start, d.end, clocks)
+                or d.start <= c.start() < d.end
+                for d in days
+            )
+        ]
+        for when in sorted(
+            [*days, *alone], key=lambda x: x.start if isinstance(x, Day) else x.start()
+        ):
+            day = when if isinstance(when, Day) else None
+            start, end = (day.start, day.end) if day else when.span()
+            since = max([before, *(b for _, b, _ in names.places if b <= start)])
+            before = end
+            words = re.finditer(r"\w+", text[since:start])
+            event = next(
+                (
+                    w
+                    for w in reversed(list(words))
+                    if w[0].lower() in events
+                    and not any(a <= since + w.start() < b for a, b in joining)
+                ),
+                None,
+            )
             if event:
-                prop = self.verbs.events[event[0].lower()]
-                at = since + event.start()
-                owners = self._owners(at, since + event.end(), text, claims, names, prop)
-            else:
-                claim = next((c for c in reversed(claims) if c.at < day.start and c.pairs), None)
+                owners, prop = owned(event, since)
+            elif day:
+                claim = next((c for c in reversed(claims) if c.at < start and c.pairs), None)
                 ends = [i for pair in claim.pairs for i in pair] if claim else []
                 changed = claim and claim.relation.name in ("change", "resolution")
                 prop = "merged_at" if changed else "occurred_at"
                 label = "PR" if changed else "Incident"
+                if claim and claim.relation.name == "opening":
+                    prop, label = "opened_at", "Issue"
                 ids = {i for i in ends if label in self.graph.node(i).labels}
                 owners = tuple(x for x in names.places if x[2] in ids and x[:2] in claim.named)
                 if any(self.graph.node(i).props.get(prop) is None for i in ids):
                     owners = ()
+            else:
+                owners = ()
             if not owners:
                 continue
             times = [parse_time(self.graph.node(i).props[prop], i, prop) for _, _, i in owners]
-            if all(day.same(t) for t in times):
-                spans = [(day.start, day.end)]
-                clock = _CLOCK.search(text, day.end)
-                if (
-                    clock
-                    and re.fullmatch(r"\s*(?:,|at)?\s*", text[day.end : clock.start()])
-                    and all(t[0].strftime("%H:%M") == clock[1].zfill(5) for t in times)
-                ):
-                    zone = re.match(r"\s*UTC\b", text[clock.end() :])
+            who = " and ".join(i for _, _, i in owners)
+            # "until" may be about something that ended earlier, unless the record itself "lasted".
+            until = event and event[0].lower() == "until"
+            lasted = re.search(r"\blasted\s+$", text[: since + event.start()]) if until else None
+            if day and not all(day.same(t) for t in times):
+                if event and not any(day.same(t) for t in times) and (lasted or not until):
+                    settled.refute(f"{day.text} does not match {prop} of {who}", (start, end))
+                continue
+            spans = [(start, end)] if day else []
+            clock = when if not day else self._clock_beside(text, start, end, clocks)
+            if clock:
+                zone = re.match(r"\s*UTC\b", text[clock.end() :])
+                if all(t[0].strftime("%H:%M") == _hours(clock) for t in times):
                     spans.append((clock.start(), clock.end() + (zone.end() if zone else 0)))
-                earlier = re.search(r"(\d{1,2}:\d{2})(?:\s*UTC)?\s+on\s+$", text[: day.start])
-                if earlier and all(t[0].strftime("%H:%M") == earlier[1].zfill(5) for t in times):
-                    spans.append(earlier.span())
-                if event:
-                    spans.append((since + event.start(), since + event.end()))
-                settled.add(owners, *spans)
-            elif event and not any(day.same(t) for t in times):
-                who = " and ".join(i for _, _, i in owners)
-                settled.refute(f"{day.text} does not match {prop} of {who}", (day.start, day.end))
+                    began = [
+                        self.graph.node(i).props.get("occurred_at") or "" for _, _, i in owners
+                    ]
+                    same = re.match(
+                        r"\s*(?:UTC)?,?\s*(?:on\s+)?the\s+same\s+day\b", text[clock.end() :]
+                    )
+                    if same and all(b[:10] == str(t[0].date()) for b, t in zip(began, times)):
+                        spans.append((clock.end(), clock.end() + same.end()))
+                elif event and zone and (lasted or not until):
+                    what = f"{clock[0].strip()} UTC does not match {prop} of {who}"
+                    settled.refute(what, (clock.start(), clock.end() + zone.end()))
+                    continue
+            if event:
+                spans.append((since + event.start(), since + event.end()))
+            if lasted:
+                spans.append(lasted.span())
+            settled.add(owners, *spans)
+
+    @staticmethod
+    def _clock_beside(
+        text: str, start: int, end: int, clocks: Sequence[re.Match[str]]
+    ) -> re.Match[str] | None:
+        """The time next to a date: "29 November at 02:00" or "02:00 UTC on 29 November"."""
+        for m in clocks:
+            if m.start() >= end and re.fullmatch(r"\s*(?:,|at)?\s*", text[end : m.start()]):
+                return m
+            if m.end() <= start and re.fullmatch(
+                r"\s*(?:UTC\s*)?(?:,|on)?\s*", text[m.end() : start]
+            ):
+                return m
+        return None
 
     def _diffs(self, claim: Claim) -> list[tuple[Quantity, Quantity]]:
         """Return (old, new) for each change that a claim states, read from "3600s -> 60s". Empty

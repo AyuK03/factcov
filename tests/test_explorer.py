@@ -151,7 +151,7 @@ def test_only_the_words_in_question_stand_apart(sample, sentence, verdict, apart
     ("sentence", "verdict"),
     [
         ("INC-88 started at 02:00 UTC on 29 November 2026.", "SUPPORTED"),
-        ("INC-88 started at 03:00 UTC on 29 November 2026.", "PARTIAL"),
+        ("INC-88 started at 03:00 UTC on 29 November 2026.", "CONTRADICTED"),
         ("PR 999 did not cause INC-88.", "UNDETERMINED"),
         ("PR 999 may have caused INC-88.", "UNDETERMINED"),
     ],
