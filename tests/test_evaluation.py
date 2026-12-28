@@ -10,7 +10,7 @@ ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 
 from eval.proof import records, score, systems
-from eval.proof.__main__ import draw, label_page, left_out
+from eval.proof.__main__ import draw, label_page
 
 PAGE = json.loads((ROOT / "tests/fixtures/status_page.json").read_text(encoding="utf-8"))
 
@@ -51,16 +51,31 @@ def test_nobody_is_named():
     assert changed["edges"][0]["src"] == changed["nodes"][0]["id"] == "@dev-1"
 
 
-def test_factcov_reads_a_true_and_a_false_sentence_of_an_excerpt():
+def test_factcov_reads_a_sentence_inside_its_report():
     excerpt = records.incident_excerpts(records.status_page(PAGE), 1, seed=1)[0]
     n = next(n for n in excerpt["graph"]["nodes"] if n["labels"] == ["Incident"])
     number, p = n["id"].split("-")[1], n["props"]
-    start = f"Incident {number} started on"
-    good, bad = systems.factcov(
-        excerpt["graph"], [f"{start} {p['occurred_at'][:10]}.", f"{start} 2020-01-01."]
+    day = p["occurred_at"][:10]
+    report = (
+        f"Incident {number} started on {day}. This incident started on {day}. "
+        "The issue started on 2020-01-01."
     )
-    assert good["proved"] and not good["refuted"]
+    good, also, bad = (systems.factcov(excerpt["graph"], report, i) for i in range(3))
+    assert good["proved"] and also["proved"] and not also["refuted"]
+    assert also["sentence"] == f"This incident started on {day}."
     assert bad["refuted"] and not bad["proved"]
+
+
+def test_only_what_lettucedetect_marks_in_the_sentence_counts(monkeypatch):
+    class Done:
+        stdout = "[[[2, 6], [10, 16]], [[2, 6]]]"
+
+    monkeypatch.setattr(systems.subprocess, "run", lambda *a, **k: Done)
+    report = "It was red. It was slow."
+    case = {"text": "", "report": report, "start": 12, "sentence": "It was slow."}
+    across, before = systems.lettucedetect(Path(), [case, case])
+    assert not across["proved"] and across["green"] == [[0, 0], [4, 12]]
+    assert before["proved"] and before["green"] == [[0, 12]]
 
 
 def test_word_match_wants_every_word_in_the_records():
@@ -71,19 +86,22 @@ def test_word_match_wants_every_word_in_the_records():
     assert "bug" not in "".join("Incident 4 was a bug."[a:b] for a, b in bad["green"])
 
 
-def test_only_sentences_that_name_a_record_are_drawn():
-    assert left_out("Incident 4 was slow.") is None
-    assert left_out("It was slow.") == "names no record by its number"
-    assert left_out("Incident 4:") == "not a full sentence"
-    reports = [{"report": " ".join(f"Incident {i} was slow." for i in range(9)) + " It ended."}]
-    drawn, out = draw(reports, 3, seed=1)
-    assert len(drawn) == 3
+def test_any_full_sentence_of_a_report_can_be_drawn():
+    text = "# Summary\n\n" + " ".join(f"Incident {i} was slow." for i in range(6)) + " It ended."
+    reports = [{"report": text}, {"report": "It was slow. It was slow."}]
+    drawn, out = draw(reports, 6, seed=1)
     assert out == {
-        "names no record by its number": 1,
-        "over 5 of one report": 4,
-        "usable, but not drawn": 2,
+        "not a full sentence": 1,
+        "over 5 of one report": 2,
+        "usable, but not drawn": 1,
     }
-    assert draw(reports, 3, seed=1) == (drawn, out)
+    assert [(c["excerpt"], c["number"]) for c in drawn] == sorted(
+        {(c["excerpt"], c["number"]) for c in drawn}
+    )
+    for c in drawn:
+        assert reports[c["excerpt"]]["report"][c["start"] :].startswith(c["sentence"])
+    assert any("It" in c["sentence"] for c in draw(reports, 7, seed=1)[0])
+    assert draw(reports, 6, seed=1) == (drawn, out)
 
 
 def test_a_sentence_cannot_break_the_label_page():
@@ -119,7 +137,7 @@ def test_scores_count_the_right_sentences():
     assert (found["bad_proved"]["count"], found["bad_proved"]["of"]) == (1, 2)
     assert (found["true_proved"]["count"], found["true_proved"]["of"]) == (1, 2)
     assert (found["true_refuted"]["count"], found["true_refuted"]["of"]) == (1, 2)
-    assert found["unclear"] == 1
+    assert found["not scored"] == 1
     left = found["marked_words_left_green"]
     assert (left["count"], left["of"]) == (2, 3)  # "slow" in c, "4" in d
 

@@ -1,5 +1,5 @@
 """Mark the words that LettuceDetect finds unsupported. It runs in its own environment, reads
-[{"text": …, "sentence": …}] on standard input and prints the marked spans of each sentence."""
+[{"text": …, "report": …}] on standard input and prints the marked spans of each report."""
 
 import json
 import os
@@ -16,7 +16,7 @@ found = [
         for span in detector.predict(
             context=[case["text"]],
             question="Write a report about these records.",
-            answer=case["sentence"],
+            answer=case["report"],
             output_format="spans",
         )
     ]

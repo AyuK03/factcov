@@ -5,7 +5,7 @@ from collections import Counter
 from collections.abc import Mapping, Sequence
 from typing import Any
 
-LABELS = ("true", "wrong", "added", "unclear")
+LABELS = ("true", "wrong", "added", "nothing", "unclear")  # "nothing": it states no fact
 BAD = ("wrong", "added")  # should not be proved
 MOST_BAD_PROVED, LEAST_TRUE_PROVED = 0.05, 0.50
 
@@ -51,7 +51,7 @@ def score(
         "bad_proved": share(sum(s["proved"] for _, _, s in bad), len(bad)),
         "true_proved": share(sum(s["proved"] for s in true), len(true)),
         "true_refuted": share(sum(s["refuted"] for s in true), len(true)),
-        "unclear": sum(x["label"] == "unclear" for _, x, _ in rows),
+        "not scored": sum(x["label"] in ("nothing", "unclear") for _, x, _ in rows),
     }
     if all(s["green"] is not None for s in said):
         result["marked_words_left_green"] = share(

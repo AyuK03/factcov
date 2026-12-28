@@ -242,6 +242,25 @@ _OPENER = re.compile(
     r"(?:incident|issue|pr|pull request|change|one),\s*(?=\0))?",
     re.IGNORECASE,
 )
+_SAID_AS = {
+    "incident": {"Incident"},
+    "issue": {"Incident", "Issue"},
+    "pr": {"PR"},
+    "pull request": {"PR"},
+}
+_FULL_STOP = re.compile(r"[.!?][\s\"'”’)*_]*$")
+# "This incident" is the one named last. "The incident report" and "the issue with Search" are not.
+_BACK = re.compile(
+    r"\b(?:this|the)\s+(incident|issue|pr|pull request)\b(?![-\w]|[\s#]*\d|\s+(?:reports?|response|"
+    r"reviews?|teams?|trackers?|numbers?|with|of|in|that|where|between|to)\b)",
+    re.IGNORECASE,
+)
+_ANOTHER = re.compile(
+    r"\b(?:another|other|different|separate|similar|earlier|previous|next|last|first|second|third|"
+    r"fourth|fifth|new)\s+(?:\w+\s+)?(?:incident|issue|pr|pull request|outage|one)\b|"
+    r"\b(?:incidents|issues|prs|pull requests|outages)\b",
+    re.IGNORECASE,
+)
 # Properties whose words are not quoted back by a sentence: they are names, or have a check above.
 _NOT_QUOTED = {
     "id",
@@ -640,9 +659,18 @@ class Verifier:
         self.db.close()
 
     def verify(self, answer: str) -> Report:
-        return Report(self.sha256, tuple(self.check(s) for s in split_sentences(answer)))
+        findings: list[Finding] = []
+        last: dict[str, str] = {}
+        for block in re.split(r"\n\s*\n", answer.replace("\r\n", "\n")):
+            for sentence in split_sentences(block):
+                findings.append(self.check(sentence, last))
+                last = self._named_last(sentence, last)
+            if _FULL_STOP.search(block):  # a heading speaks for the paragraph below it
+                last = {}
+        return Report(self.sha256, tuple(findings))
 
-    def check(self, sentence: str) -> Finding:
+    def check(self, sentence: str, last: Mapping[str, str] | None = None) -> Finding:
+        """Check one sentence. "This incident" in it means the record of that kind in `last`."""
         groups = [re.findall(r"N\d+", g[1]) for g in _CITATION.finditer(sentence)]
         cited = tuple(dict.fromkeys(alias for group in groups for alias in group))
         passed: list[Check] = []
@@ -656,6 +684,9 @@ class Verifier:
             else:
                 proved = words - len(left)
             named = tuple(dict.fromkeys(i for _, _, i in names.places))
+            if meant:
+                words_read = {f'"{sentence[a:b]}" read as {i}' for a, b, i in meant}
+                reason += f" ({', '.join(sorted(words_read))})"
             return Finding(
                 sentence,
                 verdict,
@@ -674,6 +705,12 @@ class Verifier:
 
         nodes = self._cited_nodes(cited)
         names = self._read_names(sentence, nodes)
+        meant = self._referred(sentence, names, last or {})
+        names = replace(
+            names,
+            places=tuple(sorted((*names.places, *meant))),
+            spans=(*names.spans, *((a, b) for a, b, _ in meant)),
+        )
         if sentence.strip() in self.lines:
             settled.add((), (0, len(sentence)))
             return finding(Verdict.SUPPORTED, "copied word for word from the prompt")
@@ -784,6 +821,10 @@ class Verifier:
             if several and proven == {*claim.subjects, *claim.objects}:
                 reason = f"{said}: it is not clear which goes with which"
                 return finding(Verdict.UNDETERMINED, reason, Check.RELATION)
+            if _TENTATIVE.search(text) and not any(self._recorded_causes(e) for e, _ in missing):
+                return finding(
+                    Verdict.UNDETERMINED, "asked or supposed, not stated", Check.RELATION
+                )
             start, end = missing[0]
             back = self._path(claim.relation, end, start)
             why = "the direction is wrong" if back else f"no such path, {start} to {end}"
@@ -1039,6 +1080,56 @@ class Verifier:
         return _Names(
             tuple(sorted(places)), tuple(spans), tuple(sorted(foreign)), frozenset(unnamed)
         )
+
+    def _referred(
+        self, sentence: str, names: _Names, last: Mapping[str, str]
+    ) -> list[tuple[int, int, str]]:
+        """Find "this incident": the one record of its kind that the sentence has named so far, or
+        else the one named last before it."""
+        found = []
+        kinds = {self._label(n) for n in self.graph.nodes} if last or names.places else set()
+        unknown = self._unknown(names)
+        for m in _BACK.finditer(sentence) if self.whole else ():
+            after = [a for a, _, _ in names.places if a >= m.end()]
+            if after and re.fullmatch(r"[\s,:(\"“]*", sentence[m.end() : min(after)]):
+                continue  # "the incident, INC-88, ..."
+            said = _SAID_AS[m[1].lower()] & kinds
+            here = {i for a, _, i in names.places if a < m.start() and self._kind(i) in said}
+            here |= {x for a, x, kind in unknown if a < m.start() and kind in said}
+            here = here or {last[kind] for kind in said if kind in last}
+            if len(here) == 1 and (one := here.pop()) in self._names:
+                found.append((*m.span(), one))
+        return found
+
+    @staticmethod
+    def _unknown(names: _Names) -> list[tuple[int, str, str | None]]:
+        """The records that the sentence names and that the store does not hold."""
+        known = {a for a, _, _ in names.places}
+        return [x for x in names.foreign if x[0] not in known]
+
+    def _kind(self, node_id: str) -> str | None:
+        return self._label(self.graph.node(node_id))
+
+    def _named_last(self, sentence: str, last: Mapping[str, str]) -> dict[str, str]:
+        """Return the record of each kind that "this incident" means after this sentence. It is
+        forgotten as soon as the sentence may speak of another one."""
+        names = self._read_names(sentence, {})
+        title = {
+            n.id
+            for n in self.graph.nodes
+            if n.props.get("title") and str(n.props["title"]).lower() in sentence.lower()
+        }
+        now = {}
+        for kind in _SAID_AS["issue"] | {"PR"}:
+            named = {i for _, _, i in names.places if self._kind(i) == kind}
+            named |= {x for _, x, label in self._unknown(names) if label == kind}
+            unclear = _ANOTHER.search(sentence) or not _FULL_STOP.search(sentence)
+            unclear = unclear or title - {last.get(kind)}
+            if len(named) == 1:
+                now[kind] = named.pop()
+            elif not named and not unclear and kind in last:
+                now[kind] = last[kind]
+        return now
 
     def _miscited(self, names: _Names) -> str | None:
         """Report "PR 415 [N570]" when N570 is pr-412: one entity named, another of its kind cited."""
@@ -1566,8 +1657,10 @@ class Verifier:
                 (
                     "impact",
                     (
-                        rf"\b(?P<v>{words})\s+(?:impact|incident|issue|severity)\b"
+                        rf"\b(?P<v>{words})\s+(?:impact|incident|issue|severity|problem|one|in\s+nature)\b"
                         rf"|\bimpact\s+(?:level\s+)?(?:was|is|of)\s+(?P<w>{words})\b"
+                        rf"|\b(?:was|is)\s+(?:(?:classified|rated|categorized)\s+as\s+)?(?P<x>{words})"
+                        r"(?=\s*(?:[,.;)]|and\b|$))"
                     ),
                 )
             )
@@ -1639,10 +1732,18 @@ class Verifier:
                 kinds = [self._kind_words(i) for _, _, i in owners]
                 more = kind and kinds and all(kind[1].lower() in words for words in kinds)
                 settled.add(owners, (m.start(), m.end() + (kind.end() if more else 0)))
+                if prop == "impact":  # "The impact of INC-88 was minor"
+                    lead = re.search(r"\bimpact\s+of\s+$", text[: owners[0][0]], re.IGNORECASE)
+                    settled.spans += [lead.span()] if lead else []
                 settled.values += 1
             elif not right and not (
                 m.groupdict().get("past")
-                and (said in _STATUS_WORDS["open"] or "superseded" in known.values())
+                and (
+                    said in _STATUS_WORDS["open"]
+                    or said in _STATUS_WORDS  # "the cause was identified": a step on the way
+                    and "open" in _STATUS_WORDS[said]
+                    or "superseded" in known.values()
+                )
             ):
                 # "was open" may have been true once, and "INC-88 and INC-91 were SEV-1 and SEV-3" is
                 # not wrong because one of them differs.

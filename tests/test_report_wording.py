@@ -97,6 +97,10 @@ TRUE = [
     "Issue 5 was addressed by PR 12.",
     "Issue 5 was closed on 2026-03-05.",
     "@ann opened PR 12.",
+    "Incident 1 was major in nature and affected the Search component.",
+    "Incident 3 was a critical problem that started on March 10, 2026.",
+    "Incident 1 was classified as major.",
+    "The impact of Incident 2 was minor.",
 ]
 WRONG = [
     "Incident 1 began at 10:49 UTC on March 8th and lasted until 16:35 UTC on the same day.",
@@ -114,6 +118,8 @@ WRONG = [
     "PR 13 closed issue 5.",
     "@ann opened PR 13.",
     "Search caused Incident 1.",
+    "Incident 1 was minor in nature.",
+    "The impact of Incident 2 was major.",
 ]
 NOT_PROVED = [
     # Said of the wrong place, day or person, or more than the records hold
@@ -138,12 +144,16 @@ NOT_PROVED = [
     "Incident 2, a slow issue, started on March 9, 2026.",
     "Incident 1 started on March 8th and was resolved by 15:35 UTC the next day.",
     "Issue 5 was opened by @bob on 2026-03-02.",
+    "Incident 3 was more critical.",
+    "Incident 3 was critical for the team.",
 ]
 UNCERTAIN = [
     # The words are true or unclear. They must not be called false.
     "For Incident 1, we fixed the code to ensure that the Mobile App works.",
     "PR 12 modified src/pager.py, and it closed issue 5.",
     "Users of Search had errors until 12:00 UTC because of Incident 1.",
+    "The cause of Incident 1 was identified as a network problem.",
+    "The cause of Incident 1 is unknown, but it is suspected to be Search.",
 ]
 
 
@@ -191,3 +201,57 @@ def test_a_made_up_pull_request_is_noticed_even_if_there_are_none():
     (found,) = (p for p in parts if isinstance(p, dict))
     assert found["verdict"] == "UNSUPPORTED"
     assert found["reason"] == "PR10 is not in the records"
+
+
+def read(report):
+    with checker(GRAPH) as records:
+        return [(f.verdict.value, f.reason) for f in records.verify(report).findings]
+
+
+ONE = "Incident 1 had a major impact."
+MEANT = [
+    # The report, and the verdict of its last sentence
+    (f"{ONE} This incident affected the Search and Mobile App components.", "SUPPORTED"),
+    (f"{ONE} The issue was resolved by 15:35 UTC on the same day.", "SUPPORTED"),
+    (f"{ONE} It was a long day. This incident started at 10:49 UTC.", "SUPPORTED"),
+    ("Incident 1 began at 10:49 UTC, and the incident was resolved at 15:35 UTC.", "SUPPORTED"),
+    ("## Incident 1\n\nThis incident had a major impact.", "SUPPORTED"),
+    ("PR 12 closed issue 5. This issue was opened by @bob.", "SUPPORTED"),
+    (f"{ONE} This incident affected the Login component.", "UNSUPPORTED"),
+    (f"{ONE} This incident had a minor impact.", "CONTRADICTED"),
+    (f"{ONE} The issue was resolved by 16:35 UTC on the same day.", "CONTRADICTED"),
+    (f"{ONE} The root cause of this issue was a bug in the Search component.", "UNSUPPORTED"),
+    ("PR 12 closed issue 5. This issue was opened by @ann.", "UNSUPPORTED"),
+    ("Incident 2 was minor. Incident 1 followed. This incident was major.", "SUPPORTED"),
+]
+NOT_MEANT = [
+    # Each would be proved if "this incident" were read as the wrong record.
+    "This incident had a major impact.",
+    f"{ONE}\n\nThis incident had a major impact.",
+    f"{ONE} Another incident followed. This incident had a major impact.",
+    f"{ONE} The second incident came a day later. This incident had a major impact.",
+    f"{ONE} Slow responses came a day later. This incident had a major impact.",
+    f"{ONE} Incident 99 followed. This incident had a major impact.",
+    f"{ONE}\nLogin outage\nThis incident had a major impact.",
+    "Incident 2 was minor and incident 1 followed. This incident had a major impact.",
+    f"{ONE} The incident, Incident 2, had a major impact.",
+    f"{ONE} The incident report had a major impact.",
+    f"{ONE} The issue with colours had a major impact.",
+    "PR 12 closed issue 5. This incident had a major impact.",
+]
+
+
+@pytest.mark.parametrize("report, verdict", MEANT)
+def test_this_incident_is_the_one_named_last(report, verdict):
+    assert read(report)[-1][0] == verdict
+
+
+@pytest.mark.parametrize("report", NOT_MEANT)
+def test_this_incident_is_not_guessed(report):
+    verdict, reason = read(report)[-1]
+    assert verdict != "SUPPORTED", reason
+
+
+def test_the_reason_says_which_incident_was_meant():
+    reason = read(f"{ONE} This incident had a minor impact.")[-1][1]
+    assert reason.endswith('("This incident" read as incident-1)')

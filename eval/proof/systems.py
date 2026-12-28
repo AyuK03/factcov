@@ -1,4 +1,4 @@
-"""Everything that judges a sentence against an excerpt. Each returns whether it calls the sentence
+"""Everything that judges a sentence of a report against an excerpt. Each returns whether it calls the sentence
 proved, whether it calls it false, and which characters it leaves unquestioned (None: it cannot
 say)."""
 
@@ -13,10 +13,14 @@ from factcov.explorer import checker, coloured
 from factcov.verifier import _NEUTRAL, _WORD, FAILING, Verdict
 
 JUDGE = "qwen3:8b"
-JUDGE_PROMPT = """Compare the sentence with the records. Use only the records.
+JUDGE_PROMPT = """Compare one sentence of a report with the records. Use only the records. The report \
+only shows what the sentence refers to.
 
 Records:
 {records}
+
+Report:
+{report}
 
 Sentence: {sentence}
 
@@ -25,26 +29,23 @@ disagrees with the records, and "not in the records" if a part of it is not in t
 ANSWERS = ("supported", "contradicted", "not in the records")
 
 
-def factcov(graph: Mapping[str, Any], sentences: Sequence[str]) -> list[dict[str, Any]]:
-    rows = []
+def factcov(graph: Mapping[str, Any], report: str, number: int) -> dict[str, Any]:
+    """Check a whole report, and return what it says of one sentence."""
     with checker(graph) as records:
-        for sentence in sentences:
-            part = next(p for p in coloured(records, sentence)["parts"] if isinstance(p, dict))
-            verdict, green, at = Verdict(part["verdict"]), [], 0
-            for words, colour in part["phrases"]:
-                if colour == "yes":
-                    green.append([at, at + len(words)])
-                at += len(words)
-            rows.append(
-                {
-                    "proved": verdict is Verdict.SUPPORTED,
-                    "refuted": verdict in FAILING,
-                    "green": green,
-                    "verdict": str(verdict),
-                    "reason": part["reason"],
-                }
-            )
-    return rows
+        part = [p for p in coloured(records, report)["parts"] if isinstance(p, dict)][number]
+    verdict, green, at = Verdict(part["verdict"]), [], 0
+    for words, colour in part["phrases"]:
+        if colour == "yes":
+            green.append([at, at + len(words)])
+        at += len(words)
+    return {
+        "proved": verdict is Verdict.SUPPORTED,
+        "refuted": verdict in FAILING,
+        "green": green,
+        "verdict": str(verdict),
+        "reason": part["reason"],
+        "sentence": part["sentence"],
+    }
 
 
 def word_match(text: str, sentences: Sequence[str]) -> list[dict[str, Any]]:
@@ -58,13 +59,13 @@ def word_match(text: str, sentences: Sequence[str]) -> list[dict[str, Any]]:
     return rows
 
 
-def judge(text: str, sentence: str) -> dict[str, Any]:
+def judge(text: str, report: str, sentence: str) -> dict[str, Any]:
     schema = {
         "type": "object",
         "properties": {"answer": {"type": "string", "enum": list(ANSWERS)}},
         "required": ["answer"],
     }
-    prompt = JUDGE_PROMPT.format(records=text, sentence=sentence)
+    prompt = JUDGE_PROMPT.format(records=text, report=report, sentence=sentence)
     said = generate(prompt, model=JUDGE, schema=schema, think=False).text
     try:
         answer = json.loads(said)["answer"]
@@ -78,8 +79,9 @@ def judge(text: str, sentence: str) -> dict[str, Any]:
     }
 
 
-def lettucedetect(folder: Path, cases: Sequence[Mapping[str, str]]) -> list[dict[str, Any]]:
-    """Run the open model in its own environment, which the project itself does not need."""
+def lettucedetect(folder: Path, cases: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """Run the open model in its own environment, which the project itself does not need. It reads
+    the whole report, and only the words that it marks in the sentence count."""
     out = subprocess.run(
         [folder / "env/bin/python", Path(__file__).with_name("lettuce.py"), folder / "model"],
         input=json.dumps(list(cases)),
@@ -89,10 +91,12 @@ def lettucedetect(folder: Path, cases: Sequence[Mapping[str, str]]) -> list[dict
     ).stdout
     rows = []
     for case, marked in zip(cases, json.loads(out), strict=True):
-        green, at = [], 0
-        for a, b in marked:
+        green, at, size = [], 0, len(case["sentence"])
+        inside = [(max(0, a - case["start"]), min(size, b - case["start"])) for a, b in marked]
+        inside = [(a, b) for a, b in inside if a < b]
+        for a, b in inside:
             green.append([at, a])
             at = b
-        green.append([at, len(case["sentence"])])
-        rows.append({"proved": not marked, "refuted": False, "green": green})
+        green.append([at, size])
+        rows.append({"proved": not inside, "refuted": False, "green": green})
     return rows
