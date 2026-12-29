@@ -32,6 +32,13 @@ def test_the_graph_and_the_text_of_an_excerpt_say_the_same():
             assert ("resolved: not yet" in block) == ("resolved_at" not in p)
 
 
+def test_the_text_of_updates_is_not_saved():
+    item = {**PAGE["incidents"][0], "incident_updates": [{"body": "Ann is on it"}]}
+    saved = records.needed({"incidents": [item]})
+    assert "Ann" not in json.dumps(saved)
+    assert records.status_page(saved) == records.status_page({"incidents": [item]})
+
+
 def test_incidents_are_numbered_from_the_oldest():
     graph = records.status_page(PAGE)
     times = [n["props"]["occurred_at"] for n in graph["nodes"] if n["labels"] == ["Incident"]]
