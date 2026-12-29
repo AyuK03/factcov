@@ -1,0 +1,645 @@
+{
+ "incidents": [
+  {
+   "name": "Missing Code Scanning/Quality runs on some PRs",
+   "impact": "critical",
+   "status": "resolved",
+   "started_at": "2026-12-22T16:30:56.515Z",
+   "resolved_at": "2026-12-22T16:43:37.452Z",
+   "components": []
+  },
+  {
+   "name": "Incident with GitHub services",
+   "impact": "none",
+   "status": "resolved",
+   "started_at": "2026-12-18T20:39:28.778Z",
+   "resolved_at": "2026-12-18T20:30:00.000Z",
+   "components": []
+  },
+  {
+   "name": "Incident with GitHub Services",
+   "impact": "none",
+   "status": "resolved",
+   "started_at": "2026-12-17T17:10:45.037Z",
+   "resolved_at": "2026-12-17T16:00:00.000Z",
+   "components": []
+  },
+  {
+   "name": "Disruption with some GitHub services due to Docker outage",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-12-16T21:05:45.246Z",
+   "resolved_at": "2026-12-16T21:48:33.892Z",
+   "components": []
+  },
+  {
+   "name": "Incident with Webhooks",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-12-13T19:13:26.110Z",
+   "resolved_at": "2026-12-13T21:00:32.457Z",
+   "components": [
+    {
+     "name": "Webhooks"
+    }
+   ]
+  },
+  {
+   "name": "Incident with Copilot",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-12-10T18:01:50.831Z",
+   "resolved_at": "2026-12-10T19:00:35.538Z",
+   "components": [
+    {
+     "name": "Copilot"
+    }
+   ]
+  },
+  {
+   "name": "Disruption with some GitHub services",
+   "impact": "critical",
+   "status": "resolved",
+   "started_at": "2026-12-10T17:16:56.528Z",
+   "resolved_at": "2026-12-10T17:32:26.784Z",
+   "components": [
+    {
+     "name": "Issues"
+    },
+    {
+     "name": "Pull Requests"
+    },
+    {
+     "name": "Actions"
+    }
+   ]
+  },
+  {
+   "name": "Incident with Multiple GitHub Services",
+   "impact": "none",
+   "status": "resolved",
+   "started_at": "2026-12-10T16:00:00.000Z",
+   "resolved_at": "2026-12-10T16:00:00.000Z",
+   "components": []
+  },
+  {
+   "name": "Disruption with GitHub Actions",
+   "impact": "critical",
+   "status": "resolved",
+   "started_at": "2026-12-07T19:29:21.272Z",
+   "resolved_at": "2026-12-07T20:09:21.968Z",
+   "components": [
+    {
+     "name": "Actions"
+    },
+    {
+     "name": "Pages"
+    }
+   ]
+  },
+  {
+   "name": "Incident with Actions",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-12-04T01:00:28.078Z",
+   "resolved_at": "2026-12-04T02:30:11.506Z",
+   "components": [
+    {
+     "name": "Actions"
+    }
+   ]
+  },
+  {
+   "name": "Disruption with some GitHub services",
+   "impact": "critical",
+   "status": "resolved",
+   "started_at": "2026-12-03T11:29:40.624Z",
+   "resolved_at": "2026-12-03T11:57:58.987Z",
+   "components": [
+    {
+     "name": "Copilot AI Model Providers"
+    }
+   ]
+  },
+  {
+   "name": "Disruption with some GitHub services",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-12-02T22:24:24.867Z",
+   "resolved_at": "2026-12-02T23:06:36.421Z",
+   "components": []
+  },
+  {
+   "name": "Incident with Webhooks and Actions",
+   "impact": "critical",
+   "status": "resolved",
+   "started_at": "2026-12-02T16:26:01.671Z",
+   "resolved_at": "2026-12-02T20:51:24.527Z",
+   "components": [
+    {
+     "name": "Webhooks"
+    },
+    {
+     "name": "Issues"
+    },
+    {
+     "name": "Pull Requests"
+    },
+    {
+     "name": "Actions"
+    }
+   ]
+  },
+  {
+   "name": "Disruption with some GitHub services",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-12-02T12:37:44.458Z",
+   "resolved_at": "2026-12-02T12:53:24.000Z",
+   "components": [
+    {
+     "name": "Copilot AI Model Providers"
+    }
+   ]
+  },
+  {
+   "name": "Increased latency for GitHub notifications",
+   "impact": "major",
+   "status": "resolved",
+   "started_at": "2026-12-01T21:27:08.736Z",
+   "resolved_at": "2026-12-01T23:12:41.163Z",
+   "components": []
+  },
+  {
+   "name": "Intermittent Issues with Release Downloads",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-12-01T18:47:17.994Z",
+   "resolved_at": "2026-12-01T20:27:42.696Z",
+   "components": []
+  },
+  {
+   "name": "Temporary degradation of Copilot Connectors (Preview)",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-12-01T16:18:02.285Z",
+   "resolved_at": "2026-12-01T16:59:04.772Z",
+   "components": []
+  },
+  {
+   "name": "Incident with Actions",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-11-29T03:22:08.204Z",
+   "resolved_at": "2026-11-29T03:48:17.022Z",
+   "components": [
+    {
+     "name": "Actions"
+    }
+   ]
+  },
+  {
+   "name": "LFS degradation for some customers",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-11-25T23:06:54.822Z",
+   "resolved_at": "2026-11-26T00:43:01.069Z",
+   "components": []
+  },
+  {
+   "name": "Investigating degraded experiences across GitHub products",
+   "impact": "critical",
+   "status": "resolved",
+   "started_at": "2026-11-25T15:55:19.600Z",
+   "resolved_at": "2026-11-25T16:52:16.287Z",
+   "components": [
+    {
+     "name": "Git Operations"
+    },
+    {
+     "name": "Webhooks"
+    },
+    {
+     "name": "API Requests"
+    },
+    {
+     "name": "Issues"
+    },
+    {
+     "name": "Pull Requests"
+    },
+    {
+     "name": "Actions"
+    },
+    {
+     "name": "Packages"
+    },
+    {
+     "name": "Pages"
+    }
+   ]
+  },
+  {
+   "name": "MAI Code 2 Degredation",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-11-25T11:58:36.144Z",
+   "resolved_at": "2026-11-25T12:03:55.253Z",
+   "components": [
+    {
+     "name": "Copilot AI Model Providers"
+    }
+   ]
+  },
+  {
+   "name": "Disruption with Code Completions and Next Edit Suggestions",
+   "impact": "critical",
+   "status": "resolved",
+   "started_at": "2026-11-25T00:08:17.965Z",
+   "resolved_at": "2026-11-25T01:15:18.733Z",
+   "components": []
+  },
+  {
+   "name": "Degraded Availability for MAI Code 2 in Copilot",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-11-24T13:44:07.205Z",
+   "resolved_at": "2026-11-24T14:14:05.736Z",
+   "components": [
+    {
+     "name": "Copilot AI Model Providers"
+    }
+   ]
+  },
+  {
+   "name": "Disruption with some GitHub services",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-11-19T17:06:26.800Z",
+   "resolved_at": "2026-11-19T18:17:42.581Z",
+   "components": []
+  },
+  {
+   "name": "Degraded availability for GPT-6 Luna in Copilot",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-11-19T15:56:02.723Z",
+   "resolved_at": "2026-11-19T16:37:00.866Z",
+   "components": [
+    {
+     "name": "Copilot AI Model Providers"
+    }
+   ]
+  },
+  {
+   "name": "Degraded Availability for MAI Code 2 Flash in Copilot",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-11-18T09:00:12.799Z",
+   "resolved_at": "2026-11-18T09:34:15.883Z",
+   "components": [
+    {
+     "name": "Copilot AI Model Providers"
+    }
+   ]
+  },
+  {
+   "name": "Incident with Pull Requests",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-11-16T11:59:40.892Z",
+   "resolved_at": "2026-11-16T16:26:26.775Z",
+   "components": [
+    {
+     "name": "Pull Requests"
+    },
+    {
+     "name": "Actions"
+    }
+   ]
+  },
+  {
+   "name": "Copilot experiencing degraded model availability for some GPT models",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-11-13T20:13:51.316Z",
+   "resolved_at": "2026-11-13T21:27:59.028Z",
+   "components": [
+    {
+     "name": "Copilot AI Model Providers"
+    }
+   ]
+  },
+  {
+   "name": "Incident with Pull Requests",
+   "impact": "major",
+   "status": "resolved",
+   "started_at": "2026-11-13T15:47:12.282Z",
+   "resolved_at": "2026-11-13T18:29:31.624Z",
+   "components": [
+    {
+     "name": "Pull Requests"
+    }
+   ]
+  },
+  {
+   "name": "Disruption with Email Delivery",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-11-12T19:36:45.556Z",
+   "resolved_at": "2026-11-12T21:43:56.551Z",
+   "components": []
+  },
+  {
+   "name": "Incident with Webhooks API",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-11-12T18:43:13.810Z",
+   "resolved_at": "2026-11-12T19:33:54.248Z",
+   "components": [
+    {
+     "name": "Webhooks"
+    }
+   ]
+  },
+  {
+   "name": "Impact across multiple GitHub products including Actions, Pages, and Copilot products.",
+   "impact": "critical",
+   "status": "resolved",
+   "started_at": "2026-11-11T20:48:12.260Z",
+   "resolved_at": "2026-11-11T21:21:39.473Z",
+   "components": [
+    {
+     "name": "Webhooks"
+    },
+    {
+     "name": "Actions"
+    },
+    {
+     "name": "Pages"
+    },
+    {
+     "name": "Copilot"
+    }
+   ]
+  },
+  {
+   "name": "Incident with Webhooks",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-11-11T20:22:20.718Z",
+   "resolved_at": "2026-11-11T20:26:23.897Z",
+   "components": [
+    {
+     "name": "Webhooks"
+    }
+   ]
+  },
+  {
+   "name": "Incident with Git Operations and Pull Requests",
+   "impact": "critical",
+   "status": "resolved",
+   "started_at": "2026-11-10T16:10:52.162Z",
+   "resolved_at": "2026-11-10T17:55:03.552Z",
+   "components": [
+    {
+     "name": "Pull Requests"
+    },
+    {
+     "name": "Actions"
+    }
+   ]
+  },
+  {
+   "name": "Degraded availability for GPT-5.3 Codex and GPT-5.6 models in Copilot",
+   "impact": "major",
+   "status": "resolved",
+   "started_at": "2026-11-09T23:16:32.224Z",
+   "resolved_at": "2026-11-10T00:05:52.345Z",
+   "components": [
+    {
+     "name": "Copilot"
+    },
+    {
+     "name": "Copilot AI Model Providers"
+    }
+   ]
+  },
+  {
+   "name": "Incident with Actions and Checks API",
+   "impact": "critical",
+   "status": "resolved",
+   "started_at": "2026-11-09T18:12:37.232Z",
+   "resolved_at": "2026-11-09T18:59:32.565Z",
+   "components": [
+    {
+     "name": "Webhooks"
+    },
+    {
+     "name": "Actions"
+    },
+    {
+     "name": "Pages"
+    }
+   ]
+  },
+  {
+   "name": "Incident with Webhooks and Actions",
+   "impact": "major",
+   "status": "resolved",
+   "started_at": "2026-11-09T10:00:35.209Z",
+   "resolved_at": "2026-11-09T11:50:35.774Z",
+   "components": [
+    {
+     "name": "Webhooks"
+    },
+    {
+     "name": "Actions"
+    }
+   ]
+  },
+  {
+   "name": "Increased timeouts due to surge in anonymous users",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-11-09T05:59:07.841Z",
+   "resolved_at": "2026-11-09T09:09:56.174Z",
+   "components": []
+  },
+  {
+   "name": "Increase in timeouts for some unauthenticated users",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-11-08T10:36:05.474Z",
+   "resolved_at": "2026-11-08T12:32:35.611Z",
+   "components": [
+    {
+     "name": "API Requests"
+    }
+   ]
+  },
+  {
+   "name": "Degraded performance for multiple GitHub services",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-11-05T23:36:06.109Z",
+   "resolved_at": "2026-11-06T00:20:49.344Z",
+   "components": [
+    {
+     "name": "Git Operations"
+    },
+    {
+     "name": "Issues"
+    },
+    {
+     "name": "Actions"
+    },
+    {
+     "name": "Pages"
+    }
+   ]
+  },
+  {
+   "name": "Incident with Actions",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-11-05T16:50:11.078Z",
+   "resolved_at": "2026-11-05T17:42:35.425Z",
+   "components": [
+    {
+     "name": "Actions"
+    }
+   ]
+  },
+  {
+   "name": "Incident with Actions",
+   "impact": "major",
+   "status": "resolved",
+   "started_at": "2026-11-04T17:40:33.662Z",
+   "resolved_at": "2026-11-04T18:16:08.361Z",
+   "components": [
+    {
+     "name": "Actions"
+    }
+   ]
+  },
+  {
+   "name": "Incident with Actions and Pages",
+   "impact": "major",
+   "status": "resolved",
+   "started_at": "2026-11-04T16:05:31.572Z",
+   "resolved_at": "2026-11-04T17:01:11.503Z",
+   "components": [
+    {
+     "name": "Webhooks"
+    },
+    {
+     "name": "Actions"
+    },
+    {
+     "name": "Pages"
+    }
+   ]
+  },
+  {
+   "name": "Incident with Pull Requests, Git Operations and Issues",
+   "impact": "major",
+   "status": "resolved",
+   "started_at": "2026-11-04T09:49:55.675Z",
+   "resolved_at": "2026-11-04T11:50:06.424Z",
+   "components": [
+    {
+     "name": "Git Operations"
+    },
+    {
+     "name": "API Requests"
+    },
+    {
+     "name": "Issues"
+    },
+    {
+     "name": "Pull Requests"
+    },
+    {
+     "name": "Actions"
+    }
+   ]
+  },
+  {
+   "name": "Increased task-related errors for Copilot Mission Control",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-11-04T08:45:00.272Z",
+   "resolved_at": "2026-11-04T10:01:44.560Z",
+   "components": []
+  },
+  {
+   "name": "Incident with Git Operations",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-11-03T20:57:14.432Z",
+   "resolved_at": "2026-11-03T22:41:03.289Z",
+   "components": [
+    {
+     "name": "Git Operations"
+    }
+   ]
+  },
+  {
+   "name": "Incident with API, Git, and Copilot requests",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-11-03T13:25:19.609Z",
+   "resolved_at": "2026-11-03T13:56:18.729Z",
+   "components": [
+    {
+     "name": "API Requests"
+    },
+    {
+     "name": "Issues"
+    },
+    {
+     "name": "Copilot"
+    }
+   ]
+  },
+  {
+   "name": "Elevated errors on GPT-5.4 Nano",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-11-02T17:46:23.160Z",
+   "resolved_at": "2026-11-02T18:24:23.169Z",
+   "components": [
+    {
+     "name": "Copilot AI Model Providers"
+    }
+   ]
+  },
+  {
+   "name": "Incident with Dependabot",
+   "impact": "minor",
+   "status": "resolved",
+   "started_at": "2026-10-30T20:59:14.215Z",
+   "resolved_at": "2026-10-30T23:29:06.291Z",
+   "components": []
+  },
+  {
+   "name": "Incident with Actions, Pages, and Webhooks",
+   "impact": "major",
+   "status": "resolved",
+   "started_at": "2026-10-30T17:50:54.670Z",
+   "resolved_at": "2026-10-30T19:23:40.177Z",
+   "components": [
+    {
+     "name": "Webhooks"
+    },
+    {
+     "name": "Actions"
+    },
+    {
+     "name": "Pages"
+    }
+   ]
+  }
+ ]
+}

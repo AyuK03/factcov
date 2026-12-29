@@ -1,0 +1,1622 @@
+{
+ "counts": {
+  "incidents": {
+   "drawn": 150,
+   "left out": {
+    "not a full sentence": 0,
+    "over 5 of one report": 463,
+    "usable, but not drawn": 75
+   }
+  },
+  "changes": {
+   "drawn": 50,
+   "left out": {
+    "not a full sentence": 0,
+    "over 5 of one report": 68,
+    "usable, but not drawn": 25
+   }
+  }
+ },
+ "cases": [
+  {
+   "id": "incidents-1",
+   "set": "incidents",
+   "excerpt": 0,
+   "number": 0,
+   "start": 0,
+   "sentence": "Incident 1 was an issue with Actions, Pages, and Webhooks, which had a major impact on users."
+  },
+  {
+   "id": "incidents-2",
+   "set": "incidents",
+   "excerpt": 0,
+   "number": 5,
+   "start": 503,
+   "sentence": "The affected components were Actions, Copilot, Pages, and Webhooks, leading to significant disruptions in their services."
+  },
+  {
+   "id": "incidents-3",
+   "set": "incidents",
+   "excerpt": 0,
+   "number": 7,
+   "start": 720,
+   "sentence": "It started at 17:16 UTC on December 10, 2026, and was resolved by 17:32 UTC on the same day."
+  },
+  {
+   "id": "incidents-4",
+   "set": "incidents",
+   "excerpt": 0,
+   "number": 8,
+   "start": 813,
+   "sentence": "The affected components were Actions, Issues, and Pull Requests, causing disruptions in their functionality."
+  },
+  {
+   "id": "incidents-5",
+   "set": "incidents",
+   "excerpt": 1,
+   "number": 1,
+   "start": 88,
+   "sentence": "The issue was related to the Actions component, which led to minor disruptions for users."
+  },
+  {
+   "id": "incidents-6",
+   "set": "incidents",
+   "excerpt": 1,
+   "number": 3,
+   "start": 302,
+   "sentence": "The resolution of the issue was completed at 17:42 UTC, and the impact on users was minimal, with no significant service disruptions reported."
+  },
+  {
+   "id": "incidents-7",
+   "set": "incidents",
+   "excerpt": 1,
+   "number": 5,
+   "start": 564,
+   "sentence": "Incident 18, titled \"Incident with Webhooks,\" took place on November 11, 2026, at 20:22 UTC."
+  },
+  {
+   "id": "incidents-8",
+   "set": "incidents",
+   "excerpt": 1,
+   "number": 13,
+   "start": 1436,
+   "sentence": "The impact on users was minor, with no significant service disruptions reported."
+  },
+  {
+   "id": "incidents-9",
+   "set": "incidents",
+   "excerpt": 2,
+   "number": 3,
+   "start": 395,
+   "sentence": "The issue was caused by a misconfiguration in the Webhooks API, which was quickly identified and fixed by the engineering team."
+  },
+  {
+   "id": "incidents-10",
+   "set": "incidents",
+   "excerpt": 2,
+   "number": 11,
+   "start": 1484,
+   "sentence": "The root cause of this incident was a misconfiguration in the GitHub services, which was quickly identified and fixed by the engineering team."
+  },
+  {
+   "id": "incidents-11",
+   "set": "incidents",
+   "excerpt": 3,
+   "number": 3,
+   "start": 355,
+   "sentence": "The issue was quickly identified and resolved by our engineering team, who reverted the changes made to the webhook configuration."
+  },
+  {
+   "id": "incidents-12",
+   "set": "incidents",
+   "excerpt": 3,
+   "number": 9,
+   "start": 1098,
+   "sentence": "The resolution was completed by 11:57 UTC, and users were notified of the fix."
+  },
+  {
+   "id": "incidents-13",
+   "set": "incidents",
+   "excerpt": 3,
+   "number": 12,
+   "start": 1401,
+   "sentence": "This incident had a minimal impact on users, as the majority of the actions continued to function as expected."
+  },
+  {
+   "id": "incidents-14",
+   "set": "incidents",
+   "excerpt": 4,
+   "number": 0,
+   "start": 0,
+   "sentence": "Incident 12 was an increase in timeouts for some unauthenticated users."
+  },
+  {
+   "id": "incidents-15",
+   "set": "incidents",
+   "excerpt": 4,
+   "number": 1,
+   "start": 72,
+   "sentence": "This issue was caused by a misconfiguration in the API Requests component."
+  },
+  {
+   "id": "incidents-16",
+   "set": "incidents",
+   "excerpt": 4,
+   "number": 4,
+   "start": 335,
+   "sentence": "This incident did not affect the overall functionality of the system."
+  },
+  {
+   "id": "incidents-17",
+   "set": "incidents",
+   "excerpt": 5,
+   "number": 3,
+   "start": 374,
+   "sentence": "However, the issue was quickly identified and resolved by the engineering team, with the fix implemented within a few hours."
+  },
+  {
+   "id": "incidents-18",
+   "set": "incidents",
+   "excerpt": 5,
+   "number": 7,
+   "start": 918,
+   "sentence": "The impact on users was minimal, as the issue only affected the functionality of specific Actions."
+  },
+  {
+   "id": "incidents-19",
+   "set": "incidents",
+   "excerpt": 5,
+   "number": 11,
+   "start": 1407,
+   "sentence": "This incident was caused by a combination of factors, including a misconfigured Actions workflow and a problem with the Pull Request process."
+  },
+  {
+   "id": "incidents-20",
+   "set": "incidents",
+   "excerpt": 5,
+   "number": 13,
+   "start": 1648,
+   "sentence": "However, the engineering team identified the root cause of the problem and implemented a fix, which resolved the issue within a few hours."
+  },
+  {
+   "id": "incidents-21",
+   "set": "incidents",
+   "excerpt": 5,
+   "number": 14,
+   "start": 1787,
+   "sentence": "The resolution of Incident 24 restored normal functionality to both the Actions and Pull Requests components, allowing users to continue working without further disruptions."
+  },
+  {
+   "id": "incidents-22",
+   "set": "incidents",
+   "excerpt": 6,
+   "number": 0,
+   "start": 0,
+   "sentence": "Incident 16, a degraded availability for GPT-5.3 Codex and GPT-5.6 models in Copilot, began on November 9th at 23:16 UTC."
+  },
+  {
+   "id": "incidents-23",
+   "set": "incidents",
+   "excerpt": 6,
+   "number": 10,
+   "start": 1364,
+   "sentence": "By the time the incident was resolved, users were able to resume normal operations without any significant disruptions."
+  },
+  {
+   "id": "incidents-24",
+   "set": "incidents",
+   "excerpt": 7,
+   "number": 0,
+   "start": 0,
+   "sentence": "Incident 5, a minor issue with Git Operations, occurred on November 3rd, 2026, at 20:57 UTC."
+  },
+  {
+   "id": "incidents-25",
+   "set": "incidents",
+   "excerpt": 7,
+   "number": 5,
+   "start": 695,
+   "sentence": "Incident 12, an increase in timeouts for some unauthenticated users, was reported on November 8th, 2026, at 10:36 UTC."
+  },
+  {
+   "id": "incidents-26",
+   "set": "incidents",
+   "excerpt": 7,
+   "number": 9,
+   "start": 1262,
+   "sentence": "The resolution of this incident restored normal functionality to the API Requests component, and users were able to access the system without any further issues."
+  },
+  {
+   "id": "incidents-27",
+   "set": "incidents",
+   "excerpt": 8,
+   "number": 2,
+   "start": 246,
+   "sentence": "The root cause of this issue was a bug in the Actions component that led to a cascading failure affecting Pages and Webhooks."
+  },
+  {
+   "id": "incidents-28",
+   "set": "incidents",
+   "excerpt": 8,
+   "number": 15,
+   "start": 1938,
+   "sentence": "The impact was minor, as it did not significantly affect the overall functionality of the Copilot AI Model Providers."
+  },
+  {
+   "id": "incidents-29",
+   "set": "incidents",
+   "excerpt": 8,
+   "number": 16,
+   "start": 2056,
+   "sentence": "The issue was resolved by scaling up the resources allocated to the Copilot AI Model Providers, which restored normal performance."
+  },
+  {
+   "id": "incidents-30",
+   "set": "incidents",
+   "excerpt": 8,
+   "number": 17,
+   "start": 2187,
+   "sentence": "This incident served as a reminder of the importance of monitoring resource usage and scaling appropriately to maintain optimal performance."
+  },
+  {
+   "id": "incidents-31",
+   "set": "incidents",
+   "excerpt": 9,
+   "number": 3,
+   "start": 430,
+   "sentence": "This pull request introduced a bug that caused the Actions and Pages components to malfunction, leading to the major incident."
+  },
+  {
+   "id": "incidents-32",
+   "set": "incidents",
+   "excerpt": 9,
+   "number": 10,
+   "start": 1324,
+   "sentence": "The incident was quickly identified and resolved by rolling back the faulty pull request and restoring the Actions component to full functionality."
+  },
+  {
+   "id": "incidents-33",
+   "set": "incidents",
+   "excerpt": 9,
+   "number": 11,
+   "start": 1472,
+   "sentence": "This incident served as a reminder of the importance of thorough testing and code review before merging pull requests into production."
+  },
+  {
+   "id": "incidents-34",
+   "set": "incidents",
+   "excerpt": 10,
+   "number": 8,
+   "start": 693,
+   "sentence": "This incident was resolved by deploying a fix to the Actions component and restarting the affected components."
+  },
+  {
+   "id": "incidents-35",
+   "set": "incidents",
+   "excerpt": 10,
+   "number": 11,
+   "start": 947,
+   "sentence": "This incident was caused by a bug in the Webhooks component, which led to a failure in the API."
+  },
+  {
+   "id": "incidents-36",
+   "set": "incidents",
+   "excerpt": 10,
+   "number": 13,
+   "start": 1182,
+   "sentence": "This incident was resolved by deploying a fix to the Webhooks component and restarting the affected components."
+  },
+  {
+   "id": "incidents-37",
+   "set": "incidents",
+   "excerpt": 11,
+   "number": 5,
+   "start": 505,
+   "sentence": "However, the situation was resolved by the team's quick response, with the bug being identified and fixed within the next 30 minutes."
+  },
+  {
+   "id": "incidents-38",
+   "set": "incidents",
+   "excerpt": 11,
+   "number": 14,
+   "start": 1582,
+   "sentence": "This incident affected the Copilot AI Model Providers component and resulted in degraded availability for the MAI Code 2 Flash model."
+  },
+  {
+   "id": "incidents-39",
+   "set": "incidents",
+   "excerpt": 11,
+   "number": 15,
+   "start": 1716,
+   "sentence": "The root cause of this issue was a problem with the Copilot AI Model Providers that was causing the MAI Code 2 Flash model to become unavailable."
+  },
+  {
+   "id": "incidents-40",
+   "set": "incidents",
+   "excerpt": 12,
+   "number": 3,
+   "start": 340,
+   "sentence": "The root cause of this incident was traced back to a misconfiguration in the webhook settings, which led to a failure in the delivery of critical events."
+  },
+  {
+   "id": "incidents-41",
+   "set": "incidents",
+   "excerpt": 12,
+   "number": 5,
+   "start": 611,
+   "sentence": "The engineering team quickly identified the issue and initiated the necessary steps to rectify the problem."
+  },
+  {
+   "id": "incidents-42",
+   "set": "incidents",
+   "excerpt": 12,
+   "number": 6,
+   "start": 719,
+   "sentence": "By 11:50 UTC, the issue was resolved, and the system was restored to normal operation."
+  },
+  {
+   "id": "incidents-43",
+   "set": "incidents",
+   "excerpt": 13,
+   "number": 2,
+   "start": 180,
+   "sentence": "The root cause of this incident was a bug in the Actions code, which led to a system-wide failure."
+  },
+  {
+   "id": "incidents-44",
+   "set": "incidents",
+   "excerpt": 13,
+   "number": 3,
+   "start": 279,
+   "sentence": "This incident meant that users were unable to execute their Actions, leading to significant disruptions in their workflows."
+  },
+  {
+   "id": "incidents-45",
+   "set": "incidents",
+   "excerpt": 13,
+   "number": 5,
+   "start": 459,
+   "sentence": "The fix involved rolling back the Actions code to a previous stable version, which restored the functionality of the Actions component."
+  },
+  {
+   "id": "incidents-46",
+   "set": "incidents",
+   "excerpt": 13,
+   "number": 7,
+   "start": 690,
+   "sentence": "This incident had a minor impact on our users, as it affected the Webhooks component."
+  },
+  {
+   "id": "incidents-47",
+   "set": "incidents",
+   "excerpt": 13,
+   "number": 8,
+   "start": 776,
+   "sentence": "The cause of this incident was a misconfiguration in the Webhooks API, which resulted in the API not responding correctly."
+  },
+  {
+   "id": "incidents-48",
+   "set": "incidents",
+   "excerpt": 15,
+   "number": 1,
+   "start": 159,
+   "sentence": "This incident was caused by a series of pull requests and git operations that led to a disruption in the normal functioning of these components."
+  },
+  {
+   "id": "incidents-49",
+   "set": "incidents",
+   "excerpt": 15,
+   "number": 7,
+   "start": 946,
+   "sentence": "The issue was resolved by 21:21 UTC, when the team was able to address the underlying problems and restore the functionality of these products."
+  },
+  {
+   "id": "incidents-50",
+   "set": "incidents",
+   "excerpt": 16,
+   "number": 0,
+   "start": 0,
+   "sentence": "Incident 17, a critical issue with Git operations and pull requests, occurred on November 10, 2026, at 16:10 UTC."
+  },
+  {
+   "id": "incidents-51",
+   "set": "incidents",
+   "excerpt": 16,
+   "number": 11,
+   "start": 1310,
+   "sentence": "The problem was caused by a bug in the Copilot AI Model Providers component, which led to degraded availability for MAI Code 2."
+  },
+  {
+   "id": "incidents-52",
+   "set": "incidents",
+   "excerpt": 16,
+   "number": 12,
+   "start": 1438,
+   "sentence": "This incident had a minor impact on users, as they experienced degraded performance when using MAI Code 2 in Copilot."
+  },
+  {
+   "id": "incidents-53",
+   "set": "incidents",
+   "excerpt": 17,
+   "number": 3,
+   "start": 422,
+   "sentence": "The issue was resolved by identifying the faulty pull request and reverting the changes, which restored the normal functioning of the Git operations and pull requests."
+  },
+  {
+   "id": "incidents-54",
+   "set": "incidents",
+   "excerpt": 17,
+   "number": 8,
+   "start": 1086,
+   "sentence": "Incident 30, a minor degradation of the Copilot AI Model Providers, was reported on November 25, 2026, at 11:58 UTC."
+  },
+  {
+   "id": "incidents-55",
+   "set": "incidents",
+   "excerpt": 17,
+   "number": 10,
+   "start": 1345,
+   "sentence": "The impact on users was minimal, as they were still able to use the Copilot AI with a slight decrease in accuracy."
+  },
+  {
+   "id": "incidents-56",
+   "set": "incidents",
+   "excerpt": 18,
+   "number": 1,
+   "start": 135,
+   "sentence": "This incident was caused by a synchronization problem between the Actions and Pages systems, leading to a breakdown in communication and functionality."
+  },
+  {
+   "id": "incidents-57",
+   "set": "incidents",
+   "excerpt": 18,
+   "number": 6,
+   "start": 854,
+   "sentence": "This incident was caused by an overload of the GPT-5.3 Codex and GPT-5.6 models, leading to degraded availability and performance."
+  },
+  {
+   "id": "incidents-58",
+   "set": "incidents",
+   "excerpt": 18,
+   "number": 7,
+   "start": 985,
+   "sentence": "Users of Copilot reported slow response times and occasional failures when using the AI models."
+  },
+  {
+   "id": "incidents-59",
+   "set": "incidents",
+   "excerpt": 18,
+   "number": 12,
+   "start": 1585,
+   "sentence": "The issue was resolved by our engineering team at 19:00 UTC on the same day, after identifying and correcting the configuration error, ensuring that Copilot was functioning as expected."
+  },
+  {
+   "id": "incidents-60",
+   "set": "incidents",
+   "excerpt": 19,
+   "number": 1,
+   "start": 104,
+   "sentence": "This incident caused minor issues for users as it affected the Copilot AI Model Providers."
+  },
+  {
+   "id": "incidents-61",
+   "set": "incidents",
+   "excerpt": 20,
+   "number": 0,
+   "start": 0,
+   "sentence": "In November 2026, we experienced three incidents affecting multiple GitHub services."
+  },
+  {
+   "id": "incidents-62",
+   "set": "incidents",
+   "excerpt": 20,
+   "number": 3,
+   "start": 312,
+   "sentence": "The issue was resolved by 00:20 UTC on November 6th."
+  },
+  {
+   "id": "incidents-63",
+   "set": "incidents",
+   "excerpt": 20,
+   "number": 4,
+   "start": 365,
+   "sentence": "The second incident, Incident 19, occurred on November 11th and had a critical impact across various GitHub products, including Actions, Pages, and Copilot."
+  },
+  {
+   "id": "incidents-64",
+   "set": "incidents",
+   "excerpt": 20,
+   "number": 5,
+   "start": 522,
+   "sentence": "This incident also affected users' workflows and was resolved by 21:21 UTC."
+  },
+  {
+   "id": "incidents-65",
+   "set": "incidents",
+   "excerpt": 21,
+   "number": 5,
+   "start": 542,
+   "sentence": "The incident was resolved at 17:55 UTC, after the faulty pull request was identified and removed."
+  },
+  {
+   "id": "incidents-66",
+   "set": "incidents",
+   "excerpt": 21,
+   "number": 8,
+   "start": 935,
+   "sentence": "This incident also impacted the Actions and Pages components, causing similar disruptions to users."
+  },
+  {
+   "id": "incidents-67",
+   "set": "incidents",
+   "excerpt": 21,
+   "number": 11,
+   "start": 1264,
+   "sentence": "The impact on users was again severe, with many experiencing errors and delays in their workflows."
+  },
+  {
+   "id": "incidents-68",
+   "set": "incidents",
+   "excerpt": 21,
+   "number": 12,
+   "start": 1363,
+   "sentence": "On December 10, 2026, at 17:16 UTC, Incident 44 occurred, which was a critical incident affecting some GitHub services, including Actions, Issues, and Pull Requests."
+  },
+  {
+   "id": "incidents-69",
+   "set": "incidents",
+   "excerpt": 22,
+   "number": 1,
+   "start": 133,
+   "sentence": "The problem was traced back to a faulty pull request that was causing a series of errors in the git operations and affecting the API requests."
+  },
+  {
+   "id": "incidents-70",
+   "set": "incidents",
+   "excerpt": 22,
+   "number": 10,
+   "start": 1584,
+   "sentence": "The incident was caused by a disruption in the underlying infrastructure that supports the Copilot AI Model Providers, resulting in degraded performance and intermittent failures."
+  },
+  {
+   "id": "incidents-71",
+   "set": "incidents",
+   "excerpt": 22,
+   "number": 12,
+   "start": 1925,
+   "sentence": "The incident was resolved by 11:57 UTC, when the underlying infrastructure was restored to normal operations, and the Copilot AI Model Providers were able to resume normal operations."
+  },
+  {
+   "id": "incidents-72",
+   "set": "incidents",
+   "excerpt": 23,
+   "number": 4,
+   "start": 428,
+   "sentence": "The team quickly identified the issue and deployed a fix, which resolved the problem and restored normal operations."
+  },
+  {
+   "id": "incidents-73",
+   "set": "incidents",
+   "excerpt": 23,
+   "number": 13,
+   "start": 1768,
+   "sentence": "The fix was implemented by updating the deployment configuration and conducting thorough testing to ensure the stability and performance of the Copilot service."
+  },
+  {
+   "id": "incidents-74",
+   "set": "incidents",
+   "excerpt": 23,
+   "number": 15,
+   "start": 2049,
+   "sentence": "This incident affected the Copilot component and had a minor impact on users."
+  },
+  {
+   "id": "incidents-75",
+   "set": "incidents",
+   "excerpt": 23,
+   "number": 20,
+   "start": 2632,
+   "sentence": "The fix was implemented by applying the necessary corrections to the code and conducting thorough testing to ensure the stability and reliability of the Copilot service."
+  },
+  {
+   "id": "incidents-76",
+   "set": "incidents",
+   "excerpt": 24,
+   "number": 4,
+   "start": 583,
+   "sentence": "The incident was resolved by the engineering team on October 30, 2026, at 19:23 UTC, after identifying and implementing a fix for the software bug."
+  },
+  {
+   "id": "incidents-77",
+   "set": "incidents",
+   "excerpt": 24,
+   "number": 13,
+   "start": 1939,
+   "sentence": "This incident had a minimal impact on users, as the Actions component is not critical for the core functionality of our platform."
+  },
+  {
+   "id": "incidents-78",
+   "set": "incidents",
+   "excerpt": 25,
+   "number": 7,
+   "start": 743,
+   "sentence": "The impact on users was again minimal, and the incident was resolved by 03:48 UTC."
+  },
+  {
+   "id": "incidents-79",
+   "set": "incidents",
+   "excerpt": 25,
+   "number": 12,
+   "start": 1213,
+   "sentence": "The root cause of this incident was also not immediately clear, but it was resolved quickly, with no significant disruption to users."
+  },
+  {
+   "id": "incidents-80",
+   "set": "incidents",
+   "excerpt": 25,
+   "number": 14,
+   "start": 1481,
+   "sentence": "The resolution process involved a thorough investigation into the affected components, which confirmed that the issues were isolated to the Actions component."
+  },
+  {
+   "id": "incidents-81",
+   "set": "incidents",
+   "excerpt": 26,
+   "number": 0,
+   "start": 0,
+   "sentence": "Incident 8, which occurred on November 4, 2026, at 16:05 UTC, was a major issue affecting the Actions, Pages, and Webhooks components."
+  },
+  {
+   "id": "incidents-82",
+   "set": "incidents",
+   "excerpt": 26,
+   "number": 5,
+   "start": 631,
+   "sentence": "Post-incident analysis revealed that more rigorous testing and code review processes could have prevented this incident from occurring."
+  },
+  {
+   "id": "incidents-83",
+   "set": "incidents",
+   "excerpt": 26,
+   "number": 6,
+   "start": 767,
+   "sentence": "The team has since implemented additional checks and balances to ensure such a situation does not recur."
+  },
+  {
+   "id": "incidents-84",
+   "set": "incidents",
+   "excerpt": 27,
+   "number": 2,
+   "start": 207,
+   "sentence": "The misconfiguration resulted in some API requests failing, causing temporary disruptions in the Copilot functionality and affecting the resolution of Issues."
+  },
+  {
+   "id": "incidents-85",
+   "set": "incidents",
+   "excerpt": 27,
+   "number": 3,
+   "start": 366,
+   "sentence": "The incident was resolved at 13:56 UTC by identifying and correcting the misconfiguration in the Git repository."
+  },
+  {
+   "id": "incidents-86",
+   "set": "incidents",
+   "excerpt": 27,
+   "number": 4,
+   "start": 480,
+   "sentence": "On November 4th, 2026, at 16:05 UTC, Incident 8 took place, impacting Actions, Pages, and Webhooks."
+  },
+  {
+   "id": "incidents-87",
+   "set": "incidents",
+   "excerpt": 27,
+   "number": 11,
+   "start": 1224,
+   "sentence": "The incident was resolved at 18:16 UTC by rolling back the deployment and restoring the Actions service."
+  },
+  {
+   "id": "incidents-88",
+   "set": "incidents",
+   "excerpt": 28,
+   "number": 10,
+   "start": 1012,
+   "sentence": "The issue was resolved by scaling up the API servers to handle the increased traffic."
+  },
+  {
+   "id": "incidents-89",
+   "set": "incidents",
+   "excerpt": 28,
+   "number": 11,
+   "start": 1098,
+   "sentence": "Users reported that their API requests were functioning as expected after the resolution."
+  },
+  {
+   "id": "incidents-90",
+   "set": "incidents",
+   "excerpt": 28,
+   "number": 13,
+   "start": 1323,
+   "sentence": "This incident affected the Actions, Issues, and Pull Requests components, causing major impact."
+  },
+  {
+   "id": "incidents-91",
+   "set": "incidents",
+   "excerpt": 28,
+   "number": 15,
+   "start": 1544,
+   "sentence": "This resulted in users being unable to create, view, or manage their Actions, Issues, and Pull Requests."
+  },
+  {
+   "id": "incidents-92",
+   "set": "incidents",
+   "excerpt": 29,
+   "number": 0,
+   "start": 0,
+   "sentence": "Incident 11 was a degraded performance for multiple GitHub services, including Actions, Git Operations, Issues, and Pages."
+  },
+  {
+   "id": "incidents-93",
+   "set": "incidents",
+   "excerpt": 29,
+   "number": 5,
+   "start": 649,
+   "sentence": "The incident was resolved when the issue with the GitHub servers was fixed, and performance returned to normal."
+  },
+  {
+   "id": "incidents-94",
+   "set": "incidents",
+   "excerpt": 29,
+   "number": 7,
+   "start": 805,
+   "sentence": "Incident 38 was an incident with Webhooks and Actions, which had a critical impact on the services."
+  },
+  {
+   "id": "incidents-95",
+   "set": "incidents",
+   "excerpt": 29,
+   "number": 11,
+   "start": 1223,
+   "sentence": "This led to a cascade of issues, including failed Actions and failed Pull Requests."
+  },
+  {
+   "id": "incidents-96",
+   "set": "incidents",
+   "excerpt": 29,
+   "number": 13,
+   "start": 1461,
+   "sentence": "No further action was required from users."
+  },
+  {
+   "id": "incidents-97",
+   "set": "incidents",
+   "excerpt": 30,
+   "number": 0,
+   "start": 0,
+   "sentence": "Incident 10, labeled as \"Incident with Actions,\" occurred on November 5, 2026, at 16:50 UTC."
+  },
+  {
+   "id": "incidents-98",
+   "set": "incidents",
+   "excerpt": 30,
+   "number": 5,
+   "start": 591,
+   "sentence": "Incident 22, known as \"Incident with Pull Requests,\" took place on November 13, 2026, at 15:47 UTC."
+  },
+  {
+   "id": "incidents-99",
+   "set": "incidents",
+   "excerpt": 30,
+   "number": 7,
+   "start": 767,
+   "sentence": "The root cause of this incident was a bug in the Pull Requests processing pipeline, which caused a significant slowdown in the processing of Pull Requests."
+  },
+  {
+   "id": "incidents-100",
+   "set": "incidents",
+   "excerpt": 30,
+   "number": 8,
+   "start": 923,
+   "sentence": "This incident led to a significant disruption in the workflow of users who rely on Pull Requests for their development process."
+  },
+  {
+   "id": "incidents-101",
+   "set": "incidents",
+   "excerpt": 31,
+   "number": 1,
+   "start": 93,
+   "sentence": "The Copilot AI Model Providers experienced degraded model availability for some GPT models, impacting users' ability to access certain AI functionalities."
+  },
+  {
+   "id": "incidents-102",
+   "set": "incidents",
+   "excerpt": 31,
+   "number": 14,
+   "start": 1521,
+   "sentence": "Incident 44, a disruption with some GitHub services, occurred on December 10, 2026, at 17:16 UTC."
+  },
+  {
+   "id": "incidents-103",
+   "set": "incidents",
+   "excerpt": 31,
+   "number": 15,
+   "start": 1619,
+   "sentence": "The Actions, Issues, and Pull Requests components experienced a critical disruption, affecting users' ability to access and manage their repositories, issues, and pull requests."
+  },
+  {
+   "id": "incidents-104",
+   "set": "incidents",
+   "excerpt": 31,
+   "number": 19,
+   "start": 2184,
+   "sentence": "Incident 44 was documented and analyzed to prevent similar issues from occurring in the future."
+  },
+  {
+   "id": "incidents-105",
+   "set": "incidents",
+   "excerpt": 32,
+   "number": 0,
+   "start": 0,
+   "sentence": "Incident 3, an elevated error rate on the GPT-5.4 Nano model, was reported on November 2nd, 2026."
+  },
+  {
+   "id": "incidents-106",
+   "set": "incidents",
+   "excerpt": 32,
+   "number": 2,
+   "start": 210,
+   "sentence": "The impact on users was minor, with some users experiencing slower response times or occasional errors."
+  },
+  {
+   "id": "incidents-107",
+   "set": "incidents",
+   "excerpt": 32,
+   "number": 7,
+   "start": 667,
+   "sentence": "The impact was critical, with users unable to perform certain actions or receive notifications."
+  },
+  {
+   "id": "incidents-108",
+   "set": "incidents",
+   "excerpt": 32,
+   "number": 11,
+   "start": 996,
+   "sentence": "This was due to a miscommunication in the Pull Request process, which was causing delays and errors."
+  },
+  {
+   "id": "incidents-109",
+   "set": "incidents",
+   "excerpt": 33,
+   "number": 1,
+   "start": 138,
+   "sentence": "This issue significantly impacted users, as they experienced slower response times and occasional errors when using the Copilot AI."
+  },
+  {
+   "id": "incidents-110",
+   "set": "incidents",
+   "excerpt": 33,
+   "number": 4,
+   "start": 587,
+   "sentence": "The incident was resolved by 00:05 UTC on November 10th, 2026, and no further impact was observed on users."
+  },
+  {
+   "id": "incidents-111",
+   "set": "incidents",
+   "excerpt": 33,
+   "number": 8,
+   "start": 1113,
+   "sentence": "The resolution was achieved by 16:37 UTC on November 19th, 2026, and users resumed normal operations without any further complications."
+  },
+  {
+   "id": "incidents-112",
+   "set": "incidents",
+   "excerpt": 34,
+   "number": 1,
+   "start": 110,
+   "sentence": "Users experienced difficulties with the integration of webhooks and actions, leading to a significant disruption in service."
+  },
+  {
+   "id": "incidents-113",
+   "set": "incidents",
+   "excerpt": 34,
+   "number": 2,
+   "start": 235,
+   "sentence": "The root cause of this incident was traced back to a faulty pull request that was merged into the main branch without proper testing."
+  },
+  {
+   "id": "incidents-114",
+   "set": "incidents",
+   "excerpt": 34,
+   "number": 4,
+   "start": 464,
+   "sentence": "The impact on users was substantial, with many reporting errors and inability to execute certain actions."
+  },
+  {
+   "id": "incidents-115",
+   "set": "incidents",
+   "excerpt": 34,
+   "number": 10,
+   "start": 1178,
+   "sentence": "This incident was resolved quickly, with no significant impact on users."
+  },
+  {
+   "id": "incidents-116",
+   "set": "incidents",
+   "excerpt": 35,
+   "number": 0,
+   "start": 0,
+   "sentence": "Incident 4, which occurred on November 3, 2026, at 13:25 UTC, was an issue with API requests, Copilot, and Issues."
+  },
+  {
+   "id": "incidents-117",
+   "set": "incidents",
+   "excerpt": 35,
+   "number": 13,
+   "start": 1476,
+   "sentence": "The issue was resolved by the engineering team at 17:32 UTC on the same day."
+  },
+  {
+   "id": "incidents-118",
+   "set": "incidents",
+   "excerpt": 35,
+   "number": 14,
+   "start": 1553,
+   "sentence": "The root cause of the problem was traced back to a recent pull request that modified the GitHub configuration."
+  },
+  {
+   "id": "incidents-119",
+   "set": "incidents",
+   "excerpt": 36,
+   "number": 6,
+   "start": 715,
+   "sentence": "The resolution was completed by 21:21 UTC, and the impact on users was minimized."
+  },
+  {
+   "id": "incidents-120",
+   "set": "incidents",
+   "excerpt": 36,
+   "number": 8,
+   "start": 957,
+   "sentence": "This was due to an overload of requests, which was resolved by scaling up the system."
+  },
+  {
+   "id": "incidents-121",
+   "set": "incidents",
+   "excerpt": 37,
+   "number": 4,
+   "start": 413,
+   "sentence": "The impact was significant, as it prevented users from being able to perform certain actions or retrieve certain information."
+  },
+  {
+   "id": "incidents-122",
+   "set": "incidents",
+   "excerpt": 37,
+   "number": 18,
+   "start": 1988,
+   "sentence": "The issue was resolved at 20:51 UTC on the same day, after the team identified and fixed the bug in the Webhooks API."
+  },
+  {
+   "id": "incidents-123",
+   "set": "incidents",
+   "excerpt": 37,
+   "number": 19,
+   "start": 2106,
+   "sentence": "The resolution process involved deploying a hotfix to the Webhooks API, which corrected the issue and restored normal service."
+  },
+  {
+   "id": "incidents-124",
+   "set": "incidents",
+   "excerpt": 38,
+   "number": 8,
+   "start": 824,
+   "sentence": "Incident 45 was an incident with Copilot that had a minor impact on our users."
+  },
+  {
+   "id": "incidents-125",
+   "set": "incidents",
+   "excerpt": 39,
+   "number": 0,
+   "start": 0,
+   "sentence": "Incident 3, which occurred on November 2, 2026, at 17:46 UTC, involved an elevated number of errors on the GPT-5.4 Nano model."
+  },
+  {
+   "id": "incidents-126",
+   "set": "incidents",
+   "excerpt": 39,
+   "number": 3,
+   "start": 376,
+   "sentence": "The issue was quickly identified and a fix was deployed, resolving the problem by 18:24 UTC."
+  },
+  {
+   "id": "incidents-127",
+   "set": "incidents",
+   "excerpt": 39,
+   "number": 8,
+   "start": 948,
+   "sentence": "The issue was resolved by 09:34 UTC, and the root cause was identified as a misconfiguration in the model's resource allocation settings."
+  },
+  {
+   "id": "incidents-128",
+   "set": "incidents",
+   "excerpt": 39,
+   "number": 9,
+   "start": 1087,
+   "sentence": "Incident 44, which occurred on December 10, 2026, at 17:16 UTC, was a critical disruption affecting some GitHub services."
+  },
+  {
+   "id": "incidents-129",
+   "set": "incidents",
+   "excerpt": 40,
+   "number": 0,
+   "start": 0,
+   "sentence": "Incident 4, which occurred on November 3, 2026, at 13:25 UTC, was an issue with API Requests, Copilot, and Issues."
+  },
+  {
+   "id": "incidents-130",
+   "set": "incidents",
+   "excerpt": 40,
+   "number": 5,
+   "start": 557,
+   "sentence": "Incident 18, which took place on November 11, 2026, at 20:22 UTC, was an incident with Webhooks."
+  },
+  {
+   "id": "incidents-131",
+   "set": "incidents",
+   "excerpt": 40,
+   "number": 6,
+   "start": 654,
+   "sentence": "The cause of this incident was a misconfigured webhook that was sending incorrect data to the system."
+  },
+  {
+   "id": "incidents-132",
+   "set": "incidents",
+   "excerpt": 40,
+   "number": 7,
+   "start": 756,
+   "sentence": "This led to a minor disruption in the functionality of the Webhooks component."
+  },
+  {
+   "id": "incidents-133",
+   "set": "incidents",
+   "excerpt": 40,
+   "number": 10,
+   "start": 1048,
+   "sentence": "Incident 41, which occurred on December 4, 2026, at 01:00 UTC, was an incident with Actions."
+  },
+  {
+   "id": "incidents-134",
+   "set": "incidents",
+   "excerpt": 41,
+   "number": 3,
+   "start": 342,
+   "sentence": "The issue was resolved promptly by the engineering team, who identified and corrected the misconfiguration within the Git Operations component."
+  },
+  {
+   "id": "incidents-135",
+   "set": "incidents",
+   "excerpt": 41,
+   "number": 6,
+   "start": 721,
+   "sentence": "This incident was caused by an overload of requests on the Actions, Git Operations, Issues, and Pages services, leading to slower response times and occasional timeouts."
+  },
+  {
+   "id": "incidents-136",
+   "set": "incidents",
+   "excerpt": 41,
+   "number": 8,
+   "start": 994,
+   "sentence": "The engineering team quickly identified the root cause of the issue and implemented a fix to distribute the load more evenly across the services."
+  },
+  {
+   "id": "incidents-137",
+   "set": "incidents",
+   "excerpt": 41,
+   "number": 14,
+   "start": 1863,
+   "sentence": "The resolution was achieved by 17:32 UTC, restoring full functionality to the affected services and minimizing any potential disruption to users."
+  },
+  {
+   "id": "incidents-138",
+   "set": "incidents",
+   "excerpt": 42,
+   "number": 0,
+   "start": 0,
+   "sentence": "Incident 37, a disruption with some GitHub services, occurred on December 2, 2026, at 12:37 UTC."
+  },
+  {
+   "id": "incidents-139",
+   "set": "incidents",
+   "excerpt": 42,
+   "number": 6,
+   "start": 717,
+   "sentence": "Incident 45, an incident with Copilot, occurred on December 10, 2026, at 18:01 UTC."
+  },
+  {
+   "id": "incidents-140",
+   "set": "incidents",
+   "excerpt": 42,
+   "number": 12,
+   "start": 1372,
+   "sentence": "This incident affected the Webhooks component, causing minor disruptions to users."
+  },
+  {
+   "id": "incidents-141",
+   "set": "incidents",
+   "excerpt": 42,
+   "number": 14,
+   "start": 1559,
+   "sentence": "The root cause of the incident was traced back to a misconfiguration in the Webhooks component, which was promptly fixed after the incident was identified."
+  },
+  {
+   "id": "incidents-142",
+   "set": "incidents",
+   "excerpt": 42,
+   "number": 16,
+   "start": 1829,
+   "sentence": "The team is currently investigating the root cause of the issue and has implemented measures to prevent similar incidents in the future."
+  },
+  {
+   "id": "incidents-143",
+   "set": "incidents",
+   "excerpt": 43,
+   "number": 0,
+   "start": 0,
+   "sentence": "Incident 7, which occurred on November 4, 2026, at 09:49 UTC, was a major issue affecting API Requests, Actions, Git Operations, Issues, and Pull Requests."
+  },
+  {
+   "id": "incidents-144",
+   "set": "incidents",
+   "excerpt": 43,
+   "number": 6,
+   "start": 859,
+   "sentence": "The root cause of this incident was a temporary glitch in the Actions component, which caused a disruption in the system's operations."
+  },
+  {
+   "id": "incidents-145",
+   "set": "incidents",
+   "excerpt": 43,
+   "number": 8,
+   "start": 1186,
+   "sentence": "The resolution of this incident involved identifying and fixing the temporary glitch in the Actions component, which was then resolved."
+  },
+  {
+   "id": "incidents-146",
+   "set": "incidents",
+   "excerpt": 44,
+   "number": 11,
+   "start": 1168,
+   "sentence": "The impact on users was limited, with some users experiencing issues with the Webhooks API."
+  },
+  {
+   "id": "incidents-147",
+   "set": "incidents",
+   "excerpt": 44,
+   "number": 14,
+   "start": 1449,
+   "sentence": "Incident 23, the issue with Copilot AI Model Providers experiencing degraded model availability for some GPT models, occurred on November 13th, 2026, at 20:13 UTC."
+  },
+  {
+   "id": "incidents-148",
+   "set": "incidents",
+   "excerpt": 44,
+   "number": 15,
+   "start": 1613,
+   "sentence": "This incident was minor in nature, affecting the Copilot AI Model Providers component."
+  },
+  {
+   "id": "incidents-149",
+   "set": "incidents",
+   "excerpt": 44,
+   "number": 19,
+   "start": 2072,
+   "sentence": "The incident was resolved by addressing the underlying infrastructure issue, which restored functionality."
+  },
+  {
+   "id": "incidents-150",
+   "set": "incidents",
+   "excerpt": 44,
+   "number": 20,
+   "start": 2179,
+   "sentence": "The resolution of this incident was completed by 21:27 UTC on the same day."
+  },
+  {
+   "id": "changes-1",
+   "set": "changes",
+   "excerpt": 0,
+   "number": 0,
+   "start": 0,
+   "sentence": "In November 2026, we addressed Issue 5663, which involved rejecting non-positive --line-length values instead of silently accepting them."
+  },
+  {
+   "id": "changes-2",
+   "set": "changes",
+   "excerpt": 0,
+   "number": 5,
+   "start": 543,
+   "sentence": "The changes were made across several files including CHANGES.md, src/black/linegen.py, and src/black/resources/black.schema.json."
+  },
+  {
+   "id": "changes-3",
+   "set": "changes",
+   "excerpt": 0,
+   "number": 7,
+   "start": 788,
+   "sentence": "This was addressed by @dev-76 in PR 5886, which was merged on December 22, 2026."
+  },
+  {
+   "id": "changes-4",
+   "set": "changes",
+   "excerpt": 0,
+   "number": 8,
+   "start": 869,
+   "sentence": "The changes were implemented in CHANGES.md, src/black/__init__.py, src/black/files.py, and tests/test_black.py."
+  },
+  {
+   "id": "changes-5",
+   "set": "changes",
+   "excerpt": 1,
+   "number": 2,
+   "start": 218,
+   "sentence": "This issue was resolved by developer @dev-10 through the implementation of changes in CHANGES.md, src/black/__init__.py, and tests/test_black.py, as part of pull request PR 5530."
+  },
+  {
+   "id": "changes-6",
+   "set": "changes",
+   "excerpt": 1,
+   "number": 3,
+   "start": 397,
+   "sentence": "The fix ensured that the input was correctly echoed back, enhancing the overall user experience."
+  },
+  {
+   "id": "changes-7",
+   "set": "changes",
+   "excerpt": 1,
+   "number": 5,
+   "start": 694,
+   "sentence": "This issue was also resolved by @dev-10, with modifications made to CHANGES.md, docs/the_black_code_style/future_style.md, src/black/linegen.py, and tests/data/cases/preview_keep_commented_expressions_together.py, as part of PR 5660."
+  },
+  {
+   "id": "changes-8",
+   "set": "changes",
+   "excerpt": 1,
+   "number": 9,
+   "start": 1374,
+   "sentence": "The fix ensured that the formatting was consistent and that no unnecessary blank lines were inserted, improving the readability and functionality of the code."
+  },
+  {
+   "id": "changes-9",
+   "set": "changes",
+   "excerpt": 2,
+   "number": 4,
+   "start": 772,
+   "sentence": "This change, also authored by @dev-29, was merged on November 13, 2026, and impacted CHANGES.md, src/black/trans.py, and tests/data/cases/preview_long_strings__regression.py."
+  },
+  {
+   "id": "changes-10",
+   "set": "changes",
+   "excerpt": 2,
+   "number": 9,
+   "start": 1491,
+   "sentence": "This PR, authored by @dev-154, ensured that the stable style in version 26.10.0 no longer normalized parentheses around splittable long string return types, thus aligning with the updated coding standards and improving the readability of the code."
+  },
+  {
+   "id": "changes-11",
+   "set": "changes",
+   "excerpt": 3,
+   "number": 2,
+   "start": 307,
+   "sentence": "This issue was addressed by developer @dev-128 in a pull request (PR 5660), which was merged on November 19, 2026."
+  },
+  {
+   "id": "changes-12",
+   "set": "changes",
+   "excerpt": 3,
+   "number": 3,
+   "start": 422,
+   "sentence": "The changes made in this PR included modifications to CHANGES.md, docs/the_black_code_style/future_style.md, src/black/linegen.py, and tests/data/cases/preview_keep_commented_expressions_together.py."
+  },
+  {
+   "id": "changes-13",
+   "set": "changes",
+   "excerpt": 3,
+   "number": 7,
+   "start": 1087,
+   "sentence": "Additionally, Issue 3210, which was related to worse formatting of assert statements in string processing, was also addressed."
+  },
+  {
+   "id": "changes-14",
+   "set": "changes",
+   "excerpt": 3,
+   "number": 8,
+   "start": 1214,
+   "sentence": "Developer @dev-175 made the necessary changes in PR 5787, which was merged on December 3, 2026."
+  },
+  {
+   "id": "changes-15",
+   "set": "changes",
+   "excerpt": 4,
+   "number": 0,
+   "start": 0,
+   "sentence": "In November 2026, we encountered an issue where Black was silently accepting non-positive --line-length values, which was problematic for maintaining consistent code formatting."
+  },
+  {
+   "id": "changes-16",
+   "set": "changes",
+   "excerpt": 4,
+   "number": 3,
+   "start": 435,
+   "sentence": "In December 2026, another critical issue was identified where Black would crash with a raw traceback when encountering malformed pyproject.toml files."
+  },
+  {
+   "id": "changes-17",
+   "set": "changes",
+   "excerpt": 4,
+   "number": 6,
+   "start": 793,
+   "sentence": "Finally, in December 2026, we faced an issue where parse_pyproject_toml was returning old options after changes to pyproject.toml."
+  },
+  {
+   "id": "changes-18",
+   "set": "changes",
+   "excerpt": 4,
+   "number": 8,
+   "start": 992,
+   "sentence": "The fix was implemented in PR 5935, merged on December 23, and involved changes to CHANGES.md, src/black/files.py, and tests/test_black.py."
+  },
+  {
+   "id": "changes-19",
+   "set": "changes",
+   "excerpt": 5,
+   "number": 0,
+   "start": 0,
+   "sentence": "In October 2026, a series of improvements and fixes were implemented in the project, enhancing its functionality and user experience."
+  },
+  {
+   "id": "changes-20",
+   "set": "changes",
+   "excerpt": 5,
+   "number": 3,
+   "start": 539,
+   "sentence": "The changes successfully resolved the parsing issue, as documented in the merged state of the pull request on October 20, 2026."
+  },
+  {
+   "id": "changes-21",
+   "set": "changes",
+   "excerpt": 5,
+   "number": 8,
+   "start": 1198,
+   "sentence": "Additionally, a safety enhancement was introduced to prevent the reformatting of the filesystem root, addressing Issue 2424."
+  },
+  {
+   "id": "changes-22",
+   "set": "changes",
+   "excerpt": 6,
+   "number": 0,
+   "start": 0,
+   "sentence": "In October 2026, we addressed several critical issues and implemented fixes in our project."
+  },
+  {
+   "id": "changes-23",
+   "set": "changes",
+   "excerpt": 6,
+   "number": 1,
+   "start": 92,
+   "sentence": "The first incident, Issue 5541, was related to the black formatting tool, where it was exiting with a status of 0 and printing \"All done\" even when a multi-file run was interrupted."
+  },
+  {
+   "id": "changes-24",
+   "set": "changes",
+   "excerpt": 6,
+   "number": 4,
+   "start": 551,
+   "sentence": "This was fixed by @dev-176 in PR 5686, which updated the CHANGES.md, src/black/lines.py, and tests/data/cases/type_ignore_parenthesized_expression.py files."
+  },
+  {
+   "id": "changes-25",
+   "set": "changes",
+   "excerpt": 6,
+   "number": 6,
+   "start": 832,
+   "sentence": "This was addressed by @dev-76 in PR 5886, which updated the CHANGES.md, src/black/__init__.py, src/black/files.py, and tests/test_black.py files."
+  },
+  {
+   "id": "changes-26",
+   "set": "changes",
+   "excerpt": 7,
+   "number": 3,
+   "start": 436,
+   "sentence": "In July 2026, Issue 5216 was identified, suggesting potential memory optimizations in the blib2to3 pytree module."
+  },
+  {
+   "id": "changes-27",
+   "set": "changes",
+   "excerpt": 7,
+   "number": 5,
+   "start": 650,
+   "sentence": "The primary change was in src/blib2to3/pytree.py, optimizing memory usage by implementing __slots__ for Base, Node, and Leaf classes."
+  },
+  {
+   "id": "changes-28",
+   "set": "changes",
+   "excerpt": 7,
+   "number": 6,
+   "start": 785,
+   "sentence": "In December 2026, Issue 5784 arose due to Black crashing with a raw traceback when encountering malformed pyproject.toml files."
+  },
+  {
+   "id": "changes-29",
+   "set": "changes",
+   "excerpt": 7,
+   "number": 7,
+   "start": 913,
+   "sentence": "This was resolved in Pull Request 5785, authored by @dev-138, which was merged on December 3, 2026."
+  },
+  {
+   "id": "changes-30",
+   "set": "changes",
+   "excerpt": 8,
+   "number": 0,
+   "start": 0,
+   "sentence": "In October 2026, we addressed several issues and implemented changes to improve the functionality and reliability of our project."
+  },
+  {
+   "id": "changes-31",
+   "set": "changes",
+   "excerpt": 8,
+   "number": 9,
+   "start": 1135,
+   "sentence": "The changes were made in CHANGES.md, src/black/files.py, and tests/test_black.py."
+  },
+  {
+   "id": "changes-32",
+   "set": "changes",
+   "excerpt": 9,
+   "number": 4,
+   "start": 456,
+   "sentence": "This PR added a test for yielding a tuple with a long string, specifically in tests/data/cases/preview_yield_tuple_long_string.py."
+  },
+  {
+   "id": "changes-33",
+   "set": "changes",
+   "excerpt": 9,
+   "number": 5,
+   "start": 587,
+   "sentence": "The issue was closed on December 19, 2026, at 23:29 UTC."
+  },
+  {
+   "id": "changes-34",
+   "set": "changes",
+   "excerpt": 9,
+   "number": 7,
+   "start": 757,
+   "sentence": "This PR modified the CHANGES.md, src/black/files.py, and tests/test_black.py files to ensure that parse_pyproject_toml returned the correct options after changes to the pyproject.toml file."
+  },
+  {
+   "id": "changes-35",
+   "set": "changes",
+   "excerpt": 9,
+   "number": 8,
+   "start": 947,
+   "sentence": "The issue was closed on December 23, 2026, at 01:50 UTC."
+  },
+  {
+   "id": "changes-36",
+   "set": "changes",
+   "excerpt": 10,
+   "number": 8,
+   "start": 1304,
+   "sentence": "The changes in PR 5687 impacted CHANGES.md, docs/the_black_code_style/current_style.md, src/black/strings.py, and several tests related to docstrings, ensuring that the doctests function correctly without the unintended removal of whitespace."
+  },
+  {
+   "id": "changes-37",
+   "set": "changes",
+   "excerpt": 11,
+   "number": 5,
+   "start": 543,
+   "sentence": "The issue was fixed by @dev-138, who merged PR 5785 into the project."
+  },
+  {
+   "id": "changes-38",
+   "set": "changes",
+   "excerpt": 11,
+   "number": 6,
+   "start": 613,
+   "sentence": "The changes were implemented in CHANGES.md, src/black/files.py, and tests/test_black.py, ensuring that the system would handle malformed pyproject.toml files more gracefully."
+  },
+  {
+   "id": "changes-39",
+   "set": "changes",
+   "excerpt": 11,
+   "number": 10,
+   "start": 1180,
+   "sentence": "This update was crucial for maintaining the integrity of the code style and ensuring that the system could handle the new formatting rules without errors."
+  },
+  {
+   "id": "changes-40",
+   "set": "changes",
+   "excerpt": 12,
+   "number": 6,
+   "start": 789,
+   "sentence": "Lastly, in December 2026, we fixed Issue 5769, which was about blackd-format formatting .pyi files using regular Python style by default."
+  },
+  {
+   "id": "changes-41",
+   "set": "changes",
+   "excerpt": 12,
+   "number": 8,
+   "start": 1011,
+   "sentence": "The changes included updates to CHANGES.md and src/blackd_format/__init__.py, among others."
+  },
+  {
+   "id": "changes-42",
+   "set": "changes",
+   "excerpt": 13,
+   "number": 2,
+   "start": 314,
+   "sentence": "This change was made by @dev-154 and was documented in PR 5627, which also updated the relevant files and closed the issue."
+  },
+  {
+   "id": "changes-43",
+   "set": "changes",
+   "excerpt": 13,
+   "number": 3,
+   "start": 438,
+   "sentence": "Following this, Issue 1654 was resolved by @dev-177, where a new version of the project inadvertently removed blank spaces in doctests, causing all doctests to fail."
+  },
+  {
+   "id": "changes-44",
+   "set": "changes",
+   "excerpt": 13,
+   "number": 5,
+   "start": 717,
+   "sentence": "Additionally, Issue 5933, which involved the `parse_pyproject_toml` function returning old options after changes to the `pyproject.toml` file, was addressed by @dev-100 in PR 5935."
+  },
+  {
+   "id": "changes-45",
+   "set": "changes",
+   "excerpt": 13,
+   "number": 6,
+   "start": 898,
+   "sentence": "This change ensured that the function correctly read and applied the updated options from the `pyproject.toml` file."
+  },
+  {
+   "id": "changes-46",
+   "set": "changes",
+   "excerpt": 14,
+   "number": 0,
+   "start": 0,
+   "sentence": "In October 2026, we addressed Issue 496, which was about empty lines at the end of files being trimmed even when `fmt: off` was specified."
+  },
+  {
+   "id": "changes-47",
+   "set": "changes",
+   "excerpt": 14,
+   "number": 3,
+   "start": 374,
+   "sentence": "In November 2026, we tackled Issue 3525, which questioned Black's stance on sequence pattern matching syntax."
+  },
+  {
+   "id": "changes-48",
+   "set": "changes",
+   "excerpt": 14,
+   "number": 4,
+   "start": 484,
+   "sentence": "This was resolved through the implementation of PR 5673, also authored by @dev-135."
+  },
+  {
+   "id": "changes-49",
+   "set": "changes",
+   "excerpt": 14,
+   "number": 5,
+   "start": 568,
+   "sentence": "The modifications were made across several files including CHANGES.md, docs/the_black_code_style/future_style.md, and others, enhancing the handling of one-item sequence patterns in case statements."
+  },
+  {
+   "id": "changes-50",
+   "set": "changes",
+   "excerpt": 14,
+   "number": 6,
+   "start": 768,
+   "sentence": "Lastly, in December 2026, we fixed Issue 5811, which involved an AttributeError when the `project` value in pyproject.toml was not a table format."
+  }
+ ]
+}
