@@ -17,6 +17,18 @@ def _time(moment: str | None) -> str:
     return f"{moment[:10]} {moment[11:16]} UTC" if moment else "not yet"
 
 
+def needed(page: Mapping[str, Any]) -> dict[str, Any]:
+    """Keep only what status_page() reads: no updates, which may name people."""
+    fields = ("name", "impact", "status", "started_at", "resolved_at")
+    return {
+        "incidents": [
+            {k: i[k] for k in fields}
+            | {"components": [{"name": c["name"]} for c in i["components"]]}
+            for i in page["incidents"]
+        ]
+    }
+
+
 def status_page(page: Mapping[str, Any]) -> dict[str, Any]:
     """Read a status page in the public Statuspage format. Its incidents have no short name, so they
     are numbered from the oldest. The text of the updates is not read: it is not a record."""

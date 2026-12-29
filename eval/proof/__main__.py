@@ -1,10 +1,11 @@
-"""The test of docs/EVALUATION.md, in three steps. Each writes into one folder.
+"""The test of docs/EVALUATION.md, in four steps. Each writes into one folder.
 
+    uv run python -m eval.proof fetch FOLDER
     uv run python -m eval.proof write FOLDER --page incidents.json --repo repo.json
     uv run python -m eval.proof judge FOLDER --lettuce ../tools/lettucedetect
     uv run python -m eval.proof score FOLDER --labels first.json second.json
 
-`write` lets the local model write the reports and makes the pages for the two labellers. `judge`
+`fetch` saves the real records, once. `write` lets the local model write the reports and makes the pages for the two labellers. `judge`
 asks every system. `score` needs both and changes nothing else. Ollama must be running (OLLAMA_HOST).
 """
 
@@ -12,15 +13,19 @@ import argparse
 import json
 import random
 import re
+import urllib.request
 from collections import Counter
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
 from eval.proof import records, score, systems
+from factcov import github
 from factcov.answer import generate
 from factcov.verifier import split_sentences
 
+PAGE = "https://www.githubstatus.com/api/v2/incidents.json"
+REPO, PULLS = "psf/black", 40
 WRITER = "granite4:micro"
 SEED = 20270101
 PER_REPORT = 5
@@ -55,6 +60,19 @@ def save(path: Path, data: object) -> None:
 
 def load(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def fetch(folder: Path) -> None:
+    folder.mkdir(parents=True, exist_ok=True)
+    if (folder / "incidents.json").exists():
+        raise SystemExit(f"{folder} already holds records; they are saved only once")
+    # The page refuses the default name of urllib.
+    request = urllib.request.Request(PAGE, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        page = records.needed(json.load(response))
+    graph = records.without_names(github.read(REPO, PULLS)["graph"])
+    save(folder / "incidents.json", page)
+    save(folder / "repo.json", {"repo": REPO, "graph": graph})
 
 
 def sentences(report: str) -> list[dict[str, Any]]:
@@ -181,7 +199,7 @@ def results(folder: Path, first: Path, second: Path) -> dict[str, Any]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     steps = parser.add_subparsers(dest="step", required=True)
-    for step in ("write", "judge", "score"):
+    for step in ("fetch", "write", "judge", "score"):
         p = steps.add_parser(step)
         p.add_argument("folder", type=Path)
         if step == "write":
@@ -190,10 +208,12 @@ def main() -> None:
             p.add_argument("--practice", action="store_true", help="a fifth of the size")
         elif step == "judge":
             p.add_argument("--lettuce", type=Path, required=True)
-        else:
+        elif step == "score":
             p.add_argument("--labels", type=Path, nargs=2, required=True)
     args = parser.parse_args()
-    if args.step == "write":
+    if args.step == "fetch":
+        fetch(args.folder)
+    elif args.step == "write":
         write(args.folder, args.page, args.repo, args.practice)
     elif args.step == "judge":
         judge(args.folder, args.lettuce)

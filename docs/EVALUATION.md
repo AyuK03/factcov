@@ -1,6 +1,6 @@
 # How milestone 3 is measured
 
-**Status: a draft, written before any data was collected.** An automated reviewer attacked the first draft, and this version answers what it found.
+**Status: locked on 2026-12-29, before any record was saved.** The tag `evaluation-1` holds the checker, the prompts and the scoring that the result will use. Before that, only counts and field names of the two sources were looked at, to be sure that they fit. An automated reviewer attacked the first draft, and this version answers what it found.
 
 ## What the trial runs showed
 
@@ -40,7 +40,7 @@ A mistake in the set found after that is listed, not removed.
 | | Source | Result |
 | --- | --- | --- |
 | Main | The last 50 incidents on [GitHub's public status page](https://www.githubstatus.com): name, impact, affected services, start, end, status | "Incident reports" |
-| Second | One GitHub repository with regular releases, named here before the run: issues, pull requests, people, changed files | "Change reports" |
+| Second | [`psf/black`](https://github.com/psf/black), the 40 newest pull requests that close an issue: issues, pull requests, people, changed files | "Change reports" |
 
 The two results are never merged. Neither source holds recorded causes, old and new values, limits, dependencies or replaced rules, so **this test says nothing about those checks**. The page will say so next to the result. No free public source with those records was found.
 
@@ -96,6 +96,8 @@ If the interval crosses the line, the result is "not settled". With 100 sentence
 | `qwen3:8b` as a judge (Apache-2.0) | One saved prompt, temperature 0: supported, contradicted, or not in the records. An unreadable answer means "not proved" |
 
 FactCov and LettuceDetect read the whole report, and what they say of the drawn sentence counts. The judge gets one sentence, and as a separate row also the report. Word match and "nothing is proved" need only the sentence.
+
+The answers of every system are collected at the same time as the sentences, but not read before the labels are in. The checksum of that file is published with the sentences, so that nothing can be changed later.
 
 The tools are in [`eval/proof/`](../eval/proof/__main__.py).
 
