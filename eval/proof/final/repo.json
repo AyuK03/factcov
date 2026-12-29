@@ -1,0 +1,8563 @@
+{
+ "repo": "psf/black",
+ "graph": {
+  "nodes": [
+   {
+    "id": "@dev-144",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-144"
+    }
+   },
+   {
+    "id": "issue-260",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "List concatenation, multiple lines",
+     "state": "closed",
+     "opened_at": "2018-05-26T07:40:36Z",
+     "closed_at": "2026-10-10T18:13:14Z"
+    }
+   },
+   {
+    "id": "@dev-122",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-122"
+    }
+   },
+   {
+    "id": "issue-458",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Comments interfering with fluent formatting",
+     "state": "closed",
+     "opened_at": "2018-08-17T17:36:57Z",
+     "closed_at": "2026-11-20T05:41:01Z"
+    }
+   },
+   {
+    "id": "@dev-121",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-121"
+    }
+   },
+   {
+    "id": "issue-496",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "empty lines at end of file trimmed even with fmt: off",
+     "state": "closed",
+     "opened_at": "2018-09-03T13:10:58Z",
+     "closed_at": "2026-10-28T19:18:13Z"
+    }
+   },
+   {
+    "id": "@dev-82",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-82"
+    }
+   },
+   {
+    "id": "issue-608",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Redundant parentheses around lists",
+     "state": "closed",
+     "opened_at": "2018-11-14T15:20:25Z",
+     "closed_at": "2026-10-10T19:47:36Z"
+    }
+   },
+   {
+    "id": "@dev-54",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-54"
+    }
+   },
+   {
+    "id": "issue-638",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Bug: linebreak in comparison in parens with comments in conditional is not stable",
+     "state": "closed",
+     "opened_at": "2018-12-12T12:08:17Z",
+     "closed_at": "2026-11-19T22:15:42Z"
+    }
+   },
+   {
+    "id": "issue-967",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Any advice for existing projects transitioning to black?",
+     "state": "closed",
+     "opened_at": "2019-08-05T18:28:07Z",
+     "closed_at": "2026-10-29T17:42:18Z"
+    }
+   },
+   {
+    "id": "@dev-71",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-71"
+    }
+   },
+   {
+    "id": "pr-1132",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Improve String Handling",
+     "state": "merged",
+     "merged_at": "2020-05-08T12:56:22Z"
+    }
+   },
+   {
+    "id": "@dev-165",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-165"
+    }
+   },
+   {
+    "id": "issue-1145",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Enable cache for --diff",
+     "state": "closed",
+     "opened_at": "2019-11-07T09:57:37Z",
+     "closed_at": "2026-10-10T18:26:28Z"
+    }
+   },
+   {
+    "id": "@dev-22",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-22"
+    }
+   },
+   {
+    "id": "issue-1553",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Misleading formatting of long parenthesized yields of tuples",
+     "state": "closed",
+     "opened_at": "2020-07-16T00:54:45Z",
+     "closed_at": "2026-11-01T16:56:21Z"
+    }
+   },
+   {
+    "id": "@dev-99",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-99"
+    }
+   },
+   {
+    "id": "issue-1654",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "New version removes blank in doctest, so all doctests fail.",
+     "state": "closed",
+     "opened_at": "2020-08-29T12:25:59Z",
+     "closed_at": "2026-11-16T18:51:42Z"
+    }
+   },
+   {
+    "id": "@dev-68",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-68"
+    }
+   },
+   {
+    "id": "issue-1951",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "black performance scales non-linearly with the number of files to process",
+     "state": "closed",
+     "opened_at": "2021-02-01T16:19:43Z",
+     "closed_at": "2026-10-04T00:00:28Z"
+    }
+   },
+   {
+    "id": "@dev-139",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-139"
+    }
+   },
+   {
+    "id": "issue-2048",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "PermissionError when file is located on a network-drive (windows)",
+     "state": "closed",
+     "opened_at": "2021-03-16T11:25:50Z",
+     "closed_at": "2026-12-22T18:18:50Z"
+    }
+   },
+   {
+    "id": "@dev-58",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-58"
+    }
+   },
+   {
+    "id": "issue-2105",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Confusing error - OSError: AF_UNIX path too long - when default temporary directory is too long",
+     "state": "closed",
+     "opened_at": "2021-04-14T06:38:27Z",
+     "closed_at": "2026-10-22T16:47:15Z"
+    }
+   },
+   {
+    "id": "issue-2334",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "string_processing: Handle overloaded operators when splitting long strings",
+     "state": "closed",
+     "opened_at": "2021-06-13T20:05:25Z",
+     "closed_at": "2026-10-23T16:23:19Z"
+    }
+   },
+   {
+    "id": "@dev-160",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-160"
+    }
+   },
+   {
+    "id": "issue-2405",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Simple CLI \"client\" For blackd",
+     "state": "closed",
+     "opened_at": "2021-07-27T19:00:57Z",
+     "closed_at": "2026-11-27T21:47:05Z"
+    }
+   },
+   {
+    "id": "@dev-132",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-132"
+    }
+   },
+   {
+    "id": "issue-2424",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Have a warning when the user tries to reformat root.",
+     "state": "closed",
+     "opened_at": "2021-08-11T22:30:38Z",
+     "closed_at": "2026-10-29T14:14:11Z"
+    }
+   },
+   {
+    "id": "@dev-102",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-102"
+    }
+   },
+   {
+    "id": "issue-2581",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Removal of redundant parenthesis causes surprising formatting",
+     "state": "closed",
+     "opened_at": "2021-10-31T17:30:41Z",
+     "closed_at": "2026-10-22T23:07:53Z"
+    }
+   },
+   {
+    "id": "@dev-39",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-39"
+    }
+   },
+   {
+    "id": "issue-2781",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Git Command on Vundle Install",
+     "state": "closed",
+     "opened_at": "2022-01-18T14:22:45Z",
+     "closed_at": "2026-09-24T22:26:38Z"
+    }
+   },
+   {
+    "id": "@dev-100",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-100"
+    }
+   },
+   {
+    "id": "issue-2795",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Run tests with minimum versions of dependencies installed",
+     "state": "closed",
+     "opened_at": "2022-01-22T04:43:48Z",
+     "closed_at": "2026-12-21T20:55:10Z"
+    }
+   },
+   {
+    "id": "@dev-109",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-109"
+    }
+   },
+   {
+    "id": "pr-2990",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Return annotation brackets",
+     "state": "merged",
+     "merged_at": "2022-04-09T14:36:05Z"
+    }
+   },
+   {
+    "id": "@dev-97",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-97"
+    }
+   },
+   {
+    "id": "issue-3086",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Black not line wrapping tuples with long strings",
+     "state": "closed",
+     "opened_at": "2022-05-25T21:22:45Z",
+     "closed_at": "2026-12-19T23:29:57Z"
+    }
+   },
+   {
+    "id": "@dev-115",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-115"
+    }
+   },
+   {
+    "id": "issue-3113",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Black doesn't wrap functions with parameter comments",
+     "state": "closed",
+     "opened_at": "2022-06-08T03:59:30Z",
+     "closed_at": "2026-10-07T17:22:16Z"
+    }
+   },
+   {
+    "id": "issue-3210",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "string_processing: Worse formatting of assert",
+     "state": "closed",
+     "opened_at": "2022-08-05T04:44:58Z",
+     "closed_at": "2026-12-03T23:51:52Z"
+    }
+   },
+   {
+    "id": "@dev-108",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-108"
+    }
+   },
+   {
+    "id": "issue-3268",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Trailing comma gives newline on wrong expressions",
+     "state": "closed",
+     "opened_at": "2022-09-12T06:57:41Z",
+     "closed_at": "2026-10-01T15:37:11Z"
+    }
+   },
+   {
+    "id": "@dev-171",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-171"
+    }
+   },
+   {
+    "id": "issue-3324",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Consider not wrapping a single import when the line is too long",
+     "state": "closed",
+     "opened_at": "2022-10-10T18:14:03Z",
+     "closed_at": "2026-11-19T22:14:25Z"
+    }
+   },
+   {
+    "id": "@dev-101",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-101"
+    }
+   },
+   {
+    "id": "issue-3372",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "# fmt: off block is partially reformatted",
+     "state": "closed",
+     "opened_at": "2022-11-02T12:41:58Z",
+     "closed_at": "2026-10-22T23:15:17Z"
+    }
+   },
+   {
+    "id": "issue-3409",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "string_processing: reformats to exceed line length and is also ugly",
+     "state": "closed",
+     "opened_at": "2022-12-09T02:49:20Z",
+     "closed_at": "2026-11-13T21:34:22Z"
+    }
+   },
+   {
+    "id": "issue-3424",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "string_processing: Instability with line length = 8 and parenthesized string",
+     "state": "closed",
+     "opened_at": "2022-12-10T18:55:22Z",
+     "closed_at": "2026-10-24T02:00:16Z"
+    }
+   },
+   {
+    "id": "@dev-169",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-169"
+    }
+   },
+   {
+    "id": "issue-3466",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "string_processing: Extra parentheses added even when string isn't split",
+     "state": "closed",
+     "opened_at": "2022-12-20T20:01:50Z",
+     "closed_at": "2026-10-22T18:04:36Z"
+    }
+   },
+   {
+    "id": "@dev-91",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-91"
+    }
+   },
+   {
+    "id": "issue-3497",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "string_processing: Multiline string concatenated to be over line length in function argument default value",
+     "state": "closed",
+     "opened_at": "2023-01-13T20:13:11Z",
+     "closed_at": "2026-10-20T17:47:15Z"
+    }
+   },
+   {
+    "id": "@dev-94",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-94"
+    }
+   },
+   {
+    "id": "issue-3505",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "\"unindent does not match any outer indentation level\" for valid Python syntax",
+     "state": "closed",
+     "opened_at": "2023-01-19T02:35:18Z",
+     "closed_at": "2026-10-01T14:47:29Z"
+    }
+   },
+   {
+    "id": "issue-3525",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Should Black have an opinion about sequence pattern matching syntax?",
+     "state": "closed",
+     "opened_at": "2023-01-25T18:03:27Z",
+     "closed_at": "2026-11-12T18:01:15Z"
+    }
+   },
+   {
+    "id": "@dev-140",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-140"
+    }
+   },
+   {
+    "id": "issue-3526",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Github action could return number of changed/formatted files",
+     "state": "closed",
+     "opened_at": "2023-01-26T13:07:49Z",
+     "closed_at": "2026-10-03T23:08:27Z"
+    }
+   },
+   {
+    "id": "@dev-126",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-126"
+    }
+   },
+   {
+    "id": "issue-3560",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Ability to view which files black will actually run on",
+     "state": "closed",
+     "opened_at": "2023-02-10T11:15:01Z",
+     "closed_at": "2026-12-22T19:31:57Z"
+    }
+   },
+   {
+    "id": "@dev-120",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-120"
+    }
+   },
+   {
+    "id": "issue-3581",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Inference of target versions from `requires-python` config is incorrect.",
+     "state": "closed",
+     "opened_at": "2023-02-24T20:04:28Z",
+     "closed_at": "2026-12-21T22:15:53Z"
+    }
+   },
+   {
+    "id": "@dev-156",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-156"
+    }
+   },
+   {
+    "id": "issue-3664",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Multi-line raw strings do not get merged properly into a single string",
+     "state": "closed",
+     "opened_at": "2023-04-27T19:08:21Z",
+     "closed_at": "2026-10-22T16:48:12Z"
+    }
+   },
+   {
+    "id": "issue-3665",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "string_processing: duplicates comments when reformatting a multi-line call with comments in the middle",
+     "state": "closed",
+     "opened_at": "2023-04-27T21:42:41Z",
+     "closed_at": "2026-10-03T20:36:16Z"
+    }
+   },
+   {
+    "id": "@dev-93",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-93"
+    }
+   },
+   {
+    "id": "issue-3666",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "blackd hangs",
+     "state": "open",
+     "opened_at": "2023-04-28T01:02:37Z"
+    }
+   },
+   {
+    "id": "@dev-25",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-25"
+    }
+   },
+   {
+    "id": "issue-3679",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "(🎁) Remove redundant parenthesis in `getitem`/indexing operator",
+     "state": "closed",
+     "opened_at": "2023-05-04T23:42:57Z",
+     "closed_at": "2026-10-22T17:14:05Z"
+    }
+   },
+   {
+    "id": "issue-3681",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Addition of type ignore causes undesirable splitting on another line",
+     "state": "closed",
+     "opened_at": "2023-05-06T04:17:36Z",
+     "closed_at": "2026-10-10T03:46:31Z"
+    }
+   },
+   {
+    "id": "issue-3713",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "A comment before a multiplication line inside a func call makes the line unnecessarily explode",
+     "state": "closed",
+     "opened_at": "2023-05-31T05:11:41Z",
+     "closed_at": "2026-10-05T04:23:47Z"
+    }
+   },
+   {
+    "id": "@dev-77",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-77"
+    }
+   },
+   {
+    "id": "issue-3741",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Black moves same-block trailing comment inside expression wrapped with parentheses",
+     "state": "closed",
+     "opened_at": "2023-06-21T12:37:36Z",
+     "closed_at": "2026-09-22T23:50:18Z"
+    }
+   },
+   {
+    "id": "@dev-13",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-13"
+    }
+   },
+   {
+    "id": "issue-3855",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "string_processing: Error when re-flowing implicitly concatenated r-strings",
+     "state": "closed",
+     "opened_at": "2023-08-27T10:33:08Z",
+     "closed_at": "2026-10-03T18:29:30Z"
+    }
+   },
+   {
+    "id": "@dev-136",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-136"
+    }
+   },
+   {
+    "id": "issue-3869",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Failure to consistently format inline type comments on a multi-line attribute access",
+     "state": "closed",
+     "opened_at": "2023-09-09T22:34:56Z",
+     "closed_at": "2026-09-24T22:15:46Z"
+    }
+   },
+   {
+    "id": "@dev-105",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-105"
+    }
+   },
+   {
+    "id": "pr-3916",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "respect magic trailing commas in return types",
+     "state": "merged",
+     "merged_at": "2023-10-04T23:42:35Z"
+    }
+   },
+   {
+    "id": "@dev-26",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-26"
+    }
+   },
+   {
+    "id": "issue-3925",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Black 23.9.1 reformat already clean code expression and creates a line too long",
+     "state": "closed",
+     "opened_at": "2023-10-06T10:30:43Z",
+     "closed_at": "2026-10-29T21:44:43Z"
+    }
+   },
+   {
+    "id": "issue-3926",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Long string in return annotation does not get split if there's parameters",
+     "state": "closed",
+     "opened_at": "2023-10-06T13:56:38Z",
+     "closed_at": "2026-09-24T21:52:39Z"
+    }
+   },
+   {
+    "id": "issue-3954",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Wraps long unbreakable strings differently based on whether the LHS has an annotation",
+     "state": "closed",
+     "opened_at": "2023-10-18T21:12:35Z",
+     "closed_at": "2026-10-05T03:37:37Z"
+    }
+   },
+   {
+    "id": "@dev-177",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-177"
+    }
+   },
+   {
+    "id": "issue-4026",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Single line with binary operator in commented list causes additional line breaks",
+     "state": "closed",
+     "opened_at": "2023-11-06T13:04:43Z",
+     "closed_at": "2026-10-05T04:23:47Z"
+    }
+   },
+   {
+    "id": "@dev-33",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-33"
+    }
+   },
+   {
+    "id": "issue-4123",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Preview style feedback: Parenthesizing long dict, conditional, and type annotations",
+     "state": "open",
+     "opened_at": "2023-12-22T10:19:47Z"
+    }
+   },
+   {
+    "id": "issue-4231",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Remove parentheses around simple top-level expressions",
+     "state": "closed",
+     "opened_at": "2024-02-13T18:27:29Z",
+     "closed_at": "2026-10-22T17:44:45Z"
+    }
+   },
+   {
+    "id": "@dev-72",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-72"
+    }
+   },
+   {
+    "id": "issue-4420",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Newlines between classes do not get added when the last method of one ends with ellipses",
+     "state": "closed",
+     "opened_at": "2024-07-31T08:24:27Z",
+     "closed_at": "2026-10-03T18:51:21Z"
+    }
+   },
+   {
+    "id": "@dev-32",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-32"
+    }
+   },
+   {
+    "id": "issue-4523",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "`hex_codes_in_unicode_sequences`: restrictions around f-strings are too strict",
+     "state": "closed",
+     "opened_at": "2024-12-04T07:56:17Z",
+     "closed_at": "2026-10-22T16:20:51Z"
+    }
+   },
+   {
+    "id": "issue-4877",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "wrap_comprehension_in: Black preview style removes parentheses that make code harder to read",
+     "state": "closed",
+     "opened_at": "2025-11-30T21:58:28Z",
+     "closed_at": "2026-11-01T00:21:13Z"
+    }
+   },
+   {
+    "id": "@dev-78",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-78"
+    }
+   },
+   {
+    "id": "pr-4881",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "wrap_comprehension_in: Retain user's choice if there's delimiters",
+     "state": "merged",
+     "merged_at": "2026-11-01T00:21:12Z"
+    }
+   },
+   {
+    "id": "issue-4882",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Thinking about `wrap_long_dict_values_in_parens`",
+     "state": "closed",
+     "opened_at": "2025-12-04T07:15:05Z",
+     "closed_at": "2026-11-14T04:20:37Z"
+    }
+   },
+   {
+    "id": "@dev-153",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-153"
+    }
+   },
+   {
+    "id": "issue-5120",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Please consider making releases immutable",
+     "state": "closed",
+     "opened_at": "2026-05-01T14:01:35Z",
+     "closed_at": "2026-10-03T23:45:19Z"
+    }
+   },
+   {
+    "id": "@dev-31",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-31"
+    }
+   },
+   {
+    "id": "issue-5174",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Allow cache dir configuration via command-line argument",
+     "state": "closed",
+     "opened_at": "2026-06-10T14:40:26Z",
+     "closed_at": "2026-10-05T04:24:17Z"
+    }
+   },
+   {
+    "id": "@dev-81",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-81"
+    }
+   },
+   {
+    "id": "pr-5175",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Preserve prefixes outside --line-ranges",
+     "state": "merged",
+     "merged_at": "2026-09-21T16:53:07Z"
+    }
+   },
+   {
+    "id": "@dev-141",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-141"
+    }
+   },
+   {
+    "id": "issue-5216",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Potential memory optimizations",
+     "state": "closed",
+     "opened_at": "2026-07-01T18:12:15Z",
+     "closed_at": "2026-11-20T05:55:05Z"
+    }
+   },
+   {
+    "id": "@dev-152",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-152"
+    }
+   },
+   {
+    "id": "pr-5238",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Preserve blank lines before fmt-off classes",
+     "state": "merged",
+     "merged_at": "2026-07-21T22:22:54Z"
+    }
+   },
+   {
+    "id": "@dev-9",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-9"
+    }
+   },
+   {
+    "id": "pr-5259",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Format symmetric list concatenations in preview",
+     "state": "merged",
+     "merged_at": "2026-10-10T18:13:13Z"
+    }
+   },
+   {
+    "id": "@dev-95",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-95"
+    }
+   },
+   {
+    "id": "pr-5269",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix target version inference for strict-greater requires-python specifiers",
+     "state": "merged",
+     "merged_at": "2026-12-05T22:39:34Z"
+    }
+   },
+   {
+    "id": "@dev-28",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-28"
+    }
+   },
+   {
+    "id": "issue-5270",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Quadratic formatting time for chains of subscripts (7s for one 160-subscript line; attribute/call chains stay linear)",
+     "state": "closed",
+     "opened_at": "2026-07-29T06:05:49Z",
+     "closed_at": "2026-10-06T18:04:34Z"
+    }
+   },
+   {
+    "id": "pr-5296",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Refactor release process to be more automated and use immutable releases",
+     "state": "merged",
+     "merged_at": "2026-10-03T23:45:18Z"
+    }
+   },
+   {
+    "id": "@dev-57",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-57"
+    }
+   },
+   {
+    "id": "pr-5297",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Preserve type ignores in attribute chains",
+     "state": "merged",
+     "merged_at": "2026-09-24T22:15:45Z"
+    }
+   },
+   {
+    "id": "@dev-142",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-142"
+    }
+   },
+   {
+    "id": "pr-5311",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "keep async keyword with fmt: skip one-line compound statements",
+     "state": "merged",
+     "merged_at": "2026-08-19T13:00:19Z"
+    }
+   },
+   {
+    "id": "@dev-66",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-66"
+    }
+   },
+   {
+    "id": "pr-5312",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix --line-ranges inserting a blank line after a docstring",
+     "state": "merged",
+     "merged_at": "2026-08-19T00:56:53Z"
+    }
+   },
+   {
+    "id": "@dev-4",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-4"
+    }
+   },
+   {
+    "id": "issue-5328",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Formatting a dictionary with a long string and type ignore fails on --unstable",
+     "state": "closed",
+     "opened_at": "2026-08-20T11:21:51Z",
+     "closed_at": "2026-09-24T21:21:22Z"
+    }
+   },
+   {
+    "id": "pr-5329",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix a crash when `# type: ignore` is lost during formatting",
+     "state": "merged",
+     "merged_at": "2026-09-24T21:21:21Z"
+    }
+   },
+   {
+    "id": "@dev-130",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-130"
+    }
+   },
+   {
+    "id": "pr-5339",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Clarify project-root exclusion patterns",
+     "state": "merged",
+     "merged_at": "2026-09-03T20:27:07Z"
+    }
+   },
+   {
+    "id": "@dev-64",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-64"
+    }
+   },
+   {
+    "id": "issue-5379",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "`find_project_root` raises `ValueError` for sources on different Windows drives",
+     "state": "closed",
+     "opened_at": "2026-09-01T07:57:38Z",
+     "closed_at": "2026-09-24T22:51:00Z"
+    }
+   },
+   {
+    "id": "@dev-18",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-18"
+    }
+   },
+   {
+    "id": "pr-5381",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Handle UTF-8 offsets when masking notebook magics",
+     "state": "merged",
+     "merged_at": "2026-09-03T16:30:59Z"
+    }
+   },
+   {
+    "id": "@dev-7",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-7"
+    }
+   },
+   {
+    "id": "pr-5383",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Report Black's own parse failure as an internal error",
+     "state": "merged",
+     "merged_at": "2026-10-01T14:47:27Z"
+    }
+   },
+   {
+    "id": "@dev-148",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-148"
+    }
+   },
+   {
+    "id": "pr-5386",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fall back to the default configuration when sources share no project root",
+     "state": "merged",
+     "merged_at": "2026-09-24T22:50:59Z"
+    }
+   },
+   {
+    "id": "@dev-103",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-103"
+    }
+   },
+   {
+    "id": "pr-5390",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Skip symlink tests when the platform forbids creating one",
+     "state": "merged",
+     "merged_at": "2026-09-16T00:17:44Z"
+    }
+   },
+   {
+    "id": "@dev-88",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-88"
+    }
+   },
+   {
+    "id": "pr-5395",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Keep a trailing comment on optional parentheses that contain own-line comments",
+     "state": "merged",
+     "merged_at": "2026-09-22T23:50:17Z"
+    }
+   },
+   {
+    "id": "@dev-40",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-40"
+    }
+   },
+   {
+    "id": "pr-5396",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Avoid looking at __class__.__name__ in run_transformer (#2432)",
+     "state": "merged",
+     "merged_at": "2026-09-21T18:44:53Z"
+    }
+   },
+   {
+    "id": "@dev-163",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-163"
+    }
+   },
+   {
+    "id": "issue-5397",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Paired `fmt: skip` directives make a valid parenthesized if header fail to format",
+     "state": "closed",
+     "opened_at": "2026-09-13T08:30:06Z",
+     "closed_at": "2026-09-24T22:28:21Z"
+    }
+   },
+   {
+    "id": "pr-5398",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix git checkout command for Vundle in editor docs (#2781)",
+     "state": "merged",
+     "merged_at": "2026-09-24T22:26:37Z"
+    }
+   },
+   {
+    "id": "@dev-17",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-17"
+    }
+   },
+   {
+    "id": "pr-5401",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Keep paired fmt: skip comments on compound headers",
+     "state": "merged",
+     "merged_at": "2026-09-24T22:28:20Z"
+    }
+   },
+   {
+    "id": "@dev-111",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-111"
+    }
+   },
+   {
+    "id": "pr-5405",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix unparseable output for `# fmt: skip` on compound header bracket (#5402)",
+     "state": "merged",
+     "merged_at": "2026-09-22T03:14:41Z"
+    }
+   },
+   {
+    "id": "pr-5408",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Add is_formatted output to GitHub Action (#3526)",
+     "state": "merged",
+     "merged_at": "2026-10-03T23:08:26Z"
+    }
+   },
+   {
+    "id": "@dev-89",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-89"
+    }
+   },
+   {
+    "id": "pr-5411",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Don't require sys.stdout.buffer when writing formatted output or diffs",
+     "state": "merged",
+     "merged_at": "2026-09-21T22:40:59Z"
+    }
+   },
+   {
+    "id": "pr-5414",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Initialize bracket_depth in Leaf and preserve it in clone (#5214)",
+     "state": "merged",
+     "merged_at": "2026-09-21T18:46:30Z"
+    }
+   },
+   {
+    "id": "issue-5424",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Fix normalize_string_prefix not lowercasing uppercase T t-string prefix",
+     "state": "closed",
+     "opened_at": "2026-09-22T00:04:41Z",
+     "closed_at": "2026-09-22T04:55:30Z"
+    }
+   },
+   {
+    "id": "@dev-143",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-143"
+    }
+   },
+   {
+    "id": "pr-5425",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Normalize uppercase t-string prefixes in preview mode",
+     "state": "merged",
+     "merged_at": "2026-09-22T04:55:29Z"
+    }
+   },
+   {
+    "id": "@dev-34",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-34"
+    }
+   },
+   {
+    "id": "pr-5427",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix splitting stringified return annotations with parameters",
+     "state": "merged",
+     "merged_at": "2026-09-24T21:52:38Z"
+    }
+   },
+   {
+    "id": "pr-5431",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Remove redundant parentheses around lists (#608)",
+     "state": "merged",
+     "merged_at": "2026-10-10T19:47:34Z"
+    }
+   },
+   {
+    "id": "@dev-59",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-59"
+    }
+   },
+   {
+    "id": "pr-5433",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Add --cache-dir command-line option",
+     "state": "merged",
+     "merged_at": "2026-10-05T04:24:15Z"
+    }
+   },
+   {
+    "id": "pr-5434",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Don't wrap part of an unmerged implicit string concatenation in parens",
+     "state": "merged",
+     "merged_at": "2026-10-03T18:29:29Z"
+    }
+   },
+   {
+    "id": "@dev-113",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-113"
+    }
+   },
+   {
+    "id": "pr-5436",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Keep repeated unchanged lines outside selected ranges",
+     "state": "merged",
+     "merged_at": "2026-10-05T18:02:20Z"
+    }
+   },
+   {
+    "id": "@dev-104",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-104"
+    }
+   },
+   {
+    "id": "pr-5439",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix preview blank lines after a stub method",
+     "state": "merged",
+     "merged_at": "2026-10-03T18:51:19Z"
+    }
+   },
+   {
+    "id": "pr-5442",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Parenthesize expressions with parameter comments in preview (#3113)",
+     "state": "merged",
+     "merged_at": "2026-10-07T17:22:14Z"
+    }
+   },
+   {
+    "id": "@dev-106",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-106"
+    }
+   },
+   {
+    "id": "pr-5448",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Split only the magic trailing comma's brackets when trailers follow",
+     "state": "merged",
+     "merged_at": "2026-10-01T15:37:10Z"
+    }
+   },
+   {
+    "id": "pr-5449",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix duplicated comments when string_processing rewrites a line",
+     "state": "merged",
+     "merged_at": "2026-10-03T20:36:15Z"
+    }
+   },
+   {
+    "id": "pr-5450",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix superlinear runtime growth with the number of input files",
+     "state": "merged",
+     "merged_at": "2026-10-04T00:00:26Z"
+    }
+   },
+   {
+    "id": "@dev-137",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-137"
+    }
+   },
+   {
+    "id": "pr-5451",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "(pre-commit.ci) pre-commit autoupdate",
+     "state": "merged",
+     "merged_at": "2026-12-25T20:32:38Z"
+    }
+   },
+   {
+    "id": "pr-5455",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix unnecessary line breaks for expressions with comments under preview (#4026, #3713)",
+     "state": "merged",
+     "merged_at": "2026-10-05T04:23:45Z"
+    }
+   },
+   {
+    "id": "@dev-128",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-128"
+    }
+   },
+   {
+    "id": "pr-5456",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Add regression test for #3685 (#5456)",
+     "state": "merged",
+     "merged_at": "2026-10-01T14:28:40Z"
+    }
+   },
+   {
+    "id": "@dev-90",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-90"
+    }
+   },
+   {
+    "id": "issue-5460",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Black changes the value of a docstring containing a form feed",
+     "state": "closed",
+     "opened_at": "2026-09-30T22:35:38Z",
+     "closed_at": "2026-10-04T01:03:45Z"
+    }
+   },
+   {
+    "id": "pr-5461",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Do not split a docstring on non-newline characters",
+     "state": "merged",
+     "merged_at": "2026-10-04T01:03:44Z"
+    }
+   },
+   {
+    "id": "@dev-107",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-107"
+    }
+   },
+   {
+    "id": "issue-5463",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "fmt: skip on a bracketed ternary turns the tuple into a call",
+     "state": "closed",
+     "opened_at": "2026-10-01T15:16:42Z",
+     "closed_at": "2026-10-01T15:55:29Z"
+    }
+   },
+   {
+    "id": "pr-5464",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix fmt: skip turning a bracketed ternary into a call",
+     "state": "merged",
+     "merged_at": "2026-10-01T15:55:28Z"
+    }
+   },
+   {
+    "id": "issue-5470",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "force-exclude doesnt apply when the file path has .. in it",
+     "state": "closed",
+     "opened_at": "2026-10-02T11:19:41Z",
+     "closed_at": "2026-10-03T21:30:53Z"
+    }
+   },
+   {
+    "id": "pr-5471",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix --force-exclude for paths containing ..",
+     "state": "merged",
+     "merged_at": "2026-10-03T21:30:52Z"
+    }
+   },
+   {
+    "id": "pr-5472",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Expand guidance for adopting Black in existing projects",
+     "state": "merged",
+     "merged_at": "2026-10-29T17:42:16Z"
+    }
+   },
+   {
+    "id": "pr-5473",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Avoid unnecessary parens for unbreakable RHS in assignments (#3954)",
+     "state": "merged",
+     "merged_at": "2026-10-05T03:37:35Z"
+    }
+   },
+   {
+    "id": "issue-5474",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Check passes on unformatted file after running with line ranges",
+     "state": "closed",
+     "opened_at": "2026-10-03T07:28:28Z",
+     "closed_at": "2026-10-05T17:32:34Z"
+    }
+   },
+   {
+    "id": "pr-5475",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Avoid quadratic runtime in right_hand_split_with_omits on long lines (#5270)",
+     "state": "merged",
+     "merged_at": "2026-10-06T18:04:33Z"
+    }
+   },
+   {
+    "id": "pr-5476",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix check passing after a line ranges run",
+     "state": "merged",
+     "merged_at": "2026-10-05T17:32:32Z"
+    }
+   },
+   {
+    "id": "issue-5486",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Removing leading blank lines can move a coding cookie onto line 1 and change how the file is decoded",
+     "state": "closed",
+     "opened_at": "2026-10-05T09:33:40Z",
+     "closed_at": "2026-10-06T17:02:11Z"
+    }
+   },
+   {
+    "id": "pr-5487",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Keep an ignored encoding declaration off the first two lines",
+     "state": "merged",
+     "merged_at": "2026-10-06T17:02:09Z"
+    }
+   },
+   {
+    "id": "@dev-30",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-30"
+    }
+   },
+   {
+    "id": "issue-5488",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Black goes over line-length limit when wrapping long dicts in already long line",
+     "state": "closed",
+     "opened_at": "2026-10-05T19:52:11Z",
+     "closed_at": "2026-10-06T18:07:19Z"
+    }
+   },
+   {
+    "id": "pr-5492",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Keep the parentheses around a right-hand side when a dict value's parentheses are made invisible",
+     "state": "merged",
+     "merged_at": "2026-10-06T18:07:18Z"
+    }
+   },
+   {
+    "id": "pr-5496",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix #3679: Remove redundant parentheses in getitem/indexing operators",
+     "state": "merged",
+     "merged_at": "2026-10-22T17:14:04Z"
+    }
+   },
+   {
+    "id": "pr-5498",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Avoid splitting trailers when earlier bracket split exceeds length due to comments (#3681)",
+     "state": "merged",
+     "merged_at": "2026-10-10T03:46:30Z"
+    }
+   },
+   {
+    "id": "pr-5499",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Enable cache when running with --diff (#1145)",
+     "state": "merged",
+     "merged_at": "2026-10-10T18:26:26Z"
+    }
+   },
+   {
+    "id": "pr-5513",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Avoid OSError: AF_UNIX path too long for multiprocessing manager when running --diff (#2105)",
+     "state": "merged",
+     "merged_at": "2026-10-22T16:47:14Z"
+    }
+   },
+   {
+    "id": "@dev-146",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-146"
+    }
+   },
+   {
+    "id": "pr-5515",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Merge short raw strings in unstable string processing",
+     "state": "merged",
+     "merged_at": "2026-10-22T16:48:11Z"
+    }
+   },
+   {
+    "id": "pr-5516",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Remove parentheses around simple top-level expressions (#4231)",
+     "state": "merged",
+     "merged_at": "2026-10-22T17:44:43Z"
+    }
+   },
+   {
+    "id": "@dev-45",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-45"
+    }
+   },
+   {
+    "id": "pr-5518",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix preview splitting of commented method chains",
+     "state": "merged",
+     "merged_at": "2026-11-20T05:40:59Z"
+    }
+   },
+   {
+    "id": "@dev-69",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-69"
+    }
+   },
+   {
+    "id": "pr-5521",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix string_processing crash on strings in collections at small line lengths",
+     "state": "merged",
+     "merged_at": "2026-10-24T02:00:14Z"
+    }
+   },
+   {
+    "id": "issue-5524",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "--line-ranges puts the next statement inside the comment after a comment only fmt: off block",
+     "state": "closed",
+     "opened_at": "2026-10-12T05:48:28Z",
+     "closed_at": "2026-10-24T01:40:55Z"
+    }
+   },
+   {
+    "id": "pr-5525",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix --line-ranges swallowing code after comment only fmt: off blocks",
+     "state": "merged",
+     "merged_at": "2026-10-24T01:40:54Z"
+    }
+   },
+   {
+    "id": "pr-5526",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Normalize hex codes in unicode escape sequences in f-strings (#4523)",
+     "state": "merged",
+     "merged_at": "2026-10-22T16:20:50Z"
+    }
+   },
+   {
+    "id": "issue-5529",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Force-excluded stdin input is not echoed back unchanged",
+     "state": "closed",
+     "opened_at": "2026-10-13T10:48:45Z",
+     "closed_at": "2026-10-20T17:46:55Z"
+    }
+   },
+   {
+    "id": "pr-5530",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Echo force-excluded stdin input unchanged",
+     "state": "merged",
+     "merged_at": "2026-10-20T17:46:54Z"
+    }
+   },
+   {
+    "id": "pr-5533",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix lambda turned into a tuple by a comment in its default",
+     "state": "merged",
+     "merged_at": "2026-10-22T17:01:41Z"
+    }
+   },
+   {
+    "id": "issue-5536",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Lambda becomes a tuple when its default has a standalone comment",
+     "state": "closed",
+     "opened_at": "2026-10-13T23:27:38Z",
+     "closed_at": "2026-10-22T17:01:43Z"
+    }
+   },
+   {
+    "id": "@dev-24",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-24"
+    }
+   },
+   {
+    "id": "pr-5537",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Walk gitignored directories when negation patterns exist",
+     "state": "open"
+    }
+   },
+   {
+    "id": "pr-5539",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Remove redundant parentheses around operands in comparison expressions (#2581)",
+     "state": "merged",
+     "merged_at": "2026-10-22T23:07:52Z"
+    }
+   },
+   {
+    "id": "issue-5541",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "black --check exits 0 and prints All done when a multi file run is interrupted",
+     "state": "closed",
+     "opened_at": "2026-10-14T10:38:21Z",
+     "closed_at": "2026-10-20T23:15:07Z"
+    }
+   },
+   {
+    "id": "pr-5542",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Don't report success when a multi-file run is interrupted",
+     "state": "merged",
+     "merged_at": "2026-10-20T23:15:06Z"
+    }
+   },
+   {
+    "id": "pr-5544",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Avoid adding redundant parentheses around unsplittable strings (#3466)",
+     "state": "merged",
+     "merged_at": "2026-10-22T18:04:35Z"
+    }
+   },
+   {
+    "id": "@dev-46",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-46"
+    }
+   },
+   {
+    "id": "pr-5558",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Don't strip parens that protect merged strings in function argument defaults",
+     "state": "merged",
+     "merged_at": "2026-10-20T17:47:14Z"
+    }
+   },
+   {
+    "id": "@dev-52",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-52"
+    }
+   },
+   {
+    "id": "pr-5562",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Split long strings after overloaded operators in string_processing",
+     "state": "merged",
+     "merged_at": "2026-10-23T16:23:17Z"
+    }
+   },
+   {
+    "id": "@dev-145",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-145"
+    }
+   },
+   {
+    "id": "issue-5567",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Cannot parse `f(*x for x in y)` (PEP 798 unpacking in a generator passed as the only call argument)",
+     "state": "closed",
+     "opened_at": "2026-10-19T09:19:47Z",
+     "closed_at": "2026-10-20T16:32:51Z"
+    }
+   },
+   {
+    "id": "pr-5568",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Parse unpacking in a generator passed as the only call argument (PEP 798)",
+     "state": "merged",
+     "merged_at": "2026-10-20T16:32:49Z"
+    }
+   },
+   {
+    "id": "@dev-61",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-61"
+    }
+   },
+   {
+    "id": "pr-5585",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Keep comments that end a fmt: off region inside brackets verbatim",
+     "state": "merged",
+     "merged_at": "2026-10-22T23:15:16Z"
+    }
+   },
+   {
+    "id": "pr-5627",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "wrap_long_dict_values_in_parens: Respect user choice if no delimiters",
+     "state": "merged",
+     "merged_at": "2026-11-14T04:20:35Z"
+    }
+   },
+   {
+    "id": "pr-5634",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Preserve trailing blank lines at EOF in unclosed fmt: off blocks (#496)",
+     "state": "merged",
+     "merged_at": "2026-10-28T19:18:12Z"
+    }
+   },
+   {
+    "id": "pr-5637",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Warn before formatting the filesystem root",
+     "state": "merged",
+     "merged_at": "2026-10-29T14:14:09Z"
+    }
+   },
+   {
+    "id": "@dev-38",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-38"
+    }
+   },
+   {
+    "id": "pr-5638",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Keep optional parens for commented assignment RHS",
+     "state": "merged",
+     "merged_at": "2026-10-29T21:44:42Z"
+    }
+   },
+   {
+    "id": "@dev-27",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-27"
+    }
+   },
+   {
+    "id": "pr-5646",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Remove redundant parentheses around yields of tuples",
+     "state": "merged",
+     "merged_at": "2026-11-01T16:56:20Z"
+    }
+   },
+   {
+    "id": "issue-5658",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Setting the 2027 stable style",
+     "state": "open",
+     "opened_at": "2026-11-03T23:31:36Z"
+    }
+   },
+   {
+    "id": "@dev-12",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-12"
+    }
+   },
+   {
+    "id": "pr-5660",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Keep commented expressions together when the comment trails the expression (preview)",
+     "state": "merged",
+     "merged_at": "2026-11-19T22:15:41Z"
+    }
+   },
+   {
+    "id": "@dev-3",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-3"
+    }
+   },
+   {
+    "id": "issue-5663",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Reject non-positive --line-length values instead of silently accepting them",
+     "state": "closed",
+     "opened_at": "2026-11-05T09:50:59Z",
+     "closed_at": "2026-11-12T18:41:43Z"
+    }
+   },
+   {
+    "id": "pr-5664",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Reject non-positive --line-length values",
+     "state": "merged",
+     "merged_at": "2026-11-12T18:41:41Z"
+    }
+   },
+   {
+    "id": "@dev-124",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-124"
+    }
+   },
+   {
+    "id": "pr-5666",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Keep parens around comparison operands with string trailers",
+     "state": "merged",
+     "merged_at": "2026-11-13T21:34:21Z"
+    }
+   },
+   {
+    "id": "@dev-62",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-62"
+    }
+   },
+   {
+    "id": "pr-5669",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Keep long single-name from imports on one line in preview",
+     "state": "merged",
+     "merged_at": "2026-11-19T22:14:23Z"
+    }
+   },
+   {
+    "id": "@dev-60",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-60"
+    }
+   },
+   {
+    "id": "pr-5673",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Parenthesize one-item sequence patterns in case statements",
+     "state": "merged",
+     "merged_at": "2026-11-12T18:01:13Z"
+    }
+   },
+   {
+    "id": "@dev-74",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-74"
+    }
+   },
+   {
+    "id": "issue-5684",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "INTERNAL ERROR when redundant parentheses are removed and two `# type: ignore` comments end up on one line",
+     "state": "closed",
+     "opened_at": "2026-11-11T22:41:38Z",
+     "closed_at": "2026-11-12T23:01:17Z"
+    }
+   },
+   {
+    "id": "@dev-98",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-98"
+    }
+   },
+   {
+    "id": "pr-5686",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix crash when removing parentheses would merge two type-ignore comments",
+     "state": "merged",
+     "merged_at": "2026-11-12T23:01:15Z"
+    }
+   },
+   {
+    "id": "@dev-47",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-47"
+    }
+   },
+   {
+    "id": "pr-5687",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Preserve whitespace in doctest docstrings",
+     "state": "merged",
+     "merged_at": "2026-11-16T18:51:40Z"
+    }
+   },
+   {
+    "id": "@dev-19",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-19"
+    }
+   },
+   {
+    "id": "pr-5690",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Add blackd-format, a standard-library command-line client for blackd",
+     "state": "merged",
+     "merged_at": "2026-11-27T21:47:03Z"
+    }
+   },
+   {
+    "id": "@dev-10",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-10"
+    }
+   },
+   {
+    "id": "issue-5702",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "--line-ranges inserts blank lines into top-level async statements with # fmt: skip headers",
+     "state": "closed",
+     "opened_at": "2026-11-17T08:38:10Z",
+     "closed_at": "2026-11-17T21:59:19Z"
+    }
+   },
+   {
+    "id": "pr-5703",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix --line-ranges inserting blank lines in async statements with # fmt: skip headers",
+     "state": "merged",
+     "merged_at": "2026-11-17T21:59:17Z"
+    }
+   },
+   {
+    "id": "@dev-75",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-75"
+    }
+   },
+   {
+    "id": "pr-5705",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Keep trailing comments on the string line when only the comment is too long in string_processing",
+     "state": "open"
+    }
+   },
+   {
+    "id": "issue-5708",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "# fmt: skip inside f-string and t-string replacement fields drops the following newline and produces invalid code",
+     "state": "closed",
+     "opened_at": "2026-11-18T06:34:54Z",
+     "closed_at": "2026-12-03T18:44:39Z"
+    }
+   },
+   {
+    "id": "@dev-42",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-42"
+    }
+   },
+   {
+    "id": "pr-5714",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Add --show-files to list the files Black would format",
+     "state": "merged",
+     "merged_at": "2026-12-22T19:31:56Z"
+    }
+   },
+   {
+    "id": "@dev-49",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-49"
+    }
+   },
+   {
+    "id": "pr-5715",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Optimize memory usage with __slots__ on blib2to3 pytree Base, Node, and Leaf (#5216)",
+     "state": "merged",
+     "merged_at": "2026-11-20T05:55:03Z"
+    }
+   },
+   {
+    "id": "@dev-159",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-159"
+    }
+   },
+   {
+    "id": "issue-5721",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "`code` key in `(tool.black)` pyproject.toml is accepted and hijacks normal runs",
+     "state": "closed",
+     "opened_at": "2026-11-21T00:11:51Z",
+     "closed_at": "2026-12-01T21:26:08Z"
+    }
+   },
+   {
+    "id": "@dev-15",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-15"
+    }
+   },
+   {
+    "id": "pr-5728",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Preserve newlines around fmt: skip in f-string and t-string fields",
+     "state": "merged",
+     "merged_at": "2026-12-03T18:44:38Z"
+    }
+   },
+   {
+    "id": "@dev-70",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-70"
+    }
+   },
+   {
+    "id": "pr-5729",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Align the first call in preview method chains",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-133",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-133"
+    }
+   },
+   {
+    "id": "pr-5735",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Preview split standalone boolean expressions",
+     "state": "merged",
+     "merged_at": "2026-12-01T21:10:51Z"
+    }
+   },
+   {
+    "id": "@dev-87",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-87"
+    }
+   },
+   {
+    "id": "pr-5748",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Reject the code key in pyproject.toml",
+     "state": "merged",
+     "merged_at": "2026-12-01T21:26:06Z"
+    }
+   },
+   {
+    "id": "@dev-86",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-86"
+    }
+   },
+   {
+    "id": "issue-5769",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "blackd-format formats .pyi files using regular Python style by default",
+     "state": "closed",
+     "opened_at": "2026-11-29T08:51:26Z",
+     "closed_at": "2026-12-01T20:52:00Z"
+    }
+   },
+   {
+    "id": "pr-5771",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Infer pyi mode from .pyi filenames in blackd-format",
+     "state": "merged",
+     "merged_at": "2026-12-01T20:51:58Z"
+    }
+   },
+   {
+    "id": "pr-5772",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix nested .gitignore negation re-including an ancestor-excluded path",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-147",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-147"
+    }
+   },
+   {
+    "id": "issue-5776",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "blackd accepts a zero or negative `X-Line-Length` header, unlike `--line-length`",
+     "state": "closed",
+     "opened_at": "2026-11-30T14:06:27Z",
+     "closed_at": "2026-12-01T21:08:25Z"
+    }
+   },
+   {
+    "id": "@dev-158",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-158"
+    }
+   },
+   {
+    "id": "pr-5777",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Reject non-positive line lengths in blackd",
+     "state": "merged",
+     "merged_at": "2026-12-01T21:08:23Z"
+    }
+   },
+   {
+    "id": "issue-5784",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Black crashes with a raw traceback on malformed pyproject.toml instead of a clean error",
+     "state": "closed",
+     "opened_at": "2026-12-03T02:00:42Z",
+     "closed_at": "2026-12-03T17:23:41Z"
+    }
+   },
+   {
+    "id": "@dev-63",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-63"
+    }
+   },
+   {
+    "id": "pr-5785",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix crash when auto-discovering malformed pyproject.toml",
+     "state": "merged",
+     "merged_at": "2026-12-03T17:23:39Z"
+    }
+   },
+   {
+    "id": "@dev-21",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-21"
+    }
+   },
+   {
+    "id": "pr-5787",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Preserve parenthesized string operands before comparisons",
+     "state": "merged",
+     "merged_at": "2026-12-03T23:51:50Z"
+    }
+   },
+   {
+    "id": "@dev-5",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-5"
+    }
+   },
+   {
+    "id": "pr-5801",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Wrap long keyword argument values in parentheses in preview style",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-23",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-23"
+    }
+   },
+   {
+    "id": "issue-5802",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "stable style change in 26.10.0: long string return annotations don't get wrapped in parentheses anymore",
+     "state": "closed",
+     "opened_at": "2026-12-05T17:37:38Z",
+     "closed_at": "2026-12-06T02:47:51Z"
+    }
+   },
+   {
+    "id": "pr-5805",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Don't normalize parens around splittable long string return types in stable",
+     "state": "merged",
+     "merged_at": "2026-12-06T02:47:51Z"
+    }
+   },
+   {
+    "id": "issue-5811",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "AttributeError when pyproject.toml has a non-table `project` value next to (tool.black)",
+     "state": "closed",
+     "opened_at": "2026-12-06T14:46:39Z",
+     "closed_at": "2026-12-07T01:46:13Z"
+    }
+   },
+   {
+    "id": "@dev-127",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-127"
+    }
+   },
+   {
+    "id": "pr-5812",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Report non-table project metadata as a configuration error",
+     "state": "merged",
+     "merged_at": "2026-12-07T01:46:12Z"
+    }
+   },
+   {
+    "id": "@dev-83",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-83"
+    }
+   },
+   {
+    "id": "pr-5819",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Bump wcwidth from 0.2.14 to 0.9.6",
+     "state": "open"
+    }
+   },
+   {
+    "id": "pr-5839",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Only hug comparators if splitting before it requires wrapping",
+     "state": "merged",
+     "merged_at": "2026-12-25T23:28:45Z"
+    }
+   },
+   {
+    "id": "@dev-135",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-135"
+    }
+   },
+   {
+    "id": "pr-5841",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Test the lowest supported dependency versions in CI",
+     "state": "merged",
+     "merged_at": "2026-12-21T20:55:09Z"
+    }
+   },
+   {
+    "id": "@dev-55",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-55"
+    }
+   },
+   {
+    "id": "pr-5845",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Split long plain attribute chains in preview mode",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-161",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-161"
+    }
+   },
+   {
+    "id": "pr-5850",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Respect .gitignore files between the project root and a source directory",
+     "state": "open"
+    }
+   },
+   {
+    "id": "pr-5856",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "wrap_comprehension_in: Keep parentheses for single-operator expressions",
+     "state": "merged",
+     "merged_at": "2026-12-25T20:46:06Z"
+    }
+   },
+   {
+    "id": "@dev-11",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-11"
+    }
+   },
+   {
+    "id": "pr-5861",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix --line-ranges producing invalid code when a fmt: off/on pair hides an else clause",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-170",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-170"
+    }
+   },
+   {
+    "id": "pr-5862",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Keep trailing comments on their lines in attribute chains",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-79",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-79"
+    }
+   },
+   {
+    "id": "pr-5881",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Keep the indentation of brackets with a comment before an empty fmt: off/on block",
+     "state": "open"
+    }
+   },
+   {
+    "id": "pr-5885",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Keep two blank lines before a fmt: off class after imports when comments precede it (preview)",
+     "state": "merged",
+     "merged_at": "2026-12-25T18:57:38Z"
+    }
+   },
+   {
+    "id": "@dev-167",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-167"
+    }
+   },
+   {
+    "id": "pr-5886",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix PermissionError crash on Windows network drives",
+     "state": "merged",
+     "merged_at": "2026-12-22T18:18:49Z"
+    }
+   },
+   {
+    "id": "@dev-84",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-84"
+    }
+   },
+   {
+    "id": "pr-5889",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Add test for yielding a tuple with a long string (preview)",
+     "state": "merged",
+     "merged_at": "2026-12-19T23:29:56Z"
+    }
+   },
+   {
+    "id": "@dev-85",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-85"
+    }
+   },
+   {
+    "id": "pr-5898",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Treat malformed cache payloads as a cache miss",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-168",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-168"
+    }
+   },
+   {
+    "id": "issue-5905",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Raw string merge from #5515 oscillates between two layouts under `--unstable`",
+     "state": "closed",
+     "opened_at": "2026-12-20T11:20:41Z",
+     "closed_at": "2026-12-23T00:19:04Z"
+    }
+   },
+   {
+    "id": "@dev-157",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-157"
+    }
+   },
+   {
+    "id": "pr-5922",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Stabilize optional parentheses after merging raw string arguments",
+     "state": "merged",
+     "merged_at": "2026-12-23T00:19:03Z"
+    }
+   },
+   {
+    "id": "@dev-173",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-173"
+    }
+   },
+   {
+    "id": "pr-5926",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Keep parentheses around implicitly concatenated strings when hugging brackets",
+     "state": "merged",
+     "merged_at": "2026-12-25T23:26:34Z"
+    }
+   },
+   {
+    "id": "@dev-29",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-29"
+    }
+   },
+   {
+    "id": "issue-5932",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "blackd-format rewrites a Jupyter notebook and leaves invalid JSON",
+     "state": "closed",
+     "opened_at": "2026-12-23T01:36:23Z",
+     "closed_at": "2026-12-23T01:49:51Z"
+    }
+   },
+   {
+    "id": "issue-5933",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "parse_pyproject_toml returns old options after pyproject.toml changes",
+     "state": "closed",
+     "opened_at": "2026-12-23T01:36:25Z",
+     "closed_at": "2026-12-23T01:50:45Z"
+    }
+   },
+   {
+    "id": "pr-5934",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Reject Jupyter notebooks in blackd-format",
+     "state": "merged",
+     "merged_at": "2026-12-23T01:49:50Z"
+    }
+   },
+   {
+    "id": "pr-5935",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Read pyproject.toml on each parse_pyproject_toml call",
+     "state": "merged",
+     "merged_at": "2026-12-23T01:50:44Z"
+    }
+   },
+   {
+    "id": "@dev-112",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-112"
+    }
+   },
+   {
+    "id": "pr-5936",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fall back to default cache dir when BLACK_CACHE_DIR is empty",
+     "state": "merged",
+     "merged_at": "2026-12-25T23:28:55Z"
+    }
+   },
+   {
+    "id": "pr-5937",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Report original line number for --code parse errors with --skip-source-first-line",
+     "state": "merged",
+     "merged_at": "2026-12-25T23:17:40Z"
+    }
+   },
+   {
+    "id": "pr-5938",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "blackd: include X-Ignore-Fmt-Comments in CORS allow_headers",
+     "state": "merged",
+     "merged_at": "2026-12-25T23:17:20Z"
+    }
+   },
+   {
+    "id": "@dev-162",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-162"
+    }
+   },
+   {
+    "id": "pr-5943",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix crash when removing parentheses merges type: ignore comments",
+     "state": "open"
+    }
+   },
+   {
+    "id": "pr-5945",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Retain spaces within split power operator chains",
+     "state": "merged",
+     "merged_at": "2026-12-25T23:57:25Z"
+    }
+   },
+   {
+    "id": "pr-5946",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Keep parentheses around tuples as-written",
+     "state": "merged",
+     "merged_at": "2026-12-25T23:33:12Z"
+    }
+   },
+   {
+    "id": "@dev-80",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-80"
+    }
+   },
+   {
+    "id": "issue-5947",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "pathspec 1.2.0rc1",
+     "state": "closed",
+     "opened_at": "2026-12-24T03:55:25Z",
+     "closed_at": "2026-12-25T20:46:29Z"
+    }
+   },
+   {
+    "id": "@dev-20",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-20"
+    }
+   },
+   {
+    "id": "pr-5948",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix crash on `# fmt: skip` after a one-liner with a backslash in its header",
+     "state": "open"
+    }
+   },
+   {
+    "id": "pr-5950",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Recognize strings starting with `\\n` in `split_implicit_string_concatenations_at_newlines`",
+     "state": "merged",
+     "merged_at": "2026-12-25T23:52:03Z"
+    }
+   },
+   {
+    "id": "@dev-175",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-175"
+    }
+   },
+   {
+    "id": "pr-5951",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix crash on `# type: ignore` comments after adjacent tokens",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-37",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-37"
+    }
+   },
+   {
+    "id": "pr-5953",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Support parenthesized version specifiers in the GitHub Action",
+     "state": "merged",
+     "merged_at": "2026-12-25T18:12:07Z"
+    }
+   },
+   {
+    "id": "@dev-36",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-36"
+    }
+   },
+   {
+    "id": "pr-5955",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Cap pathspec<2 and handle bare '!' change in pathspec 1.2",
+     "state": "merged",
+     "merged_at": "2026-12-25T20:46:28Z"
+    }
+   },
+   {
+    "id": "@dev-76",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-76"
+    }
+   },
+   {
+    "id": "issue-5958",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Fix version normalization and raw-string splitting edge cases",
+     "state": "closed",
+     "opened_at": "2026-12-24T20:46:01Z",
+     "closed_at": "2026-12-25T20:42:31Z"
+    }
+   },
+   {
+    "id": "pr-5959",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix version and raw string edge cases",
+     "state": "merged",
+     "merged_at": "2026-12-25T20:42:30Z"
+    }
+   },
+   {
+    "id": "pr-5961",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Don't unwrap names that could trigger automagics or autocalls in Jupyter notebooks",
+     "state": "merged",
+     "merged_at": "2026-12-25T23:49:19Z"
+    }
+   },
+   {
+    "id": "pr-5962",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Expand expressions with comments between",
+     "state": "merged",
+     "merged_at": "2026-12-25T23:47:53Z"
+    }
+   },
+   {
+    "id": "@dev-117",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-117"
+    }
+   },
+   {
+    "id": "pr-5964",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix crash on `# fmt: skip` after a multiline `match` header",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-131",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-131"
+    }
+   },
+   {
+    "id": "pr-5965",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Collapse repeated parentheses in preview style",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-176",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-176"
+    }
+   },
+   {
+    "id": "pr-5966",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix crash on `# fmt: skip` with backslash continuations and semicolons",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-154",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-154"
+    }
+   },
+   {
+    "id": "pr-5967",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Keep marks and the cursor in place when formatting in Vim",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-43",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-43"
+    }
+   },
+   {
+    "id": "issue-5968",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Preview style: long list inside comprehension unnecessarily converted to item-per-line format",
+     "state": "closed",
+     "opened_at": "2026-12-25T11:02:49Z",
+     "closed_at": "2026-12-26T00:59:16Z"
+    }
+   },
+   {
+    "id": "@dev-53",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-53"
+    }
+   },
+   {
+    "id": "pr-5969",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Avoid expanding short list RHS in preview comparator formatting",
+     "state": "closed"
+    }
+   },
+   {
+    "id": "@dev-51",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-51"
+    }
+   },
+   {
+    "id": "pr-5970",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "fix(cache): clean up temporary file when Cache.write fails",
+     "state": "merged",
+     "merged_at": "2026-12-25T19:20:45Z"
+    }
+   },
+   {
+    "id": "@dev-151",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-151"
+    }
+   },
+   {
+    "id": "pr-5973",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix string_processing stripping call parens on literal and ellipsis callees",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-41",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-41"
+    }
+   },
+   {
+    "id": "pr-5974",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Ignore empty NO_COLOR environment variable",
+     "state": "merged",
+     "merged_at": "2026-12-25T23:34:05Z"
+    }
+   },
+   {
+    "id": "@dev-116",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-116"
+    }
+   },
+   {
+    "id": "pr-5975",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Add `--project-root` option to specify the project root",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-134",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-134"
+    }
+   },
+   {
+    "id": "pr-5976",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Keep trailers after a magic trailing comma when the line ends with a comment",
+     "state": "merged",
+     "merged_at": "2026-12-25T23:52:38Z"
+    }
+   },
+   {
+    "id": "@dev-129",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-129"
+    }
+   },
+   {
+    "id": "pr-5977",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix crash on comments inside a bracketed comprehension target",
+     "state": "open"
+    }
+   },
+   {
+    "id": "pr-5978",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Don't hug dictionary operands if they already fit on one line",
+     "state": "merged",
+     "merged_at": "2026-12-26T00:50:51Z"
+    }
+   },
+   {
+    "id": "issue-5979",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "`required-version` specifiers accepted by the GitHub Action are rejected by Black",
+     "state": "open",
+     "opened_at": "2026-12-26T01:00:08Z"
+    }
+   },
+   {
+    "id": "pr-5980",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Keep comments with their item when removing parentheses in subscripts",
+     "state": "merged",
+     "merged_at": "2026-12-26T02:37:01Z"
+    }
+   },
+   {
+    "id": "pr-5981",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix unusable --diff output for files with a byte order mark",
+     "state": "merged",
+     "merged_at": "2026-12-26T02:31:19Z"
+    }
+   },
+   {
+    "id": "pr-5982",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Report notebooks without the expected structure in a readable error",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-174",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-174"
+    }
+   },
+   {
+    "id": "pr-5983",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Handle bare carriage returns with --skip-source-first-line",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-73",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-73"
+    }
+   },
+   {
+    "id": "pr-5984",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Accept PEP 440 version specifiers in --required-version",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-56",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-56"
+    }
+   },
+   {
+    "id": "pr-5985",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix crash on a comment in a trailer after a magic trailing comma",
+     "state": "open"
+    }
+   },
+   {
+    "id": "pr-5986",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Keep comments in order when moving them before an operator",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-67",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-67"
+    }
+   },
+   {
+    "id": "issue-5987",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Preview: crash when several comparison operands have parentheses split over lines",
+     "state": "open",
+     "opened_at": "2026-12-26T03:04:04Z"
+    }
+   },
+   {
+    "id": "@dev-96",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-96"
+    }
+   },
+   {
+    "id": "pr-5988",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Point the caret in parse errors at the unexpected token",
+     "state": "open"
+    }
+   },
+   {
+    "id": "pr-5989",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix crash on several comparison operands in multiline parentheses",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-118",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-118"
+    }
+   },
+   {
+    "id": "pr-5990",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Process repeated file paths only once in blackd-format",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-150",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-150"
+    }
+   },
+   {
+    "id": "pr-5991",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Respect g:black_target_version in the Vim plugin",
+     "state": "open"
+    }
+   },
+   {
+    "id": "pr-5992",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Avoid running out of masks for four-character IPython magics",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-92",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-92"
+    }
+   },
+   {
+    "id": "pr-5993",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix string_processing crashes on a comment line next to a string",
+     "state": "open"
+    }
+   },
+   {
+    "id": "pr-5994",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix crash on a multiline dictionary value ending with `# fmt: skip`",
+     "state": "open"
+    }
+   },
+   {
+    "id": "pr-5995",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Preserve file names in diff headers when the source uses a different encoding",
+     "state": "open"
+    }
+   },
+   {
+    "id": "pr-5996",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix `--skip-magic-trailing-comma` crash on a comment before an only item in parentheses",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-138",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-138"
+    }
+   },
+   {
+    "id": "issue-5997",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "black --check exits 0 and prints All done when a multi file run is interrupted (updated case)",
+     "state": "open",
+     "opened_at": "2026-12-26T09:06:55Z"
+    }
+   },
+   {
+    "id": "@dev-8",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-8"
+    }
+   },
+   {
+    "id": "pr-5998",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix cache hits across symlinks with different file types",
+     "state": "open"
+    }
+   },
+   {
+    "id": "pr-5999",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Preserve the UTF-8 byte order mark when formatting with blackd",
+     "state": "open"
+    }
+   },
+   {
+    "id": "pr-6000",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix crash on `# fmt: off` around parenthesized `with` content",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-125",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-125"
+    }
+   },
+   {
+    "id": "pr-6001",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "fix(concurrency): do not exit 0 when --check is interrupted after tasks complete (#5997)",
+     "state": "open"
+    }
+   },
+   {
+    "id": "pr-6002",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Preserve an LF shebang when skipping the first line of a CRLF file",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-119",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-119"
+    }
+   },
+   {
+    "id": "pr-6003",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Add Linux riscv64 mypyc wheel builds",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-1",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-1"
+    }
+   },
+   {
+    "id": "pr-6004",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Speed up BracketTracker.mark and delimiter classification",
+     "state": "open"
+    }
+   },
+   {
+    "id": "pr-6005",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Keep parentheses on long bare string comparison operands",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-172",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-172"
+    }
+   },
+   {
+    "id": "pr-6006",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Show the Jupyter install hint when --ipynb hits a missing dependency",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-166",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-166"
+    }
+   },
+   {
+    "id": "pr-6007",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix crash on a parenthesized starred `for` target with a comment",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-114",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-114"
+    }
+   },
+   {
+    "id": "issue-6008",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Crash with `--skip-magic-trailing-comma` on `a, b = await (c)`",
+     "state": "open",
+     "opened_at": "2026-12-27T20:56:39Z"
+    }
+   },
+   {
+    "id": "pr-6009",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix crash with `--skip-magic-trailing-comma` on `a, b = await (c)`",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-2",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-2"
+    }
+   },
+   {
+    "id": "pr-6010",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix multi-file diffs with one worker and a long TMPDIR",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-110",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-110"
+    }
+   },
+   {
+    "id": "pr-6011",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Ignore empty BLACK_NUM_WORKERS environment variable",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-164",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-164"
+    }
+   },
+   {
+    "id": "pr-6012",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Test root-anchored force-exclude when formatting a nested package",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-155",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-155"
+    }
+   },
+   {
+    "id": "pr-6013",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Preserve compatible-release bounds when inferring target versions",
+     "state": "open"
+    }
+   },
+   {
+    "id": "pr-6014",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Create the Vim plugin virtualenv from the real base interpreter",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-44",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-44"
+    }
+   },
+   {
+    "id": "issue-6015",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "A comment on a non-final element is merged into the trailing comment when the construct is collapsed",
+     "state": "open",
+     "opened_at": "2026-12-28T13:31:53Z"
+    }
+   },
+   {
+    "id": "@dev-35",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-35"
+    }
+   },
+   {
+    "id": "pr-6016",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Avoid formatting a file twice when it is also found in a directory",
+     "state": "open"
+    }
+   },
+   {
+    "id": "pr-6017",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix `string_processing` crash on escaped quotes in f-string replacement fields",
+     "state": "open"
+    }
+   },
+   {
+    "id": "pr-6018",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix kept parentheses in notebooks for compact code and tuples",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-50",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-50"
+    }
+   },
+   {
+    "id": "pr-6019",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Keep bracketed constructs exploded when a non-final item has a comment",
+     "state": "open"
+    }
+   },
+   {
+    "id": "pr-6020",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Keep distinct notebook cell magic settings separate in the cache",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-6",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-6"
+    }
+   },
+   {
+    "id": "pr-6021",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Reject the src key in pyproject.toml",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-16",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-16"
+    }
+   },
+   {
+    "id": "issue-6022",
+    "labels": [
+     "Issue"
+    ],
+    "props": {
+     "title": "Formatting a notebook cell re-indents the whole file",
+     "state": "open",
+     "opened_at": "2026-12-28T20:07:52Z"
+    }
+   },
+   {
+    "id": "pr-6023",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "(pre-commit.ci) pre-commit autoupdate",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-149",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-149"
+    }
+   },
+   {
+    "id": "pr-6024",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "ci: add pip cache, shallow clone, and timeout-minutes to test workflow",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-65",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-65"
+    }
+   },
+   {
+    "id": "pr-6025",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Keep short lambda defaults together when wrapping parameter annotations (preview)",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-14",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-14"
+    }
+   },
+   {
+    "id": "pr-6026",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Preserve the JSON indentation of Jupyter notebooks when formatting",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-123",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-123"
+    }
+   },
+   {
+    "id": "pr-6027",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Fix --diff patches for CRLF files",
+     "state": "open"
+    }
+   },
+   {
+    "id": "@dev-48",
+    "labels": [
+     "Person"
+    ],
+    "props": {
+     "name": "dev-48"
+    }
+   },
+   {
+    "id": "pr-6028",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Distinguish changed source lines from file headers in colored diffs",
+     "state": "open"
+    }
+   },
+   {
+    "id": "pr-6029",
+    "labels": [
+     "PR"
+    ],
+    "props": {
+     "title": "Validate file selection patterns before converting TOML scalars",
+     "state": "open"
+    }
+   },
+   {
+    "id": "CHANGES.md",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "CHANGES.md"
+    }
+   },
+   {
+    "id": "src/black/__init__.py",
+    "labels": [
+     "File"
+    ],
+    "props": {}
+   },
+   {
+    "id": "tests/test_black.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "test_black.py"
+    }
+   },
+   {
+    "id": "src/black/linegen.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "linegen.py"
+    }
+   },
+   {
+    "id": "src/black/lines.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "lines.py"
+    }
+   },
+   {
+    "id": "src/black/nodes.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "nodes.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/comments_in_lambda_default.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "comments_in_lambda_default.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/skip_magic_trailing_comma.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "skip_magic_trailing_comma.py"
+    }
+   },
+   {
+    "id": "docs/the_black_code_style/future_style.md",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "future_style.md"
+    }
+   },
+   {
+    "id": "src/black/mode.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "mode.py"
+    }
+   },
+   {
+    "id": "src/black/resources/black.schema.json",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "black.schema.json"
+    }
+   },
+   {
+    "id": "src/black/trans.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "trans.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/preview_redundant_comparison_parentheses.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "preview_redundant_comparison_parentheses.py"
+    }
+   },
+   {
+    "id": "src/black/concurrency.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "concurrency.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/preview_long_strings__edge_case.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "preview_long_strings__edge_case.py"
+    }
+   },
+   {
+    "id": "tests/test_trans.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "test_trans.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/preview_long_strings__regression.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "preview_long_strings__regression.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/long_strings__overloaded_operators.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "long_strings__overloaded_operators.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/preview_long_strings__overloaded_operators.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "preview_long_strings__overloaded_operators.py"
+    }
+   },
+   {
+    "id": "src/blib2to3/Grammar.txt",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "Grammar.txt"
+    }
+   },
+   {
+    "id": "tests/data/cases/python315.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "python315.py"
+    }
+   },
+   {
+    "id": "src/black/comments.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "comments.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/fmtonoff_comments_before_fmt_on.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "fmtonoff_comments_before_fmt_on.py"
+    }
+   },
+   {
+    "id": "src/black/brackets.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "brackets.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/preview_long_dict_values.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "preview_long_dict_values.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/preview_long_strings.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "preview_long_strings.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/preview_tstrings.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "preview_tstrings.py"
+    }
+   },
+   {
+    "id": "src/black/files.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "files.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/overlong_commented_rhs.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "overlong_commented_rhs.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/preview_redundant_yield_parentheses.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "preview_redundant_yield_parentheses.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/preview_keep_commented_expressions_together.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "preview_keep_commented_expressions_together.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/preview_keep_long_single_imports.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "preview_keep_long_single_imports.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/preview_parenthesize_one_item_sequence_patterns.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "preview_parenthesize_one_item_sequence_patterns.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/type_ignore_parenthesized_expression.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "type_ignore_parenthesized_expression.py"
+    }
+   },
+   {
+    "id": "docs/the_black_code_style/current_style.md",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "current_style.md"
+    }
+   },
+   {
+    "id": "src/black/strings.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "strings.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/docstring_doctest_custom_option.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "docstring_doctest_custom_option.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/docstring_doctest_malformed.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "docstring_doctest_malformed.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/docstring_doctest_tabs.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "docstring_doctest_tabs.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/docstring_doctest_whitespace.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "docstring_doctest_whitespace.py"
+    }
+   },
+   {
+    "id": "docs/usage_and_configuration/black_as_a_server.md",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "black_as_a_server.md"
+    }
+   },
+   {
+    "id": "pyproject.toml",
+    "labels": [
+     "File"
+    ],
+    "props": {}
+   },
+   {
+    "id": "src/blackd_format/__init__.py",
+    "labels": [
+     "File"
+    ],
+    "props": {}
+   },
+   {
+    "id": "src/blackd_format/__main__.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "__main__.py"
+    }
+   },
+   {
+    "id": "tests/test_blackd_format.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "test_blackd_format.py"
+    }
+   },
+   {
+    "id": "src/black/ranges.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "ranges.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/line_ranges_fmt_skip_async.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "line_ranges_fmt_skip_async.py"
+    }
+   },
+   {
+    "id": "tests/data/line_ranges_formatted/fmt_skip_async.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "fmt_skip_async.py"
+    }
+   },
+   {
+    "id": "docs/usage_and_configuration/the_basics.md",
+    "labels": [
+     "File"
+    ],
+    "props": {}
+   },
+   {
+    "id": "src/blib2to3/pytree.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "pytree.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/fmtskip_in_fstring.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "fmtskip_in_fstring.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/fmtskip_in_tstring.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "fmtskip_in_tstring.py"
+    }
+   },
+   {
+    "id": "scripts/generate_schema.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "generate_schema.py"
+    }
+   },
+   {
+    "id": "tests/data/invalid_code.toml",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "invalid_code.toml"
+    }
+   },
+   {
+    "id": "src/blackd/__init__.py",
+    "labels": [
+     "File"
+    ],
+    "props": {}
+   },
+   {
+    "id": "tests/test_blackd.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "test_blackd.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/preview_long_strings__comparison_operand.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "preview_long_strings__comparison_operand.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/long_strings__type_annotations.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "long_strings__type_annotations.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/preview_return_annotation_brackets_string.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "preview_return_annotation_brackets_string.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/unstable_return_annotation_brackets_string.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "unstable_return_annotation_brackets_string.py"
+    }
+   },
+   {
+    "id": ".github/workflows/test.yml",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "test.yml"
+    }
+   },
+   {
+    "id": "docs/contributing/the_basics.md",
+    "labels": [
+     "File"
+    ],
+    "props": {}
+   },
+   {
+    "id": "tests/test_ipynb.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "test_ipynb.py"
+    }
+   },
+   {
+    "id": "tox.ini",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "tox.ini"
+    }
+   },
+   {
+    "id": "tests/data/cases/preview_yield_tuple_long_string.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "preview_yield_tuple_long_string.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/preview_raw_string_oscillation.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "preview_raw_string_oscillation.py"
+    }
+   },
+   {
+    "id": "tests/data/cases/preview_raw_string_oscillation_skip_mtc.py",
+    "labels": [
+     "File"
+    ],
+    "props": {
+     "name": "preview_raw_string_oscillation_skip_mtc.py"
+    }
+   },
+   {
+    "id": "tests/data/invalid_gitignore_tests/.gitignore",
+    "labels": [
+     "File"
+    ],
+    "props": {}
+   },
+   {
+    "id": "tests/data/invalid_gitignore_tests/a.py",
+    "labels": [
+     "File"
+    ],
+    "props": {}
+   },
+   {
+    "id": "tests/data/invalid_gitignore_tests/pyproject.toml",
+    "labels": [
+     "File"
+    ],
+    "props": {}
+   },
+   {
+    "id": "tests/data/invalid_nested_gitignore_tests/a.py",
+    "labels": [
+     "File"
+    ],
+    "props": {}
+   },
+   {
+    "id": "tests/data/invalid_nested_gitignore_tests/a/.gitignore",
+    "labels": [
+     "File"
+    ],
+    "props": {}
+   },
+   {
+    "id": "tests/data/invalid_nested_gitignore_tests/a/a.py",
+    "labels": [
+     "File"
+    ],
+    "props": {}
+   },
+   {
+    "id": "tests/data/invalid_nested_gitignore_tests/pyproject.toml",
+    "labels": [
+     "File"
+    ],
+    "props": {}
+   }
+  ],
+  "edges": [
+   {
+    "src": "@dev-144",
+    "rel": "REPORTED",
+    "dst": "issue-260",
+    "props": {}
+   },
+   {
+    "src": "@dev-122",
+    "rel": "REPORTED",
+    "dst": "issue-458",
+    "props": {}
+   },
+   {
+    "src": "@dev-121",
+    "rel": "REPORTED",
+    "dst": "issue-496",
+    "props": {}
+   },
+   {
+    "src": "@dev-82",
+    "rel": "REPORTED",
+    "dst": "issue-608",
+    "props": {}
+   },
+   {
+    "src": "@dev-54",
+    "rel": "REPORTED",
+    "dst": "issue-638",
+    "props": {}
+   },
+   {
+    "src": "@dev-122",
+    "rel": "REPORTED",
+    "dst": "issue-967",
+    "props": {}
+   },
+   {
+    "src": "@dev-71",
+    "rel": "WROTE",
+    "dst": "pr-1132",
+    "props": {}
+   },
+   {
+    "src": "@dev-165",
+    "rel": "REPORTED",
+    "dst": "issue-1145",
+    "props": {}
+   },
+   {
+    "src": "@dev-22",
+    "rel": "REPORTED",
+    "dst": "issue-1553",
+    "props": {}
+   },
+   {
+    "src": "@dev-99",
+    "rel": "REPORTED",
+    "dst": "issue-1654",
+    "props": {}
+   },
+   {
+    "src": "@dev-68",
+    "rel": "REPORTED",
+    "dst": "issue-1951",
+    "props": {}
+   },
+   {
+    "src": "@dev-139",
+    "rel": "REPORTED",
+    "dst": "issue-2048",
+    "props": {}
+   },
+   {
+    "src": "@dev-58",
+    "rel": "REPORTED",
+    "dst": "issue-2105",
+    "props": {}
+   },
+   {
+    "src": "@dev-71",
+    "rel": "REPORTED",
+    "dst": "issue-2334",
+    "props": {}
+   },
+   {
+    "src": "@dev-160",
+    "rel": "REPORTED",
+    "dst": "issue-2405",
+    "props": {}
+   },
+   {
+    "src": "@dev-132",
+    "rel": "REPORTED",
+    "dst": "issue-2424",
+    "props": {}
+   },
+   {
+    "src": "@dev-102",
+    "rel": "REPORTED",
+    "dst": "issue-2581",
+    "props": {}
+   },
+   {
+    "src": "@dev-39",
+    "rel": "REPORTED",
+    "dst": "issue-2781",
+    "props": {}
+   },
+   {
+    "src": "@dev-100",
+    "rel": "REPORTED",
+    "dst": "issue-2795",
+    "props": {}
+   },
+   {
+    "src": "@dev-109",
+    "rel": "WROTE",
+    "dst": "pr-2990",
+    "props": {}
+   },
+   {
+    "src": "@dev-97",
+    "rel": "REPORTED",
+    "dst": "issue-3086",
+    "props": {}
+   },
+   {
+    "src": "@dev-115",
+    "rel": "REPORTED",
+    "dst": "issue-3113",
+    "props": {}
+   },
+   {
+    "src": "@dev-97",
+    "rel": "REPORTED",
+    "dst": "issue-3210",
+    "props": {}
+   },
+   {
+    "src": "@dev-108",
+    "rel": "REPORTED",
+    "dst": "issue-3268",
+    "props": {}
+   },
+   {
+    "src": "@dev-171",
+    "rel": "REPORTED",
+    "dst": "issue-3324",
+    "props": {}
+   },
+   {
+    "src": "@dev-101",
+    "rel": "REPORTED",
+    "dst": "issue-3372",
+    "props": {}
+   },
+   {
+    "src": "@dev-97",
+    "rel": "REPORTED",
+    "dst": "issue-3409",
+    "props": {}
+   },
+   {
+    "src": "@dev-22",
+    "rel": "REPORTED",
+    "dst": "issue-3424",
+    "props": {}
+   },
+   {
+    "src": "@dev-169",
+    "rel": "REPORTED",
+    "dst": "issue-3466",
+    "props": {}
+   },
+   {
+    "src": "@dev-91",
+    "rel": "REPORTED",
+    "dst": "issue-3497",
+    "props": {}
+   },
+   {
+    "src": "@dev-94",
+    "rel": "REPORTED",
+    "dst": "issue-3505",
+    "props": {}
+   },
+   {
+    "src": "@dev-171",
+    "rel": "REPORTED",
+    "dst": "issue-3525",
+    "props": {}
+   },
+   {
+    "src": "@dev-140",
+    "rel": "REPORTED",
+    "dst": "issue-3526",
+    "props": {}
+   },
+   {
+    "src": "@dev-126",
+    "rel": "REPORTED",
+    "dst": "issue-3560",
+    "props": {}
+   },
+   {
+    "src": "@dev-120",
+    "rel": "REPORTED",
+    "dst": "issue-3581",
+    "props": {}
+   },
+   {
+    "src": "@dev-156",
+    "rel": "REPORTED",
+    "dst": "issue-3664",
+    "props": {}
+   },
+   {
+    "src": "@dev-171",
+    "rel": "REPORTED",
+    "dst": "issue-3665",
+    "props": {}
+   },
+   {
+    "src": "@dev-93",
+    "rel": "REPORTED",
+    "dst": "issue-3666",
+    "props": {}
+   },
+   {
+    "src": "@dev-25",
+    "rel": "REPORTED",
+    "dst": "issue-3679",
+    "props": {}
+   },
+   {
+    "src": "@dev-97",
+    "rel": "REPORTED",
+    "dst": "issue-3681",
+    "props": {}
+   },
+   {
+    "src": "@dev-171",
+    "rel": "REPORTED",
+    "dst": "issue-3713",
+    "props": {}
+   },
+   {
+    "src": "@dev-77",
+    "rel": "REPORTED",
+    "dst": "issue-3741",
+    "props": {}
+   },
+   {
+    "src": "@dev-13",
+    "rel": "REPORTED",
+    "dst": "issue-3855",
+    "props": {}
+   },
+   {
+    "src": "@dev-136",
+    "rel": "REPORTED",
+    "dst": "issue-3869",
+    "props": {}
+   },
+   {
+    "src": "@dev-105",
+    "rel": "WROTE",
+    "dst": "pr-3916",
+    "props": {}
+   },
+   {
+    "src": "@dev-26",
+    "rel": "REPORTED",
+    "dst": "issue-3925",
+    "props": {}
+   },
+   {
+    "src": "@dev-105",
+    "rel": "REPORTED",
+    "dst": "issue-3926",
+    "props": {}
+   },
+   {
+    "src": "@dev-171",
+    "rel": "REPORTED",
+    "dst": "issue-3954",
+    "props": {}
+   },
+   {
+    "src": "@dev-177",
+    "rel": "REPORTED",
+    "dst": "issue-4026",
+    "props": {}
+   },
+   {
+    "src": "@dev-33",
+    "rel": "REPORTED",
+    "dst": "issue-4123",
+    "props": {}
+   },
+   {
+    "src": "@dev-22",
+    "rel": "REPORTED",
+    "dst": "issue-4231",
+    "props": {}
+   },
+   {
+    "src": "@dev-72",
+    "rel": "REPORTED",
+    "dst": "issue-4420",
+    "props": {}
+   },
+   {
+    "src": "@dev-32",
+    "rel": "REPORTED",
+    "dst": "issue-4523",
+    "props": {}
+   },
+   {
+    "src": "@dev-97",
+    "rel": "REPORTED",
+    "dst": "issue-4877",
+    "props": {}
+   },
+   {
+    "src": "@dev-78",
+    "rel": "WROTE",
+    "dst": "pr-4881",
+    "props": {}
+   },
+   {
+    "src": "@dev-97",
+    "rel": "REPORTED",
+    "dst": "issue-4882",
+    "props": {}
+   },
+   {
+    "src": "@dev-153",
+    "rel": "REPORTED",
+    "dst": "issue-5120",
+    "props": {}
+   },
+   {
+    "src": "@dev-31",
+    "rel": "REPORTED",
+    "dst": "issue-5174",
+    "props": {}
+   },
+   {
+    "src": "@dev-81",
+    "rel": "WROTE",
+    "dst": "pr-5175",
+    "props": {}
+   },
+   {
+    "src": "@dev-141",
+    "rel": "REPORTED",
+    "dst": "issue-5216",
+    "props": {}
+   },
+   {
+    "src": "@dev-152",
+    "rel": "WROTE",
+    "dst": "pr-5238",
+    "props": {}
+   },
+   {
+    "src": "@dev-9",
+    "rel": "WROTE",
+    "dst": "pr-5259",
+    "props": {}
+   },
+   {
+    "src": "@dev-95",
+    "rel": "WROTE",
+    "dst": "pr-5269",
+    "props": {}
+   },
+   {
+    "src": "@dev-28",
+    "rel": "REPORTED",
+    "dst": "issue-5270",
+    "props": {}
+   },
+   {
+    "src": "@dev-78",
+    "rel": "WROTE",
+    "dst": "pr-5296",
+    "props": {}
+   },
+   {
+    "src": "@dev-57",
+    "rel": "WROTE",
+    "dst": "pr-5297",
+    "props": {}
+   },
+   {
+    "src": "@dev-142",
+    "rel": "WROTE",
+    "dst": "pr-5311",
+    "props": {}
+   },
+   {
+    "src": "@dev-66",
+    "rel": "WROTE",
+    "dst": "pr-5312",
+    "props": {}
+   },
+   {
+    "src": "@dev-4",
+    "rel": "REPORTED",
+    "dst": "issue-5328",
+    "props": {}
+   },
+   {
+    "src": "@dev-4",
+    "rel": "WROTE",
+    "dst": "pr-5329",
+    "props": {}
+   },
+   {
+    "src": "@dev-130",
+    "rel": "WROTE",
+    "dst": "pr-5339",
+    "props": {}
+   },
+   {
+    "src": "@dev-64",
+    "rel": "REPORTED",
+    "dst": "issue-5379",
+    "props": {}
+   },
+   {
+    "src": "@dev-18",
+    "rel": "WROTE",
+    "dst": "pr-5381",
+    "props": {}
+   },
+   {
+    "src": "@dev-7",
+    "rel": "WROTE",
+    "dst": "pr-5383",
+    "props": {}
+   },
+   {
+    "src": "@dev-148",
+    "rel": "WROTE",
+    "dst": "pr-5386",
+    "props": {}
+   },
+   {
+    "src": "@dev-103",
+    "rel": "WROTE",
+    "dst": "pr-5390",
+    "props": {}
+   },
+   {
+    "src": "@dev-88",
+    "rel": "WROTE",
+    "dst": "pr-5395",
+    "props": {}
+   },
+   {
+    "src": "@dev-40",
+    "rel": "WROTE",
+    "dst": "pr-5396",
+    "props": {}
+   },
+   {
+    "src": "@dev-163",
+    "rel": "REPORTED",
+    "dst": "issue-5397",
+    "props": {}
+   },
+   {
+    "src": "@dev-40",
+    "rel": "WROTE",
+    "dst": "pr-5398",
+    "props": {}
+   },
+   {
+    "src": "@dev-17",
+    "rel": "WROTE",
+    "dst": "pr-5401",
+    "props": {}
+   },
+   {
+    "src": "@dev-111",
+    "rel": "WROTE",
+    "dst": "pr-5405",
+    "props": {}
+   },
+   {
+    "src": "@dev-40",
+    "rel": "WROTE",
+    "dst": "pr-5408",
+    "props": {}
+   },
+   {
+    "src": "@dev-89",
+    "rel": "WROTE",
+    "dst": "pr-5411",
+    "props": {}
+   },
+   {
+    "src": "@dev-40",
+    "rel": "WROTE",
+    "dst": "pr-5414",
+    "props": {}
+   },
+   {
+    "src": "@dev-78",
+    "rel": "REPORTED",
+    "dst": "issue-5424",
+    "props": {}
+   },
+   {
+    "src": "@dev-143",
+    "rel": "WROTE",
+    "dst": "pr-5425",
+    "props": {}
+   },
+   {
+    "src": "@dev-34",
+    "rel": "WROTE",
+    "dst": "pr-5427",
+    "props": {}
+   },
+   {
+    "src": "@dev-40",
+    "rel": "WROTE",
+    "dst": "pr-5431",
+    "props": {}
+   },
+   {
+    "src": "@dev-59",
+    "rel": "WROTE",
+    "dst": "pr-5433",
+    "props": {}
+   },
+   {
+    "src": "@dev-89",
+    "rel": "WROTE",
+    "dst": "pr-5434",
+    "props": {}
+   },
+   {
+    "src": "@dev-113",
+    "rel": "WROTE",
+    "dst": "pr-5436",
+    "props": {}
+   },
+   {
+    "src": "@dev-104",
+    "rel": "WROTE",
+    "dst": "pr-5439",
+    "props": {}
+   },
+   {
+    "src": "@dev-40",
+    "rel": "WROTE",
+    "dst": "pr-5442",
+    "props": {}
+   },
+   {
+    "src": "@dev-106",
+    "rel": "WROTE",
+    "dst": "pr-5448",
+    "props": {}
+   },
+   {
+    "src": "@dev-106",
+    "rel": "WROTE",
+    "dst": "pr-5449",
+    "props": {}
+   },
+   {
+    "src": "@dev-148",
+    "rel": "WROTE",
+    "dst": "pr-5450",
+    "props": {}
+   },
+   {
+    "src": "@dev-137",
+    "rel": "WROTE",
+    "dst": "pr-5451",
+    "props": {}
+   },
+   {
+    "src": "@dev-40",
+    "rel": "WROTE",
+    "dst": "pr-5455",
+    "props": {}
+   },
+   {
+    "src": "@dev-128",
+    "rel": "WROTE",
+    "dst": "pr-5456",
+    "props": {}
+   },
+   {
+    "src": "@dev-90",
+    "rel": "REPORTED",
+    "dst": "issue-5460",
+    "props": {}
+   },
+   {
+    "src": "@dev-90",
+    "rel": "WROTE",
+    "dst": "pr-5461",
+    "props": {}
+   },
+   {
+    "src": "@dev-107",
+    "rel": "REPORTED",
+    "dst": "issue-5463",
+    "props": {}
+   },
+   {
+    "src": "@dev-107",
+    "rel": "WROTE",
+    "dst": "pr-5464",
+    "props": {}
+   },
+   {
+    "src": "@dev-107",
+    "rel": "REPORTED",
+    "dst": "issue-5470",
+    "props": {}
+   },
+   {
+    "src": "@dev-107",
+    "rel": "WROTE",
+    "dst": "pr-5471",
+    "props": {}
+   },
+   {
+    "src": "@dev-34",
+    "rel": "WROTE",
+    "dst": "pr-5472",
+    "props": {}
+   },
+   {
+    "src": "@dev-40",
+    "rel": "WROTE",
+    "dst": "pr-5473",
+    "props": {}
+   },
+   {
+    "src": "@dev-107",
+    "rel": "REPORTED",
+    "dst": "issue-5474",
+    "props": {}
+   },
+   {
+    "src": "@dev-40",
+    "rel": "WROTE",
+    "dst": "pr-5475",
+    "props": {}
+   },
+   {
+    "src": "@dev-107",
+    "rel": "WROTE",
+    "dst": "pr-5476",
+    "props": {}
+   },
+   {
+    "src": "@dev-107",
+    "rel": "REPORTED",
+    "dst": "issue-5486",
+    "props": {}
+   },
+   {
+    "src": "@dev-107",
+    "rel": "WROTE",
+    "dst": "pr-5487",
+    "props": {}
+   },
+   {
+    "src": "@dev-30",
+    "rel": "REPORTED",
+    "dst": "issue-5488",
+    "props": {}
+   },
+   {
+    "src": "@dev-106",
+    "rel": "WROTE",
+    "dst": "pr-5492",
+    "props": {}
+   },
+   {
+    "src": "@dev-40",
+    "rel": "WROTE",
+    "dst": "pr-5496",
+    "props": {}
+   },
+   {
+    "src": "@dev-40",
+    "rel": "WROTE",
+    "dst": "pr-5498",
+    "props": {}
+   },
+   {
+    "src": "@dev-40",
+    "rel": "WROTE",
+    "dst": "pr-5499",
+    "props": {}
+   },
+   {
+    "src": "@dev-40",
+    "rel": "WROTE",
+    "dst": "pr-5513",
+    "props": {}
+   },
+   {
+    "src": "@dev-146",
+    "rel": "WROTE",
+    "dst": "pr-5515",
+    "props": {}
+   },
+   {
+    "src": "@dev-40",
+    "rel": "WROTE",
+    "dst": "pr-5516",
+    "props": {}
+   },
+   {
+    "src": "@dev-45",
+    "rel": "WROTE",
+    "dst": "pr-5518",
+    "props": {}
+   },
+   {
+    "src": "@dev-69",
+    "rel": "WROTE",
+    "dst": "pr-5521",
+    "props": {}
+   },
+   {
+    "src": "@dev-107",
+    "rel": "REPORTED",
+    "dst": "issue-5524",
+    "props": {}
+   },
+   {
+    "src": "@dev-107",
+    "rel": "WROTE",
+    "dst": "pr-5525",
+    "props": {}
+   },
+   {
+    "src": "@dev-40",
+    "rel": "WROTE",
+    "dst": "pr-5526",
+    "props": {}
+   },
+   {
+    "src": "@dev-107",
+    "rel": "REPORTED",
+    "dst": "issue-5529",
+    "props": {}
+   },
+   {
+    "src": "@dev-107",
+    "rel": "WROTE",
+    "dst": "pr-5530",
+    "props": {}
+   },
+   {
+    "src": "@dev-107",
+    "rel": "WROTE",
+    "dst": "pr-5533",
+    "props": {}
+   },
+   {
+    "src": "@dev-107",
+    "rel": "REPORTED",
+    "dst": "issue-5536",
+    "props": {}
+   },
+   {
+    "src": "@dev-24",
+    "rel": "WROTE",
+    "dst": "pr-5537",
+    "props": {}
+   },
+   {
+    "src": "@dev-40",
+    "rel": "WROTE",
+    "dst": "pr-5539",
+    "props": {}
+   },
+   {
+    "src": "@dev-107",
+    "rel": "REPORTED",
+    "dst": "issue-5541",
+    "props": {}
+   },
+   {
+    "src": "@dev-107",
+    "rel": "WROTE",
+    "dst": "pr-5542",
+    "props": {}
+   },
+   {
+    "src": "@dev-40",
+    "rel": "WROTE",
+    "dst": "pr-5544",
+    "props": {}
+   },
+   {
+    "src": "@dev-46",
+    "rel": "WROTE",
+    "dst": "pr-5558",
+    "props": {}
+   },
+   {
+    "src": "@dev-52",
+    "rel": "WROTE",
+    "dst": "pr-5562",
+    "props": {}
+   },
+   {
+    "src": "@dev-145",
+    "rel": "REPORTED",
+    "dst": "issue-5567",
+    "props": {}
+   },
+   {
+    "src": "@dev-145",
+    "rel": "WROTE",
+    "dst": "pr-5568",
+    "props": {}
+   },
+   {
+    "src": "@dev-61",
+    "rel": "WROTE",
+    "dst": "pr-5585",
+    "props": {}
+   },
+   {
+    "src": "@dev-78",
+    "rel": "WROTE",
+    "dst": "pr-5627",
+    "props": {}
+   },
+   {
+    "src": "@dev-40",
+    "rel": "WROTE",
+    "dst": "pr-5634",
+    "props": {}
+   },
+   {
+    "src": "@dev-40",
+    "rel": "WROTE",
+    "dst": "pr-5637",
+    "props": {}
+   },
+   {
+    "src": "@dev-38",
+    "rel": "WROTE",
+    "dst": "pr-5638",
+    "props": {}
+   },
+   {
+    "src": "@dev-27",
+    "rel": "WROTE",
+    "dst": "pr-5646",
+    "props": {}
+   },
+   {
+    "src": "@dev-78",
+    "rel": "REPORTED",
+    "dst": "issue-5658",
+    "props": {}
+   },
+   {
+    "src": "@dev-12",
+    "rel": "WROTE",
+    "dst": "pr-5660",
+    "props": {}
+   },
+   {
+    "src": "@dev-3",
+    "rel": "REPORTED",
+    "dst": "issue-5663",
+    "props": {}
+   },
+   {
+    "src": "@dev-3",
+    "rel": "WROTE",
+    "dst": "pr-5664",
+    "props": {}
+   },
+   {
+    "src": "@dev-124",
+    "rel": "WROTE",
+    "dst": "pr-5666",
+    "props": {}
+   },
+   {
+    "src": "@dev-62",
+    "rel": "WROTE",
+    "dst": "pr-5669",
+    "props": {}
+   },
+   {
+    "src": "@dev-60",
+    "rel": "WROTE",
+    "dst": "pr-5673",
+    "props": {}
+   },
+   {
+    "src": "@dev-74",
+    "rel": "REPORTED",
+    "dst": "issue-5684",
+    "props": {}
+   },
+   {
+    "src": "@dev-98",
+    "rel": "WROTE",
+    "dst": "pr-5686",
+    "props": {}
+   },
+   {
+    "src": "@dev-47",
+    "rel": "WROTE",
+    "dst": "pr-5687",
+    "props": {}
+   },
+   {
+    "src": "@dev-19",
+    "rel": "WROTE",
+    "dst": "pr-5690",
+    "props": {}
+   },
+   {
+    "src": "@dev-10",
+    "rel": "REPORTED",
+    "dst": "issue-5702",
+    "props": {}
+   },
+   {
+    "src": "@dev-10",
+    "rel": "WROTE",
+    "dst": "pr-5703",
+    "props": {}
+   },
+   {
+    "src": "@dev-75",
+    "rel": "WROTE",
+    "dst": "pr-5705",
+    "props": {}
+   },
+   {
+    "src": "@dev-10",
+    "rel": "REPORTED",
+    "dst": "issue-5708",
+    "props": {}
+   },
+   {
+    "src": "@dev-42",
+    "rel": "WROTE",
+    "dst": "pr-5714",
+    "props": {}
+   },
+   {
+    "src": "@dev-49",
+    "rel": "WROTE",
+    "dst": "pr-5715",
+    "props": {}
+   },
+   {
+    "src": "@dev-159",
+    "rel": "REPORTED",
+    "dst": "issue-5721",
+    "props": {}
+   },
+   {
+    "src": "@dev-15",
+    "rel": "WROTE",
+    "dst": "pr-5728",
+    "props": {}
+   },
+   {
+    "src": "@dev-70",
+    "rel": "WROTE",
+    "dst": "pr-5729",
+    "props": {}
+   },
+   {
+    "src": "@dev-133",
+    "rel": "WROTE",
+    "dst": "pr-5735",
+    "props": {}
+   },
+   {
+    "src": "@dev-87",
+    "rel": "WROTE",
+    "dst": "pr-5748",
+    "props": {}
+   },
+   {
+    "src": "@dev-86",
+    "rel": "REPORTED",
+    "dst": "issue-5769",
+    "props": {}
+   },
+   {
+    "src": "@dev-60",
+    "rel": "WROTE",
+    "dst": "pr-5771",
+    "props": {}
+   },
+   {
+    "src": "@dev-60",
+    "rel": "WROTE",
+    "dst": "pr-5772",
+    "props": {}
+   },
+   {
+    "src": "@dev-147",
+    "rel": "REPORTED",
+    "dst": "issue-5776",
+    "props": {}
+   },
+   {
+    "src": "@dev-158",
+    "rel": "WROTE",
+    "dst": "pr-5777",
+    "props": {}
+   },
+   {
+    "src": "@dev-159",
+    "rel": "REPORTED",
+    "dst": "issue-5784",
+    "props": {}
+   },
+   {
+    "src": "@dev-63",
+    "rel": "WROTE",
+    "dst": "pr-5785",
+    "props": {}
+   },
+   {
+    "src": "@dev-21",
+    "rel": "WROTE",
+    "dst": "pr-5787",
+    "props": {}
+   },
+   {
+    "src": "@dev-5",
+    "rel": "WROTE",
+    "dst": "pr-5801",
+    "props": {}
+   },
+   {
+    "src": "@dev-23",
+    "rel": "REPORTED",
+    "dst": "issue-5802",
+    "props": {}
+   },
+   {
+    "src": "@dev-78",
+    "rel": "WROTE",
+    "dst": "pr-5805",
+    "props": {}
+   },
+   {
+    "src": "@dev-147",
+    "rel": "REPORTED",
+    "dst": "issue-5811",
+    "props": {}
+   },
+   {
+    "src": "@dev-127",
+    "rel": "WROTE",
+    "dst": "pr-5812",
+    "props": {}
+   },
+   {
+    "src": "@dev-83",
+    "rel": "WROTE",
+    "dst": "pr-5819",
+    "props": {}
+   },
+   {
+    "src": "@dev-78",
+    "rel": "WROTE",
+    "dst": "pr-5839",
+    "props": {}
+   },
+   {
+    "src": "@dev-135",
+    "rel": "WROTE",
+    "dst": "pr-5841",
+    "props": {}
+   },
+   {
+    "src": "@dev-55",
+    "rel": "WROTE",
+    "dst": "pr-5845",
+    "props": {}
+   },
+   {
+    "src": "@dev-161",
+    "rel": "WROTE",
+    "dst": "pr-5850",
+    "props": {}
+   },
+   {
+    "src": "@dev-40",
+    "rel": "WROTE",
+    "dst": "pr-5856",
+    "props": {}
+   },
+   {
+    "src": "@dev-11",
+    "rel": "WROTE",
+    "dst": "pr-5861",
+    "props": {}
+   },
+   {
+    "src": "@dev-170",
+    "rel": "WROTE",
+    "dst": "pr-5862",
+    "props": {}
+   },
+   {
+    "src": "@dev-79",
+    "rel": "WROTE",
+    "dst": "pr-5881",
+    "props": {}
+   },
+   {
+    "src": "@dev-79",
+    "rel": "WROTE",
+    "dst": "pr-5885",
+    "props": {}
+   },
+   {
+    "src": "@dev-167",
+    "rel": "WROTE",
+    "dst": "pr-5886",
+    "props": {}
+   },
+   {
+    "src": "@dev-84",
+    "rel": "WROTE",
+    "dst": "pr-5889",
+    "props": {}
+   },
+   {
+    "src": "@dev-85",
+    "rel": "WROTE",
+    "dst": "pr-5898",
+    "props": {}
+   },
+   {
+    "src": "@dev-168",
+    "rel": "REPORTED",
+    "dst": "issue-5905",
+    "props": {}
+   },
+   {
+    "src": "@dev-157",
+    "rel": "WROTE",
+    "dst": "pr-5922",
+    "props": {}
+   },
+   {
+    "src": "@dev-173",
+    "rel": "WROTE",
+    "dst": "pr-5926",
+    "props": {}
+   },
+   {
+    "src": "@dev-29",
+    "rel": "REPORTED",
+    "dst": "issue-5932",
+    "props": {}
+   },
+   {
+    "src": "@dev-29",
+    "rel": "REPORTED",
+    "dst": "issue-5933",
+    "props": {}
+   },
+   {
+    "src": "@dev-29",
+    "rel": "WROTE",
+    "dst": "pr-5934",
+    "props": {}
+   },
+   {
+    "src": "@dev-29",
+    "rel": "WROTE",
+    "dst": "pr-5935",
+    "props": {}
+   },
+   {
+    "src": "@dev-112",
+    "rel": "WROTE",
+    "dst": "pr-5936",
+    "props": {}
+   },
+   {
+    "src": "@dev-112",
+    "rel": "WROTE",
+    "dst": "pr-5937",
+    "props": {}
+   },
+   {
+    "src": "@dev-112",
+    "rel": "WROTE",
+    "dst": "pr-5938",
+    "props": {}
+   },
+   {
+    "src": "@dev-162",
+    "rel": "WROTE",
+    "dst": "pr-5943",
+    "props": {}
+   },
+   {
+    "src": "@dev-78",
+    "rel": "WROTE",
+    "dst": "pr-5945",
+    "props": {}
+   },
+   {
+    "src": "@dev-78",
+    "rel": "WROTE",
+    "dst": "pr-5946",
+    "props": {}
+   },
+   {
+    "src": "@dev-80",
+    "rel": "REPORTED",
+    "dst": "issue-5947",
+    "props": {}
+   },
+   {
+    "src": "@dev-20",
+    "rel": "WROTE",
+    "dst": "pr-5948",
+    "props": {}
+   },
+   {
+    "src": "@dev-78",
+    "rel": "WROTE",
+    "dst": "pr-5950",
+    "props": {}
+   },
+   {
+    "src": "@dev-175",
+    "rel": "WROTE",
+    "dst": "pr-5951",
+    "props": {}
+   },
+   {
+    "src": "@dev-37",
+    "rel": "WROTE",
+    "dst": "pr-5953",
+    "props": {}
+   },
+   {
+    "src": "@dev-36",
+    "rel": "WROTE",
+    "dst": "pr-5955",
+    "props": {}
+   },
+   {
+    "src": "@dev-76",
+    "rel": "REPORTED",
+    "dst": "issue-5958",
+    "props": {}
+   },
+   {
+    "src": "@dev-76",
+    "rel": "WROTE",
+    "dst": "pr-5959",
+    "props": {}
+   },
+   {
+    "src": "@dev-78",
+    "rel": "WROTE",
+    "dst": "pr-5961",
+    "props": {}
+   },
+   {
+    "src": "@dev-78",
+    "rel": "WROTE",
+    "dst": "pr-5962",
+    "props": {}
+   },
+   {
+    "src": "@dev-117",
+    "rel": "WROTE",
+    "dst": "pr-5964",
+    "props": {}
+   },
+   {
+    "src": "@dev-131",
+    "rel": "WROTE",
+    "dst": "pr-5965",
+    "props": {}
+   },
+   {
+    "src": "@dev-176",
+    "rel": "WROTE",
+    "dst": "pr-5966",
+    "props": {}
+   },
+   {
+    "src": "@dev-154",
+    "rel": "WROTE",
+    "dst": "pr-5967",
+    "props": {}
+   },
+   {
+    "src": "@dev-43",
+    "rel": "REPORTED",
+    "dst": "issue-5968",
+    "props": {}
+   },
+   {
+    "src": "@dev-53",
+    "rel": "WROTE",
+    "dst": "pr-5969",
+    "props": {}
+   },
+   {
+    "src": "@dev-51",
+    "rel": "WROTE",
+    "dst": "pr-5970",
+    "props": {}
+   },
+   {
+    "src": "@dev-151",
+    "rel": "WROTE",
+    "dst": "pr-5973",
+    "props": {}
+   },
+   {
+    "src": "@dev-41",
+    "rel": "WROTE",
+    "dst": "pr-5974",
+    "props": {}
+   },
+   {
+    "src": "@dev-116",
+    "rel": "WROTE",
+    "dst": "pr-5975",
+    "props": {}
+   },
+   {
+    "src": "@dev-134",
+    "rel": "WROTE",
+    "dst": "pr-5976",
+    "props": {}
+   },
+   {
+    "src": "@dev-129",
+    "rel": "WROTE",
+    "dst": "pr-5977",
+    "props": {}
+   },
+   {
+    "src": "@dev-173",
+    "rel": "WROTE",
+    "dst": "pr-5978",
+    "props": {}
+   },
+   {
+    "src": "@dev-37",
+    "rel": "REPORTED",
+    "dst": "issue-5979",
+    "props": {}
+   },
+   {
+    "src": "@dev-173",
+    "rel": "WROTE",
+    "dst": "pr-5980",
+    "props": {}
+   },
+   {
+    "src": "@dev-117",
+    "rel": "WROTE",
+    "dst": "pr-5981",
+    "props": {}
+   },
+   {
+    "src": "@dev-117",
+    "rel": "WROTE",
+    "dst": "pr-5982",
+    "props": {}
+   },
+   {
+    "src": "@dev-174",
+    "rel": "WROTE",
+    "dst": "pr-5983",
+    "props": {}
+   },
+   {
+    "src": "@dev-73",
+    "rel": "WROTE",
+    "dst": "pr-5984",
+    "props": {}
+   },
+   {
+    "src": "@dev-56",
+    "rel": "WROTE",
+    "dst": "pr-5985",
+    "props": {}
+   },
+   {
+    "src": "@dev-173",
+    "rel": "WROTE",
+    "dst": "pr-5986",
+    "props": {}
+   },
+   {
+    "src": "@dev-67",
+    "rel": "REPORTED",
+    "dst": "issue-5987",
+    "props": {}
+   },
+   {
+    "src": "@dev-96",
+    "rel": "WROTE",
+    "dst": "pr-5988",
+    "props": {}
+   },
+   {
+    "src": "@dev-67",
+    "rel": "WROTE",
+    "dst": "pr-5989",
+    "props": {}
+   },
+   {
+    "src": "@dev-118",
+    "rel": "WROTE",
+    "dst": "pr-5990",
+    "props": {}
+   },
+   {
+    "src": "@dev-150",
+    "rel": "WROTE",
+    "dst": "pr-5991",
+    "props": {}
+   },
+   {
+    "src": "@dev-174",
+    "rel": "WROTE",
+    "dst": "pr-5992",
+    "props": {}
+   },
+   {
+    "src": "@dev-92",
+    "rel": "WROTE",
+    "dst": "pr-5993",
+    "props": {}
+   },
+   {
+    "src": "@dev-92",
+    "rel": "WROTE",
+    "dst": "pr-5994",
+    "props": {}
+   },
+   {
+    "src": "@dev-174",
+    "rel": "WROTE",
+    "dst": "pr-5995",
+    "props": {}
+   },
+   {
+    "src": "@dev-92",
+    "rel": "WROTE",
+    "dst": "pr-5996",
+    "props": {}
+   },
+   {
+    "src": "@dev-138",
+    "rel": "REPORTED",
+    "dst": "issue-5997",
+    "props": {}
+   },
+   {
+    "src": "@dev-8",
+    "rel": "WROTE",
+    "dst": "pr-5998",
+    "props": {}
+   },
+   {
+    "src": "@dev-8",
+    "rel": "WROTE",
+    "dst": "pr-5999",
+    "props": {}
+   },
+   {
+    "src": "@dev-29",
+    "rel": "WROTE",
+    "dst": "pr-6000",
+    "props": {}
+   },
+   {
+    "src": "@dev-125",
+    "rel": "WROTE",
+    "dst": "pr-6001",
+    "props": {}
+   },
+   {
+    "src": "@dev-112",
+    "rel": "WROTE",
+    "dst": "pr-6002",
+    "props": {}
+   },
+   {
+    "src": "@dev-119",
+    "rel": "WROTE",
+    "dst": "pr-6003",
+    "props": {}
+   },
+   {
+    "src": "@dev-1",
+    "rel": "WROTE",
+    "dst": "pr-6004",
+    "props": {}
+   },
+   {
+    "src": "@dev-29",
+    "rel": "WROTE",
+    "dst": "pr-6005",
+    "props": {}
+   },
+   {
+    "src": "@dev-172",
+    "rel": "WROTE",
+    "dst": "pr-6006",
+    "props": {}
+   },
+   {
+    "src": "@dev-166",
+    "rel": "WROTE",
+    "dst": "pr-6007",
+    "props": {}
+   },
+   {
+    "src": "@dev-114",
+    "rel": "REPORTED",
+    "dst": "issue-6008",
+    "props": {}
+   },
+   {
+    "src": "@dev-114",
+    "rel": "WROTE",
+    "dst": "pr-6009",
+    "props": {}
+   },
+   {
+    "src": "@dev-2",
+    "rel": "WROTE",
+    "dst": "pr-6010",
+    "props": {}
+   },
+   {
+    "src": "@dev-110",
+    "rel": "WROTE",
+    "dst": "pr-6011",
+    "props": {}
+   },
+   {
+    "src": "@dev-164",
+    "rel": "WROTE",
+    "dst": "pr-6012",
+    "props": {}
+   },
+   {
+    "src": "@dev-155",
+    "rel": "WROTE",
+    "dst": "pr-6013",
+    "props": {}
+   },
+   {
+    "src": "@dev-155",
+    "rel": "WROTE",
+    "dst": "pr-6014",
+    "props": {}
+   },
+   {
+    "src": "@dev-44",
+    "rel": "REPORTED",
+    "dst": "issue-6015",
+    "props": {}
+   },
+   {
+    "src": "@dev-35",
+    "rel": "WROTE",
+    "dst": "pr-6016",
+    "props": {}
+   },
+   {
+    "src": "@dev-117",
+    "rel": "WROTE",
+    "dst": "pr-6017",
+    "props": {}
+   },
+   {
+    "src": "@dev-117",
+    "rel": "WROTE",
+    "dst": "pr-6018",
+    "props": {}
+   },
+   {
+    "src": "@dev-50",
+    "rel": "WROTE",
+    "dst": "pr-6019",
+    "props": {}
+   },
+   {
+    "src": "@dev-112",
+    "rel": "WROTE",
+    "dst": "pr-6020",
+    "props": {}
+   },
+   {
+    "src": "@dev-6",
+    "rel": "WROTE",
+    "dst": "pr-6021",
+    "props": {}
+   },
+   {
+    "src": "@dev-16",
+    "rel": "REPORTED",
+    "dst": "issue-6022",
+    "props": {}
+   },
+   {
+    "src": "@dev-137",
+    "rel": "WROTE",
+    "dst": "pr-6023",
+    "props": {}
+   },
+   {
+    "src": "@dev-149",
+    "rel": "WROTE",
+    "dst": "pr-6024",
+    "props": {}
+   },
+   {
+    "src": "@dev-65",
+    "rel": "WROTE",
+    "dst": "pr-6025",
+    "props": {}
+   },
+   {
+    "src": "@dev-14",
+    "rel": "WROTE",
+    "dst": "pr-6026",
+    "props": {}
+   },
+   {
+    "src": "@dev-123",
+    "rel": "WROTE",
+    "dst": "pr-6027",
+    "props": {}
+   },
+   {
+    "src": "@dev-48",
+    "rel": "WROTE",
+    "dst": "pr-6028",
+    "props": {}
+   },
+   {
+    "src": "@dev-112",
+    "rel": "WROTE",
+    "dst": "pr-6029",
+    "props": {}
+   },
+   {
+    "src": "issue-4877",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-4881",
+    "props": {}
+   },
+   {
+    "src": "issue-260",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5259",
+    "props": {}
+   },
+   {
+    "src": "issue-3581",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5269",
+    "props": {}
+   },
+   {
+    "src": "issue-5120",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5296",
+    "props": {}
+   },
+   {
+    "src": "issue-3869",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5297",
+    "props": {}
+   },
+   {
+    "src": "issue-5328",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5329",
+    "props": {}
+   },
+   {
+    "src": "issue-3505",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5383",
+    "props": {}
+   },
+   {
+    "src": "issue-5379",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5386",
+    "props": {}
+   },
+   {
+    "src": "issue-3741",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5395",
+    "props": {}
+   },
+   {
+    "src": "issue-2781",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5398",
+    "props": {}
+   },
+   {
+    "src": "issue-5397",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5401",
+    "props": {}
+   },
+   {
+    "src": "issue-3526",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5408",
+    "props": {}
+   },
+   {
+    "src": "issue-5424",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5425",
+    "props": {}
+   },
+   {
+    "src": "issue-3926",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5427",
+    "props": {}
+   },
+   {
+    "src": "issue-608",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5431",
+    "props": {}
+   },
+   {
+    "src": "issue-5174",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5433",
+    "props": {}
+   },
+   {
+    "src": "issue-3855",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5434",
+    "props": {}
+   },
+   {
+    "src": "issue-4420",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5439",
+    "props": {}
+   },
+   {
+    "src": "issue-3113",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5442",
+    "props": {}
+   },
+   {
+    "src": "issue-3268",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5448",
+    "props": {}
+   },
+   {
+    "src": "issue-3665",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5449",
+    "props": {}
+   },
+   {
+    "src": "issue-1951",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5450",
+    "props": {}
+   },
+   {
+    "src": "issue-3713",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5455",
+    "props": {}
+   },
+   {
+    "src": "issue-4026",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5455",
+    "props": {}
+   },
+   {
+    "src": "issue-5460",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5461",
+    "props": {}
+   },
+   {
+    "src": "issue-5463",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5464",
+    "props": {}
+   },
+   {
+    "src": "issue-5470",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5471",
+    "props": {}
+   },
+   {
+    "src": "issue-967",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5472",
+    "props": {}
+   },
+   {
+    "src": "issue-3954",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5473",
+    "props": {}
+   },
+   {
+    "src": "issue-5270",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5475",
+    "props": {}
+   },
+   {
+    "src": "issue-5474",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5476",
+    "props": {}
+   },
+   {
+    "src": "issue-5486",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5487",
+    "props": {}
+   },
+   {
+    "src": "issue-5488",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5492",
+    "props": {}
+   },
+   {
+    "src": "issue-3679",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5496",
+    "props": {}
+   },
+   {
+    "src": "issue-3681",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5498",
+    "props": {}
+   },
+   {
+    "src": "issue-1145",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5499",
+    "props": {}
+   },
+   {
+    "src": "issue-2105",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5513",
+    "props": {}
+   },
+   {
+    "src": "issue-3664",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5515",
+    "props": {}
+   },
+   {
+    "src": "issue-4231",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5516",
+    "props": {}
+   },
+   {
+    "src": "issue-458",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5518",
+    "props": {}
+   },
+   {
+    "src": "issue-3424",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5521",
+    "props": {}
+   },
+   {
+    "src": "issue-5524",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5525",
+    "props": {}
+   },
+   {
+    "src": "issue-4523",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5526",
+    "props": {}
+   },
+   {
+    "src": "issue-5529",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5530",
+    "props": {}
+   },
+   {
+    "src": "issue-5536",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5533",
+    "props": {}
+   },
+   {
+    "src": "issue-2581",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5539",
+    "props": {}
+   },
+   {
+    "src": "issue-5541",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5542",
+    "props": {}
+   },
+   {
+    "src": "issue-3466",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5544",
+    "props": {}
+   },
+   {
+    "src": "issue-3497",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5558",
+    "props": {}
+   },
+   {
+    "src": "issue-2334",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5562",
+    "props": {}
+   },
+   {
+    "src": "issue-5567",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5568",
+    "props": {}
+   },
+   {
+    "src": "issue-3372",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5585",
+    "props": {}
+   },
+   {
+    "src": "issue-4882",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5627",
+    "props": {}
+   },
+   {
+    "src": "issue-496",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5634",
+    "props": {}
+   },
+   {
+    "src": "issue-2424",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5637",
+    "props": {}
+   },
+   {
+    "src": "issue-3925",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5638",
+    "props": {}
+   },
+   {
+    "src": "issue-1553",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5646",
+    "props": {}
+   },
+   {
+    "src": "issue-638",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5660",
+    "props": {}
+   },
+   {
+    "src": "issue-5663",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5664",
+    "props": {}
+   },
+   {
+    "src": "issue-3409",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5666",
+    "props": {}
+   },
+   {
+    "src": "issue-3324",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5669",
+    "props": {}
+   },
+   {
+    "src": "issue-3525",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5673",
+    "props": {}
+   },
+   {
+    "src": "issue-5684",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5686",
+    "props": {}
+   },
+   {
+    "src": "issue-1654",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5687",
+    "props": {}
+   },
+   {
+    "src": "issue-2405",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5690",
+    "props": {}
+   },
+   {
+    "src": "issue-5702",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5703",
+    "props": {}
+   },
+   {
+    "src": "issue-3560",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5714",
+    "props": {}
+   },
+   {
+    "src": "issue-5216",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5715",
+    "props": {}
+   },
+   {
+    "src": "issue-5708",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5728",
+    "props": {}
+   },
+   {
+    "src": "issue-5721",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5748",
+    "props": {}
+   },
+   {
+    "src": "issue-5769",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5771",
+    "props": {}
+   },
+   {
+    "src": "issue-5776",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5777",
+    "props": {}
+   },
+   {
+    "src": "issue-5784",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5785",
+    "props": {}
+   },
+   {
+    "src": "issue-3210",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5787",
+    "props": {}
+   },
+   {
+    "src": "issue-5802",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5805",
+    "props": {}
+   },
+   {
+    "src": "issue-5811",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5812",
+    "props": {}
+   },
+   {
+    "src": "issue-2795",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5841",
+    "props": {}
+   },
+   {
+    "src": "issue-2048",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5886",
+    "props": {}
+   },
+   {
+    "src": "issue-3086",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5889",
+    "props": {}
+   },
+   {
+    "src": "issue-5905",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5922",
+    "props": {}
+   },
+   {
+    "src": "issue-5932",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5934",
+    "props": {}
+   },
+   {
+    "src": "issue-5933",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5935",
+    "props": {}
+   },
+   {
+    "src": "issue-5947",
+    "rel": "RESOLVED_BY",
+    "dst": "pr-5955",
+    "props": {}
+   },
+   {
+    "src": "pr-5530",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5530",
+    "rel": "MODIFIED",
+    "dst": "src/black/__init__.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5530",
+    "rel": "MODIFIED",
+    "dst": "tests/test_black.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5533",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5533",
+    "rel": "MODIFIED",
+    "dst": "src/black/linegen.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5533",
+    "rel": "MODIFIED",
+    "dst": "src/black/lines.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5533",
+    "rel": "MODIFIED",
+    "dst": "src/black/nodes.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5533",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/comments_in_lambda_default.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5533",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/skip_magic_trailing_comma.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5539",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5539",
+    "rel": "MODIFIED",
+    "dst": "docs/the_black_code_style/future_style.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5539",
+    "rel": "MODIFIED",
+    "dst": "src/black/linegen.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5539",
+    "rel": "MODIFIED",
+    "dst": "src/black/mode.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5539",
+    "rel": "MODIFIED",
+    "dst": "src/black/resources/black.schema.json",
+    "props": {}
+   },
+   {
+    "src": "pr-5539",
+    "rel": "MODIFIED",
+    "dst": "src/black/trans.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5539",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/preview_redundant_comparison_parentheses.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5542",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5542",
+    "rel": "MODIFIED",
+    "dst": "src/black/concurrency.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5542",
+    "rel": "MODIFIED",
+    "dst": "tests/test_black.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5544",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5544",
+    "rel": "MODIFIED",
+    "dst": "src/black/trans.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5544",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/preview_long_strings__edge_case.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5544",
+    "rel": "MODIFIED",
+    "dst": "tests/test_trans.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5558",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5558",
+    "rel": "MODIFIED",
+    "dst": "src/black/trans.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5558",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/preview_long_strings__regression.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5562",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5562",
+    "rel": "MODIFIED",
+    "dst": "docs/the_black_code_style/future_style.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5562",
+    "rel": "MODIFIED",
+    "dst": "src/black/trans.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5562",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/long_strings__overloaded_operators.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5562",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/preview_long_strings__overloaded_operators.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5568",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5568",
+    "rel": "MODIFIED",
+    "dst": "src/black/__init__.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5568",
+    "rel": "MODIFIED",
+    "dst": "src/blib2to3/Grammar.txt",
+    "props": {}
+   },
+   {
+    "src": "pr-5568",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/python315.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5568",
+    "rel": "MODIFIED",
+    "dst": "tests/test_black.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5585",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5585",
+    "rel": "MODIFIED",
+    "dst": "src/black/comments.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5585",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/fmtonoff_comments_before_fmt_on.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5627",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5627",
+    "rel": "MODIFIED",
+    "dst": "src/black/brackets.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5627",
+    "rel": "MODIFIED",
+    "dst": "src/black/linegen.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5627",
+    "rel": "MODIFIED",
+    "dst": "src/black/lines.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5627",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/preview_long_dict_values.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5627",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/preview_long_strings.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5627",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/preview_tstrings.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5634",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5634",
+    "rel": "MODIFIED",
+    "dst": "src/black/comments.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5634",
+    "rel": "MODIFIED",
+    "dst": "tests/test_black.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5637",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5637",
+    "rel": "MODIFIED",
+    "dst": "src/black/__init__.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5637",
+    "rel": "MODIFIED",
+    "dst": "src/black/files.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5637",
+    "rel": "MODIFIED",
+    "dst": "tests/test_black.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5638",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5638",
+    "rel": "MODIFIED",
+    "dst": "src/black/linegen.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5638",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/overlong_commented_rhs.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5646",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5646",
+    "rel": "MODIFIED",
+    "dst": "docs/the_black_code_style/future_style.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5646",
+    "rel": "MODIFIED",
+    "dst": "src/black/linegen.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5646",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/preview_redundant_yield_parentheses.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5660",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5660",
+    "rel": "MODIFIED",
+    "dst": "docs/the_black_code_style/future_style.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5660",
+    "rel": "MODIFIED",
+    "dst": "src/black/linegen.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5660",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/preview_keep_commented_expressions_together.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5664",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5664",
+    "rel": "MODIFIED",
+    "dst": "src/black/__init__.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5666",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5666",
+    "rel": "MODIFIED",
+    "dst": "src/black/trans.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5666",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/preview_long_strings__regression.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5669",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5669",
+    "rel": "MODIFIED",
+    "dst": "docs/the_black_code_style/future_style.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5669",
+    "rel": "MODIFIED",
+    "dst": "src/black/linegen.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5669",
+    "rel": "MODIFIED",
+    "dst": "src/black/mode.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5669",
+    "rel": "MODIFIED",
+    "dst": "src/black/resources/black.schema.json",
+    "props": {}
+   },
+   {
+    "src": "pr-5669",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/preview_keep_long_single_imports.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5673",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5673",
+    "rel": "MODIFIED",
+    "dst": "docs/the_black_code_style/future_style.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5673",
+    "rel": "MODIFIED",
+    "dst": "src/black/linegen.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5673",
+    "rel": "MODIFIED",
+    "dst": "src/black/mode.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5673",
+    "rel": "MODIFIED",
+    "dst": "src/black/resources/black.schema.json",
+    "props": {}
+   },
+   {
+    "src": "pr-5673",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/preview_parenthesize_one_item_sequence_patterns.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5686",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5686",
+    "rel": "MODIFIED",
+    "dst": "src/black/lines.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5686",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/type_ignore_parenthesized_expression.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5687",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5687",
+    "rel": "MODIFIED",
+    "dst": "docs/the_black_code_style/current_style.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5687",
+    "rel": "MODIFIED",
+    "dst": "src/black/strings.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5687",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/docstring_doctest_custom_option.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5687",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/docstring_doctest_malformed.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5687",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/docstring_doctest_tabs.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5687",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/docstring_doctest_whitespace.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5687",
+    "rel": "MODIFIED",
+    "dst": "tests/test_black.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5690",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5690",
+    "rel": "MODIFIED",
+    "dst": "docs/usage_and_configuration/black_as_a_server.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5690",
+    "rel": "MODIFIED",
+    "dst": "pyproject.toml",
+    "props": {}
+   },
+   {
+    "src": "pr-5690",
+    "rel": "MODIFIED",
+    "dst": "src/blackd_format/__init__.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5690",
+    "rel": "MODIFIED",
+    "dst": "src/blackd_format/__main__.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5690",
+    "rel": "MODIFIED",
+    "dst": "tests/test_blackd_format.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5703",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5703",
+    "rel": "MODIFIED",
+    "dst": "src/black/ranges.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5703",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/line_ranges_fmt_skip_async.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5703",
+    "rel": "MODIFIED",
+    "dst": "tests/data/line_ranges_formatted/fmt_skip_async.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5714",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5714",
+    "rel": "MODIFIED",
+    "dst": "docs/usage_and_configuration/the_basics.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5714",
+    "rel": "MODIFIED",
+    "dst": "src/black/__init__.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5714",
+    "rel": "MODIFIED",
+    "dst": "src/black/resources/black.schema.json",
+    "props": {}
+   },
+   {
+    "src": "pr-5714",
+    "rel": "MODIFIED",
+    "dst": "tests/test_black.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5715",
+    "rel": "MODIFIED",
+    "dst": "src/blib2to3/pytree.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5728",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5728",
+    "rel": "MODIFIED",
+    "dst": "src/black/comments.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5728",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/fmtskip_in_fstring.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5728",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/fmtskip_in_tstring.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5748",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5748",
+    "rel": "MODIFIED",
+    "dst": "scripts/generate_schema.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5748",
+    "rel": "MODIFIED",
+    "dst": "src/black/__init__.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5748",
+    "rel": "MODIFIED",
+    "dst": "src/black/resources/black.schema.json",
+    "props": {}
+   },
+   {
+    "src": "pr-5748",
+    "rel": "MODIFIED",
+    "dst": "tests/data/invalid_code.toml",
+    "props": {}
+   },
+   {
+    "src": "pr-5748",
+    "rel": "MODIFIED",
+    "dst": "tests/test_black.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5771",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5771",
+    "rel": "MODIFIED",
+    "dst": "src/blackd_format/__init__.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5771",
+    "rel": "MODIFIED",
+    "dst": "tests/test_blackd_format.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5777",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5777",
+    "rel": "MODIFIED",
+    "dst": "docs/usage_and_configuration/black_as_a_server.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5777",
+    "rel": "MODIFIED",
+    "dst": "src/blackd/__init__.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5777",
+    "rel": "MODIFIED",
+    "dst": "tests/test_blackd.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5785",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5785",
+    "rel": "MODIFIED",
+    "dst": "src/black/files.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5785",
+    "rel": "MODIFIED",
+    "dst": "tests/test_black.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5787",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5787",
+    "rel": "MODIFIED",
+    "dst": "src/black/trans.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5787",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/preview_long_strings__comparison_operand.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5805",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5805",
+    "rel": "MODIFIED",
+    "dst": "docs/the_black_code_style/future_style.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5805",
+    "rel": "MODIFIED",
+    "dst": "src/black/linegen.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5805",
+    "rel": "MODIFIED",
+    "dst": "src/black/mode.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5805",
+    "rel": "MODIFIED",
+    "dst": "src/black/resources/black.schema.json",
+    "props": {}
+   },
+   {
+    "src": "pr-5805",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/long_strings__type_annotations.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5805",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/preview_return_annotation_brackets_string.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5805",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/unstable_return_annotation_brackets_string.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5812",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5812",
+    "rel": "MODIFIED",
+    "dst": "src/black/files.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5812",
+    "rel": "MODIFIED",
+    "dst": "tests/test_black.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5841",
+    "rel": "MODIFIED",
+    "dst": ".github/workflows/test.yml",
+    "props": {}
+   },
+   {
+    "src": "pr-5841",
+    "rel": "MODIFIED",
+    "dst": "docs/contributing/the_basics.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5841",
+    "rel": "MODIFIED",
+    "dst": "pyproject.toml",
+    "props": {}
+   },
+   {
+    "src": "pr-5841",
+    "rel": "MODIFIED",
+    "dst": "src/black/__init__.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5841",
+    "rel": "MODIFIED",
+    "dst": "tests/test_black.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5841",
+    "rel": "MODIFIED",
+    "dst": "tests/test_ipynb.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5841",
+    "rel": "MODIFIED",
+    "dst": "tox.ini",
+    "props": {}
+   },
+   {
+    "src": "pr-5886",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5886",
+    "rel": "MODIFIED",
+    "dst": "src/black/__init__.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5886",
+    "rel": "MODIFIED",
+    "dst": "src/black/files.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5886",
+    "rel": "MODIFIED",
+    "dst": "tests/test_black.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5889",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/preview_yield_tuple_long_string.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5922",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5922",
+    "rel": "MODIFIED",
+    "dst": "src/black/linegen.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5922",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/preview_raw_string_oscillation.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5922",
+    "rel": "MODIFIED",
+    "dst": "tests/data/cases/preview_raw_string_oscillation_skip_mtc.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5934",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5934",
+    "rel": "MODIFIED",
+    "dst": "docs/usage_and_configuration/black_as_a_server.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5934",
+    "rel": "MODIFIED",
+    "dst": "src/blackd_format/__init__.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5934",
+    "rel": "MODIFIED",
+    "dst": "tests/test_blackd_format.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5935",
+    "rel": "MODIFIED",
+    "dst": "CHANGES.md",
+    "props": {}
+   },
+   {
+    "src": "pr-5935",
+    "rel": "MODIFIED",
+    "dst": "src/black/files.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5935",
+    "rel": "MODIFIED",
+    "dst": "tests/test_black.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5955",
+    "rel": "MODIFIED",
+    "dst": "pyproject.toml",
+    "props": {}
+   },
+   {
+    "src": "pr-5955",
+    "rel": "MODIFIED",
+    "dst": "tests/data/invalid_gitignore_tests/.gitignore",
+    "props": {}
+   },
+   {
+    "src": "pr-5955",
+    "rel": "MODIFIED",
+    "dst": "tests/data/invalid_gitignore_tests/a.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5955",
+    "rel": "MODIFIED",
+    "dst": "tests/data/invalid_gitignore_tests/pyproject.toml",
+    "props": {}
+   },
+   {
+    "src": "pr-5955",
+    "rel": "MODIFIED",
+    "dst": "tests/data/invalid_nested_gitignore_tests/a.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5955",
+    "rel": "MODIFIED",
+    "dst": "tests/data/invalid_nested_gitignore_tests/a/.gitignore",
+    "props": {}
+   },
+   {
+    "src": "pr-5955",
+    "rel": "MODIFIED",
+    "dst": "tests/data/invalid_nested_gitignore_tests/a/a.py",
+    "props": {}
+   },
+   {
+    "src": "pr-5955",
+    "rel": "MODIFIED",
+    "dst": "tests/data/invalid_nested_gitignore_tests/pyproject.toml",
+    "props": {}
+   },
+   {
+    "src": "pr-5955",
+    "rel": "MODIFIED",
+    "dst": "tests/test_black.py",
+    "props": {}
+   }
+  ]
+ }
+}

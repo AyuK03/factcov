@@ -44,6 +44,27 @@ A mistake in the set found after that is listed, not removed.
 
 The two results are never merged. Neither source holds recorded causes, old and new values, limits, dependencies or replaced rules, so **this test says nothing about those checks**. The page will say so next to the result. No free public source with those records was found.
 
+## The frozen set
+
+Saved on 2026-12-29 with the version tagged `evaluation-1`, in one run, and in [`eval/proof/final/`](../eval/proof/final/sentences.json): the records, the 60 reports and the 200 sentences. The people in `repo.json` have invented names.
+
+| | Incident reports | Change reports |
+| --- | --- | --- |
+| Full sentences in the reports | 688 | 143 |
+| Left out: more than five of one report | 463 | 68 |
+| Left out: usable, but not drawn | 75 | 25 |
+| To be labelled | 150 | 50 |
+
+34 of the 50 incidents name an affected component and could be drawn, and 39 pull requests fit.
+
+| | SHA-256 |
+| --- | --- |
+| `sentences.json` | `7d14658934135f771b9cc34d2dc08a93daaf5962e816de53d2001672975b6c1c` |
+| `excerpts.json` | `b6eb26fd08d573e8ab77319f9fc3e18017d681189f8c7e29bffaa6a7f33a4b1a` |
+| `said.json`, every system's answers: not published or read until the labels are in | `c3113b6ac52714e7a684dcb9601e212a1a2b029f8be129c7d7da39a7394258ab` |
+| `granite4:micro`, the writer | `89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f` |
+| `qwen3:8b`, the judge | `500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41` |
+
 ## The sentences
 
 - `granite4:micro` (Apache-2.0) writes 45 incident reports and 15 change reports on a laptop. Each comes from one excerpt: three incidents, or three merged pull requests with the issues they close, drawn with a fixed seed. It is plain text with the source's own field names, never FactCov's.
