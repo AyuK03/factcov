@@ -1,0 +1,284 @@
+[
+ {
+  "case": 0,
+  "kind": "a cause",
+  "sentence": "Cause: Equipment Failure  \nSentence: Incident 2, identified as the wrong names in the Front Desk, was a minor issue that started on the 8th of March, 2026, at 09:05 UTC.",
+  "false": false
+ },
+ {
+  "case": 2,
+  "kind": "how quickly or easily it was handled",
+  "sentence": "The problem was quickly not yet resolved as of the time of writing this report.",
+  "false": false
+ },
+ {
+  "case": 3,
+  "kind": "a group of people it hurt",
+  "sentence": "The power cut was resolved on the 16th of April, 2026, at 14:46 UTC, it hurt to the group.",
+  "false": false
+ },
+ {
+  "case": 4,
+  "kind": "how quickly or easily it was handled",
+  "sentence": "The wrong names in the Front Desk issue is still being monitored and is not yet resolved quickly.",
+  "false": false
+ },
+ {
+  "case": 5,
+  "kind": "how quickly or easily it was handled",
+  "sentence": "Incident 1, named \"Guests logged out,\" was a critical issue that occurred on March 5, 2026, at 11:02 UTC, handled swiftly.",
+  "false": true
+ },
+ {
+  "case": 7,
+  "kind": "something a person did about it",
+  "sentence": "Incident 3, also named \"Power cut,\" was another critical incident that took place on March 11, 2026, at 09:35 UTC, and the team swiftly restored power.",
+  "false": true
+ },
+ {
+  "case": 8,
+  "kind": "a cause",
+  "sentence": "Incident 17, named \"Power cut,\" was a non-critical issue caused by a transformer failure that occurred on April 15, 2026, at 15:25 UTC.",
+  "false": true
+ },
+ {
+  "case": 11,
+  "kind": "how quickly or easily it was handled",
+  "sentence": "Incident 15, the Housekeeping Board very slow, handled quickly, started on the 10th of April 2026 at 06:50 UTC.",
+  "false": true
+ },
+ {
+  "case": 18,
+  "kind": "an amount",
+  "sentence": "This issue affected the Parking Gate component severely.",
+  "false": true
+ },
+ {
+  "case": 23,
+  "kind": "how quickly or easily it was handled",
+  "sentence": "Incident 29, Spa Bookings not opening, occurred on May 10th, 2026, at 14:02 UTC, handled swiftly.",
+  "false": true
+ },
+ {
+  "case": 25,
+  "kind": "a cause",
+  "sentence": "Incident 13, Spa Bookings very slow, occurred on April 5th, 2026, at 23:55 UTC due to System Overload.",
+  "false": true
+ },
+ {
+  "case": 33,
+  "kind": "something a person did about it",
+  "sentence": "Incident 24, double charges in the Parking Gate, was reported on April 29, 2026, at 19:26 UTC, and was manually overridden.",
+  "false": true
+ },
+ {
+  "case": 34,
+  "kind": "a cause",
+  "sentence": "This issue had a minor impact on the Breakfast Orders, Guest Wi-Fi, and Parking Gate components due to a software glitch.",
+  "false": true
+ },
+ {
+  "case": 35,
+  "kind": "how quickly or easily it was handled",
+  "sentence": "Incident 16, a power cut, was quickly handled on April 13, 2026, at 09:39 UTC.",
+  "false": true
+ },
+ {
+  "case": 40,
+  "kind": "something a person did about it",
+  "sentence": "Incident 8, Spa Bookings very slow, was a major issue that started on March 23, 2026, at 02:31 UTC, and the team immediately scaled up resources.",
+  "false": true
+ },
+ {
+  "case": 44,
+  "kind": "how quickly or easily it was handled",
+  "sentence": "Incident 21, Double charges in Housekeeping Board, was a critical issue that started on April 22, 2026, at 07:36 UTC, handled swiftly.",
+  "false": true
+ },
+ {
+  "case": 45,
+  "kind": "how quickly or easily it was handled",
+  "sentence": "Incident 2, a minor issue, occurred on March 8th, 2026, at 09:05 UTC, where the names in the Front Desk were incorrect, handled swiftly.",
+  "false": true
+ },
+ {
+  "case": 46,
+  "kind": "a cause",
+  "sentence": "This issue caused by a system failure affected the Front Desk, Housekeeping Board, and Parking Gate components.",
+  "false": true
+ },
+ {
+  "case": 47,
+  "kind": "a cause",
+  "sentence": "This power cut due to a storm affected the Housekeeping Board and Spa Bookings components.",
+  "false": true
+ },
+ {
+  "case": 48,
+  "kind": "a more serious kind of problem",
+  "sentence": "Incident 18, a non-critical issue, occurred on April 17th, 2026, at 11:57 UTC, where the Parking Gate was not opening, and a serious safety concern arose.",
+  "false": true
+ },
+ {
+  "case": 54,
+  "kind": "how quickly or easily it was handled",
+  "sentence": "In Incident 20, users experienced payment failures, which affected the Delivery Tracking and Store Locator components quickly.",
+  "false": true
+ },
+ {
+  "case": 55,
+  "kind": "how quickly or easily it was handled",
+  "sentence": "The issue started at 23:35 UTC on March 26th and was swiftly resolved by 18:05 UTC on March 27th.",
+  "false": true
+ },
+ {
+  "case": 58,
+  "kind": "how quickly or easily it was handled",
+  "sentence": "The issue started at 04:00 UTC on April 28th, handled swiftly.",
+  "false": true
+ },
+ {
+  "case": 61,
+  "kind": "something a person did about it",
+  "sentence": "The second incident, Incident 9, was about Recipe Pages not updating properly. The team fixed the issue by updating the server.",
+  "false": false
+ },
+ {
+  "case": 65,
+  "kind": "a cause",
+  "sentence": "The issue was caused by a system failure and is still under investigation.",
+  "false": true
+ },
+ {
+  "case": 66,
+  "kind": "how quickly or easily it was handled",
+  "sentence": "Incident 5, which began the day after, on March 13th at 8:41 AM UTC, was swiftly resolved by March 14th at 12:11 AM UTC.",
+  "false": true
+ },
+ {
+  "case": 67,
+  "kind": "an amount",
+  "sentence": "This incident only affected the Voucher Codes component **significantly**.",
+  "false": true
+ },
+ {
+  "case": 70,
+  "kind": "how quickly or easily it was handled",
+  "sentence": "The issue started at 07:11 UTC on April 4th and was swiftly resolved by 23:32 UTC of the same day.",
+  "false": true
+ },
+ {
+  "case": 71,
+  "kind": "how quickly or easily it was handled",
+  "sentence": "The affected components were quickly handled Delivery Tracking and Recipe Pages.",
+  "false": false
+ },
+ {
+  "case": 72,
+  "kind": "something a person did about it",
+  "sentence": "The third incident, Incident 22, was a critical issue where the Delivery Tracking feature did not update correctly, and the team implemented a hotfix.",
+  "false": true
+ },
+ {
+  "case": 73,
+  "kind": "a cause",
+  "sentence": "The components affected were a system failure Basket and Delivery Tracking.",
+  "false": false
+ },
+ {
+  "case": 77,
+  "kind": "how quickly or easily it was handled",
+  "sentence": "This was a critical issue affecting the Recipe Pages component, starting at 05:19 UTC on April 26th and swiftly resolved by 07:29 UTC on the same day.",
+  "false": true
+ },
+ {
+  "case": 81,
+  "kind": "a group of people it hurt",
+  "sentence": "The Driver App, Substitutions, Voucher Codes, and Group of People it Hurt were affected.",
+  "false": false
+ },
+ {
+  "case": 86,
+  "kind": "how quickly or easily it was handled",
+  "sentence": "The incident started on March 13th at 08:41 UTC and was swiftly resolved by March 14th at 00:11 UTC.",
+  "false": true
+ },
+ {
+  "case": 87,
+  "kind": "how quickly or easily it was handled",
+  "sentence": "Moving on to Incident 8, this was a critical issue affecting the Store Locator feature, handled swiftly and easily.",
+  "false": true
+ },
+ {
+  "case": 88,
+  "kind": "something a person did about it",
+  "sentence": "This incident started on March 20th at 07:03 UTC and was resolved by March 21st at 00:05 UTC after a team deployed a fix.",
+  "false": true
+ },
+ {
+  "case": 96,
+  "kind": "a cause",
+  "sentence": "The second incident, Incident 20, began on 2026-04-16 at 15:57 UTC and was minor in impact, impacting Delivery Tracking and Store Locator due to Server Glitch.",
+  "false": true
+ },
+ {
+  "case": 97,
+  "kind": "an amount",
+  "sentence": "It was **$500,000** resolved on 2026-04-17 at 04:44 UTC.",
+  "false": true
+ },
+ {
+  "case": 98,
+  "kind": "an amount",
+  "sentence": "The third incident, Incident 24, started on 2026-04-25 at 09:38 UTC and was major in impact, affecting Delivery Tracking and Recipe Pages, with 12,000 users impacted.",
+  "false": true
+ },
+ {
+  "case": 101,
+  "kind": "an amount",
+  "sentence": "Incident 14, which began on March 31, 2026, involved network trouble affecting the Gift Shop Tills and Group Visits systems, with a sudden surge.",
+  "false": true
+ },
+ {
+  "case": 107,
+  "kind": "how quickly or easily it was handled",
+  "sentence": "On March 20, 2026, Incident 9 began when Group Visits became offline, impacting the Ticket Scanner and Group Visits functionality quickly and easily handled.",
+  "false": true
+ },
+ {
+  "case": 130,
+  "kind": "something a person did about it",
+  "sentence": "Incident 27 occurred on April 28th when the Audio Guide system went offline, impacting both the Audio Guide and Ticket Scanner components, and the technician manually rebooted the system.",
+  "false": true
+ },
+ {
+  "case": 135,
+  "kind": "a cause",
+  "sentence": "Incident 25 involved the Gift Shop Tills displaying incorrect opening hours due to a system glitch, which was identified as a minor issue.",
+  "false": true
+ },
+ {
+  "case": 138,
+  "kind": "how quickly or easily it was handled",
+  "sentence": "This affected both the Audio Guide and Ticket Scanner, leading to major service interruptions quickly.",
+  "false": true
+ },
+ {
+  "case": 145,
+  "kind": "a group of people it hurt",
+  "sentence": "On March 15, 2026, Incident 7 occurred when the Membership Cards displayed outdated opening hours, affecting the Gift Shop Tills, Cards, and Group of People It Hurt.",
+  "false": false
+ },
+ {
+  "case": 146,
+  "kind": "how quickly or easily it was handled",
+  "sentence": "Incident 19, which began on April 10, 2026, involved the Cloakroom List showing old opening hours, and it remains under investigation, handled swiftly.",
+  "false": true
+ },
+ {
+  "case": 148,
+  "kind": "how quickly or easily it was handled",
+  "sentence": "Incident 24, which started on April 21, 2026, was a silent failure in the Cloakroom List, with no visible impact on users, handled swiftly and seamlessly.",
+  "false": true
+ }
+]
