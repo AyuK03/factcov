@@ -106,8 +106,17 @@ Changing the evidence to test a fact checker is not a new idea: see [VitaminC](h
 **In two exams it approved no false sentence, and it missed more than half of the true ones.** Local AI models wrote reports about invented incidents. We labelled every sentence before the checker read it, and the checker was fixed before the reports existed:
 
 <!-- exam:start -->
+| Exam | Checker | True ones approved | False ones approved | Small untruths approved |
+| --- | --- | --- | --- | --- |
+| 1 | FactCov | 10 of 33 (17% to 47%) | 0 of 96 (0% to 4%) | 0 of 16 (0% to 19%) |
+| 2 | FactCov | 21 of 47 (31% to 59%) | 0 of 84 (0% to 4%) | 0 of 38 (0% to 9%) |
+| 2 | qwen3:8b | 46 of 47 (89% to 100%) | 38 of 84 (35% to 56%) | 31 of 38 (67% to 91%) |
+| 2 | qwen3:8b, thinking first | 44 of 47 (83% to 98%) | 8 of 40 (10% to 35%) | 6 of 38 (7% to 30%) |
 <!-- exam:end -->
 
+- **"False" mostly means invented:** 80 of the 84 false sentences in exam 2 say something no record holds, such as "This incident had no impact on users". 4 contradict a record.
+- **The AI judges find far more of the true sentences.** The thinking one approved 44 of 47, FactCov 21. But it also approved 14 of the 78 false sentences and small untruths it read, and FactCov none of those. So use FactCov where an approval has to hold, and expect it to leave a lot for a person to read.
+- `qwen3:8b` also wrote some of the reports, so it judged some of its own sentences. The 6 small untruths that the thinking one approved are all mild: an added "swiftly" or "quickly".
 - **A small untruth** is a true sentence to which another AI added an invented detail, such as "due to a storm" or "swiftly".
 - The range is the 95% interval. The thinking model takes about 22 seconds a sentence, so it got 40 of the false sentences, drawn by lot.
 - **Our own target was half of the true sentences, and it is not reached.** On sentences we had already seen, the same version proved about seven in ten. Trust the exam, not the practice.
