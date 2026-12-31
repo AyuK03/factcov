@@ -19,7 +19,7 @@ from typing import Any
 from factcov.graph import Edge, Node, Subgraph
 from factcov.quantities import find_days
 from factcov.time_order import parse_time
-from factcov.verifier import _CLOCK, Finding, Verdict, Verifier, _hours
+from factcov.verifier import _CLOCK, Verdict, Verifier, _hours
 
 # A value to change to, if no other record of the kind has another one.
 _OTHER = {
@@ -163,7 +163,6 @@ class Change:
     text: str
     graph: Subgraph
     node: Node  # the record as it was
-    old: str  # the value or the id that is gone
     moved: tuple[str, str] | None = None  # the old and the new time, if it is one
     ended: bool = False
 
@@ -201,9 +200,7 @@ def changes(graph: Subgraph, ids: Iterable[str]) -> Iterator[Change]:
                 nodes = [n if n.id != node.id else Node(n.id, n.labels, props) for n in graph.nodes]
                 moved = (value, new) if list(_moved(prop, value)) else None
                 text = f"{node.id} {prop}: {value} -> {new}"
-                yield Change(
-                    text, Subgraph(nodes, graph.edges), node, str(value), moved, new == "resolved"
-                )
+                yield Change(text, Subgraph(nodes, graph.edges), node, moved, new == "resolved")
         for edge in graph.edges_at(node.id):
             end = graph.node(edge.dst_id)
             if edge.src_id != node.id or any(
@@ -215,7 +212,7 @@ def changes(graph: Subgraph, ids: Iterable[str]) -> Iterator[Change]:
                 if other.labels == end.labels and other.id not in linked | {node.id}:
                     edges = [e if e != edge else replace(e, dst_id=other.id) for e in graph.edges]
                     text = f"{node.id} {edge.rel_type}: {edge.dst_id} -> {other.id}"
-                    yield Change(text, Subgraph(graph.nodes, edges), node, edge.dst_id)
+                    yield Change(text, Subgraph(graph.nodes, edges), node)
                     break
 
 
@@ -238,20 +235,6 @@ def as_text(graph: Subgraph, ids: Iterable[str]) -> str:
         lines += [f"{rel}: {', '.join(ends)}" for rel, ends in links.items()]
         blocks.append("\n".join(lines))
     return "\n\n".join(blocks)
-
-
-def question(graph: Subgraph, ids: Iterable[str], report: str, finding: Finding) -> str:
-    """The JSON line that asks a checker about one sentence."""
-    shown = {*ids} | {e.dst_id for i in ids for e in graph.edges_at(i)}
-    return json.dumps(
-        {
-            "records": as_text(graph, shown),
-            "report": report,
-            "sentence": finding.sentence,
-            "meant": dict(finding.meant),
-        },
-        ensure_ascii=False,
-    )
 
 
 def plan(graph: Subgraph, report: str) -> Plan:

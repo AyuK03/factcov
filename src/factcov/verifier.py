@@ -29,6 +29,7 @@ from typing import Any, Literal, Self
 import relate
 import yaml
 
+from factcov import wording
 from factcov.cypher import ALIAS, write_graph
 from factcov.graph import Edge, Node, Subgraph
 from factcov.intent import Intent, Query, TimeRule, default_profile
@@ -666,11 +667,40 @@ class Verifier:
         last: dict[str, str] = {}
         for block in re.split(r"\n\s*\n", answer.replace("\r\n", "\n")):
             for sentence in split_sentences(block):
-                findings.append(self.check(sentence, last))
+                findings.append(self._reworded(self.check(sentence, last), last))
                 last = self._named_last(sentence, last) if self.whole else {}
             if _FULL_STOP.search(block):  # a heading speaks for the paragraph below it
                 last = {}
         return Report(self.sha256, tuple(findings))
+
+    def _reworded(self, finding: Finding, last: Mapping[str, str]) -> Finding:
+        """Prove a sentence of an unknown form if each of its words is on the record of one incident
+        (wording.py)."""
+        if not self.whole or finding.verdict not in (Verdict.PARTIAL, Verdict.UNDETERMINED):
+            return finding
+        sentence, meant = finding.sentence, finding.meant
+        nodes = {n.id: n for n in self.graph.nodes if n.props.get("occurred_at")}
+        about = {i for i in (*finding.named, *(i for _, i in meant)) if i in nodes}
+        if not about and last.get("Incident") in nodes and (opening := wording.opening(sentence)):
+            about = {last["Incident"]}
+            meant = (*meant, (opening, last["Incident"]))
+        if len(about) != 1:
+            return finding
+        [record] = about
+        if wording.unproved(self.graph, sentence, nodes[record], _NEUTRAL):
+            return finding
+        return replace(
+            finding,
+            verdict=Verdict.SUPPORTED,
+            reason=f"each word is on the record of {record}, or claims nothing",
+            check=None,
+            passed=(Check.VALUES, Check.COVERAGE),
+            unchecked=(),
+            unchecked_at=(),
+            named=tuple(dict.fromkeys((*finding.named, record))),
+            proved=finding.words,
+            meant=meant,
+        )
 
     def check(self, sentence: str, last: Mapping[str, str] | None = None) -> Finding:
         """Check one sentence. "This incident" in it means the record of that kind in `last`."""

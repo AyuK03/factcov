@@ -11,13 +11,12 @@ import json
 import shlex
 import sys
 from collections.abc import Sequence
-from functools import partial
 from importlib.resources import files
 from pathlib import Path
 
 import relate
 
-from factcov import adapters, doctor, explorer, github, mutate, opinion, view
+from factcov import adapters, doctor, explorer, github, mutate, view
 from factcov.answer import AnswererUnavailable, ollama_answer, stub_answer
 from factcov.compiler import FORMAT, compile_question
 from factcov.cypher import SAMPLE_RECORDS, open_fixture, read_store
@@ -135,25 +134,15 @@ def _check(args: argparse.Namespace) -> int:
         report = checker.verify(text)
     if not report.findings:
         raise ValueError("the report has no sentences")
-    said = {}
-    if args.second_opinion:
-        ask = partial(mutate.ask, args.second_opinion)
-        said = {o.sentence: o for o in opinion.second_opinion(records, text, ask)}
     if args.json:
-        found = report.to_json()
-        for i, o in said.items():
-            found["sentences"][i]["ai_opinion"] = {"approved": o.approved, "reason": o.reason}
-        print(json.dumps(found, indent=2, ensure_ascii=False))
+        print(json.dumps(report.to_json(), indent=2, ensure_ascii=False))
         return 0 if report.ok else 1
-    for i, f in enumerate(report.findings):
+    for f in report.findings:
         print(f"{LABELS[f.verdict]:<14} {f.sentence}")
         if f.verdict is not Verdict.SUPPORTED:
             print(f"{'':<15}{f.reason}")
         for words, record in f.meant:
             print(f'{"":<15}"{words}" was read as {record}')
-        if i in said:
-            verdict = "supported" if said[i].approved else "no opinion"
-            print(f"{'':<15}AI opinion: {verdict} ({said[i].reason})")
     print(f"\nRecords prove {report.coverage:.0%} of the words that carry meaning.")
     return 0 if report.ok else 1
 
@@ -232,12 +221,6 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("report", nargs="?", help="a text file, or - for standard input")
     p.add_argument("--store", default="sample", help="a Relate store; default: the sample records")
     p.add_argument("--json", action="store_true", help="print the result as JSON")
-    p.add_argument(
-        "--second-opinion",
-        metavar="COMMAND",
-        help="also ask a checker, as in test-checker, about what the rules cannot prove; its "
-        "approval is shown only if it takes it back when a fact changes, and proves nothing",
-    )
     p.set_defaults(run=_check)
 
     p = commands.add_parser(
