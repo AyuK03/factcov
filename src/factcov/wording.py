@@ -7,29 +7,25 @@ short as "a minor issue". No language model is asked.
 """
 
 import re
-from collections.abc import Iterator
 from datetime import UTC
-from itertools import pairwise
 
 from factcov.graph import Node, Subgraph
 from factcov.quantities import blank, find_days
 from factcov.time_order import parse_time
 
 # None of these claims anything about an incident by itself. "Outage", "customers", "first", "caused",
-# "fixed" and "detected" do, so they must not be added.
+# "fixed", "known" and "when" do, so they must not be added.
 _HARMLESS = frozenset(
     [
-        *["incident", "issue", "problem", "event", "component", "components", "service"],
-        *["services", "impact", "status", "where", "when", "involved", "involving"],
-        *["named", "known", "called", "titled", "considered", "classified", "rated"],
-        *["affect", "affected", "affecting", "impacted", "impacting", "included", "including"],
-        "utc",
+        *("incident", "issue", "problem", "event", "component", "components", "service"),
+        *("services", "impact", "status", "where", "involved", "involving", "named", "called"),
+        *("titled", "considered", "classified", "rated", "affect", "affected", "affecting"),
+        *("impacted", "impacting", "included", "including", "utc"),
     ]
 )
 _LEVELS = {"none", "minor", "major", "critical"}
 _STATES = {"resolved", "monitoring", "investigating", "identified", "open", "closed"}
-_OVER = {"resolved", "closed", "postmortem", "completed"}
-_NOT = {"no", "not", "never", "without", "only", "all", "none", "before", "after", "until"}
+_OPEN = {"monitoring", "investigating", "identified", "open"}
 _BEGAN = r"occurred|happened|took place|taking place|began|started|starting|reported|recorded"
 # Which time of the record a day or a time of day has to be. "Identified on" fits neither.
 _ROLE = re.compile(
@@ -49,6 +45,9 @@ _OPENS = re.compile(
     r"\s*(?:it|this|the (?:affected (?:components|services)|issue|problem|incident|impact))\b",
     re.IGNORECASE,
 )
+_TITLE, _FIRST = "\ue000", 0xE001  # stand for the whole title, and for the names of services
+_ANY = "[\ue001-\uf8ff]"  # a service of this incident
+_USERS = r"(?:the\s+)?(?:users|customers)"
 
 
 def opening(sentence: str) -> str | None:
@@ -82,8 +81,9 @@ def _wrong_time(sentence: str, node: Node) -> tuple[str | None, list[tuple[int, 
         hour = int(m[1]) % 12 + 12 * (m[3].lower() == "p") if m[3] else int(m[1])
         said.append((*m.span(), None, f"{hour:02}:{m[2]}"))
     said.sort(key=lambda s: s[:2])
+    overnight = len({when[0].astimezone(UTC).date() for when, _ in times.values()}) > 1
     prop, end, last = None, None, None
-    for a, b, day, clock in said:
+    for n, (a, b, day, clock) in enumerate(said):
         between = sentence[end:a] if end is not None else ""
         before = [r for r in roles if r.end() <= a]
         if re.search(r"\b(?:to|until|till)\s+(?:the\s+)?$", sentence[:a], re.IGNORECASE):
@@ -95,21 +95,26 @@ def _wrong_time(sentence: str, node: Node) -> tuple[str | None, list[tuple[int, 
         if prop not in times:
             return sentence[a:b], []
         when, recorded = times[prop]
-        last = day or last
-        if clock and last and not last.moment and not last.same(when):
-            return sentence[a:b], []  # "on May 1 from 13:49 to 02:58" hides that it was May 2
         if (day and not day.same(when)) or (clock and clock != recorded):
             return sentence[a:b], []
+        last = day or last
+        if clock and not (last and last.moment):
+            # "On May 1 from 13:49 to 02:58" hides that it was May 2 by then.
+            follows = said[n + 1][2] if n + 1 < len(said) else None
+            if last and not last.same(when) and not (follows and follows.same(when)):
+                return sentence[a:b], []
+            if not last and not follows and overnight and prop == "resolved_at":
+                return sentence[a:b], []
     return None, [(a, b) for a, b, _, _ in said]
 
 
 def _cut(text: str, pattern: str, mark: str = " ") -> str:
-    return re.sub(rf"(?<!\w){pattern}(?!\w)", f" {mark} ", text, flags=re.IGNORECASE)
+    return re.sub(rf"(?<!\w)(?:{pattern})(?!\w)", f" {mark} ", text, flags=re.IGNORECASE)
 
 
-def _names(node: Node) -> Iterator[str]:
-    yield from (str(node.props[k]) for k in ("name", "title") if node.props.get(k))
-    yield node.id
+def _find(pattern: str, text: str) -> str | None:
+    found = re.search(pattern, text, re.IGNORECASE)
+    return found[0] if found else None
 
 
 def unproved(graph: Subgraph, sentence: str, node: Node, neutral: frozenset[str]) -> str | None:
@@ -117,108 +122,152 @@ def unproved(graph: Subgraph, sentence: str, node: Node, neutral: frozenset[str]
     none."""
     if strange := _STRANGE.search(sentence):
         return strange[0]
-    wrong, spans = _wrong_time(sentence, node)
+    try:
+        wrong, spans = _wrong_time(sentence, node)
+    except (ValueError, OverflowError):
+        return "a time that cannot be read"
     if wrong:
         return wrong
-    props = {k: str(v).lower() for k, v in node.props.items() if v is not None}
     title = str(node.props.get("title") or "")
-    over = props.get("status") in _OVER or "resolved_at" in props
-    impact = props.get("impact")
+    status = str(node.props.get("status") or "").lower()
+    impact = str(node.props.get("impact") or "").lower()
+    ended = bool(node.props.get("resolved_at")) or status in ("resolved", "closed")
+    is_open = status in _OPEN and not node.props.get("resolved_at")
 
     rest = re.sub(r"[“”‘’\"]", " ", blank(sentence, spans))
     kind, _, number = node.id.rpartition("-")
-    rest = _cut(rest, rf"{re.escape(kind)}[\s#-]*{re.escape(number)}")
+    rest = _cut(rest, rf"{re.escape(kind)}[\s#-]*{re.escape(number)}", "incident")
     if title:
-        rest = _cut(rest, re.escape(title), "\x02")
-    # Services: \x01 stands for one of this incident that its title does not name, \x03 for one that
-    # the title names.
-    linked = {e.other(node.id) for e in graph.edges_at(node.id)}
-    ends = [(name, n.id) for n in graph.nodes if n.id != node.id for name in _names(n)]
-    named = set()
-    for name, end in sorted(ends, key=lambda e: -len(e[0])):
-        if not re.search(rf"(?<!\w){re.escape(name)}(?!\w)", rest, re.IGNORECASE):
-            continue
-        in_title = name.lower() in title.lower()
-        if end not in linked and not in_title:
-            return name
-        named.add(end)
-        rest = _cut(rest, re.escape(name), "\x03" if in_title else "\x01")
-    if re.search(r"\baffected (?:components|services)\b", rest, re.IGNORECASE) and linked - named:
-        return "a list that leaves out " + min(linked - named)
-    if m := re.search(r"\b(?:by|to|from|for|without)\s+(?:the\s+)?[\x01\x03]", rest, re.IGNORECASE):
-        return m[0].split()[0]
-    if m := re.search(
-        r"\b(?:named|called|titled|known as)\b(?!\s+(?:the\s+)?\x02)", rest, re.IGNORECASE
-    ):
-        return m[0]
+        rest = _cut(rest, re.escape(title), _TITLE)
+
+    # The services that it affected. Any other name in the sentence stays, and so is unknown.
+    linked = {
+        e.dst_id
+        for e in graph.edges_at(node.id)
+        if e.src_id == node.id and e.rel_type == "AFFECTED"
+    }
+    services = {str(n.props.get("name") or n.id): n.id for n in graph.nodes if n.id in linked}
+    marks = {}
+    for name in sorted(services, key=len, reverse=True):
+        mark = chr(_FIRST + len(marks))
+        if (cut := _cut(rest, re.escape(name), mark)) != rest:
+            rest, marks[mark] = cut, name
+
+    if refused := _misplaced(rest, len(marks), {services[n] for n in marks.values()} == linked):
+        return refused
 
     # Facts that take more than one word.
-    if re.search(
-        r"\bno impact\b(?!\s+(?:on|to|for)\s+(?!(?:the\s+)?(?:users|customers)\b))",
-        rest,
-        re.IGNORECASE,
-    ):
+    if _find(rf"\bno impact\b(?!\s+(?:on|to|for)\s+(?!{_USERS}\b))", rest):
         if impact != "none":
             return "no impact"
-        rest = _cut(rest, r"no impact(?:\s+(?:on|to|for)\s+(?:the\s+)?(?:users|customers))?")
-    if re.search(r"\bimpact on (?:the )?(?:users|customers)\b", rest, re.IGNORECASE):
-        if impact in (None, "none"):
-            return "impact on users"
-        rest = _cut(rest, r"impact on (?:the )?(?:users|customers)")
-    unfinished = r"(?:not(?: yet)?(?: been)? resolved(?: yet)?|unresolved)"
-    if re.search(rf"\b{unfinished}\b", rest, re.IGNORECASE):
-        if over:
-            return "not resolved"
-        rest = _cut(rest, unfinished)
-    if m := re.search(
-        r"\b(?:currently|as of now|now|still|ongoing|(?:is|are)\s+(?:also\s+)?(?:affecting|impacting))\b",
-        rest,
-        re.IGNORECASE,
-    ):
-        if over:
-            return m[0]
-        rest = _cut(rest, r"(?:currently|as of now|now|still|ongoing)")
-    if m := re.search(r"\bsev(?:erity)?[\s-]*(\d)\b", rest, re.IGNORECASE):
-        if props.get("sev", "")[-1:] != m[1]:
-            return m[0]
-        rest = rest.replace(m[0], " ")
-    for state, said in _SAID_OF.items():
-        if re.search(rf"\b{said}\b", rest, re.IGNORECASE):
-            if props.get("status") != state:
-                return state
-            rest = _cut(rest, said)
-    rest = _cut(rest, r"(?:considered|classified|rated)\s+as")
+        rest = _cut(rest, rf"no impact(?:\s+(?:on|to|for)\s+{_USERS})?")
+    if said := _find(rf"\bimpact on {_USERS}\b", rest):
+        if impact in ("", "none"):
+            return said
+        rest = _cut(rest, rf"impact on {_USERS}", "impact")
+    unfinished = r"not(?: yet)?(?: been)? resolved(?: yet)?|unresolved"
+    now = r"currently|as of now|now|still|ongoing"
+    said = _find(
+        rf"\b(?:{unfinished}|{now}|(?:is|are)\s+(?:also\s+)?(?:affecting|impacting))\b", rest
+    )
+    if said and not is_open:
+        return said
+    rest = _cut(_cut(rest, unfinished), now)
+    if (said := _find(r"\bended\b", rest)) and not ended:
+        return said
+    if said := re.search(r"\bsev(?:erity)?[\s-]*(\d)\b", rest, re.IGNORECASE):
+        if str(node.props.get("sev") or "")[-1:] != said[1]:
+            return said[0]
+        rest = rest.replace(said[0], " ")
+    for state, words in _SAID_OF.items():
+        if said := _find(rf"\b{words}\b", rest):
+            if status != state:
+                return said
+            rest = _cut(rest, words)
     rest = _cut(rest, r"(?:causing|leading to)\s+an?\s+(?=(?:minor|major|critical)\s+impact\b)")
-    rest = re.sub(r"([\x01\x03])\s+(?:systems?|features?)\b", r"\1", rest, flags=re.IGNORECASE)
-    rest = _cut(rest, rf"(?:{_BEGAN}|ended)")
+    rest = re.sub(rf"({_ANY})\s+(?:systems?|features?)\b", r"\1", rest, flags=re.IGNORECASE)
 
-    # What is left has to be a value of the record, a word of its title, or harmless.
-    words_of_title = [_stem(w) for w in re.findall(r"\w+", title)]
-    pairs = set(pairwise(words_of_title))
-    # A part of a title can mean something else: "loading" of "not loading".
-    in_full = [_stem(w) for w in re.findall(r"\w+", title) if w.lower() not in _HARMLESS | neutral]
-    said = {_stem(w) for w in re.findall(r"\w+", sentence)}
-    for part in re.split(r"[,;:()]|\b(?:affect|impact)\w*\b", rest):
-        tokens = re.findall(r"[^\W_]+|[\x01-\x03]", part)
-        from_title = False
-        for n, word in enumerate(tokens):
-            low, stem = word.lower(), _stem(word)
-            if low in _LEVELS | _STATES and low not in words_of_title:
-                if low not in (impact, props.get("status")):
-                    return word
-            elif low in _NOT:
-                after = _stem(tokens[n + 1]) if n + 1 < len(tokens) else ""
-                if (stem, after) not in pairs:
-                    return word
-            elif word in "\x01\x02\x03" or low in _HARMLESS | neutral:
-                continue
-            elif stem in words_of_title:
-                from_title = True
-            else:
-                return word
-        if from_title:
-            if "\x01" in tokens:  # what the title says is not said of this service
-                return "another service than in the title"
-            if lost := [w for w in in_full if w not in said]:
-                return f"part of the title: {lost[0]} is missing"
+    values = {impact, status} | ({"resolved"} if ended and not status else set())
+    full = [_stem(w) for w in re.findall(r"\w+", title) if w.lower() not in _HARMLESS | neutral]
+    for part in re.split(r"[,;:()]|(?=\b(?:affect|affects|(?:affect|impact)(?:ed|ing))\b)", rest):
+        if refused := _unknown(part, values, full, marks, neutral):
+            return refused
+    return None
+
+
+def _misplaced(rest: str, named: int, every: bool) -> str | None:
+    """Known words that say something else where they stand."""
+    lists = r"\bthe (?:affected|impacted) (?:components?|services?)\b(?!\s+includ)"
+    lists += (
+        r"|\b(?:components|services) (?:that were |which were )?(?:affected|impacted|involved)\b"
+    )
+    if not every and (said := _find(lists, rest)):
+        return said  # a list that leaves some out
+    if named < 2 and (said := _find(r"\bboth\b", rest)):
+        return said
+    if not named and (said := _find(r"\b(?:components?|services?)\b", rest)):
+        return said
+    begun = rf"(?:{_BEGAN}|resolved|ended|closed)"
+    return (
+        _find(rf"\b(?:by|to|from|for|without)\s+(?:the\s+)?{_ANY}", rest)
+        or _find(rf"\b(?:began|started|starting)\s+(?:in|on|at|with)\s+(?:the\s+)?{_ANY}", rest)
+        or _find(
+            rf"(?:^|[,;:()]|\b(?:and|but)\b)\s*(?:the\s+)?{_ANY}(?:\s+(?:and\s+)?{_ANY})*"
+            rf"(?:\s+(?:was|were|is|are|has|had|have|been))*\s+{begun}\b",
+            rest,
+        )
+        or _find(rf"{_ANY}\s+(?:affect|impact)(?:s|ed|ing)?\b", rest)
+        or _find(r"\b(?:reported|recorded|resolved|ended)\s+with\b", rest)
+        or _find(rf"{_ANY}\s+(?:has|had)\s+no impact\b|\bno impact\s+(?:in|at|with|of)\b", rest)
+        or _find(r"\b(?:users|customers)\s+of\b", rest)
+        or _find(r"(?<!components )(?<!services )\binclud(?:ed|ing)\b", rest)
+        or _find(r"\b(?:has|had|have|reported|recorded)\s+to\b", rest)
+        or _find(rf"\b(?:named|called|titled)\b(?!\s+(?:the\s+)?{_TITLE})", rest)
+    )
+
+
+def _unknown(
+    part: str, values: set[str], full: list[str], marks: dict[str, str], neutral: frozenset[str]
+) -> str | None:
+    """The first word between two commas that is no value, no harmless word and no reworded title."""
+    part = _cut(part, rf"(?:also\s+)?known as(?=\s+(?:the\s+)?{_TITLE})")
+    part = _cut(part, r"(?:considered|classified|rated)\s+as", "considered")
+    over = _find(r"\b(?:resolved|ended|closed)\b", part)
+    tokens = re.findall(r"[\ue000-\uf8ff]|[^\W_]+", _cut(part, rf"{_BEGAN}|ended"))
+    known = _LEVELS | _STATES | _HARMLESS | neutral
+    first = next((i for i, t in enumerate(tokens) if t.lower() not in known and t < _TITLE), None)
+    if first is not None:
+        # Only the whole title, in its order, may be said in other forms: "loading" is a part of
+        # "not loading", and "resolved with a slow response" is not "slow responses".
+        words = [w for t in tokens for w in (marks[t].split() if t in marks else [t])]
+        words = [_stem(w) for w in words if w.lower() not in known or _stem(w) in full]
+        if words != full or over:
+            return tokens[first]
+        if any(t in marks and _stem(marks[t].split()[0]) not in full for t in tokens):
+            return tokens[first]
+    for i, token in enumerate(tokens):
+        word = token.lower()
+        before = tokens[i - 1].lower() if i else ""
+        after = [t.lower() for t in tokens[i + 1 :]]
+        if _stem(word) in full and first is not None:
+            continue
+        if word == "being":
+            return token
+        if word in _LEVELS | _STATES and word not in values:
+            return token
+        if word in _LEVELS:
+            # "A critical issue" and "was critical", but not "critical services".
+            noun = next((t for t in after if t < _TITLE and _stem(t) not in full), "")
+            ends = not after or after[0] in ("and", "but") or after[:2] == ["in", "impact"]
+            if noun not in ("incident", "issue", "problem", "event", "impact") and not (
+                ends
+                and before in ("was", "is", "considered", "classified", "rated", "impact", "of")
+            ):
+                return token
+        if word in _STATES and (
+            before not in ("was", "is", "been", "be", "status", "and", "but", "yet", "a", "")
+            or (not before and i + 1 < len(tokens) and token[0].isupper())  # "Monitoring reported"
+            or (after and after[0] in ("in", "at", "with"))
+        ):
+            return token
     return None

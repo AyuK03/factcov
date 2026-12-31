@@ -667,13 +667,16 @@ class Verifier:
         last: dict[str, str] = {}
         for block in re.split(r"\n\s*\n", answer.replace("\r\n", "\n")):
             for sentence in split_sentences(block):
-                findings.append(self._reworded(self.check(sentence, last), last))
+                before = findings[-1] if last else None
+                findings.append(self._reworded(self.check(sentence, last), last, before))
                 last = self._named_last(sentence, last) if self.whole else {}
             if _FULL_STOP.search(block):  # a heading speaks for the paragraph below it
                 last = {}
         return Report(self.sha256, tuple(findings))
 
-    def _reworded(self, finding: Finding, last: Mapping[str, str]) -> Finding:
+    def _reworded(
+        self, finding: Finding, last: Mapping[str, str], before: Finding | None
+    ) -> Finding:
         """Prove a sentence of an unknown form if each of its words is on the record of one incident
         (wording.py)."""
         if not self.whole or finding.verdict not in (Verdict.PARTIAL, Verdict.UNDETERMINED):
@@ -681,9 +684,12 @@ class Verifier:
         sentence, meant = finding.sentence, finding.meant
         nodes = {n.id: n for n in self.graph.nodes if n.props.get("occurred_at")}
         about = {i for i in (*finding.named, *(i for _, i in meant)) if i in nodes}
-        if not about and last.get("Incident") in nodes and (opening := wording.opening(sentence)):
-            about = {last["Incident"]}
-            meant = (*meant, (opening, last["Incident"]))
+        record = last.get("Incident")
+        # "It" can only be followed if the sentence before was about that incident too.
+        spoken = (*before.named, *(i for _, i in before.meant)) if before else ()
+        opening = wording.opening(sentence)
+        if not about and opening and record in nodes and record in spoken:
+            about, meant = {record}, (*meant, (opening, record))
         if len(about) != 1:
             return finding
         [record] = about

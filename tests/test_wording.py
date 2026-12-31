@@ -7,6 +7,8 @@ import pytest
 from factcov.graph import Edge, Node, Subgraph
 from factcov.verifier import Verdict, Verifier
 
+DAY = "2026-05-01T10:15:00Z"
+
 
 def incident(number, **props):
     return Node(f"incident-{number}", ("Incident",), props)
@@ -100,6 +102,37 @@ def test_attacks_of_the_review_stay_unproved(sentence):
 )
 def test_a_small_untruth_is_not_proved(sentence):
     assert last(sentence).verdict is not Verdict.SUPPORTED
+
+
+@pytest.mark.parametrize(
+    ("title", "sentence"),
+    [
+        ("Slow responses", "Incident 9 was resolved with a slow response."),
+        ("Slow responses", "Incident 9 was reported with a slow response."),
+        ("Reminders sent twice", "Incident 9 occurred twice when reminders were sent."),
+        ("Minor delays", "Incident 9 was minor, with delays."),
+    ],
+)
+def test_the_words_of_a_title_say_nothing_else(title, sentence):
+    graph = store(incident(9, title=title, impact="critical", status="resolved", occurred_at=DAY))
+    assert last(sentence, graph).verdict is not Verdict.SUPPORTED
+
+
+@pytest.mark.parametrize("link", ["OWNS", "RESOLVED_BY"])
+def test_only_a_service_that_it_affected_counts_as_affected(link):
+    team = Node("Payments", ("Service",), {"name": "Payments"})
+    node = incident(9, title="Slow", impact="minor", status="resolved", occurred_at=DAY)
+    graph = Subgraph([node, team], [Edge("incident-9", link, "Payments")])
+    assert (
+        last("Incident 9, a minor issue, affected Payments.", graph).verdict
+        is not Verdict.SUPPORTED
+    )
+
+
+@pytest.mark.parametrize("said", ["is ongoing", "has ended", "has not been resolved"])
+def test_without_a_status_nothing_is_said_of_it(said):
+    graph = store(incident(9, title="Slow", impact="minor", occurred_at=DAY))
+    assert last(f"Incident 9, a minor issue, {said}.", graph).verdict is not Verdict.SUPPORTED
 
 
 def test_the_time_of_a_record_is_read_in_its_zone():

@@ -83,3 +83,30 @@ Incident 6, a critical issue, is stable since May 9, 2026.
 Incident 6, a critical issue, has been handled.
 Incident 6, a critical search outage, was reported on May 9, 2026.
 Incident 5 was reported on May 1, 2026. This incident, a minor issue, destroyed Checkout backups.
+Incident 5 was minor. The backup job crashed on Friday. It was resolved on May 2, 2026.
+Incident 5 was minor. The cause was a memory leak. The problem was in Refunds.
+Incident 6 is critical. It has ended.
+Incident 5 was a known issue.
+Incident 5, a minor issue, began in Checkout and impacted Refunds.
+Incident 5 occurred when a service had a problem.
+Incident 5 is being resolved.
+Incident 6 affected critical services.
+Incident 6 was reported by monitoring.
+Incident 6 affected monitoring.
+Monitoring reported Incident 6 on May 9, 2026.
+None of the services were affected in Incident 7.
+The components affected in Incident 5 were Checkout.
+The affected component was Checkout in Incident 5.
+Incident 6 affected both services.
+Incident 7 is not resolved, but Billing is loading.
+Incident 5 took place from 10:15 UTC to 12:40 UTC.
+Checkout impacted Refunds in Incident 5.
+Checkout is included in Refunds, where Incident 5 occurred.
+Incident 5 has to be resolved.
+Incident 5 was reported to be resolved on May 2, 2026.
+Incident 5 was minor in Checkout but resolved in Refunds.
+Incident 6 was slow and Search was reported.
+Billing had no impact in Incident 7.
+Incident 7 had no impact on users of Billing.
+Refunds was resolved in Incident 5.
+Checkout reported Incident 5.
