@@ -214,3 +214,37 @@ def test_an_open_incident_was_not_closed_temporarily():
     graph = shop(closed(9, status="monitoring", resolved_at=None))
     sentence = "Incident 9 occurred when Search was temporarily closed to new users."
     assert last(sentence, graph).verdict is not Verdict.SUPPORTED
+
+
+SHOP = [
+    "Incident 9 triggered a failure in Payroll. It was resolved on May 1, 2026.",
+    "Incident 9 was first detected in Search, affecting Map.",
+    "Incident 9 began on May 1, 2026 in Search and affected Map.",
+    "Incident 9 affected Search, causing a minor impact on Map.",
+    "Incident 9 was temporarily resolved on May 1, 2026.",
+    "The component affected by Incident 9 was Search.",
+    "In Incident 9, affected components were Search.",
+    "Incident 9 affected Search, but only Map was impacted.",
+    "Incident 9 was resolved, but another issue occurred in Search.",
+    "Incident 9 affected another service, Map.",
+    "Incident 9 affected Search, and the Map component was resolved.",
+]
+
+
+@pytest.mark.parametrize("sentence", SHOP)
+def test_known_words_in_a_false_sentence(sentence):
+    found = last(sentence, shop(closed(9), closed(8)))
+    assert found.verdict is not Verdict.SUPPORTED
+
+
+@pytest.mark.parametrize(
+    ("props", "sentence"),
+    [
+        ({"title": "Search failing"}, "Incident 9 was resolved, but Search is failing."),
+        ({"title": "Critical errors in Search"}, "Incident 9 was critical with errors in Search."),
+        ({"status": "monitoring", "resolved_at": None}, "Incident 9 was a monitoring issue."),
+    ],
+)
+def test_words_of_the_title_or_status_in_a_false_sentence(props, sentence):
+    graph = store(closed(9, **props), links=[(9, "Search")])
+    assert last(sentence, graph).verdict is not Verdict.SUPPORTED

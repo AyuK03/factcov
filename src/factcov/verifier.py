@@ -688,7 +688,10 @@ class Verifier:
         # "It" can only be followed if the sentence before was about that incident too.
         spoken = (*before.named, *(i for _, i in before.meant)) if before else ()
         opening = wording.opening(sentence)
-        if not about and opening and record in nodes and record in spoken:
+        # In "Incident 5 broke Payroll. It was fixed", "it" is Payroll.
+        proved = before and before.verdict is Verdict.SUPPORTED
+        clear = opening and (proved or wording.names_it(sentence))
+        if not about and clear and record in nodes and record in spoken:
             about, meant = {record}, (*meant, (opening, record))
         if len(about) != 1:
             return finding

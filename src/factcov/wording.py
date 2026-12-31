@@ -7,10 +7,11 @@ short as "a minor issue". No language model is asked.
 """
 
 import re
+from collections.abc import Callable
 from datetime import UTC
 
 from factcov.graph import Node, Subgraph
-from factcov.quantities import blank, find_days
+from factcov.quantities import BLANK, blank, find_days
 from factcov.time_order import parse_time
 
 # None of these claims anything about an incident by itself. "Outage", "customers", "first", "caused",
@@ -51,12 +52,21 @@ _OPENS = re.compile(
 _TITLE, _FIRST = "\ue000", 0xE001  # stand for the whole title, and for the names of services
 _ANY = "[\ue001-\uf8ff]"  # a service of this incident
 _USERS = r"(?:the\s+)?(?:users|customers)"
+_PARTS = r"(?:\s+(?:components?|services?|systems?|features?))?"
+_LIST = (
+    rf"(?:the\s+)?{_ANY}(?:(?:\s|,|\band\b|\bthe\b)*{_ANY})*{_PARTS}"  # "Search, Map and Basket"
+)
 
 
 def opening(sentence: str) -> str | None:
     """The words of a sentence without a name that mean the incident of the sentence before."""
     found = _OPENS.match(sentence)
     return found[0].strip() if found else None
+
+
+def names_it(sentence: str) -> bool:
+    """Does it open with "this issue" or "the incident", and not just "it", which can be anything?"""
+    return bool(re.match(r"\s*(?:this|the) (?:incident|issue)\b", sentence, re.IGNORECASE))
 
 
 def _stem(word: str) -> str:
@@ -156,31 +166,28 @@ def unproved(graph: Subgraph, sentence: str, node: Node, neutral: frozenset[str]
         if (cut := _cut(rest, re.escape(name), mark)) != rest:
             rest, marks[mark] = cut, name
 
-    if refused := _misplaced(rest, len(marks), {services[n] for n in marks.values()} == linked):
+    def all_in(text: str) -> bool:
+        return {services[marks[c]] for c in text if c in marks} == linked
+
+    if refused := _misplaced(rest, len(marks), all_in):
         return refused
 
     # Small words that are true only if the records say so.
-    if re.search(r"\banother\b", rest, re.IGNORECASE):
-        if not _another(graph, node, rest):
-            return "another"
-        rest = _cut(rest, "another", "a")
-    if said := _find(r"\b(?:only|specifically)\b", rest):
-        if not marks or {services[n] for n in marks.values()} != linked:
+    if said := _find(r"\banother\b", rest):
+        # "Incident 5, another minor issue", not "but another issue occurred".
+        first = rf"(\bincident\s*,|\b(?:was|is))\s*{said}\b(?!\s+(?:component|service))"
+        if not re.search(first, rest, re.IGNORECASE) or not _another(graph, node, rest):
             return said
-        rest = re.sub(
-            rf"({_ANY}(?:\s+(?:components?|services?|systems?))?)\s+only\b",
-            r"\1",
-            rest,
-            flags=re.IGNORECASE,
-        )
-        rest = re.sub(
-            rf"\b(?:only|specifically)\s+(?=(?:(?:on|in)\s+)?(?:the\s+)?{_ANY})",
-            "",
-            rest,
-            flags=re.IGNORECASE,
-        )
-    if ended:
-        rest = _cut(rest, r"temporarily(?=\s+\w)")
+        rest = re.sub(first, r"\1 a", rest, flags=re.IGNORECASE)
+    for only in (rf"({_LIST})\s+only\b", rf"\b(?:only|specifically)\s+((?:(?:on|in)\s+)?{_LIST})"):
+        for m in re.finditer(only, rest, re.IGNORECASE):
+            if not all_in(m[1]):
+                return m[0]
+        rest = re.sub(only, r"\1", rest, flags=re.IGNORECASE)
+    full = [_stem(w) for w in re.findall(r"\w+", title) if w.lower() not in _HARMLESS | neutral]
+    said = re.search(r"\btemporarily\s+(\w+)", rest, re.IGNORECASE)
+    if said and ended and _stem(said[1]) in full:  # "temporarily closed" of "closed to new users"
+        rest = rest.replace(said[0], said[1])
 
     # Facts that take more than one word.
     if _find(rf"\bno impact\b(?!\s+(?:on|to|for)\s+(?!{_USERS}\b))", rest):
@@ -216,9 +223,8 @@ def unproved(graph: Subgraph, sentence: str, node: Node, neutral: frozenset[str]
     rest = re.sub(rf"({_ANY})\s+(?:systems?|features?)\b", r"\1", rest, flags=re.IGNORECASE)
 
     values = {impact, status} | ({"resolved"} if ended and not status else set())
-    full = [_stem(w) for w in re.findall(r"\w+", title) if w.lower() not in _HARMLESS | neutral]
     for part in re.split(r"[,;:()]|(?=\b(?:affect|affects|(?:affect|impact)(?:ed|ing))\b)", rest):
-        if refused := _unknown(part, values, full, marks, neutral):
+        if refused := _unknown(part, values, full, marks, neutral, is_open):
             return refused
     return None
 
@@ -235,14 +241,18 @@ def _another(graph: Subgraph, node: Node, rest: str) -> bool:
     )
 
 
-def _misplaced(rest: str, named: int, every: bool) -> str | None:
+def _misplaced(rest: str, named: int, all_in: Callable[[str], bool]) -> str | None:
     """Known words that say something else where they stand."""
-    lists = r"\bthe (?:affected|impacted) (?:components?|services?)\b(?!\s+includ)"
-    lists += (
-        r"|\b(?:components|services) (?:that were |which were )?(?:affected|impacted|involved)\b"
-    )
-    if not every and (said := _find(lists, rest)):
+    hit, part = r"(?:affected|impacted|involved)", r"(?:components?|services?)"
+    lists = rf"\b{hit} {part}\b(?!\s+includ)|\b{part} (?:that (?:was|were) |which (?:was|were) )?{hit}\b"
+    if not all_in(rest) and (said := _find(lists, rest)):
         return said  # a list that leaves some out
+    when = rf"(?:\s+(?:on|at)\b|[\s,{BLANK}])*"  # "began on May 1 in Search"
+    for m in re.finditer(
+        rf"\b(?:(?:{_BEGAN}){when}\s+in|impact\s+(?:on|to|for|in))\s+({_LIST})", rest, re.IGNORECASE
+    ):
+        if not all_in(m[1]):
+            return m[0]
     if named < 2 and (said := _find(r"\bboth\b", rest)):
         return said
     if not named and (said := _find(r"\b(?:components?|services?)\b", rest)):
@@ -250,13 +260,15 @@ def _misplaced(rest: str, named: int, every: bool) -> str | None:
     begun = rf"(?:{_BEGAN}|resolved|ended|closed)"
     return (
         _find(rf"\b(?:by|to|from|for|without)\s+(?:the\s+)?{_ANY}", rest)
-        or _find(rf"\b(?:began|started|starting)\s+(?:in|on|at|with)\s+(?:the\s+)?{_ANY}", rest)
         or _find(
-            rf"(?:^|[,;:()]|\b(?:and|but)\b)\s*(?:the\s+)?{_ANY}(?:\s+(?:and\s+)?{_ANY})*"
+            rf"\b(?:began|started|starting){when}\s+(?:in|on|at|with)\s+(?:the\s+)?{_ANY}", rest
+        )
+        or _find(
+            rf"(?:^|[,;:()]|\b(?:and|but)\b)\s*(?:the\s+)?{_ANY}(?:\s+(?:and\s+)?{_ANY})*{_PARTS}"
             rf"(?:\s+(?:was|were|is|are|has|had|have|been))*\s+{begun}\b",
             rest,
         )
-        or _find(rf"{_ANY}\s+(?:affect|impact)(?:s|ed|ing)?\b", rest)
+        or _find(rf"{_ANY}{_PARTS}\s+(?:affect|impact)(?:s|ed)?\b", rest)
         or _find(r"\b(?:reported|recorded|resolved|ended)\s+with\b", rest)
         or _find(rf"{_ANY}\s+(?:has|had)\s+no impact\b|\bno impact\s+(?:in|at|with|of)\b", rest)
         or _find(r"\b(?:users|customers)\s+of\b", rest)
@@ -267,7 +279,12 @@ def _misplaced(rest: str, named: int, every: bool) -> str | None:
 
 
 def _unknown(
-    part: str, values: set[str], full: list[str], marks: dict[str, str], neutral: frozenset[str]
+    part: str,
+    values: set[str],
+    full: list[str],
+    marks: dict[str, str],
+    neutral: frozenset[str],
+    is_open: bool,
 ) -> str | None:
     """The first word between two commas that is no value, no harmless word and no reworded title."""
     part = _cut(part, rf"(?:also\s+)?known as(?=\s+(?:the\s+)?{_TITLE})")
@@ -284,7 +301,8 @@ def _unknown(
         # "Occurred when the lift was stuck": "when" is fine before the whole title.
         words = [w for w in words if w.lower() != "when"]
         words = [_stem(w) for w in words if w.lower() not in known or _stem(w) in full]
-        if not full or words != full or over:
+        still = not is_open and _find(r"\b(?:is|are)\b", part)  # "Search is failing"
+        if not full or words != full or over or still:
             return tokens[first]
         if any(t in marks and _stem(marks[t].split()[0]) not in full for t in tokens):
             return tokens[first]
@@ -293,6 +311,8 @@ def _unknown(
         before = tokens[i - 1].lower() if i else ""
         after = [t.lower() for t in tokens[i + 1 :]]
         if _stem(word) in full and first is not None:
+            if word in _LEVELS - values and (not after or _stem(after[0]) not in full):
+                return token  # "critical with errors" of "critical errors"
             continue
         if word == "being":
             return token
@@ -311,6 +331,9 @@ def _unknown(
             before not in ("was", "is", "been", "be", "status", "and", "but", "yet", "a", "")
             or (not before and i + 1 < len(tokens) and token[0].isupper())  # "Monitoring reported"
             or (after and after[0] in ("in", "at", "with"))
+            or (
+                word in _OPEN - {"open"} and after and after[0] in _HARMLESS
+            )  # "a monitoring issue"
         ):
             return token
     return None
