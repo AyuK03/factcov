@@ -514,7 +514,7 @@ function openFacts({ result, changes, checkers }) {
       ...part.phrases.map(([words, colour]) => el("span", { className: `report-${colour || "none"}`, textContent: words })))));
   const rows = (i) => $("checkers").replaceChildren(...checkers.map(({ name, said, noticed, approved }) => {
     const [before, after] = said[i] ?? [];
-    const [kind, word] = i === undefined ? ["", "–"] : !before ? ["", "Did not approve the true one either"] : after ? ["no", "Missed it"] : ["yes", "Noticed"];
+    const [kind, word] = i === undefined ? ["", "–"] : !before ? ["", "Rejected the true one too"] : after ? ["no", "Missed it"] : ["yes", "Noticed"];
     return el("tr", {}, el("th", { scope: "row", textContent: name }), el("td", { className: kind, textContent: word }), el("td", { className: "num", textContent: `${noticed} of ${approved}` }));
   }));
   let picked;
@@ -524,6 +524,7 @@ function openFacts({ result, changes, checkers }) {
     const hit = sentences(result)[changes[i].sentence];
     report(result, hit);
     rows(i);
+    if (matchMedia("(max-width: 860px)").matches) $("h-true").scrollIntoView({ block: "start" });
     $("ours").textContent = engine === "ready" ? "" : "FactCov is still loading. It will check this change in a few seconds.";
     try {
       if (engine === "failed") throw new Error("engine");
@@ -538,11 +539,15 @@ function openFacts({ result, changes, checkers }) {
   };
   $("changes").replaceChildren(...changes.map(({ record, what, old, new: now }, i) => {
     const link = WORDS[what];
-    const said = (v) => (link ? called(v) : value(v));
+    // Of a time, only the part that changes: the day, or the time of day.
+    const part = /^\d{4}-\d\d-\d\dT/.test(old) ? (old.slice(0, 10) === now.slice(0, 10) ? [11] : [0, 10]) : [0];
+    const said = (v) => (link ? called(v) : value(v).slice(...part));
     return el("button", { type: "button", ariaPressed: "false", onclick: () => pickFact(i) },
       el("strong", { textContent: `${called(record)} ${link ?? (what === "rule_text" ? "says" : FACTS[what] ?? what)}` }),
       el("span", { textContent: `${said(old)} → ${said(now)}` }));
   }));
+  const [quick, slow] = ["qwen3:8b", "qwen3:8b, thinking first"].map((name) => checkers.find((c) => c.name === name));
+  $("lesson").textContent = `The same model, qwen3:8b, noticed ${quick.noticed} of ${quick.approved} changes when it answered at once, and ${slow.noticed} of ${slow.approved} when it could think first. Thinking took about ${Math.round(slow.seconds)} seconds an answer.`;
   report(result);
   rows();
   $("ours").textContent = "Nothing is changed yet, and every sentence is proved.";

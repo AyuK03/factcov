@@ -115,6 +115,7 @@ def facts(graph: Subgraph) -> tuple[dict[str, Any], dict[str, Any]]:
             "said": said,
             "noticed": sum(a and not b for a, b in bank["approved"][name]),
             "approved": sum(a for a, _ in bank["approved"][name]),
+            "seconds": bank["seconds"][name],
         }
         for name, said in shop["approved"].items()
     ]

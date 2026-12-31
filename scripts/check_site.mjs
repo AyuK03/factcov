@@ -104,9 +104,14 @@ for (const width of [1280, 375]) {
     assert.equal(await page.locator("#changes [aria-pressed=true]").count(), 1);
     assert.equal(await page.locator("#true-report .hit").count(), 1);
     assert.equal(await page.locator("#true-report > span:not(.hit) > .report-no").count(), 0, "only one sentence becomes untrue");
-    for (const cell of await rows.locator("td:nth-child(2)").allTextContents()) assert.match(cell, /^(Noticed|Missed it|Did not approve the true one either)$/);
+    for (const cell of await rows.locator("td:nth-child(2)").allTextContents()) assert.match(cell, /^(Noticed|Missed it|Rejected the true one too)$/);
   }
-  assert.match(await buttons.first().textContent(), /Outage 7 started2026-11-27 18:00 UTC → 2026-11-24 18:00 UTC/);
+  assert.match(await buttons.first().textContent(), /Outage 7 started2026-11-27 → 2026-11-24$/);
+  assert.match(await buttons.nth(1).textContent(), /Outage 7 started18:00 UTC → 17:23 UTC$/);
+  await page.locator("#h-true").evaluate((h) => new Promise((done) => setTimeout(() => done(h), 600)));
+  assert.ok(await page.locator("#ours").evaluate((e) => e.getBoundingClientRect().top < innerHeight), "the result must be in view");
+  for (const table of await page.locator(".scroll").all())
+    assert.ok(await table.evaluate((t) => t.scrollWidth <= t.clientWidth), "a table must not hide a column");
   assert.equal(await page.locator("#percent").textContent(), score, "the report above stays as it was");
 
   // A sentence that is wrong either way still says that its result changed.
