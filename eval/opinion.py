@@ -2,6 +2,7 @@
 
     uv run python -m eval.opinion write   # once: the reports, and the sentences to label
     uv run python -m eval.opinion ask     # once: the rules, the model, and the changed facts
+    uv run python -m eval.opinion alone   # the same model without the rules
 
 The labels are written into opinion_labels.json between the two steps, before any answer is seen.
 Needs Ollama (OLLAMA_HOST).
@@ -24,7 +25,9 @@ from factcov.explorer import _subgraph
 from factcov.verifier import Verdict, Verifier
 
 FOLDER = ROOT / "eval" / "results"
-REPORTS, LABELS, SAID = (FOLDER / f"opinion_{n}.json" for n in ("reports", "labels", "said"))
+REPORTS, LABELS, SAID, ALONE = (
+    FOLDER / f"opinion_{n}.json" for n in ("reports", "labels", "said", "alone")
+)
 COUNT, SEED = 15, 77
 SERVICES = {
     "granite4:micro": "Ticket Sales|Timetable|Boarding Passes|Port Displays|Vehicle Booking|"
@@ -113,5 +116,32 @@ def ask() -> None:
     save(SAID, sorted(said, key=lambda s: s["case"]))
 
 
+def alone() -> None:
+    """The same model without the rules, at once and thinking first, on the same sentences."""
+    data, labels = load(REPORTS), load(LABELS)
+    asked = [i for i, label in enumerate(labels) if label in ("true", "wrong", "added")]
+    questions = []
+    for i in asked:
+        case = data["sentences"][i]
+        report = data["reports"][case["excerpt"]]
+        with Verifier.of_records(_subgraph(report["graph"])) as rules:
+            finding = rules.verify(report["report"]).findings[case["number"]]
+        questions.append(
+            json.dumps(
+                {
+                    "records": report["text"],
+                    "report": report["report"],
+                    "sentence": case["sentence"],
+                    "meant": dict(finding.meant),
+                }
+            )
+        )
+    said: dict[str, Any] = {"cases": asked}
+    for name, command in (("at once", COMMAND[:-1]), ("thinking first", COMMAND)):
+        said[name] = mutate.ask(shlex.join(command), questions)
+        print(name, sum(said[name]), "approved", flush=True)
+        save(ALONE, said)
+
+
 if __name__ == "__main__":
-    {"write": write, "ask": ask}[sys.argv[1]]()
+    {"write": write, "ask": ask, "alone": alone}[sys.argv[1]]()
