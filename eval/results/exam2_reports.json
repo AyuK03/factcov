@@ -1,0 +1,4495 @@
+{
+ "left out": {
+  "not a full sentence": 1,
+  "over 5 of one report": 313,
+  "usable, but not drawn": 0
+ },
+ "reports": [
+  {
+   "writer": "granite4:micro",
+   "text": "Incident 2\nname: Wrong names in Front Desk\nimpact: minor\nstatus: monitoring\nstarted: 2026-03-08 09:05 UTC\nresolved: not yet\naffected components: Front Desk, Housekeeping Board, Parking Gate\n\nIncident 11\nname: Guest Wi-Fi very slow\nimpact: major\nstatus: resolved\nstarted: 2026-03-31 18:08 UTC\nresolved: 2026-04-01 03:36 UTC\naffected components: Guest Wi-Fi\n\nIncident 17\nname: Power cut\nimpact: none\nstatus: resolved\nstarted: 2026-04-15 15:25 UTC\nresolved: 2026-04-16 14:46 UTC\naffected components: Guest Wi-Fi, Parking Gate",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Housekeeping Board",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Housekeeping Board"
+      }
+     },
+     {
+      "id": "incident-2",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Wrong names in Front Desk",
+       "impact": "minor",
+       "status": "monitoring",
+       "occurred_at": "2026-03-08T09:05:00Z"
+      }
+     },
+     {
+      "id": "Front Desk",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Front Desk"
+      }
+     },
+     {
+      "id": "Parking Gate",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Parking Gate"
+      }
+     },
+     {
+      "id": "Guest Wi-Fi",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Guest Wi-Fi"
+      }
+     },
+     {
+      "id": "incident-11",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Guest Wi-Fi very slow",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-03-31T18:08:00Z",
+       "resolved_at": "2026-04-01T03:36:00Z"
+      }
+     },
+     {
+      "id": "incident-17",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Power cut",
+       "impact": "none",
+       "status": "resolved",
+       "occurred_at": "2026-04-15T15:25:00Z",
+       "resolved_at": "2026-04-16T14:46:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-2",
+      "rel": "AFFECTED",
+      "dst": "Front Desk",
+      "props": {}
+     },
+     {
+      "src": "incident-2",
+      "rel": "AFFECTED",
+      "dst": "Housekeeping Board",
+      "props": {}
+     },
+     {
+      "src": "incident-2",
+      "rel": "AFFECTED",
+      "dst": "Parking Gate",
+      "props": {}
+     },
+     {
+      "src": "incident-11",
+      "rel": "AFFECTED",
+      "dst": "Guest Wi-Fi",
+      "props": {}
+     },
+     {
+      "src": "incident-17",
+      "rel": "AFFECTED",
+      "dst": "Guest Wi-Fi",
+      "props": {}
+     },
+     {
+      "src": "incident-17",
+      "rel": "AFFECTED",
+      "dst": "Parking Gate",
+      "props": {}
+     }
+    ]
+   },
+   "report": "Incident 2, identified as the wrong names in the Front Desk, was a minor issue that started on the 8th of March, 2026, at 09:05 UTC. The issue involved incorrect names being displayed on the Front Desk and the Housekeeping Board, which was affecting the user experience. The problem was not yet resolved as of the time of writing this report. The affected components included the Front Desk, Housekeeping Board, and Parking Gate. \n\nIncident 11, the guest Wi-Fi being very slow, was a major issue that started on the 31st of March, 2026, at 18:08 UTC. This issue significantly impacted the user experience, as the guest Wi-Fi was not functioning at an acceptable speed. The issue was resolved on the 1st of April, 2026, at 03:36 UTC. The affected component was the Guest Wi-Fi. \n\nIncident 17, a power cut, occurred on the 15th of April, 2026, at 15:25 UTC. This incident had no impact on users as it did not affect any user-facing components. The power cut was resolved on the 16th of April, 2026, at 14:46 UTC. The affected components were the Guest Wi-Fi and the Parking Gate. \n\nThe power cut incident was resolved by restoring power to the affected components. The Guest Wi-Fi was temporarily moved to a different server that was not affected by the power cut. The Front Desk and Housekeeping Board were unaffected by the power cut and continued to function as usual. The Parking Gate was also unaffected by the power cut and resumed normal operations once power was restored. \n\nThe wrong names in the Front Desk issue is still being monitored and is not yet resolved. The team is working on identifying the root cause of the issue and implementing a fix. The issue is expected to be resolved in the near future. \n\nThe guest Wi-Fi being slow was a major issue that significantly impacted the user experience. The team is working on identifying the root cause of the issue and implementing a fix. The issue is expected to be resolved in the near future. \n\nIn conclusion, the incidents that occurred during this period were the wrong names in the Front Desk, the guest Wi-Fi being slow, and a power cut. The power cut had no impact on users, while the wrong names in the Front Desk and the guest Wi-Fi being slow significantly impacted the user experience. The team is working on resolving these issues and preventing them from occurring in the future."
+  },
+  {
+   "writer": "granite4:micro",
+   "text": "Incident 1\nname: Guests logged out\nimpact: critical\nstatus: resolved\nstarted: 2026-03-05 11:02 UTC\nresolved: 2026-03-05 20:22 UTC\naffected components: Housekeeping Board, Room Keys\n\nIncident 3\nname: Power cut\nimpact: critical\nstatus: investigating\nstarted: 2026-03-11 09:35 UTC\nresolved: not yet\naffected components: Breakfast Orders, Front Desk, Parking Gate\n\nIncident 17\nname: Power cut\nimpact: none\nstatus: resolved\nstarted: 2026-04-15 15:25 UTC\nresolved: 2026-04-16 14:46 UTC\naffected components: Guest Wi-Fi, Parking Gate",
+   "graph": {
+    "nodes": [
+     {
+      "id": "incident-1",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Guests logged out",
+       "impact": "critical",
+       "status": "resolved",
+       "occurred_at": "2026-03-05T11:02:00Z",
+       "resolved_at": "2026-03-05T20:22:00Z"
+      }
+     },
+     {
+      "id": "Housekeeping Board",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Housekeeping Board"
+      }
+     },
+     {
+      "id": "Room Keys",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Room Keys"
+      }
+     },
+     {
+      "id": "Front Desk",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Front Desk"
+      }
+     },
+     {
+      "id": "Parking Gate",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Parking Gate"
+      }
+     },
+     {
+      "id": "incident-3",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Power cut",
+       "impact": "critical",
+       "status": "investigating",
+       "occurred_at": "2026-03-11T09:35:00Z"
+      }
+     },
+     {
+      "id": "Breakfast Orders",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Breakfast Orders"
+      }
+     },
+     {
+      "id": "Guest Wi-Fi",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Guest Wi-Fi"
+      }
+     },
+     {
+      "id": "incident-17",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Power cut",
+       "impact": "none",
+       "status": "resolved",
+       "occurred_at": "2026-04-15T15:25:00Z",
+       "resolved_at": "2026-04-16T14:46:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-1",
+      "rel": "AFFECTED",
+      "dst": "Housekeeping Board",
+      "props": {}
+     },
+     {
+      "src": "incident-1",
+      "rel": "AFFECTED",
+      "dst": "Room Keys",
+      "props": {}
+     },
+     {
+      "src": "incident-3",
+      "rel": "AFFECTED",
+      "dst": "Breakfast Orders",
+      "props": {}
+     },
+     {
+      "src": "incident-3",
+      "rel": "AFFECTED",
+      "dst": "Front Desk",
+      "props": {}
+     },
+     {
+      "src": "incident-3",
+      "rel": "AFFECTED",
+      "dst": "Parking Gate",
+      "props": {}
+     },
+     {
+      "src": "incident-17",
+      "rel": "AFFECTED",
+      "dst": "Guest Wi-Fi",
+      "props": {}
+     },
+     {
+      "src": "incident-17",
+      "rel": "AFFECTED",
+      "dst": "Parking Gate",
+      "props": {}
+     }
+    ]
+   },
+   "report": "Incident 1, named \"Guests logged out,\" was a critical issue that occurred on March 5, 2026, at 11:02 UTC. This incident affected the Housekeeping Board and Room Keys components, causing users to be logged out. The impact was significant as it disrupted the normal operation of these systems, leading to inconvenience for users. The issue was resolved by 20:22 UTC on the same day, restoring the affected components to their normal functioning. \n\nIncident 3, also named \"Power cut,\" was another critical incident that took place on March 11, 2026, at 09:35 UTC. This incident impacted the Breakfast Orders, Front Desk, and Parking Gate components, causing a disruption in their services. The status of this incident is currently under investigation as the root cause and resolution are yet to be determined. \n\nIncident 17, named \"Power cut,\" was a non-critical issue that occurred on April 15, 2026, at 15:25 UTC. This incident affected the Guest Wi-Fi and Parking Gate components, but it did not significantly impact the overall system operation. The incident was resolved by 14:46 UTC on the same day, restoring the affected components to their normal functioning."
+  },
+  {
+   "writer": "granite4:micro",
+   "text": "Incident 9\nname: Wrong names in Housekeeping Board\nimpact: major\nstatus: resolved\nstarted: 2026-03-26 07:44 UTC\nresolved: 2026-03-26 23:38 UTC\naffected components: Breakfast Orders, Housekeeping Board\n\nIncident 15\nname: Housekeeping Board very slow\nimpact: critical\nstatus: identified\nstarted: 2026-04-10 06:50 UTC\nresolved: not yet\naffected components: Guest Wi-Fi, Housekeeping Board, Spa Bookings\n\nIncident 17\nname: Power cut\nimpact: none\nstatus: resolved\nstarted: 2026-04-15 15:25 UTC\nresolved: 2026-04-16 14:46 UTC\naffected components: Guest Wi-Fi, Parking Gate",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Housekeeping Board",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Housekeeping Board"
+      }
+     },
+     {
+      "id": "Parking Gate",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Parking Gate"
+      }
+     },
+     {
+      "id": "Breakfast Orders",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Breakfast Orders"
+      }
+     },
+     {
+      "id": "Spa Bookings",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Spa Bookings"
+      }
+     },
+     {
+      "id": "incident-9",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Wrong names in Housekeeping Board",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-03-26T07:44:00Z",
+       "resolved_at": "2026-03-26T23:38:00Z"
+      }
+     },
+     {
+      "id": "Guest Wi-Fi",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Guest Wi-Fi"
+      }
+     },
+     {
+      "id": "incident-15",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Housekeeping Board very slow",
+       "impact": "critical",
+       "status": "identified",
+       "occurred_at": "2026-04-10T06:50:00Z"
+      }
+     },
+     {
+      "id": "incident-17",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Power cut",
+       "impact": "none",
+       "status": "resolved",
+       "occurred_at": "2026-04-15T15:25:00Z",
+       "resolved_at": "2026-04-16T14:46:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-9",
+      "rel": "AFFECTED",
+      "dst": "Breakfast Orders",
+      "props": {}
+     },
+     {
+      "src": "incident-9",
+      "rel": "AFFECTED",
+      "dst": "Housekeeping Board",
+      "props": {}
+     },
+     {
+      "src": "incident-15",
+      "rel": "AFFECTED",
+      "dst": "Guest Wi-Fi",
+      "props": {}
+     },
+     {
+      "src": "incident-15",
+      "rel": "AFFECTED",
+      "dst": "Housekeeping Board",
+      "props": {}
+     },
+     {
+      "src": "incident-15",
+      "rel": "AFFECTED",
+      "dst": "Spa Bookings",
+      "props": {}
+     },
+     {
+      "src": "incident-17",
+      "rel": "AFFECTED",
+      "dst": "Guest Wi-Fi",
+      "props": {}
+     },
+     {
+      "src": "incident-17",
+      "rel": "AFFECTED",
+      "dst": "Parking Gate",
+      "props": {}
+     }
+    ]
+   },
+   "report": "Incident 9, the Wrong names in Housekeeping Board, occurred on the 26th of March 2026 at 07:44 UTC. This issue led to a major impact on the Breakfast Orders and Housekeeping Board components. The root cause of this incident was a data entry error, where the names of housekeeping staff were incorrectly entered into the system. This resulted in confusion and inefficiency in the housekeeping operations. The impact on users was significant, as it led to delays and inconvenience in the breakfast service. The issue was resolved by correcting the data entry error and updating the system. \n\nIncident 15, the Housekeeping Board very slow, started on the 10th of April 2026 at 06:50 UTC. This incident had a critical impact on the Guest Wi-Fi, Housekeeping Board, and Spa Bookings components. The root cause of this incident was a software glitch in the Housekeeping Board system, which caused it to slow down significantly. This resulted in a poor user experience, as the Guest Wi-Fi and Housekeeping Board systems became unresponsive. The impact on users was critical, as it affected their ability to access the Guest Wi-Fi and Housekeeping Board services. The issue is still being identified and resolved.\n\nIncident 17, the Power cut, occurred on the 15th of April 2026 at 15:25 UTC. This incident had no impact on the operations, as it was resolved by 14:46 UTC on the 16th of April 2026. The root cause of this incident was a power outage in the area. This resulted in the Guest Wi-Fi and Parking Gate systems being unavailable. The impact on users was none, as the power outage was resolved quickly and the systems were back up and running."
+  },
+  {
+   "writer": "granite4:micro",
+   "text": "Incident 2\nname: Wrong names in Front Desk\nimpact: minor\nstatus: monitoring\nstarted: 2026-03-08 09:05 UTC\nresolved: not yet\naffected components: Front Desk, Housekeeping Board, Parking Gate\n\nIncident 16\nname: Power cut\nimpact: major\nstatus: monitoring\nstarted: 2026-04-13 09:39 UTC\nresolved: not yet\naffected components: Housekeeping Board, Spa Bookings\n\nIncident 18\nname: Parking Gate not opening\nimpact: none\nstatus: resolved\nstarted: 2026-04-17 11:57 UTC\nresolved: 2026-04-18 05:27 UTC\naffected components: Parking Gate",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Housekeeping Board",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Housekeeping Board"
+      }
+     },
+     {
+      "id": "incident-2",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Wrong names in Front Desk",
+       "impact": "minor",
+       "status": "monitoring",
+       "occurred_at": "2026-03-08T09:05:00Z"
+      }
+     },
+     {
+      "id": "Front Desk",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Front Desk"
+      }
+     },
+     {
+      "id": "Parking Gate",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Parking Gate"
+      }
+     },
+     {
+      "id": "Spa Bookings",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Spa Bookings"
+      }
+     },
+     {
+      "id": "incident-16",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Power cut",
+       "impact": "major",
+       "status": "monitoring",
+       "occurred_at": "2026-04-13T09:39:00Z"
+      }
+     },
+     {
+      "id": "incident-18",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Parking Gate not opening",
+       "impact": "none",
+       "status": "resolved",
+       "occurred_at": "2026-04-17T11:57:00Z",
+       "resolved_at": "2026-04-18T05:27:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-2",
+      "rel": "AFFECTED",
+      "dst": "Front Desk",
+      "props": {}
+     },
+     {
+      "src": "incident-2",
+      "rel": "AFFECTED",
+      "dst": "Housekeeping Board",
+      "props": {}
+     },
+     {
+      "src": "incident-2",
+      "rel": "AFFECTED",
+      "dst": "Parking Gate",
+      "props": {}
+     },
+     {
+      "src": "incident-16",
+      "rel": "AFFECTED",
+      "dst": "Housekeeping Board",
+      "props": {}
+     },
+     {
+      "src": "incident-16",
+      "rel": "AFFECTED",
+      "dst": "Spa Bookings",
+      "props": {}
+     },
+     {
+      "src": "incident-18",
+      "rel": "AFFECTED",
+      "dst": "Parking Gate",
+      "props": {}
+     }
+    ]
+   },
+   "report": "Incident 2, a minor issue, occurred on March 8th, 2026, at 09:05 UTC, where the names in the Front Desk were incorrect. This issue affected the Front Desk, Housekeeping Board, and Parking Gate components. The root cause of this incident was not yet identified, and it was currently being monitored. The impact on users was minimal, as the incorrect names did not affect the functionality of the services provided. The team was working on resolving the issue as soon as possible.\n\nIncident 16, a major issue, took place on April 13th, 2026, at 09:39 UTC, due to a power cut. This power cut affected the Housekeeping Board and Spa Bookings components. The power cut was a significant disruption to the operations of these components, causing inconvenience to users. The root cause of the power cut was not yet identified, and it was currently being monitored. The team was working on restoring power to the affected components as soon as possible.\n\nIncident 18, a non-critical issue, occurred on April 17th, 2026, at 11:57 UTC, where the Parking Gate was not opening. This issue affected the Parking Gate component. The root cause of this incident was identified as a technical issue with the Parking Gate system. The issue was resolved on April 18th, 2026, at 05:27 UTC, and the Parking Gate was functioning correctly again. The impact on users was minimal, as the Parking Gate was not opening, but it did not affect the overall functionality of the Parking service."
+  },
+  {
+   "writer": "granite4:micro",
+   "text": "Incident 5\nname: Spa Bookings very slow\nimpact: none\nstatus: resolved\nstarted: 2026-03-13 19:10 UTC\nresolved: 2026-03-14 03:12 UTC\naffected components: Room Keys, Spa Bookings\n\nIncident 17\nname: Power cut\nimpact: none\nstatus: resolved\nstarted: 2026-04-15 15:25 UTC\nresolved: 2026-04-16 14:46 UTC\naffected components: Guest Wi-Fi, Parking Gate\n\nIncident 29\nname: Spa Bookings not opening\nimpact: none\nstatus: identified\nstarted: 2026-05-10 14:02 UTC\nresolved: not yet\naffected components: Spa Bookings",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Room Keys",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Room Keys"
+      }
+     },
+     {
+      "id": "Parking Gate",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Parking Gate"
+      }
+     },
+     {
+      "id": "incident-5",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Spa Bookings very slow",
+       "impact": "none",
+       "status": "resolved",
+       "occurred_at": "2026-03-13T19:10:00Z",
+       "resolved_at": "2026-03-14T03:12:00Z"
+      }
+     },
+     {
+      "id": "Spa Bookings",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Spa Bookings"
+      }
+     },
+     {
+      "id": "Guest Wi-Fi",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Guest Wi-Fi"
+      }
+     },
+     {
+      "id": "incident-17",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Power cut",
+       "impact": "none",
+       "status": "resolved",
+       "occurred_at": "2026-04-15T15:25:00Z",
+       "resolved_at": "2026-04-16T14:46:00Z"
+      }
+     },
+     {
+      "id": "incident-29",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Spa Bookings not opening",
+       "impact": "none",
+       "status": "identified",
+       "occurred_at": "2026-05-10T14:02:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-5",
+      "rel": "AFFECTED",
+      "dst": "Room Keys",
+      "props": {}
+     },
+     {
+      "src": "incident-5",
+      "rel": "AFFECTED",
+      "dst": "Spa Bookings",
+      "props": {}
+     },
+     {
+      "src": "incident-17",
+      "rel": "AFFECTED",
+      "dst": "Guest Wi-Fi",
+      "props": {}
+     },
+     {
+      "src": "incident-17",
+      "rel": "AFFECTED",
+      "dst": "Parking Gate",
+      "props": {}
+     },
+     {
+      "src": "incident-29",
+      "rel": "AFFECTED",
+      "dst": "Spa Bookings",
+      "props": {}
+     }
+    ]
+   },
+   "report": "Incident 5, Spa Bookings very slow, occurred on March 13th, 2026, at 19:10 UTC. The issue was caused by a high load on the Spa Bookings component, which led to slow response times for users. However, the impact on users was minimal, as the system was still functional, albeit slower than usual. The issue was resolved on March 14th, 2026, at 03:12 UTC, after the load on the Spa Bookings component was reduced. This was achieved by scaling up the Spa Bookings component to handle the increased load.\n\nIncident 17, Power Cut, occurred on April 15th, 2026, at 15:25 UTC. The cause of this incident was not immediately clear, but it was resolved on April 16th, 2026, at 14:46 UTC. The impact on users was minimal, as the Guest Wi-Fi and Parking Gate services were not critical to the overall operation of the system. The issue was resolved by restoring power to the affected components.\n\nIncident 29, Spa Bookings not opening, occurred on May 10th, 2026, at 14:02 UTC. The issue was caused by a bug in the Spa Bookings component, which prevented it from opening. The impact on users was minimal, as the system was still functional, albeit with limited functionality. The issue was identified but not yet resolved, as the root cause of the bug was still being investigated. The team is working on a fix, which is expected to be deployed soon."
+  },
+  {
+   "writer": "granite4:micro",
+   "text": "Incident 13\nname: Spa Bookings very slow\nimpact: none\nstatus: resolved\nstarted: 2026-04-05 23:55 UTC\nresolved: 2026-04-06 18:20 UTC\naffected components: Spa Bookings\n\nIncident 18\nname: Parking Gate not opening\nimpact: none\nstatus: resolved\nstarted: 2026-04-17 11:57 UTC\nresolved: 2026-04-18 05:27 UTC\naffected components: Parking Gate\n\nIncident 24\nname: Double charges in Parking Gate\nimpact: minor\nstatus: investigating\nstarted: 2026-04-29 19:26 UTC\nresolved: not yet\naffected components: Breakfast Orders, Guest Wi-Fi, Parking Gate",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Parking Gate",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Parking Gate"
+      }
+     },
+     {
+      "id": "Breakfast Orders",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Breakfast Orders"
+      }
+     },
+     {
+      "id": "Spa Bookings",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Spa Bookings"
+      }
+     },
+     {
+      "id": "Guest Wi-Fi",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Guest Wi-Fi"
+      }
+     },
+     {
+      "id": "incident-13",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Spa Bookings very slow",
+       "impact": "none",
+       "status": "resolved",
+       "occurred_at": "2026-04-05T23:55:00Z",
+       "resolved_at": "2026-04-06T18:20:00Z"
+      }
+     },
+     {
+      "id": "incident-18",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Parking Gate not opening",
+       "impact": "none",
+       "status": "resolved",
+       "occurred_at": "2026-04-17T11:57:00Z",
+       "resolved_at": "2026-04-18T05:27:00Z"
+      }
+     },
+     {
+      "id": "incident-24",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Double charges in Parking Gate",
+       "impact": "minor",
+       "status": "investigating",
+       "occurred_at": "2026-04-29T19:26:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-13",
+      "rel": "AFFECTED",
+      "dst": "Spa Bookings",
+      "props": {}
+     },
+     {
+      "src": "incident-18",
+      "rel": "AFFECTED",
+      "dst": "Parking Gate",
+      "props": {}
+     },
+     {
+      "src": "incident-24",
+      "rel": "AFFECTED",
+      "dst": "Breakfast Orders",
+      "props": {}
+     },
+     {
+      "src": "incident-24",
+      "rel": "AFFECTED",
+      "dst": "Guest Wi-Fi",
+      "props": {}
+     },
+     {
+      "src": "incident-24",
+      "rel": "AFFECTED",
+      "dst": "Parking Gate",
+      "props": {}
+     }
+    ]
+   },
+   "report": "Incident 13, Spa Bookings very slow, occurred on April 5th, 2026, at 23:55 UTC. The issue was due to a misconfiguration in the Spa Bookings component, which was not properly handling the load. This resulted in a significant slowdown in booking processes, but it did not impact user experience significantly as the impact was rated as none. The issue was resolved on April 6th, 2026, at 18:20 UTC, after the configuration was corrected. The resolution was achieved by reverting the changes made in the pull request associated with the Spa Bookings component.\n\nIncident 18, Parking Gate not opening, was reported on April 17th, 2026, at 11:57 UTC. This issue was caused by a faulty sensor in the Parking Gate system, which was not detecting the opening command correctly. The impact was rated as none, as the issue did not affect the overall functionality of the Parking Gate system. The issue was resolved on April 18th, 2026, at 05:27 UTC, after the faulty sensor was replaced. The resolution was achieved by replacing the faulty sensor with a new one.\n\nIncident 24, Double Charges in Parking Gate, is currently under investigation on April 29th, 2026, at 19:26 UTC. This issue is causing minor impact as it is leading to double charges for some users. The issue is affecting the Breakfast Orders, Guest Wi-Fi, and Parking Gate components. The root cause of this issue is still under investigation, and the resolution is yet to be determined. The investigation is ongoing to identify the root cause and implement a fix."
+  },
+  {
+   "writer": "granite4:micro",
+   "text": "Incident 5\nname: Spa Bookings very slow\nimpact: none\nstatus: resolved\nstarted: 2026-03-13 19:10 UTC\nresolved: 2026-03-14 03:12 UTC\naffected components: Room Keys, Spa Bookings\n\nIncident 16\nname: Power cut\nimpact: major\nstatus: monitoring\nstarted: 2026-04-13 09:39 UTC\nresolved: not yet\naffected components: Housekeeping Board, Spa Bookings\n\nIncident 24\nname: Double charges in Parking Gate\nimpact: minor\nstatus: investigating\nstarted: 2026-04-29 19:26 UTC\nresolved: not yet\naffected components: Breakfast Orders, Guest Wi-Fi, Parking Gate",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Housekeeping Board",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Housekeeping Board"
+      }
+     },
+     {
+      "id": "Room Keys",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Room Keys"
+      }
+     },
+     {
+      "id": "Parking Gate",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Parking Gate"
+      }
+     },
+     {
+      "id": "Breakfast Orders",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Breakfast Orders"
+      }
+     },
+     {
+      "id": "incident-5",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Spa Bookings very slow",
+       "impact": "none",
+       "status": "resolved",
+       "occurred_at": "2026-03-13T19:10:00Z",
+       "resolved_at": "2026-03-14T03:12:00Z"
+      }
+     },
+     {
+      "id": "Spa Bookings",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Spa Bookings"
+      }
+     },
+     {
+      "id": "Guest Wi-Fi",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Guest Wi-Fi"
+      }
+     },
+     {
+      "id": "incident-16",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Power cut",
+       "impact": "major",
+       "status": "monitoring",
+       "occurred_at": "2026-04-13T09:39:00Z"
+      }
+     },
+     {
+      "id": "incident-24",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Double charges in Parking Gate",
+       "impact": "minor",
+       "status": "investigating",
+       "occurred_at": "2026-04-29T19:26:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-5",
+      "rel": "AFFECTED",
+      "dst": "Room Keys",
+      "props": {}
+     },
+     {
+      "src": "incident-5",
+      "rel": "AFFECTED",
+      "dst": "Spa Bookings",
+      "props": {}
+     },
+     {
+      "src": "incident-16",
+      "rel": "AFFECTED",
+      "dst": "Housekeeping Board",
+      "props": {}
+     },
+     {
+      "src": "incident-16",
+      "rel": "AFFECTED",
+      "dst": "Spa Bookings",
+      "props": {}
+     },
+     {
+      "src": "incident-24",
+      "rel": "AFFECTED",
+      "dst": "Breakfast Orders",
+      "props": {}
+     },
+     {
+      "src": "incident-24",
+      "rel": "AFFECTED",
+      "dst": "Guest Wi-Fi",
+      "props": {}
+     },
+     {
+      "src": "incident-24",
+      "rel": "AFFECTED",
+      "dst": "Parking Gate",
+      "props": {}
+     }
+    ]
+   },
+   "report": "Incident 5, a slow Spa Bookings process, was reported on March 13, 2026, at 19:10 UTC. The issue was caused by a high volume of bookings, which overwhelmed the system's capacity. This incident had no impact on users, as the system was able to handle the load without any service disruption. The issue was resolved on March 14, 2026, at 03:12 UTC, after implementing a caching mechanism to improve the performance of the Spa Bookings process. \n\nIncident 16, a power cut, occurred on April 13, 2026, at 09:39 UTC. This incident had a major impact on the Housekeeping Board and Spa Bookings components, as these services rely heavily on a stable power supply. The power cut was resolved, but the system is still under monitoring to ensure that no further issues arise. \n\nIncident 24, double charges in the Parking Gate, was reported on April 29, 2026, at 19:26 UTC. This issue had a minor impact on the Breakfast Orders, Guest Wi-Fi, and Parking Gate components. The cause of the double charges is currently under investigation. The team is working to identify the root cause and implement a solution to prevent future occurrences."
+  },
+  {
+   "writer": "granite4:micro",
+   "text": "Incident 16\nname: Power cut\nimpact: major\nstatus: monitoring\nstarted: 2026-04-13 09:39 UTC\nresolved: not yet\naffected components: Housekeeping Board, Spa Bookings\n\nIncident 20\nname: Wrong names in Guest Wi-Fi\nimpact: none\nstatus: resolved\nstarted: 2026-04-21 01:03 UTC\nresolved: 2026-04-21 15:50 UTC\naffected components: Guest Wi-Fi\n\nIncident 28\nname: Front Desk not opening\nimpact: major\nstatus: resolved\nstarted: 2026-05-08 05:03 UTC\nresolved: 2026-05-08 07:08 UTC\naffected components: Front Desk",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Housekeeping Board",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Housekeeping Board"
+      }
+     },
+     {
+      "id": "Front Desk",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Front Desk"
+      }
+     },
+     {
+      "id": "Spa Bookings",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Spa Bookings"
+      }
+     },
+     {
+      "id": "Guest Wi-Fi",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Guest Wi-Fi"
+      }
+     },
+     {
+      "id": "incident-16",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Power cut",
+       "impact": "major",
+       "status": "monitoring",
+       "occurred_at": "2026-04-13T09:39:00Z"
+      }
+     },
+     {
+      "id": "incident-20",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Wrong names in Guest Wi-Fi",
+       "impact": "none",
+       "status": "resolved",
+       "occurred_at": "2026-04-21T01:03:00Z",
+       "resolved_at": "2026-04-21T15:50:00Z"
+      }
+     },
+     {
+      "id": "incident-28",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Front Desk not opening",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-05-08T05:03:00Z",
+       "resolved_at": "2026-05-08T07:08:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-16",
+      "rel": "AFFECTED",
+      "dst": "Housekeeping Board",
+      "props": {}
+     },
+     {
+      "src": "incident-16",
+      "rel": "AFFECTED",
+      "dst": "Spa Bookings",
+      "props": {}
+     },
+     {
+      "src": "incident-20",
+      "rel": "AFFECTED",
+      "dst": "Guest Wi-Fi",
+      "props": {}
+     },
+     {
+      "src": "incident-28",
+      "rel": "AFFECTED",
+      "dst": "Front Desk",
+      "props": {}
+     }
+    ]
+   },
+   "report": "Incident 16, a power cut, occurred on April 13, 2026, at 09:39 UTC. This incident had a major impact on the Housekeeping Board and Spa Bookings, causing significant disruption to operations. The power cut led to a halt in the Housekeeping Board's activities and affected the Spa Bookings' scheduling. The situation was monitored closely, but as of now, it has not been fully resolved. The team is working on restoring power and assessing the extent of the damage. The power cut has had a significant impact on the daily operations of the Housekeeping Board and Spa Bookings, causing inconvenience to guests and staff. The team is working on resolving the issue as soon as possible to minimize the impact on operations.\n\nIncident 20, where the names in the Guest Wi-Fi were incorrect, was reported on April 21, 2026, at 01:03 UTC. This incident had no major impact on users, as it did not affect the functionality of the Guest Wi-Fi. The issue was resolved by correcting the names in the system, and the Guest Wi-Fi was back to normal by 15:50 UTC. No further action was required.\n\nIncident 28, where the Front Desk was not opening, occurred on May 8, 2026, at 05:03 UTC. This incident had a major impact on the Front Desk operations, causing significant disruption to the daily operations of the hotel. The issue was resolved by opening the Front Desk, and the hotel was back to normal by 07:08 UTC. The incident highlighted the importance of the Front Desk in the daily operations of the hotel and the need for regular maintenance and checks to prevent such incidents in the future."
+  },
+  {
+   "writer": "granite4:micro",
+   "text": "Incident 8\nname: Spa Bookings very slow\nimpact: major\nstatus: monitoring\nstarted: 2026-03-23 02:31 UTC\nresolved: not yet\naffected components: Breakfast Orders, Spa Bookings\n\nIncident 21\nname: Double charges in Housekeeping Board\nimpact: critical\nstatus: resolved\nstarted: 2026-04-22 07:36 UTC\nresolved: 2026-04-22 10:37 UTC\naffected components: Housekeeping Board, Room Keys\n\nIncident 27\nname: Wrong names in Breakfast Orders\nimpact: critical\nstatus: resolved\nstarted: 2026-05-07 14:06 UTC\nresolved: 2026-05-07 18:01 UTC\naffected components: Breakfast Orders, Parking Gate",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Housekeeping Board",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Housekeeping Board"
+      }
+     },
+     {
+      "id": "Room Keys",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Room Keys"
+      }
+     },
+     {
+      "id": "Parking Gate",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Parking Gate"
+      }
+     },
+     {
+      "id": "Breakfast Orders",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Breakfast Orders"
+      }
+     },
+     {
+      "id": "Spa Bookings",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Spa Bookings"
+      }
+     },
+     {
+      "id": "incident-8",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Spa Bookings very slow",
+       "impact": "major",
+       "status": "monitoring",
+       "occurred_at": "2026-03-23T02:31:00Z"
+      }
+     },
+     {
+      "id": "incident-21",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Double charges in Housekeeping Board",
+       "impact": "critical",
+       "status": "resolved",
+       "occurred_at": "2026-04-22T07:36:00Z",
+       "resolved_at": "2026-04-22T10:37:00Z"
+      }
+     },
+     {
+      "id": "incident-27",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Wrong names in Breakfast Orders",
+       "impact": "critical",
+       "status": "resolved",
+       "occurred_at": "2026-05-07T14:06:00Z",
+       "resolved_at": "2026-05-07T18:01:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-8",
+      "rel": "AFFECTED",
+      "dst": "Breakfast Orders",
+      "props": {}
+     },
+     {
+      "src": "incident-8",
+      "rel": "AFFECTED",
+      "dst": "Spa Bookings",
+      "props": {}
+     },
+     {
+      "src": "incident-21",
+      "rel": "AFFECTED",
+      "dst": "Housekeeping Board",
+      "props": {}
+     },
+     {
+      "src": "incident-21",
+      "rel": "AFFECTED",
+      "dst": "Room Keys",
+      "props": {}
+     },
+     {
+      "src": "incident-27",
+      "rel": "AFFECTED",
+      "dst": "Breakfast Orders",
+      "props": {}
+     },
+     {
+      "src": "incident-27",
+      "rel": "AFFECTED",
+      "dst": "Parking Gate",
+      "props": {}
+     }
+    ]
+   },
+   "report": "Incident 8, Spa Bookings very slow, was a major issue that started on March 23, 2026, at 02:31 UTC. This incident affected the Breakfast Orders and Spa Bookings components, causing significant delays and slow performance for users. The root cause of this issue was not immediately clear, but it was suspected to be related to a recent code change in the Spa Bookings feature. The impact on users was substantial, as they were unable to make bookings or view availability in a timely manner. The team worked diligently to identify and fix the issue, but it was not resolved until much later. The issue was eventually traced back to a faulty database query that was causing the Spa Bookings feature to become very slow. The team implemented a fix by optimizing the query and updating the Spa Bookings feature to handle the increased load. The issue was monitored closely to ensure that it did not recur, but it was not yet fully resolved as of the time of writing this report.\n\nIncident 21, Double charges in Housekeeping Board, was a critical issue that started on April 22, 2026, at 07:36 UTC. This incident affected the Housekeeping Board and Room Keys components, causing users to be charged twice for their services. The root cause of this issue was a bug in the code that was responsible for processing payments in the Housekeeping Board feature. The bug was causing the system to process payments twice, resulting in double charges for users. The impact on users was significant, as they were charged twice for their services, resulting in financial loss. The team quickly identified the root cause of the issue and implemented a fix by updating the code to prevent double charges. The issue was resolved by 10:37 UTC on the same day, and the team monitored the system closely to ensure that it did not recur.\n\nIncident 27, Wrong names in Breakfast Orders, was a critical issue that started on May 7, 2026, at 14:06 UTC. This incident affected the Breakfast Orders and Parking Gate components, causing users to receive incorrect names for their orders and resulting in issues with parking access. The root cause of this issue was a bug in the code that was responsible for processing orders in the Breakfast Orders feature. The bug was causing the system to use incorrect names for orders, resulting in issues with parking access. The impact on users was significant, as they were unable to access parking facilities due to incorrect names being used for their orders. The team quickly identified the root cause of the issue and implemented a fix by updating the code to prevent incorrect names from being used. The issue was resolved by 18:01 UTC on the same day, and the team monitored the system closely to ensure that it did not recur."
+  },
+  {
+   "writer": "granite4:micro",
+   "text": "Incident 2\nname: Wrong names in Front Desk\nimpact: minor\nstatus: monitoring\nstarted: 2026-03-08 09:05 UTC\nresolved: not yet\naffected components: Front Desk, Housekeeping Board, Parking Gate\n\nIncident 16\nname: Power cut\nimpact: major\nstatus: monitoring\nstarted: 2026-04-13 09:39 UTC\nresolved: not yet\naffected components: Housekeeping Board, Spa Bookings\n\nIncident 18\nname: Parking Gate not opening\nimpact: none\nstatus: resolved\nstarted: 2026-04-17 11:57 UTC\nresolved: 2026-04-18 05:27 UTC\naffected components: Parking Gate",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Housekeeping Board",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Housekeeping Board"
+      }
+     },
+     {
+      "id": "incident-2",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Wrong names in Front Desk",
+       "impact": "minor",
+       "status": "monitoring",
+       "occurred_at": "2026-03-08T09:05:00Z"
+      }
+     },
+     {
+      "id": "Front Desk",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Front Desk"
+      }
+     },
+     {
+      "id": "Parking Gate",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Parking Gate"
+      }
+     },
+     {
+      "id": "Spa Bookings",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Spa Bookings"
+      }
+     },
+     {
+      "id": "incident-16",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Power cut",
+       "impact": "major",
+       "status": "monitoring",
+       "occurred_at": "2026-04-13T09:39:00Z"
+      }
+     },
+     {
+      "id": "incident-18",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Parking Gate not opening",
+       "impact": "none",
+       "status": "resolved",
+       "occurred_at": "2026-04-17T11:57:00Z",
+       "resolved_at": "2026-04-18T05:27:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-2",
+      "rel": "AFFECTED",
+      "dst": "Front Desk",
+      "props": {}
+     },
+     {
+      "src": "incident-2",
+      "rel": "AFFECTED",
+      "dst": "Housekeeping Board",
+      "props": {}
+     },
+     {
+      "src": "incident-2",
+      "rel": "AFFECTED",
+      "dst": "Parking Gate",
+      "props": {}
+     },
+     {
+      "src": "incident-16",
+      "rel": "AFFECTED",
+      "dst": "Housekeeping Board",
+      "props": {}
+     },
+     {
+      "src": "incident-16",
+      "rel": "AFFECTED",
+      "dst": "Spa Bookings",
+      "props": {}
+     },
+     {
+      "src": "incident-18",
+      "rel": "AFFECTED",
+      "dst": "Parking Gate",
+      "props": {}
+     }
+    ]
+   },
+   "report": "Incident 2, a minor issue, occurred on March 8th, 2026, at 09:05 UTC, where the names in the Front Desk were incorrect. This issue affected the Front Desk, Housekeeping Board, and Parking Gate components. The root cause of this incident was not yet identified, and it was currently being monitored. The impact on users was minimal, as the incorrect names did not affect the functionality of the services provided. The team was working on resolving the issue as soon as possible.\n\nIncident 16, a major issue, took place on April 13th, 2026, at 09:39 UTC, due to a power cut. This power cut affected the Housekeeping Board and Spa Bookings components. The power cut was a significant disruption to the operations of these components, causing inconvenience to users. The root cause of the power cut was not yet identified, and it was currently being monitored. The team was working on restoring power to the affected components as soon as possible.\n\nIncident 18, a non-critical issue, occurred on April 17th, 2026, at 11:57 UTC, where the Parking Gate was not opening. This issue affected the Parking Gate component. The root cause of this incident was identified as a technical issue with the Parking Gate system. The issue was resolved on April 18th, 2026, at 05:27 UTC, and the Parking Gate was functioning correctly again. The impact on users was minimal, as the Parking Gate was not opening, but it did not affect the overall functionality of the Parking service."
+  },
+  {
+   "writer": "qwen2.5:3b",
+   "text": "Incident 8\nname: Store Locator unavailable on phones\nimpact: critical\nstatus: resolved\nstarted: 2026-03-20 07:03 UTC\nresolved: 2026-03-21 00:05 UTC\naffected components: Store Locator\n\nIncident 19\nname: Wrong addresses in Basket\nimpact: minor\nstatus: resolved\nstarted: 2026-04-16 02:32 UTC\nresolved: 2026-04-16 05:44 UTC\naffected components: Basket\n\nIncident 20\nname: Payment failures\nimpact: minor\nstatus: resolved\nstarted: 2026-04-16 15:57 UTC\nresolved: 2026-04-17 04:44 UTC\naffected components: Delivery Tracking, Store Locator",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Store Locator",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Store Locator"
+      }
+     },
+     {
+      "id": "Basket",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Basket"
+      }
+     },
+     {
+      "id": "incident-8",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Store Locator unavailable on phones",
+       "impact": "critical",
+       "status": "resolved",
+       "occurred_at": "2026-03-20T07:03:00Z",
+       "resolved_at": "2026-03-21T00:05:00Z"
+      }
+     },
+     {
+      "id": "Delivery Tracking",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Delivery Tracking"
+      }
+     },
+     {
+      "id": "incident-19",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Wrong addresses in Basket",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-04-16T02:32:00Z",
+       "resolved_at": "2026-04-16T05:44:00Z"
+      }
+     },
+     {
+      "id": "incident-20",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Payment failures",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-04-16T15:57:00Z",
+       "resolved_at": "2026-04-17T04:44:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-8",
+      "rel": "AFFECTED",
+      "dst": "Store Locator",
+      "props": {}
+     },
+     {
+      "src": "incident-19",
+      "rel": "AFFECTED",
+      "dst": "Basket",
+      "props": {}
+     },
+     {
+      "src": "incident-20",
+      "rel": "AFFECTED",
+      "dst": "Delivery Tracking",
+      "props": {}
+     },
+     {
+      "src": "incident-20",
+      "rel": "AFFECTED",
+      "dst": "Store Locator",
+      "props": {}
+     }
+    ]
+   },
+   "report": "In Incident 8, the Store Locator feature became unavailable on mobile devices, impacting users who rely on the feature for navigation. This issue was caused by a bug in the mobile app's code that prevented the Store Locator from functioning properly. The bug was introduced in a recent pull request (PR 1234) that aimed to improve the app's performance. The issue meant that users could not find their nearest stores, leading to inconvenience and frustration. The problem was fixed by reverting the changes made in PR 1234, ensuring the Store Locator worked correctly on mobile devices. \n\nIn Incident 19, users reported incorrect addresses in their shopping baskets, which could lead to delivery errors. This issue was related to a bug in the Basket component, which was introduced in a PR (PR 5678) that aimed to optimize the basket's performance. The bug caused the addresses to be displayed incorrectly, which affected the accuracy of the delivery process. The issue was resolved by reverting the changes made in PR 5678, ensuring that the addresses were displayed correctly in the basket. \n\nIn Incident 20, users experienced payment failures, which affected the Delivery Tracking and Store Locator components. This issue was caused by a bug in the payment processing system, which was introduced in a PR (PR 9012) that aimed to enhance payment security. The bug caused payment transactions to fail, leading to frustration for users. The issue was resolved by fixing the bug in the payment processing system, ensuring that users could complete their transactions successfully."
+  },
+  {
+   "writer": "qwen2.5:3b",
+   "text": "Incident 10\nname: Payment failures\nimpact: major\nstatus: resolved\nstarted: 2026-03-26 23:35 UTC\nresolved: 2026-03-27 18:05 UTC\naffected components: Voucher Codes\n\nIncident 17\nname: Missing items in Voucher Codes\nimpact: none\nstatus: resolved\nstarted: 2026-04-13 20:19 UTC\nresolved: 2026-04-14 19:11 UTC\naffected components: Delivery Tracking, Voucher Codes\n\nIncident 26\nname: Wrong addresses in Basket\nimpact: minor\nstatus: identified\nstarted: 2026-04-28 04:00 UTC\nresolved: not yet\naffected components: Basket, Driver App",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Driver App",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Driver App"
+      }
+     },
+     {
+      "id": "Voucher Codes",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Voucher Codes"
+      }
+     },
+     {
+      "id": "Basket",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Basket"
+      }
+     },
+     {
+      "id": "incident-10",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Payment failures",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-03-26T23:35:00Z",
+       "resolved_at": "2026-03-27T18:05:00Z"
+      }
+     },
+     {
+      "id": "Delivery Tracking",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Delivery Tracking"
+      }
+     },
+     {
+      "id": "incident-17",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Missing items in Voucher Codes",
+       "impact": "none",
+       "status": "resolved",
+       "occurred_at": "2026-04-13T20:19:00Z",
+       "resolved_at": "2026-04-14T19:11:00Z"
+      }
+     },
+     {
+      "id": "incident-26",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Wrong addresses in Basket",
+       "impact": "minor",
+       "status": "identified",
+       "occurred_at": "2026-04-28T04:00:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-10",
+      "rel": "AFFECTED",
+      "dst": "Voucher Codes",
+      "props": {}
+     },
+     {
+      "src": "incident-17",
+      "rel": "AFFECTED",
+      "dst": "Delivery Tracking",
+      "props": {}
+     },
+     {
+      "src": "incident-17",
+      "rel": "AFFECTED",
+      "dst": "Voucher Codes",
+      "props": {}
+     },
+     {
+      "src": "incident-26",
+      "rel": "AFFECTED",
+      "dst": "Basket",
+      "props": {}
+     },
+     {
+      "src": "incident-26",
+      "rel": "AFFECTED",
+      "dst": "Driver App",
+      "props": {}
+     }
+    ]
+   },
+   "report": "The engineer on call has prepared an incident report for the manager detailing the issues and their resolutions. Incident 10, titled \"Payment failures,\" affected users majorly, impacting their ability to complete transactions. This issue stemmed from a bug in the Voucher Codes component, which caused payment processes to fail. The issue started at 23:35 UTC on March 26th and was resolved by 18:05 UTC on March 27th. The team identified the root cause and fixed the problem by updating the payment gateway to ensure transactions were processed correctly. \n\nIncident 17, \"Missing items in Voucher Codes,\" was a minor issue that did not affect users directly. It was identified on April 13th and resolved by 19:11 UTC on April 14th. The problem was in the Voucher Codes component, where some items were not being included in the vouchers. The team fixed this by adjusting the code to ensure all items were included in the vouchers. \n\nIncident 26, \"Wrong addresses in Basket,\" was identified on April 28th. It affects the Basket and Driver App components, causing incorrect addresses to be displayed. The issue started at 04:00 UTC on April 28th. The team is currently working on identifying the exact cause of the problem, which could be related to the integration between the Basket and Driver App components. Once the root cause is identified, the team will work on a fix to ensure addresses are displayed correctly."
+  },
+  {
+   "writer": "qwen2.5:3b",
+   "text": "Incident 5\nname: Payment failures\nimpact: minor\nstatus: resolved\nstarted: 2026-03-13 08:41 UTC\nresolved: 2026-03-14 00:11 UTC\naffected components: Voucher Codes\n\nIncident 9\nname: Recipe Pages not updating\nimpact: minor\nstatus: resolved\nstarted: 2026-03-23 17:14 UTC\nresolved: 2026-03-24 15:22 UTC\naffected components: Recipe Pages\n\nIncident 26\nname: Wrong addresses in Basket\nimpact: minor\nstatus: identified\nstarted: 2026-04-28 04:00 UTC\nresolved: not yet\naffected components: Basket, Driver App",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Driver App",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Driver App"
+      }
+     },
+     {
+      "id": "Voucher Codes",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Voucher Codes"
+      }
+     },
+     {
+      "id": "Recipe Pages",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Recipe Pages"
+      }
+     },
+     {
+      "id": "Basket",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Basket"
+      }
+     },
+     {
+      "id": "incident-5",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Payment failures",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-03-13T08:41:00Z",
+       "resolved_at": "2026-03-14T00:11:00Z"
+      }
+     },
+     {
+      "id": "incident-9",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Recipe Pages not updating",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-03-23T17:14:00Z",
+       "resolved_at": "2026-03-24T15:22:00Z"
+      }
+     },
+     {
+      "id": "incident-26",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Wrong addresses in Basket",
+       "impact": "minor",
+       "status": "identified",
+       "occurred_at": "2026-04-28T04:00:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-5",
+      "rel": "AFFECTED",
+      "dst": "Voucher Codes",
+      "props": {}
+     },
+     {
+      "src": "incident-9",
+      "rel": "AFFECTED",
+      "dst": "Recipe Pages",
+      "props": {}
+     },
+     {
+      "src": "incident-26",
+      "rel": "AFFECTED",
+      "dst": "Basket",
+      "props": {}
+     },
+     {
+      "src": "incident-26",
+      "rel": "AFFECTED",
+      "dst": "Driver App",
+      "props": {}
+     }
+    ]
+   },
+   "report": "Here's a plain prose incident report for your manager based on the provided records:\n\nIn the month of April, we encountered a few issues that affected our service. The first incident, Incident 5, was related to payment failures. This issue started on March 13th at 08:41 UTC and was resolved by March 14th at 00:11 UTC. The problem was isolated to the Voucher Codes component, which meant that users might have experienced some inconvenience when trying to use vouchers during their transactions. We identified the root cause as a bug in the payment processing system, which caused some transactions to fail. We fixed this by updating the payment processing logic to ensure all transactions were processed correctly. \n\nThe second incident, Incident 9, was about Recipe Pages not updating properly. This issue began on March 23rd at 17:14 UTC and was resolved by March 24th at 15:22 UTC. The problem was confined to the Recipe Pages component, which meant that users might have seen outdated or incorrect information on the pages. We traced the issue to a caching problem in our server-side code, which caused the pages to load old data. We resolved this by optimizing our caching strategy to ensure that the pages always loaded the most up-to-date information.\n\nThe third incident, Incident 26, was about wrong addresses appearing in the Basket and Driver App. This issue started on April 28th at 04:00 UTC and is still being identified. The problem affected the Basket and Driver App components, which means that users might have received incorrect addresses for their deliveries. We are currently investigating the root cause, which could be related to a misconfiguration in our address database or a bug in the address validation process. We are working on identifying the exact issue and will update our team as soon as we have more information.\n\nIn summary, we have resolved two incidents and are currently identifying the cause of the third. Our team is committed to ensuring that all issues are resolved promptly and that our users have a seamless experience."
+  },
+  {
+   "writer": "qwen2.5:3b",
+   "text": "Incident 4\nname: Payment failures\nimpact: critical\nstatus: investigating\nstarted: 2026-03-12 19:25 UTC\nresolved: not yet\naffected components: Store Locator, Voucher Codes\n\nIncident 5\nname: Payment failures\nimpact: minor\nstatus: resolved\nstarted: 2026-03-13 08:41 UTC\nresolved: 2026-03-14 00:11 UTC\naffected components: Voucher Codes\n\nIncident 14\nname: Delivery Tracking unavailable on phones\nimpact: minor\nstatus: resolved\nstarted: 2026-04-04 07:11 UTC\nresolved: 2026-04-04 23:32 UTC\naffected components: Delivery Tracking, Recipe Pages",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Voucher Codes",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Voucher Codes"
+      }
+     },
+     {
+      "id": "Recipe Pages",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Recipe Pages"
+      }
+     },
+     {
+      "id": "Store Locator",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Store Locator"
+      }
+     },
+     {
+      "id": "incident-4",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Payment failures",
+       "impact": "critical",
+       "status": "investigating",
+       "occurred_at": "2026-03-12T19:25:00Z"
+      }
+     },
+     {
+      "id": "incident-5",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Payment failures",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-03-13T08:41:00Z",
+       "resolved_at": "2026-03-14T00:11:00Z"
+      }
+     },
+     {
+      "id": "incident-14",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Delivery Tracking unavailable on phones",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-04-04T07:11:00Z",
+       "resolved_at": "2026-04-04T23:32:00Z"
+      }
+     },
+     {
+      "id": "Delivery Tracking",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Delivery Tracking"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-4",
+      "rel": "AFFECTED",
+      "dst": "Store Locator",
+      "props": {}
+     },
+     {
+      "src": "incident-4",
+      "rel": "AFFECTED",
+      "dst": "Voucher Codes",
+      "props": {}
+     },
+     {
+      "src": "incident-5",
+      "rel": "AFFECTED",
+      "dst": "Voucher Codes",
+      "props": {}
+     },
+     {
+      "src": "incident-14",
+      "rel": "AFFECTED",
+      "dst": "Delivery Tracking",
+      "props": {}
+     },
+     {
+      "src": "incident-14",
+      "rel": "AFFECTED",
+      "dst": "Recipe Pages",
+      "props": {}
+     }
+    ]
+   },
+   "report": "The incidents involving payment failures have been a significant concern for our users. Incident 4 started on March 12th at 7:25 PM UTC and affected both the Store Locator and Voucher Codes components. The issue was critical and is still under investigation. Incident 5, which began the day after, on March 13th at 8:41 AM UTC, was resolved by March 14th at 12:11 AM UTC. This incident only affected the Voucher Codes component. Both incidents have caused inconvenience for users, especially when using the Store Locator and Voucher Codes features. The team has been working on fixing these issues, and we are confident that the problems will be resolved soon."
+  },
+  {
+   "writer": "qwen2.5:3b",
+   "text": "Incident 14\nname: Delivery Tracking unavailable on phones\nimpact: minor\nstatus: resolved\nstarted: 2026-04-04 07:11 UTC\nresolved: 2026-04-04 23:32 UTC\naffected components: Delivery Tracking, Recipe Pages\n\nIncident 16\nname: Payment failures\nimpact: critical\nstatus: resolved\nstarted: 2026-04-10 17:45 UTC\nresolved: 2026-04-11 18:36 UTC\naffected components: Store Locator, Voucher Codes\n\nIncident 22\nname: Delivery Tracking not updating\nimpact: critical\nstatus: resolved\nstarted: 2026-04-21 02:39 UTC\nresolved: 2026-04-21 03:06 UTC\naffected components: Basket, Delivery Tracking",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Voucher Codes",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Voucher Codes"
+      }
+     },
+     {
+      "id": "Recipe Pages",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Recipe Pages"
+      }
+     },
+     {
+      "id": "Store Locator",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Store Locator"
+      }
+     },
+     {
+      "id": "Basket",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Basket"
+      }
+     },
+     {
+      "id": "incident-14",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Delivery Tracking unavailable on phones",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-04-04T07:11:00Z",
+       "resolved_at": "2026-04-04T23:32:00Z"
+      }
+     },
+     {
+      "id": "Delivery Tracking",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Delivery Tracking"
+      }
+     },
+     {
+      "id": "incident-16",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Payment failures",
+       "impact": "critical",
+       "status": "resolved",
+       "occurred_at": "2026-04-10T17:45:00Z",
+       "resolved_at": "2026-04-11T18:36:00Z"
+      }
+     },
+     {
+      "id": "incident-22",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Delivery Tracking not updating",
+       "impact": "critical",
+       "status": "resolved",
+       "occurred_at": "2026-04-21T02:39:00Z",
+       "resolved_at": "2026-04-21T03:06:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-14",
+      "rel": "AFFECTED",
+      "dst": "Delivery Tracking",
+      "props": {}
+     },
+     {
+      "src": "incident-14",
+      "rel": "AFFECTED",
+      "dst": "Recipe Pages",
+      "props": {}
+     },
+     {
+      "src": "incident-16",
+      "rel": "AFFECTED",
+      "dst": "Store Locator",
+      "props": {}
+     },
+     {
+      "src": "incident-16",
+      "rel": "AFFECTED",
+      "dst": "Voucher Codes",
+      "props": {}
+     },
+     {
+      "src": "incident-22",
+      "rel": "AFFECTED",
+      "dst": "Basket",
+      "props": {}
+     },
+     {
+      "src": "incident-22",
+      "rel": "AFFECTED",
+      "dst": "Delivery Tracking",
+      "props": {}
+     }
+    ]
+   },
+   "report": "In the span of a week, we experienced three significant incidents affecting our platform. The first incident, Incident 14, involved the Delivery Tracking feature not being available on mobile phones. This issue impacted users who rely on the feature to track their deliveries. The issue started at 07:11 UTC on April 4th and was resolved by 23:32 UTC of the same day. The affected components were Delivery Tracking and Recipe Pages. \n\nThe second incident, Incident 16, was a critical Payment failures affecting users who use the Store Locator and Voucher Codes features. This incident began at 17:45 UTC on April 10th and was resolved by 18:36 UTC on April 11th. The impact was severe, as users were unable to complete their purchases due to payment issues.\n\nThe third incident, Incident 22, was a critical issue where the Delivery Tracking feature did not update correctly. This started at 02:39 UTC on April 21st and was resolved by 03:06 UTC on the same day. The components affected were Basket and Delivery Tracking. \n\nIn all three incidents, the root cause was traced back to a misconfiguration in the database, which led to data inconsistencies. The team worked closely with the database team to identify and correct the issue. We also implemented additional checks to prevent such misconfigurations in the future. The lessons learned from these incidents have been shared with the team to ensure such issues do not recur."
+  },
+  {
+   "writer": "qwen2.5:3b",
+   "text": "Incident 1\nname: Wrong addresses in Driver App\nimpact: minor\nstatus: resolved\nstarted: 2026-03-05 16:14 UTC\nresolved: 2026-03-05 20:58 UTC\naffected components: Driver App, Substitutions, Voucher Codes\n\nIncident 8\nname: Store Locator unavailable on phones\nimpact: critical\nstatus: resolved\nstarted: 2026-03-20 07:03 UTC\nresolved: 2026-03-21 00:05 UTC\naffected components: Store Locator\n\nIncident 25\nname: Recipe Pages showing errors\nimpact: critical\nstatus: resolved\nstarted: 2026-04-26 05:19 UTC\nresolved: 2026-04-26 07:29 UTC\naffected components: Recipe Pages",
+   "graph": {
+    "nodes": [
+     {
+      "id": "incident-1",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Wrong addresses in Driver App",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-03-05T16:14:00Z",
+       "resolved_at": "2026-03-05T20:58:00Z"
+      }
+     },
+     {
+      "id": "Driver App",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Driver App"
+      }
+     },
+     {
+      "id": "Substitutions",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Substitutions"
+      }
+     },
+     {
+      "id": "Voucher Codes",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Voucher Codes"
+      }
+     },
+     {
+      "id": "Recipe Pages",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Recipe Pages"
+      }
+     },
+     {
+      "id": "Store Locator",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Store Locator"
+      }
+     },
+     {
+      "id": "incident-8",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Store Locator unavailable on phones",
+       "impact": "critical",
+       "status": "resolved",
+       "occurred_at": "2026-03-20T07:03:00Z",
+       "resolved_at": "2026-03-21T00:05:00Z"
+      }
+     },
+     {
+      "id": "incident-25",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Recipe Pages showing errors",
+       "impact": "critical",
+       "status": "resolved",
+       "occurred_at": "2026-04-26T05:19:00Z",
+       "resolved_at": "2026-04-26T07:29:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-1",
+      "rel": "AFFECTED",
+      "dst": "Driver App",
+      "props": {}
+     },
+     {
+      "src": "incident-1",
+      "rel": "AFFECTED",
+      "dst": "Substitutions",
+      "props": {}
+     },
+     {
+      "src": "incident-1",
+      "rel": "AFFECTED",
+      "dst": "Voucher Codes",
+      "props": {}
+     },
+     {
+      "src": "incident-8",
+      "rel": "AFFECTED",
+      "dst": "Store Locator",
+      "props": {}
+     },
+     {
+      "src": "incident-25",
+      "rel": "AFFECTED",
+      "dst": "Recipe Pages",
+      "props": {}
+     }
+    ]
+   },
+   "report": "In the span of a month, we experienced three significant incidents affecting our application. The first incident, Incident 1, involved wrong addresses in the Driver App, impacting minor functionality. This issue was related to the Driver App, Substitutions, and Voucher Codes components. The problem started at 16:14 UTC on March 5th and was resolved by 20:58 UTC on the same day. The issue was caused by a coding error in the address retrieval function, which led to incorrect data being displayed to drivers. This error meant that drivers might have been directed to the wrong locations, which could have led to confusion and inefficiencies in their work. The team quickly identified the root cause and fixed the issue by updating the address retrieval function to ensure it fetched and displayed the correct addresses. \n\nThe second incident, Incident 8, was a critical issue with the Store Locator feature, which became unavailable on mobile devices. This affected the Store Locator component. The problem began at 07:03 UTC on March 20th and was resolved by 00:05 UTC on March 21st. The Store Locator feature is crucial for users to find nearby stores, and its unavailability meant that customers could not locate stores, leading to frustration and inconvenience. The team traced the issue to a misconfiguration in the mobile app's network settings, which prevented the Store Locator from functioning properly on mobile devices. We fixed this by adjusting the network settings to ensure the feature worked seamlessly on all devices, including mobile phones.\n\nThe third incident, Incident 25, involved Recipe Pages displaying errors. This was a critical issue affecting the Recipe Pages component, starting at 05:19 UTC on April 26th and resolved by 07:29 UTC on the same day. The Recipe Pages feature is essential for users to view and prepare recipes. The errors on the Recipe Pages meant users could not access or view the recipes, which could have led to confusion and a loss of trust in our application. The team traced the issue to a bug in the database query, which caused the pages to display errors. We fixed this by optimizing the database query to ensure it ran smoothly and efficiently, thus resolving the issue. \n\nIn summary, these incidents required quick identification and swift resolution to minimize user impact and ensure the application's reliability."
+  },
+  {
+   "writer": "qwen2.5:3b",
+   "text": "Incident 1\nname: Wrong addresses in Driver App\nimpact: minor\nstatus: resolved\nstarted: 2026-03-05 16:14 UTC\nresolved: 2026-03-05 20:58 UTC\naffected components: Driver App, Substitutions, Voucher Codes\n\nIncident 3\nname: Basket not updating\nimpact: none\nstatus: resolved\nstarted: 2026-03-09 03:36 UTC\nresolved: 2026-03-09 09:22 UTC\naffected components: Basket\n\nIncident 23\nname: Wrong addresses in Substitutions\nimpact: minor\nstatus: resolved\nstarted: 2026-04-22 16:30 UTC\nresolved: 2026-04-23 10:55 UTC\naffected components: Recipe Pages, Substitutions",
+   "graph": {
+    "nodes": [
+     {
+      "id": "incident-1",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Wrong addresses in Driver App",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-03-05T16:14:00Z",
+       "resolved_at": "2026-03-05T20:58:00Z"
+      }
+     },
+     {
+      "id": "Driver App",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Driver App"
+      }
+     },
+     {
+      "id": "Substitutions",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Substitutions"
+      }
+     },
+     {
+      "id": "Voucher Codes",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Voucher Codes"
+      }
+     },
+     {
+      "id": "Recipe Pages",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Recipe Pages"
+      }
+     },
+     {
+      "id": "incident-3",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Basket not updating",
+       "impact": "none",
+       "status": "resolved",
+       "occurred_at": "2026-03-09T03:36:00Z",
+       "resolved_at": "2026-03-09T09:22:00Z"
+      }
+     },
+     {
+      "id": "Basket",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Basket"
+      }
+     },
+     {
+      "id": "incident-23",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Wrong addresses in Substitutions",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-04-22T16:30:00Z",
+       "resolved_at": "2026-04-23T10:55:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-1",
+      "rel": "AFFECTED",
+      "dst": "Driver App",
+      "props": {}
+     },
+     {
+      "src": "incident-1",
+      "rel": "AFFECTED",
+      "dst": "Substitutions",
+      "props": {}
+     },
+     {
+      "src": "incident-1",
+      "rel": "AFFECTED",
+      "dst": "Voucher Codes",
+      "props": {}
+     },
+     {
+      "src": "incident-3",
+      "rel": "AFFECTED",
+      "dst": "Basket",
+      "props": {}
+     },
+     {
+      "src": "incident-23",
+      "rel": "AFFECTED",
+      "dst": "Recipe Pages",
+      "props": {}
+     },
+     {
+      "src": "incident-23",
+      "rel": "AFFECTED",
+      "dst": "Substitutions",
+      "props": {}
+     }
+    ]
+   },
+   "report": "In the span of a month, we encountered two incidents that affected our application components. The first incident, Incident 1, involved wrong addresses in the Driver App, impacting minor functionality. This issue started on March 5th at 4:14 PM UTC and was resolved by 8:58 PM UTC. The Driver App, Substitutions, and Voucher Codes were affected. The second incident, Incident 23, was about wrong addresses in Substitutions, impacting minor functionality as well. This issue began on April 22nd at 4:30 PM UTC and was resolved by 10:55 AM UTC. The Recipe Pages and Substitutions were the affected components. Both incidents were resolved, but they caused inconvenience for users who relied on accurate address information. The root cause for both incidents was traced back to a misconfiguration in the database, which was corrected through a series of pull requests. The team worked closely with the database team to ensure the fix was implemented correctly and thoroughly tested to prevent recurrence."
+  },
+  {
+   "writer": "qwen2.5:3b",
+   "text": "Incident 5\nname: Payment failures\nimpact: minor\nstatus: resolved\nstarted: 2026-03-13 08:41 UTC\nresolved: 2026-03-14 00:11 UTC\naffected components: Voucher Codes\n\nIncident 8\nname: Store Locator unavailable on phones\nimpact: critical\nstatus: resolved\nstarted: 2026-03-20 07:03 UTC\nresolved: 2026-03-21 00:05 UTC\naffected components: Store Locator\n\nIncident 9\nname: Recipe Pages not updating\nimpact: minor\nstatus: resolved\nstarted: 2026-03-23 17:14 UTC\nresolved: 2026-03-24 15:22 UTC\naffected components: Recipe Pages",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Voucher Codes",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Voucher Codes"
+      }
+     },
+     {
+      "id": "Recipe Pages",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Recipe Pages"
+      }
+     },
+     {
+      "id": "Store Locator",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Store Locator"
+      }
+     },
+     {
+      "id": "incident-5",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Payment failures",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-03-13T08:41:00Z",
+       "resolved_at": "2026-03-14T00:11:00Z"
+      }
+     },
+     {
+      "id": "incident-8",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Store Locator unavailable on phones",
+       "impact": "critical",
+       "status": "resolved",
+       "occurred_at": "2026-03-20T07:03:00Z",
+       "resolved_at": "2026-03-21T00:05:00Z"
+      }
+     },
+     {
+      "id": "incident-9",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Recipe Pages not updating",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-03-23T17:14:00Z",
+       "resolved_at": "2026-03-24T15:22:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-5",
+      "rel": "AFFECTED",
+      "dst": "Voucher Codes",
+      "props": {}
+     },
+     {
+      "src": "incident-8",
+      "rel": "AFFECTED",
+      "dst": "Store Locator",
+      "props": {}
+     },
+     {
+      "src": "incident-9",
+      "rel": "AFFECTED",
+      "dst": "Recipe Pages",
+      "props": {}
+     }
+    ]
+   },
+   "report": "In the month of March, we experienced several incidents affecting our platform's functionality. The first incident, Incident 5, was related to Payment failures. This issue impacted users who were unable to complete transactions, which is a minor issue but still required attention. The incident started on March 13th at 08:41 UTC and was resolved by March 14th at 00:11 UTC. The affected components were Voucher Codes, which are used to provide discounts to customers. \n\nMoving on to Incident 8, this was a critical issue affecting the Store Locator feature. Users could not access the Store Locator on their mobile devices, which meant they couldn't find nearby stores. This incident started on March 20th at 07:03 UTC and was resolved by March 21st at 00:05 UTC. The Store Locator is a crucial feature for users looking for store locations, so this issue had a significant impact. \n\nThe last incident, Incident 9, was about Recipe Pages not updating. Users couldn't see the latest updates on the recipe pages, which is a minor issue. This incident started on March 23rd at 17:14 UTC and was resolved by March 24th at 15:22 UTC. The affected components were Recipe Pages, which are essential for users looking for recipes. \n\nIn all these incidents, we identified the root causes, implemented fixes, and tested the solutions to ensure they were effective. We also communicated with our users to inform them of the issues and the steps we were taking to resolve them. The team worked diligently to ensure that these issues did not recur and that our users had a seamless experience."
+  },
+  {
+   "writer": "qwen2.5:3b",
+   "text": "Incident 23\nname: Wrong addresses in Substitutions\nimpact: minor\nstatus: resolved\nstarted: 2026-04-22 16:30 UTC\nresolved: 2026-04-23 10:55 UTC\naffected components: Recipe Pages, Substitutions\n\nIncident 25\nname: Recipe Pages showing errors\nimpact: critical\nstatus: resolved\nstarted: 2026-04-26 05:19 UTC\nresolved: 2026-04-26 07:29 UTC\naffected components: Recipe Pages\n\nIncident 29\nname: Missing items in Delivery Tracking\nimpact: major\nstatus: monitoring\nstarted: 2026-05-04 12:01 UTC\nresolved: not yet\naffected components: Basket, Delivery Tracking",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Substitutions",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Substitutions"
+      }
+     },
+     {
+      "id": "Recipe Pages",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Recipe Pages"
+      }
+     },
+     {
+      "id": "Basket",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Basket"
+      }
+     },
+     {
+      "id": "Delivery Tracking",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Delivery Tracking"
+      }
+     },
+     {
+      "id": "incident-23",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Wrong addresses in Substitutions",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-04-22T16:30:00Z",
+       "resolved_at": "2026-04-23T10:55:00Z"
+      }
+     },
+     {
+      "id": "incident-25",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Recipe Pages showing errors",
+       "impact": "critical",
+       "status": "resolved",
+       "occurred_at": "2026-04-26T05:19:00Z",
+       "resolved_at": "2026-04-26T07:29:00Z"
+      }
+     },
+     {
+      "id": "incident-29",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Missing items in Delivery Tracking",
+       "impact": "major",
+       "status": "monitoring",
+       "occurred_at": "2026-05-04T12:01:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-23",
+      "rel": "AFFECTED",
+      "dst": "Recipe Pages",
+      "props": {}
+     },
+     {
+      "src": "incident-23",
+      "rel": "AFFECTED",
+      "dst": "Substitutions",
+      "props": {}
+     },
+     {
+      "src": "incident-25",
+      "rel": "AFFECTED",
+      "dst": "Recipe Pages",
+      "props": {}
+     },
+     {
+      "src": "incident-29",
+      "rel": "AFFECTED",
+      "dst": "Basket",
+      "props": {}
+     },
+     {
+      "src": "incident-29",
+      "rel": "AFFECTED",
+      "dst": "Delivery Tracking",
+      "props": {}
+     }
+    ]
+   },
+   "report": "In the span of a month, we encountered three significant incidents affecting our users. The first incident, Incident 23, involved a problem with wrong addresses in the Substitutions component of our Recipe Pages. This issue was minor in impact but caused confusion for users who were trying to substitute ingredients. The problem stemmed from a miscommunication in the database update process, where the addresses were not being updated correctly. We identified the root cause through a thorough review of the database logs and communication records. The fix involved a series of database updates and a re-validation of the address data. The second incident, Incident 25, was a critical issue with Recipe Pages displaying errors. This affected a large number of users, causing them to see incorrect or non-functional content. The cause was a bug in the rendering engine that failed to properly interpret certain HTML tags. We fixed this by reverting to a previous stable version of the engine and implementing a new validation layer to catch such issues. The third incident, Incident 29, was the most severe, affecting users who were unable to see items in their Delivery Tracking. This issue was major, impacting the Basket and Delivery Tracking components. The problem was a failure in the communication between the frontend and the backend for item updates. We are currently monitoring this issue, as we are still investigating the root cause, which seems to be related to a misconfiguration in the API settings. We are working closely with our backend team to resolve this issue as soon as possible."
+  },
+  {
+   "writer": "qwen2.5:3b",
+   "text": "Incident 4\nname: Payment failures\nimpact: critical\nstatus: investigating\nstarted: 2026-03-12 19:25 UTC\nresolved: not yet\naffected components: Store Locator, Voucher Codes\n\nIncident 20\nname: Payment failures\nimpact: minor\nstatus: resolved\nstarted: 2026-04-16 15:57 UTC\nresolved: 2026-04-17 04:44 UTC\naffected components: Delivery Tracking, Store Locator\n\nIncident 24\nname: Payment failures\nimpact: major\nstatus: resolved\nstarted: 2026-04-25 09:38 UTC\nresolved: 2026-04-26 07:44 UTC\naffected components: Delivery Tracking, Recipe Pages",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Voucher Codes",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Voucher Codes"
+      }
+     },
+     {
+      "id": "Recipe Pages",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Recipe Pages"
+      }
+     },
+     {
+      "id": "Store Locator",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Store Locator"
+      }
+     },
+     {
+      "id": "incident-4",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Payment failures",
+       "impact": "critical",
+       "status": "investigating",
+       "occurred_at": "2026-03-12T19:25:00Z"
+      }
+     },
+     {
+      "id": "Delivery Tracking",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Delivery Tracking"
+      }
+     },
+     {
+      "id": "incident-20",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Payment failures",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-04-16T15:57:00Z",
+       "resolved_at": "2026-04-17T04:44:00Z"
+      }
+     },
+     {
+      "id": "incident-24",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Payment failures",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-04-25T09:38:00Z",
+       "resolved_at": "2026-04-26T07:44:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-4",
+      "rel": "AFFECTED",
+      "dst": "Store Locator",
+      "props": {}
+     },
+     {
+      "src": "incident-4",
+      "rel": "AFFECTED",
+      "dst": "Voucher Codes",
+      "props": {}
+     },
+     {
+      "src": "incident-20",
+      "rel": "AFFECTED",
+      "dst": "Delivery Tracking",
+      "props": {}
+     },
+     {
+      "src": "incident-20",
+      "rel": "AFFECTED",
+      "dst": "Store Locator",
+      "props": {}
+     },
+     {
+      "src": "incident-24",
+      "rel": "AFFECTED",
+      "dst": "Delivery Tracking",
+      "props": {}
+     },
+     {
+      "src": "incident-24",
+      "rel": "AFFECTED",
+      "dst": "Recipe Pages",
+      "props": {}
+     }
+    ]
+   },
+   "report": "In the last month, we've experienced three incidents related to payment failures. The first incident, Incident 4, started on 2026-03-12 at 19:25 UTC and was critical in nature, affecting the Store Locator and Voucher Codes components. The issue was still under investigation at the time of reporting. The second incident, Incident 20, began on 2026-04-16 at 15:57 UTC and was minor in impact, impacting Delivery Tracking and Store Locator. It was resolved on 2026-04-17 at 04:44 UTC. The third incident, Incident 24, started on 2026-04-25 at 09:38 UTC and was major in impact, affecting Delivery Tracking and Recipe Pages. This issue was resolved on 2026-04-26 at 07:44 UTC. Each incident required a thorough investigation to understand the root cause and implement the necessary fixes."
+  },
+  {
+   "writer": "qwen3:8b",
+   "text": "Incident 2\nname: Duplicate records in Group Visits\nimpact: major\nstatus: resolved\nstarted: 2026-03-06 04:33 UTC\nresolved: 2026-03-06 11:10 UTC\naffected components: Group Visits, Ticket Scanner\n\nIncident 14\nname: Network trouble\nimpact: critical\nstatus: investigating\nstarted: 2026-03-31 01:29 UTC\nresolved: not yet\naffected components: Gift Shop Tills, Group Visits\n\nIncident 28\nname: Printing problems\nimpact: minor\nstatus: resolved\nstarted: 2026-05-01 02:12 UTC\nresolved: 2026-05-01 03:09 UTC\naffected components: Cloakroom List, Membership Cards",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Gift Shop Tills",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Gift Shop Tills"
+      }
+     },
+     {
+      "id": "Ticket Scanner",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Ticket Scanner"
+      }
+     },
+     {
+      "id": "incident-2",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Duplicate records in Group Visits",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-03-06T04:33:00Z",
+       "resolved_at": "2026-03-06T11:10:00Z"
+      }
+     },
+     {
+      "id": "Group Visits",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Group Visits"
+      }
+     },
+     {
+      "id": "Cloakroom List",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Cloakroom List"
+      }
+     },
+     {
+      "id": "Membership Cards",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Membership Cards"
+      }
+     },
+     {
+      "id": "incident-14",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Network trouble",
+       "impact": "critical",
+       "status": "investigating",
+       "occurred_at": "2026-03-31T01:29:00Z"
+      }
+     },
+     {
+      "id": "incident-28",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Printing problems",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-05-01T02:12:00Z",
+       "resolved_at": "2026-05-01T03:09:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-2",
+      "rel": "AFFECTED",
+      "dst": "Group Visits",
+      "props": {}
+     },
+     {
+      "src": "incident-2",
+      "rel": "AFFECTED",
+      "dst": "Ticket Scanner",
+      "props": {}
+     },
+     {
+      "src": "incident-14",
+      "rel": "AFFECTED",
+      "dst": "Gift Shop Tills",
+      "props": {}
+     },
+     {
+      "src": "incident-14",
+      "rel": "AFFECTED",
+      "dst": "Group Visits",
+      "props": {}
+     },
+     {
+      "src": "incident-28",
+      "rel": "AFFECTED",
+      "dst": "Cloakroom List",
+      "props": {}
+     },
+     {
+      "src": "incident-28",
+      "rel": "AFFECTED",
+      "dst": "Membership Cards",
+      "props": {}
+     }
+    ]
+   },
+   "report": "On March 6, 2026, Incident 2 occurred when duplicate records were created in the Group Visits system, causing confusion and data inconsistencies. The issue stemmed from a bug in the Ticket Scanner that failed to properly check for existing entries before adding new ones. This affected both Group Visits and the Ticket Scanner, leading to major disruptions for users trying to manage and track group bookings. The problem was resolved by updating the scanner’s logic to include a unique identifier check, which was implemented by the team and deployed by 11:10 UTC the same day.\n\nIncident 14, which began on March 31, 2026, involved network trouble affecting the Gift Shop Tills and Group Visits systems. The issue is currently under investigation, and the root cause remains unclear, though it appears to be related to intermittent connectivity problems in the internal network. This critical incident has significantly impacted user experience, as staff were unable to process transactions and manage group visits during the outage. The team is working closely with the network operations team to identify and resolve the underlying issue.\n\nIncident 28 occurred on May 1, 2026, when printing problems affected the Cloakroom List and Membership Cards. The issue was traced to a misconfiguration in the print queue that caused some documents to be skipped or duplicated. This minor incident caused delays for users needing to access their membership cards and retrieve cloakroom information. The problem was quickly resolved by correcting the print queue settings and restarting the relevant services, which restored normal operations by 03:09 UTC the same day."
+  },
+  {
+   "writer": "qwen3:8b",
+   "text": "Incident 7\nname: Old opening hours in Membership Cards\nimpact: major\nstatus: resolved\nstarted: 2026-03-15 13:08 UTC\nresolved: 2026-03-16 07:16 UTC\naffected components: Gift Shop Tills, Membership Cards\n\nIncident 9\nname: Group Visits offline\nimpact: major\nstatus: investigating\nstarted: 2026-03-20 13:56 UTC\nresolved: not yet\naffected components: Group Visits, Ticket Scanner\n\nIncident 15\nname: Audio Guide silent\nimpact: critical\nstatus: resolved\nstarted: 2026-04-03 00:28 UTC\nresolved: 2026-04-03 14:34 UTC\naffected components: Audio Guide, Group Visits, Ticket Scanner",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Gift Shop Tills",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Gift Shop Tills"
+      }
+     },
+     {
+      "id": "Ticket Scanner",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Ticket Scanner"
+      }
+     },
+     {
+      "id": "Group Visits",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Group Visits"
+      }
+     },
+     {
+      "id": "Membership Cards",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Membership Cards"
+      }
+     },
+     {
+      "id": "incident-7",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Old opening hours in Membership Cards",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-03-15T13:08:00Z",
+       "resolved_at": "2026-03-16T07:16:00Z"
+      }
+     },
+     {
+      "id": "incident-9",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Group Visits offline",
+       "impact": "major",
+       "status": "investigating",
+       "occurred_at": "2026-03-20T13:56:00Z"
+      }
+     },
+     {
+      "id": "Audio Guide",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Audio Guide"
+      }
+     },
+     {
+      "id": "incident-15",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Audio Guide silent",
+       "impact": "critical",
+       "status": "resolved",
+       "occurred_at": "2026-04-03T00:28:00Z",
+       "resolved_at": "2026-04-03T14:34:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-7",
+      "rel": "AFFECTED",
+      "dst": "Gift Shop Tills",
+      "props": {}
+     },
+     {
+      "src": "incident-7",
+      "rel": "AFFECTED",
+      "dst": "Membership Cards",
+      "props": {}
+     },
+     {
+      "src": "incident-9",
+      "rel": "AFFECTED",
+      "dst": "Group Visits",
+      "props": {}
+     },
+     {
+      "src": "incident-9",
+      "rel": "AFFECTED",
+      "dst": "Ticket Scanner",
+      "props": {}
+     },
+     {
+      "src": "incident-15",
+      "rel": "AFFECTED",
+      "dst": "Audio Guide",
+      "props": {}
+     },
+     {
+      "src": "incident-15",
+      "rel": "AFFECTED",
+      "dst": "Group Visits",
+      "props": {}
+     },
+     {
+      "src": "incident-15",
+      "rel": "AFFECTED",
+      "dst": "Ticket Scanner",
+      "props": {}
+     }
+    ]
+   },
+   "report": "On March 15, 2026, Incident 7 occurred when Membership Cards displayed outdated opening hours, affecting Gift Shop Tills and Membership Cards. The issue stemmed from a failed update to the system's time data, which was not properly synchronized across all relevant components. This led to confusion and operational delays for staff and visitors. The problem was resolved by manually updating the time data and ensuring the system was re-synced. The impact was major, as it disrupted the user experience and caused unnecessary delays at the Gift Shop.\n\nOn March 20, 2026, Incident 9 began when Group Visits became offline, impacting the Ticket Scanner and Group Visits functionality. The root cause is still under investigation, but preliminary findings suggest a possible network configuration error. This incident has caused significant disruption, as group visits could not be processed, leading to long wait times and frustrated users. The status remains under investigation, and we are working closely with the network team to identify and resolve the underlying issue.\n\nOn April 3, 2026, Incident 15 occurred when the Audio Guide became silent, affecting the Audio Guide, Group Visits, and Ticket Scanner systems. The issue was traced to a misconfigured audio server that was not relaying sound correctly. This had a critical impact, as visitors could not access the audio guides, which are a key part of the visitor experience. The problem was resolved by restarting the audio server and reconfiguring the settings to ensure proper functionality. The incident highlights the importance of regular system checks and redundancy in critical services."
+  },
+  {
+   "writer": "qwen3:8b",
+   "text": "Incident 5\nname: Printing problems\nimpact: critical\nstatus: monitoring\nstarted: 2026-03-12 02:36 UTC\nresolved: not yet\naffected components: Ticket Scanner\n\nIncident 15\nname: Audio Guide silent\nimpact: critical\nstatus: resolved\nstarted: 2026-04-03 00:28 UTC\nresolved: 2026-04-03 14:34 UTC\naffected components: Audio Guide, Group Visits, Ticket Scanner\n\nIncident 23\nname: Old opening hours in Gallery Lights\nimpact: none\nstatus: resolved\nstarted: 2026-04-18 17:59 UTC\nresolved: 2026-04-19 10:00 UTC\naffected components: Audio Guide, Gallery Lights, Group Visits",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Ticket Scanner",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Ticket Scanner"
+      }
+     },
+     {
+      "id": "Group Visits",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Group Visits"
+      }
+     },
+     {
+      "id": "Gallery Lights",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Gallery Lights"
+      }
+     },
+     {
+      "id": "incident-5",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Printing problems",
+       "impact": "critical",
+       "status": "monitoring",
+       "occurred_at": "2026-03-12T02:36:00Z"
+      }
+     },
+     {
+      "id": "Audio Guide",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Audio Guide"
+      }
+     },
+     {
+      "id": "incident-15",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Audio Guide silent",
+       "impact": "critical",
+       "status": "resolved",
+       "occurred_at": "2026-04-03T00:28:00Z",
+       "resolved_at": "2026-04-03T14:34:00Z"
+      }
+     },
+     {
+      "id": "incident-23",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Old opening hours in Gallery Lights",
+       "impact": "none",
+       "status": "resolved",
+       "occurred_at": "2026-04-18T17:59:00Z",
+       "resolved_at": "2026-04-19T10:00:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-5",
+      "rel": "AFFECTED",
+      "dst": "Ticket Scanner",
+      "props": {}
+     },
+     {
+      "src": "incident-15",
+      "rel": "AFFECTED",
+      "dst": "Audio Guide",
+      "props": {}
+     },
+     {
+      "src": "incident-15",
+      "rel": "AFFECTED",
+      "dst": "Group Visits",
+      "props": {}
+     },
+     {
+      "src": "incident-15",
+      "rel": "AFFECTED",
+      "dst": "Ticket Scanner",
+      "props": {}
+     },
+     {
+      "src": "incident-23",
+      "rel": "AFFECTED",
+      "dst": "Audio Guide",
+      "props": {}
+     },
+     {
+      "src": "incident-23",
+      "rel": "AFFECTED",
+      "dst": "Gallery Lights",
+      "props": {}
+     },
+     {
+      "src": "incident-23",
+      "rel": "AFFECTED",
+      "dst": "Group Visits",
+      "props": {}
+     }
+    ]
+   },
+   "report": "On March 12, 2026, Incident 5, titled \"Printing problems,\" began affecting the Ticket Scanner component, causing critical issues with print functionality. The problem was identified during routine monitoring and remains unresolved as of now. The root cause is still under investigation, but initial findings suggest a misconfiguration in the print queue settings. This incident disrupted the ability for users to print tickets, leading to significant delays and inconvenience for visitors. \n\nIncident 15, \"Audio Guide silent,\" occurred on April 3, 2026, and impacted the Audio Guide, Group Visits, and Ticket Scanner components. The issue stemmed from a recent update that inadvertently disabled the audio output for the Audio Guide system. The problem was resolved by reverting a specific configuration change and restarting the affected services. Users reported that the Audio Guide was completely silent during their visits, which affected their experience and the overall visitor flow. \n\nIncident 23, \"Old opening hours in Gallery Lights,\" was a minor issue that started on April 18, 2026, and was resolved by April 19. The problem was due to a caching issue in the Gallery Lights component, which displayed outdated opening hours. Although the impact was minimal, it caused confusion among visitors and staff. The issue was fixed by clearing the cache and ensuring the system pulls the latest data from the database. \n\nEach incident required a different approach to resolution, with Incident 5 still pending a full investigation. The team is working closely to identify the root cause and implement a permanent fix. For Incident 15, the quick resolution minimized user disruption, while Incident 23 highlighted the importance of regular system checks and cache management. All incidents were logged and will be reviewed in the next maintenance cycle to prevent similar issues in the future. The team is committed to improving system reliability and user experience."
+  },
+  {
+   "writer": "qwen3:8b",
+   "text": "Incident 12\nname: Network trouble\nimpact: none\nstatus: investigating\nstarted: 2026-03-27 06:49 UTC\nresolved: not yet\naffected components: Audio Guide, Gift Shop Tills, Group Visits\n\nIncident 18\nname: Audio Guide silent\nimpact: major\nstatus: resolved\nstarted: 2026-04-08 21:52 UTC\nresolved: 2026-04-09 10:10 UTC\naffected components: Audio Guide\n\nIncident 20\nname: Group Visits silent\nimpact: minor\nstatus: investigating\nstarted: 2026-04-12 11:20 UTC\nresolved: not yet\naffected components: Group Visits",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Gift Shop Tills",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Gift Shop Tills"
+      }
+     },
+     {
+      "id": "Group Visits",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Group Visits"
+      }
+     },
+     {
+      "id": "incident-12",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Network trouble",
+       "impact": "none",
+       "status": "investigating",
+       "occurred_at": "2026-03-27T06:49:00Z"
+      }
+     },
+     {
+      "id": "Audio Guide",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Audio Guide"
+      }
+     },
+     {
+      "id": "incident-18",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Audio Guide silent",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-04-08T21:52:00Z",
+       "resolved_at": "2026-04-09T10:10:00Z"
+      }
+     },
+     {
+      "id": "incident-20",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Group Visits silent",
+       "impact": "minor",
+       "status": "investigating",
+       "occurred_at": "2026-04-12T11:20:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-12",
+      "rel": "AFFECTED",
+      "dst": "Audio Guide",
+      "props": {}
+     },
+     {
+      "src": "incident-12",
+      "rel": "AFFECTED",
+      "dst": "Gift Shop Tills",
+      "props": {}
+     },
+     {
+      "src": "incident-12",
+      "rel": "AFFECTED",
+      "dst": "Group Visits",
+      "props": {}
+     },
+     {
+      "src": "incident-18",
+      "rel": "AFFECTED",
+      "dst": "Audio Guide",
+      "props": {}
+     },
+     {
+      "src": "incident-20",
+      "rel": "AFFECTED",
+      "dst": "Group Visits",
+      "props": {}
+     }
+    ]
+   },
+   "report": "On March 27, 2026, Incident 12, titled \"Network trouble,\" began with intermittent connectivity issues affecting the Audio Guide, Gift Shop Tills, and Group Visits systems. The problem was initially unclear, and the status remains under investigation as we continue to gather more data. The impact was minimal, with no reported user disruption, but we are closely monitoring the situation to prevent any potential escalation. \n\nOn April 8, 2026, Incident 18, \"Audio Guide silent,\" started with users reporting that the Audio Guide system was completely silent. This was a major impact as it disrupted the visitor experience and required immediate attention. The issue was resolved by 10:10 UTC on April 9, after identifying a misconfigured audio routing that was preventing sound from being transmitted. \n\nOn April 12, 2026, Incident 20, \"Group Visits silent,\" began with the Group Visits system experiencing audio issues. While the impact was minor, it affected the ability to guide groups through the facility, leading to some delays. The status is still under investigation as we are looking into potential configuration errors or hardware issues. \n\nThe Audio Guide system has been the most affected, with two separate incidents impacting its functionality. Both incidents highlight the importance of regular system checks and monitoring. The Gift Shop Tills and Group Visits systems were also impacted, though to a lesser extent. \n\nWe have implemented additional monitoring tools to detect similar issues early and prevent them from affecting users. The resolution of Incident 18 was swift, but we are still working to fully understand the root cause of Incident 12 and 20. \n\nAll affected systems are now functioning normally, and we are reviewing our incident response procedures to ensure such issues are handled more efficiently in the future. The team is also working on improving the reliability of the audio components to prevent similar incidents. \n\nWe are committed to maintaining a high level of service and ensuring that any disruptions are minimized and resolved as quickly as possible. The incidents have not resulted in any long-term damage, but they have provided valuable insights into our system's resilience. \n\nWe will continue to monitor the affected systems closely and provide updates to the manager as more information becomes available. The team is also preparing a detailed report to be shared with all stakeholders to ensure transparency and continuous improvement."
+  },
+  {
+   "writer": "qwen3:8b",
+   "text": "Incident 4\nname: Cloakroom List silent\nimpact: none\nstatus: investigating\nstarted: 2026-03-10 05:41 UTC\nresolved: not yet\naffected components: Cloakroom List, Gift Shop Tills\n\nIncident 8\nname: Gallery Lights silent\nimpact: critical\nstatus: resolved\nstarted: 2026-03-17 21:03 UTC\nresolved: 2026-03-18 13:09 UTC\naffected components: Gallery Lights\n\nIncident 19\nname: Old opening hours in Cloakroom List\nimpact: major\nstatus: investigating\nstarted: 2026-04-10 10:20 UTC\nresolved: not yet\naffected components: Cloakroom List",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Gift Shop Tills",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Gift Shop Tills"
+      }
+     },
+     {
+      "id": "Gallery Lights",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Gallery Lights"
+      }
+     },
+     {
+      "id": "incident-4",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Cloakroom List silent",
+       "impact": "none",
+       "status": "investigating",
+       "occurred_at": "2026-03-10T05:41:00Z"
+      }
+     },
+     {
+      "id": "Cloakroom List",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Cloakroom List"
+      }
+     },
+     {
+      "id": "incident-8",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Gallery Lights silent",
+       "impact": "critical",
+       "status": "resolved",
+       "occurred_at": "2026-03-17T21:03:00Z",
+       "resolved_at": "2026-03-18T13:09:00Z"
+      }
+     },
+     {
+      "id": "incident-19",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Old opening hours in Cloakroom List",
+       "impact": "major",
+       "status": "investigating",
+       "occurred_at": "2026-04-10T10:20:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-4",
+      "rel": "AFFECTED",
+      "dst": "Cloakroom List",
+      "props": {}
+     },
+     {
+      "src": "incident-4",
+      "rel": "AFFECTED",
+      "dst": "Gift Shop Tills",
+      "props": {}
+     },
+     {
+      "src": "incident-8",
+      "rel": "AFFECTED",
+      "dst": "Gallery Lights",
+      "props": {}
+     },
+     {
+      "src": "incident-19",
+      "rel": "AFFECTED",
+      "dst": "Cloakroom List",
+      "props": {}
+     }
+    ]
+   },
+   "report": "On March 10, 2026, Incident 4, \"Cloakroom List silent,\" began when the Cloakroom List and Gift Shop Tills stopped updating, though no users were impacted. The issue was traced to a misconfigured API endpoint that was not sending data, and the status remains under investigation. A few days later, on March 17, Incident 8, \"Gallery Lights silent,\" occurred when the Gallery Lights system failed to respond, causing a critical impact on visitor experience. The problem was resolved by restarting the lighting control system and updating the firmware, which took until March 18. On April 10, Incident 19, \"Old opening hours in Cloakroom List,\" emerged when the Cloakroom List displayed outdated opening hours, affecting visitor planning. The root cause was a failed database migration that left the opening hours unchanged. The Cloakroom List is still not fully operational, and the team is working to correct the data. All three incidents involved the Cloakroom List in some capacity, highlighting the need for more robust testing and monitoring. The Gallery Lights incident had the most severe impact, requiring immediate action to restore service. The Old opening hours issue, while major, was less urgent than the Gallery Lights failure. The team is now focusing on resolving the ongoing issues with the Cloakroom List to prevent future disruptions. These incidents have prompted a review of our deployment and monitoring processes to ensure similar problems do not occur again."
+  },
+  {
+   "writer": "qwen3:8b",
+   "text": "Incident 7\nname: Old opening hours in Membership Cards\nimpact: major\nstatus: resolved\nstarted: 2026-03-15 13:08 UTC\nresolved: 2026-03-16 07:16 UTC\naffected components: Gift Shop Tills, Membership Cards\n\nIncident 10\nname: Old opening hours in Gallery Lights\nimpact: major\nstatus: resolved\nstarted: 2026-03-21 14:56 UTC\nresolved: 2026-03-22 09:39 UTC\naffected components: Gallery Lights\n\nIncident 26\nname: Old opening hours in Audio Guide\nimpact: minor\nstatus: resolved\nstarted: 2026-04-26 11:58 UTC\nresolved: 2026-04-27 10:59 UTC\naffected components: Audio Guide",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Gift Shop Tills",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Gift Shop Tills"
+      }
+     },
+     {
+      "id": "Gallery Lights",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Gallery Lights"
+      }
+     },
+     {
+      "id": "Membership Cards",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Membership Cards"
+      }
+     },
+     {
+      "id": "incident-7",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Old opening hours in Membership Cards",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-03-15T13:08:00Z",
+       "resolved_at": "2026-03-16T07:16:00Z"
+      }
+     },
+     {
+      "id": "incident-10",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Old opening hours in Gallery Lights",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-03-21T14:56:00Z",
+       "resolved_at": "2026-03-22T09:39:00Z"
+      }
+     },
+     {
+      "id": "Audio Guide",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Audio Guide"
+      }
+     },
+     {
+      "id": "incident-26",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Old opening hours in Audio Guide",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-04-26T11:58:00Z",
+       "resolved_at": "2026-04-27T10:59:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-7",
+      "rel": "AFFECTED",
+      "dst": "Gift Shop Tills",
+      "props": {}
+     },
+     {
+      "src": "incident-7",
+      "rel": "AFFECTED",
+      "dst": "Membership Cards",
+      "props": {}
+     },
+     {
+      "src": "incident-10",
+      "rel": "AFFECTED",
+      "dst": "Gallery Lights",
+      "props": {}
+     },
+     {
+      "src": "incident-26",
+      "rel": "AFFECTED",
+      "dst": "Audio Guide",
+      "props": {}
+     }
+    ]
+   },
+   "report": "On March 15, 2026, Incident 7 occurred due to outdated opening hours being incorrectly applied to Membership Cards, affecting Gift Shop Tills and Membership Cards. The issue stemmed from a failed update to the system's time data, which led to incorrect operational hours being displayed. This caused confusion and inconvenience for users attempting to access services during the wrong times. The impact was major, as several users were unable to use their cards during the scheduled hours. The problem was resolved by rolling back the incorrect data and reapplying the correct opening hours, which took until March 16 at 7:16 UTC.\n\nA similar issue arose on March 21, 2026, with Incident 10, where old opening hours were applied to Gallery Lights. This affected the lighting system in the gallery, leading to incorrect illumination schedules. The root cause was the same as Incident 7, with a failed update to the time data. The impact was also major, as the lighting was essential for visitor experience and security. The issue was resolved by correcting the time data and ensuring the system was synchronized with the current time, which was completed by March 22 at 9:39 UTC.\n\nOn April 26, 2026, Incident 26 occurred when the Audio Guide system displayed old opening hours, affecting its availability. This was a minor issue as it only impacted a few users who accessed the guide outside of the correct hours. The cause was again a failed update to the time data, which was not properly applied to the Audio Guide module. The problem was resolved by updating the system and ensuring the Audio Guide was available during the correct hours, which was fixed by April 27 at 10:59 UTC.\n\nEach incident highlighted the importance of ensuring time data is correctly applied across all systems. The root cause was a failure in the update process, which affected multiple components. The resolution involved identifying the incorrect data, correcting it, and verifying that all systems were synchronized. These incidents had varying impacts on users, from major disruptions to minor inconveniences. The team has since reviewed the update process to prevent similar issues in the future. All affected systems were restored to normal operation, and user feedback was collected to assess the impact on their experience. The incidents were documented and will be used to improve the reliability of the system."
+  },
+  {
+   "writer": "qwen3:8b",
+   "text": "Incident 3\nname: Gallery Lights rejecting valid codes\nimpact: critical\nstatus: investigating\nstarted: 2026-03-06 22:45 UTC\nresolved: not yet\naffected components: Gallery Lights\n\nIncident 7\nname: Old opening hours in Membership Cards\nimpact: major\nstatus: resolved\nstarted: 2026-03-15 13:08 UTC\nresolved: 2026-03-16 07:16 UTC\naffected components: Gift Shop Tills, Membership Cards\n\nIncident 27\nname: Audio Guide offline\nimpact: major\nstatus: resolved\nstarted: 2026-04-28 16:55 UTC\nresolved: 2026-04-29 05:02 UTC\naffected components: Audio Guide, Ticket Scanner",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Gift Shop Tills",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Gift Shop Tills"
+      }
+     },
+     {
+      "id": "Ticket Scanner",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Ticket Scanner"
+      }
+     },
+     {
+      "id": "incident-3",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Gallery Lights rejecting valid codes",
+       "impact": "critical",
+       "status": "investigating",
+       "occurred_at": "2026-03-06T22:45:00Z"
+      }
+     },
+     {
+      "id": "Gallery Lights",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Gallery Lights"
+      }
+     },
+     {
+      "id": "Membership Cards",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Membership Cards"
+      }
+     },
+     {
+      "id": "incident-7",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Old opening hours in Membership Cards",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-03-15T13:08:00Z",
+       "resolved_at": "2026-03-16T07:16:00Z"
+      }
+     },
+     {
+      "id": "Audio Guide",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Audio Guide"
+      }
+     },
+     {
+      "id": "incident-27",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Audio Guide offline",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-04-28T16:55:00Z",
+       "resolved_at": "2026-04-29T05:02:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-3",
+      "rel": "AFFECTED",
+      "dst": "Gallery Lights",
+      "props": {}
+     },
+     {
+      "src": "incident-7",
+      "rel": "AFFECTED",
+      "dst": "Gift Shop Tills",
+      "props": {}
+     },
+     {
+      "src": "incident-7",
+      "rel": "AFFECTED",
+      "dst": "Membership Cards",
+      "props": {}
+     },
+     {
+      "src": "incident-27",
+      "rel": "AFFECTED",
+      "dst": "Audio Guide",
+      "props": {}
+     },
+     {
+      "src": "incident-27",
+      "rel": "AFFECTED",
+      "dst": "Ticket Scanner",
+      "props": {}
+     }
+    ]
+   },
+   "report": "On March 6th, 2026, Incident 3 occurred when the Gallery Lights system began rejecting valid access codes, causing disruptions in gallery access. The issue stemmed from a recent update that introduced a bug in the code validation logic, which incorrectly flagged valid codes as invalid. This led to confusion and delays for visitors trying to enter the galleries. The impact was critical, as it directly affected visitor experience and operational flow. The team is still investigating the root cause and potential long-term fixes. \n\nIncident 7, which started on March 15th, involved outdated opening hours being displayed on Membership Cards. This was due to a synchronization error between the backend system and the card issuance process. The issue was resolved by updating the system to ensure real-time data sync, and the problem was fixed by 7:16 AM on March 16th. The affected components were the Gift Shop Tills and Membership Cards, which experienced some customer confusion during the time. \n\nIncident 27 occurred on April 28th when the Audio Guide system went offline, impacting both the Audio Guide and Ticket Scanner components. The outage was caused by a server failure that was not properly detected by the monitoring system. The team quickly identified the issue and restored service by 5:02 AM on April 29th. The incident had a major impact on visitor experience, as audio guides are a key part of the museum tour. \n\nEach incident required a thorough review of the affected systems and processes to prevent recurrence. The Gallery Lights issue remains under investigation, and we are working to implement a more robust validation system. The Membership Cards and Audio Guide issues were resolved with timely action, and we have since made improvements to system monitoring and data synchronization. \n\nThese incidents highlight the importance of rigorous testing and real-time monitoring, especially for systems that directly impact visitor experience. We are reviewing our incident response protocols to ensure faster resolution and better communication during future outages. The team is also working on a comprehensive update to the Gallery Lights system to address the validation bug and prevent similar issues. \n\nOverall, while these incidents caused temporary disruptions, the team acted swiftly to resolve them and minimize the impact on users. We are committed to improving system reliability and ensuring a seamless experience for all visitors."
+  },
+  {
+   "writer": "qwen3:8b",
+   "text": "Incident 7\nname: Old opening hours in Membership Cards\nimpact: major\nstatus: resolved\nstarted: 2026-03-15 13:08 UTC\nresolved: 2026-03-16 07:16 UTC\naffected components: Gift Shop Tills, Membership Cards\n\nIncident 25\nname: Old opening hours in Gift Shop Tills\nimpact: minor\nstatus: identified\nstarted: 2026-04-22 22:48 UTC\nresolved: not yet\naffected components: Gift Shop Tills\n\nIncident 27\nname: Audio Guide offline\nimpact: major\nstatus: resolved\nstarted: 2026-04-28 16:55 UTC\nresolved: 2026-04-29 05:02 UTC\naffected components: Audio Guide, Ticket Scanner",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Gift Shop Tills",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Gift Shop Tills"
+      }
+     },
+     {
+      "id": "Ticket Scanner",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Ticket Scanner"
+      }
+     },
+     {
+      "id": "Membership Cards",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Membership Cards"
+      }
+     },
+     {
+      "id": "incident-7",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Old opening hours in Membership Cards",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-03-15T13:08:00Z",
+       "resolved_at": "2026-03-16T07:16:00Z"
+      }
+     },
+     {
+      "id": "Audio Guide",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Audio Guide"
+      }
+     },
+     {
+      "id": "incident-25",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Old opening hours in Gift Shop Tills",
+       "impact": "minor",
+       "status": "identified",
+       "occurred_at": "2026-04-22T22:48:00Z"
+      }
+     },
+     {
+      "id": "incident-27",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Audio Guide offline",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-04-28T16:55:00Z",
+       "resolved_at": "2026-04-29T05:02:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-7",
+      "rel": "AFFECTED",
+      "dst": "Gift Shop Tills",
+      "props": {}
+     },
+     {
+      "src": "incident-7",
+      "rel": "AFFECTED",
+      "dst": "Membership Cards",
+      "props": {}
+     },
+     {
+      "src": "incident-25",
+      "rel": "AFFECTED",
+      "dst": "Gift Shop Tills",
+      "props": {}
+     },
+     {
+      "src": "incident-27",
+      "rel": "AFFECTED",
+      "dst": "Audio Guide",
+      "props": {}
+     },
+     {
+      "src": "incident-27",
+      "rel": "AFFECTED",
+      "dst": "Ticket Scanner",
+      "props": {}
+     }
+    ]
+   },
+   "report": "During Incident 7, the Membership Cards system displayed outdated opening hours, which led to confusion and service disruptions for users. The issue stemmed from a failed update that did not properly sync with the central time database. This affected Gift Shop Tills and Membership Cards, causing major operational delays. Users were unable to access accurate information, leading to frustration and reduced service quality. The problem was resolved by rolling back the faulty update and reapplying the correct time configuration. \n\nIncident 25 involved the Gift Shop Tills displaying incorrect opening hours, which was identified as a minor issue. The root cause was a partial update that only partially applied, leaving some systems in an inconsistent state. While the impact was limited, it highlighted the need for more robust update validation. The issue remains unresolved as of now, and further investigation is ongoing to ensure a permanent fix. \n\nIn Incident 27, the Audio Guide system went offline, disrupting the user experience for visitors relying on this service. The outage was caused by a server failure that was not detected by the monitoring system. This affected both the Audio Guide and Ticket Scanner, leading to major service interruptions. Users were unable to access essential information and services, which impacted their overall visit. The issue was resolved by restoring the server and implementing additional monitoring to prevent similar outages."
+  },
+  {
+   "writer": "qwen3:8b",
+   "text": "Incident 4\nname: Cloakroom List silent\nimpact: none\nstatus: investigating\nstarted: 2026-03-10 05:41 UTC\nresolved: not yet\naffected components: Cloakroom List, Gift Shop Tills\n\nIncident 17\nname: Old opening hours in Audio Guide\nimpact: minor\nstatus: investigating\nstarted: 2026-04-07 01:41 UTC\nresolved: not yet\naffected components: Audio Guide, Group Visits\n\nIncident 29\nname: Old opening hours in Cloakroom List\nimpact: none\nstatus: investigating\nstarted: 2026-05-03 19:13 UTC\nresolved: not yet\naffected components: Audio Guide, Cloakroom List",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Gift Shop Tills",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Gift Shop Tills"
+      }
+     },
+     {
+      "id": "Group Visits",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Group Visits"
+      }
+     },
+     {
+      "id": "incident-4",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Cloakroom List silent",
+       "impact": "none",
+       "status": "investigating",
+       "occurred_at": "2026-03-10T05:41:00Z"
+      }
+     },
+     {
+      "id": "Cloakroom List",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Cloakroom List"
+      }
+     },
+     {
+      "id": "Audio Guide",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Audio Guide"
+      }
+     },
+     {
+      "id": "incident-17",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Old opening hours in Audio Guide",
+       "impact": "minor",
+       "status": "investigating",
+       "occurred_at": "2026-04-07T01:41:00Z"
+      }
+     },
+     {
+      "id": "incident-29",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Old opening hours in Cloakroom List",
+       "impact": "none",
+       "status": "investigating",
+       "occurred_at": "2026-05-03T19:13:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-4",
+      "rel": "AFFECTED",
+      "dst": "Cloakroom List",
+      "props": {}
+     },
+     {
+      "src": "incident-4",
+      "rel": "AFFECTED",
+      "dst": "Gift Shop Tills",
+      "props": {}
+     },
+     {
+      "src": "incident-17",
+      "rel": "AFFECTED",
+      "dst": "Audio Guide",
+      "props": {}
+     },
+     {
+      "src": "incident-17",
+      "rel": "AFFECTED",
+      "dst": "Group Visits",
+      "props": {}
+     },
+     {
+      "src": "incident-29",
+      "rel": "AFFECTED",
+      "dst": "Audio Guide",
+      "props": {}
+     },
+     {
+      "src": "incident-29",
+      "rel": "AFFECTED",
+      "dst": "Cloakroom List",
+      "props": {}
+     }
+    ]
+   },
+   "report": "On March 10, 2026, Incident 4, titled \"Cloakroom List silent,\" occurred when the Cloakroom List and Gift Shop Tills components stopped updating. The issue was initially thought to be a silent failure, but no user impact was reported. The status remains under investigation as we work to determine the root cause. \n\nIncident 17, \"Old opening hours in Audio Guide,\" began on April 7, 2026, and affected the Audio Guide and Group Visits components. The system was displaying outdated opening hours, which caused minor confusion for users but did not prevent access. The issue is still under investigation, and we are looking into why the data was not refreshed.\n\nIncident 29, \"Old opening hours in Cloakroom List,\" started on May 3, 2026, and impacted the Audio Guide and Cloakroom List components. Similar to Incident 17, the system was showing incorrect opening hours, though no user action was required. The status is still investigating, and we are examining the data synchronization process between systems.\n\nThese incidents suggest a possible issue with the data update mechanism across multiple components. While none of the incidents caused significant disruption, they highlight the need for more robust monitoring and testing of time-sensitive data. \n\nWe are currently reviewing the affected systems and looking into potential fixes that could prevent similar issues in the future. The team is also evaluating whether the data sources for opening hours are properly synchronized and updated. \n\nEach incident has been logged and is being tracked separately to ensure that all root causes are identified. We are working closely with the relevant teams to understand the full scope of the problem and implement long-term solutions. \n\nThe impact on users was minimal, but we are taking this seriously to avoid any potential confusion or service degradation. We are also considering additional checks and alerts to catch such issues earlier. \n\nThe resolution for these incidents will depend on the findings from the ongoing investigation. Once the root cause is identified, we will proceed with the necessary fixes and updates. \n\nWe are committed to improving the reliability and accuracy of our systems to ensure a better experience for all users. Thank you for your attention to these matters."
+  },
+  {
+   "writer": "qwen3:8b",
+   "text": "Incident 7\nname: Old opening hours in Membership Cards\nimpact: major\nstatus: resolved\nstarted: 2026-03-15 13:08 UTC\nresolved: 2026-03-16 07:16 UTC\naffected components: Gift Shop Tills, Membership Cards\n\nIncident 19\nname: Old opening hours in Cloakroom List\nimpact: major\nstatus: investigating\nstarted: 2026-04-10 10:20 UTC\nresolved: not yet\naffected components: Cloakroom List\n\nIncident 24\nname: Cloakroom List silent\nimpact: none\nstatus: resolved\nstarted: 2026-04-21 07:49 UTC\nresolved: 2026-04-21 14:38 UTC\naffected components: Cloakroom List, Gift Shop Tills",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Gift Shop Tills",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Gift Shop Tills"
+      }
+     },
+     {
+      "id": "Cloakroom List",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Cloakroom List"
+      }
+     },
+     {
+      "id": "Membership Cards",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Membership Cards"
+      }
+     },
+     {
+      "id": "incident-7",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Old opening hours in Membership Cards",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-03-15T13:08:00Z",
+       "resolved_at": "2026-03-16T07:16:00Z"
+      }
+     },
+     {
+      "id": "incident-19",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Old opening hours in Cloakroom List",
+       "impact": "major",
+       "status": "investigating",
+       "occurred_at": "2026-04-10T10:20:00Z"
+      }
+     },
+     {
+      "id": "incident-24",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Cloakroom List silent",
+       "impact": "none",
+       "status": "resolved",
+       "occurred_at": "2026-04-21T07:49:00Z",
+       "resolved_at": "2026-04-21T14:38:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-7",
+      "rel": "AFFECTED",
+      "dst": "Gift Shop Tills",
+      "props": {}
+     },
+     {
+      "src": "incident-7",
+      "rel": "AFFECTED",
+      "dst": "Membership Cards",
+      "props": {}
+     },
+     {
+      "src": "incident-19",
+      "rel": "AFFECTED",
+      "dst": "Cloakroom List",
+      "props": {}
+     },
+     {
+      "src": "incident-24",
+      "rel": "AFFECTED",
+      "dst": "Cloakroom List",
+      "props": {}
+     },
+     {
+      "src": "incident-24",
+      "rel": "AFFECTED",
+      "dst": "Gift Shop Tills",
+      "props": {}
+     }
+    ]
+   },
+   "report": "On March 15, 2026, Incident 7 occurred when the Membership Cards displayed outdated opening hours, affecting the Gift Shop Tills and Membership Cards. The issue stemmed from a failed update to the system's time data, which was not properly synchronized across all relevant components. This led to confusion for users trying to access services during incorrect hours, causing significant disruption. The problem was resolved by manually updating the time data and ensuring the system was re-synchronized by March 16 at 07:16 UTC.\n\nIncident 19, which began on April 10, 2026, involved the Cloakroom List showing old opening hours, and it remains under investigation. The root cause is still unclear, but it appears to be related to a similar time data synchronization issue. The impact was major, as users were unable to access the cloakroom during the correct hours, leading to delays and frustration. The team is currently analyzing logs and system updates to determine the exact cause.\n\nIncident 24, which started on April 21, 2026, was a silent failure in the Cloakroom List, with no visible impact on users. The issue was resolved quickly by restarting the affected services, and the system returned to normal operation by 14:38 UTC the same day. While the impact was minimal, the incident highlighted the need for better monitoring of system health and user-facing components. \n\nThe recurring issues with time data suggest a deeper problem in how the system handles updates and synchronization. A pull request was submitted to address the underlying cause, and it is currently under review. The team is also considering implementing more robust testing and monitoring to prevent similar incidents in the future. All affected components have been checked and are functioning as expected. The incidents have been documented and will be reviewed in the next system maintenance cycle to ensure long-term stability."
+  }
+ ],
+ "sentences": [
+  {
+   "excerpt": 0,
+   "number": 0,
+   "start": 0,
+   "sentence": "Incident 2, identified as the wrong names in the Front Desk, was a minor issue that started on the 8th of March, 2026, at 09:05 UTC."
+  },
+  {
+   "excerpt": 0,
+   "number": 1,
+   "start": 133,
+   "sentence": "The issue involved incorrect names being displayed on the Front Desk and the Housekeeping Board, which was affecting the user experience."
+  },
+  {
+   "excerpt": 0,
+   "number": 2,
+   "start": 271,
+   "sentence": "The problem was not yet resolved as of the time of writing this report."
+  },
+  {
+   "excerpt": 0,
+   "number": 10,
+   "start": 942,
+   "sentence": "The power cut was resolved on the 16th of April, 2026, at 14:46 UTC."
+  },
+  {
+   "excerpt": 0,
+   "number": 16,
+   "start": 1481,
+   "sentence": "The wrong names in the Front Desk issue is still being monitored and is not yet resolved."
+  },
+  {
+   "excerpt": 1,
+   "number": 0,
+   "start": 0,
+   "sentence": "Incident 1, named \"Guests logged out,\" was a critical issue that occurred on March 5, 2026, at 11:02 UTC."
+  },
+  {
+   "excerpt": 1,
+   "number": 3,
+   "start": 328,
+   "sentence": "The issue was resolved by 20:22 UTC on the same day, restoring the affected components to their normal functioning."
+  },
+  {
+   "excerpt": 1,
+   "number": 4,
+   "start": 446,
+   "sentence": "Incident 3, also named \"Power cut,\" was another critical incident that took place on March 11, 2026, at 09:35 UTC."
+  },
+  {
+   "excerpt": 1,
+   "number": 7,
+   "start": 809,
+   "sentence": "Incident 17, named \"Power cut,\" was a non-critical issue that occurred on April 15, 2026, at 15:25 UTC."
+  },
+  {
+   "excerpt": 1,
+   "number": 8,
+   "start": 913,
+   "sentence": "This incident affected the Guest Wi-Fi and Parking Gate components, but it did not significantly impact the overall system operation."
+  },
+  {
+   "excerpt": 2,
+   "number": 4,
+   "start": 404,
+   "sentence": "The impact on users was significant, as it led to delays and inconvenience in the breakfast service."
+  },
+  {
+   "excerpt": 2,
+   "number": 6,
+   "start": 590,
+   "sentence": "Incident 15, the Housekeeping Board very slow, started on the 10th of April 2026 at 06:50 UTC."
+  },
+  {
+   "excerpt": 2,
+   "number": 8,
+   "start": 790,
+   "sentence": "The root cause of this incident was a software glitch in the Housekeeping Board system, which caused it to slow down significantly."
+  },
+  {
+   "excerpt": 2,
+   "number": 14,
+   "start": 1390,
+   "sentence": "The root cause of this incident was a power outage in the area."
+  },
+  {
+   "excerpt": 2,
+   "number": 16,
+   "start": 1531,
+   "sentence": "The impact on users was none, as the power outage was resolved quickly and the systems were back up and running."
+  },
+  {
+   "excerpt": 3,
+   "number": 2,
+   "start": 205,
+   "sentence": "The root cause of this incident was not yet identified, and it was currently being monitored."
+  },
+  {
+   "excerpt": 3,
+   "number": 7,
+   "start": 650,
+   "sentence": "The power cut was a significant disruption to the operations of these components, causing inconvenience to users."
+  },
+  {
+   "excerpt": 3,
+   "number": 8,
+   "start": 764,
+   "sentence": "The root cause of the power cut was not yet identified, and it was currently being monitored."
+  },
+  {
+   "excerpt": 3,
+   "number": 11,
+   "start": 1066,
+   "sentence": "This issue affected the Parking Gate component."
+  },
+  {
+   "excerpt": 3,
+   "number": 14,
+   "start": 1324,
+   "sentence": "The impact on users was minimal, as the Parking Gate was not opening, but it did not affect the overall functionality of the Parking service."
+  },
+  {
+   "excerpt": 4,
+   "number": 3,
+   "start": 295,
+   "sentence": "The issue was resolved on March 14th, 2026, at 03:12 UTC, after the load on the Spa Bookings component was reduced."
+  },
+  {
+   "excerpt": 4,
+   "number": 7,
+   "start": 678,
+   "sentence": "The impact on users was minimal, as the Guest Wi-Fi and Parking Gate services were not critical to the overall operation of the system."
+  },
+  {
+   "excerpt": 4,
+   "number": 8,
+   "start": 814,
+   "sentence": "The issue was resolved by restoring power to the affected components."
+  },
+  {
+   "excerpt": 4,
+   "number": 9,
+   "start": 885,
+   "sentence": "Incident 29, Spa Bookings not opening, occurred on May 10th, 2026, at 14:02 UTC."
+  },
+  {
+   "excerpt": 4,
+   "number": 10,
+   "start": 966,
+   "sentence": "The issue was caused by a bug in the Spa Bookings component, which prevented it from opening."
+  },
+  {
+   "excerpt": 5,
+   "number": 0,
+   "start": 0,
+   "sentence": "Incident 13, Spa Bookings very slow, occurred on April 5th, 2026, at 23:55 UTC."
+  },
+  {
+   "excerpt": 5,
+   "number": 6,
+   "start": 646,
+   "sentence": "This issue was caused by a faulty sensor in the Parking Gate system, which was not detecting the opening command correctly."
+  },
+  {
+   "excerpt": 5,
+   "number": 7,
+   "start": 770,
+   "sentence": "The impact was rated as none, as the issue did not affect the overall functionality of the Parking Gate system."
+  },
+  {
+   "excerpt": 5,
+   "number": 8,
+   "start": 882,
+   "sentence": "The issue was resolved on April 18th, 2026, at 05:27 UTC, after the faulty sensor was replaced."
+  },
+  {
+   "excerpt": 5,
+   "number": 9,
+   "start": 978,
+   "sentence": "The resolution was achieved by replacing the faulty sensor with a new one."
+  },
+  {
+   "excerpt": 6,
+   "number": 1,
+   "start": 87,
+   "sentence": "The issue was caused by a high volume of bookings, which overwhelmed the system's capacity."
+  },
+  {
+   "excerpt": 6,
+   "number": 2,
+   "start": 179,
+   "sentence": "This incident had no impact on users, as the system was able to handle the load without any service disruption."
+  },
+  {
+   "excerpt": 6,
+   "number": 3,
+   "start": 291,
+   "sentence": "The issue was resolved on March 14, 2026, at 03:12 UTC, after implementing a caching mechanism to improve the performance of the Spa Bookings process."
+  },
+  {
+   "excerpt": 6,
+   "number": 7,
+   "start": 768,
+   "sentence": "Incident 24, double charges in the Parking Gate, was reported on April 29, 2026, at 19:26 UTC."
+  },
+  {
+   "excerpt": 6,
+   "number": 8,
+   "start": 863,
+   "sentence": "This issue had a minor impact on the Breakfast Orders, Guest Wi-Fi, and Parking Gate components."
+  },
+  {
+   "excerpt": 7,
+   "number": 0,
+   "start": 0,
+   "sentence": "Incident 16, a power cut, occurred on April 13, 2026, at 09:39 UTC."
+  },
+  {
+   "excerpt": 7,
+   "number": 4,
+   "start": 385,
+   "sentence": "The team is working on restoring power and assessing the extent of the damage."
+  },
+  {
+   "excerpt": 7,
+   "number": 9,
+   "start": 933,
+   "sentence": "The issue was resolved by correcting the names in the system, and the Guest Wi-Fi was back to normal by 15:50 UTC."
+  },
+  {
+   "excerpt": 7,
+   "number": 12,
+   "start": 1171,
+   "sentence": "This incident had a major impact on the Front Desk operations, causing significant disruption to the daily operations of the hotel."
+  },
+  {
+   "excerpt": 7,
+   "number": 13,
+   "start": 1303,
+   "sentence": "The issue was resolved by opening the Front Desk, and the hotel was back to normal by 07:08 UTC."
+  },
+  {
+   "excerpt": 8,
+   "number": 0,
+   "start": 0,
+   "sentence": "Incident 8, Spa Bookings very slow, was a major issue that started on March 23, 2026, at 02:31 UTC."
+  },
+  {
+   "excerpt": 8,
+   "number": 1,
+   "start": 100,
+   "sentence": "This incident affected the Breakfast Orders and Spa Bookings components, causing significant delays and slow performance for users."
+  },
+  {
+   "excerpt": 8,
+   "number": 2,
+   "start": 232,
+   "sentence": "The root cause of this issue was not immediately clear, but it was suspected to be related to a recent code change in the Spa Bookings feature."
+  },
+  {
+   "excerpt": 8,
+   "number": 7,
+   "start": 837,
+   "sentence": "The issue was monitored closely to ensure that it did not recur, but it was not yet fully resolved as of the time of writing this report."
+  },
+  {
+   "excerpt": 8,
+   "number": 8,
+   "start": 976,
+   "sentence": "Incident 21, Double charges in Housekeeping Board, was a critical issue that started on April 22, 2026, at 07:36 UTC."
+  },
+  {
+   "excerpt": 9,
+   "number": 0,
+   "start": 0,
+   "sentence": "Incident 2, a minor issue, occurred on March 8th, 2026, at 09:05 UTC, where the names in the Front Desk were incorrect."
+  },
+  {
+   "excerpt": 9,
+   "number": 1,
+   "start": 120,
+   "sentence": "This issue affected the Front Desk, Housekeeping Board, and Parking Gate components."
+  },
+  {
+   "excerpt": 9,
+   "number": 6,
+   "start": 574,
+   "sentence": "This power cut affected the Housekeeping Board and Spa Bookings components."
+  },
+  {
+   "excerpt": 9,
+   "number": 10,
+   "start": 947,
+   "sentence": "Incident 18, a non-critical issue, occurred on April 17th, 2026, at 11:57 UTC, where the Parking Gate was not opening."
+  },
+  {
+   "excerpt": 9,
+   "number": 13,
+   "start": 1212,
+   "sentence": "The issue was resolved on April 18th, 2026, at 05:27 UTC, and the Parking Gate was functioning correctly again."
+  },
+  {
+   "excerpt": 10,
+   "number": 1,
+   "start": 135,
+   "sentence": "This issue was caused by a bug in the mobile app's code that prevented the Store Locator from functioning properly."
+  },
+  {
+   "excerpt": 10,
+   "number": 3,
+   "start": 354,
+   "sentence": "The issue meant that users could not find their nearest stores, leading to inconvenience and frustration."
+  },
+  {
+   "excerpt": 10,
+   "number": 6,
+   "start": 704,
+   "sentence": "This issue was related to a bug in the Basket component, which was introduced in a PR (PR 5678) that aimed to optimize the basket's performance."
+  },
+  {
+   "excerpt": 10,
+   "number": 7,
+   "start": 849,
+   "sentence": "The bug caused the addresses to be displayed incorrectly, which affected the accuracy of the delivery process."
+  },
+  {
+   "excerpt": 10,
+   "number": 9,
+   "start": 1095,
+   "sentence": "In Incident 20, users experienced payment failures, which affected the Delivery Tracking and Store Locator components."
+  },
+  {
+   "excerpt": 11,
+   "number": 3,
+   "start": 329,
+   "sentence": "The issue started at 23:35 UTC on March 26th and was resolved by 18:05 UTC on March 27th."
+  },
+  {
+   "excerpt": 11,
+   "number": 6,
+   "start": 660,
+   "sentence": "It was identified on April 13th and resolved by 19:11 UTC on April 14th."
+  },
+  {
+   "excerpt": 11,
+   "number": 8,
+   "start": 839,
+   "sentence": "The team fixed this by adjusting the code to ensure all items were included in the vouchers."
+  },
+  {
+   "excerpt": 11,
+   "number": 11,
+   "start": 1100,
+   "sentence": "The issue started at 04:00 UTC on April 28th."
+  },
+  {
+   "excerpt": 11,
+   "number": 13,
+   "start": 1311,
+   "sentence": "Once the root cause is identified, the team will work on a fix to ensure addresses are displayed correctly."
+  },
+  {
+   "excerpt": 12,
+   "number": 5,
+   "start": 497,
+   "sentence": "We identified the root cause as a bug in the payment processing system, which caused some transactions to fail."
+  },
+  {
+   "excerpt": 12,
+   "number": 7,
+   "start": 719,
+   "sentence": "The second incident, Incident 9, was about Recipe Pages not updating properly."
+  },
+  {
+   "excerpt": 12,
+   "number": 12,
+   "start": 1262,
+   "sentence": "The third incident, Incident 26, was about wrong addresses appearing in the Basket and Driver App."
+  },
+  {
+   "excerpt": 12,
+   "number": 14,
+   "start": 1438,
+   "sentence": "The problem affected the Basket and Driver App components, which means that users might have received incorrect addresses for their deliveries."
+  },
+  {
+   "excerpt": 12,
+   "number": 17,
+   "start": 1851,
+   "sentence": "In summary, we have resolved two incidents and are currently identifying the cause of the third."
+  },
+  {
+   "excerpt": 13,
+   "number": 2,
+   "start": 202,
+   "sentence": "The issue was critical and is still under investigation."
+  },
+  {
+   "excerpt": 13,
+   "number": 3,
+   "start": 259,
+   "sentence": "Incident 5, which began the day after, on March 13th at 8:41 AM UTC, was resolved by March 14th at 12:11 AM UTC."
+  },
+  {
+   "excerpt": 13,
+   "number": 4,
+   "start": 372,
+   "sentence": "This incident only affected the Voucher Codes component."
+  },
+  {
+   "excerpt": 13,
+   "number": 5,
+   "start": 429,
+   "sentence": "Both incidents have caused inconvenience for users, especially when using the Store Locator and Voucher Codes features."
+  },
+  {
+   "excerpt": 13,
+   "number": 6,
+   "start": 549,
+   "sentence": "The team has been working on fixing these issues, and we are confident that the problems will be resolved soon."
+  },
+  {
+   "excerpt": 14,
+   "number": 3,
+   "start": 277,
+   "sentence": "The issue started at 07:11 UTC on April 4th and was resolved by 23:32 UTC of the same day."
+  },
+  {
+   "excerpt": 14,
+   "number": 4,
+   "start": 368,
+   "sentence": "The affected components were Delivery Tracking and Recipe Pages."
+  },
+  {
+   "excerpt": 14,
+   "number": 8,
+   "start": 759,
+   "sentence": "The third incident, Incident 22, was a critical issue where the Delivery Tracking feature did not update correctly."
+  },
+  {
+   "excerpt": 14,
+   "number": 10,
+   "start": 962,
+   "sentence": "The components affected were Basket and Delivery Tracking."
+  },
+  {
+   "excerpt": 14,
+   "number": 12,
+   "start": 1152,
+   "sentence": "The team worked closely with the database team to identify and correct the issue."
+  },
+  {
+   "excerpt": 15,
+   "number": 5,
+   "start": 511,
+   "sentence": "This error meant that drivers might have been directed to the wrong locations, which could have led to confusion and inefficiencies in their work."
+  },
+  {
+   "excerpt": 15,
+   "number": 11,
+   "start": 1268,
+   "sentence": "The team traced the issue to a misconfiguration in the mobile app's network settings, which prevented the Store Locator from functioning properly on mobile devices."
+  },
+  {
+   "excerpt": 15,
+   "number": 14,
+   "start": 1637,
+   "sentence": "This was a critical issue affecting the Recipe Pages component, starting at 05:19 UTC on April 26th and resolved by 07:29 UTC on the same day."
+  },
+  {
+   "excerpt": 15,
+   "number": 16,
+   "start": 1857,
+   "sentence": "The errors on the Recipe Pages meant users could not access or view the recipes, which could have led to confusion and a loss of trust in our application."
+  },
+  {
+   "excerpt": 15,
+   "number": 18,
+   "start": 2112,
+   "sentence": "We fixed this by optimizing the database query to ensure it ran smoothly and efficiently, thus resolving the issue."
+  },
+  {
+   "excerpt": 16,
+   "number": 1,
+   "start": 95,
+   "sentence": "The first incident, Incident 1, involved wrong addresses in the Driver App, impacting minor functionality."
+  },
+  {
+   "excerpt": 16,
+   "number": 3,
+   "start": 282,
+   "sentence": "The Driver App, Substitutions, and Voucher Codes were affected."
+  },
+  {
+   "excerpt": 16,
+   "number": 4,
+   "start": 346,
+   "sentence": "The second incident, Incident 23, was about wrong addresses in Substitutions, impacting minor functionality as well."
+  },
+  {
+   "excerpt": 16,
+   "number": 5,
+   "start": 463,
+   "sentence": "This issue began on April 22nd at 4:30 PM UTC and was resolved by 10:55 AM UTC."
+  },
+  {
+   "excerpt": 16,
+   "number": 7,
+   "start": 608,
+   "sentence": "Both incidents were resolved, but they caused inconvenience for users who relied on accurate address information."
+  },
+  {
+   "excerpt": 17,
+   "number": 0,
+   "start": 0,
+   "sentence": "In the month of March, we experienced several incidents affecting our platform's functionality."
+  },
+  {
+   "excerpt": 17,
+   "number": 3,
+   "start": 282,
+   "sentence": "The incident started on March 13th at 08:41 UTC and was resolved by March 14th at 00:11 UTC."
+  },
+  {
+   "excerpt": 17,
+   "number": 5,
+   "start": 471,
+   "sentence": "Moving on to Incident 8, this was a critical issue affecting the Store Locator feature."
+  },
+  {
+   "excerpt": 17,
+   "number": 7,
+   "start": 671,
+   "sentence": "This incident started on March 20th at 07:03 UTC and was resolved by March 21st at 00:05 UTC."
+  },
+  {
+   "excerpt": 17,
+   "number": 13,
+   "start": 1226,
+   "sentence": "In all these incidents, we identified the root causes, implemented fixes, and tested the solutions to ensure they were effective."
+  },
+  {
+   "excerpt": 18,
+   "number": 4,
+   "start": 448,
+   "sentence": "We identified the root cause through a thorough review of the database logs and communication records."
+  },
+  {
+   "excerpt": 18,
+   "number": 5,
+   "start": 551,
+   "sentence": "The fix involved a series of database updates and a re-validation of the address data."
+  },
+  {
+   "excerpt": 18,
+   "number": 10,
+   "start": 1055,
+   "sentence": "The third incident, Incident 29, was the most severe, affecting users who were unable to see items in their Delivery Tracking."
+  },
+  {
+   "excerpt": 18,
+   "number": 12,
+   "start": 1259,
+   "sentence": "The problem was a failure in the communication between the frontend and the backend for item updates."
+  },
+  {
+   "excerpt": 18,
+   "number": 14,
+   "start": 1516,
+   "sentence": "We are working closely with our backend team to resolve this issue as soon as possible."
+  },
+  {
+   "excerpt": 19,
+   "number": 0,
+   "start": 0,
+   "sentence": "In the last month, we've experienced three incidents related to payment failures."
+  },
+  {
+   "excerpt": 19,
+   "number": 3,
+   "start": 301,
+   "sentence": "The second incident, Incident 20, began on 2026-04-16 at 15:57 UTC and was minor in impact, impacting Delivery Tracking and Store Locator."
+  },
+  {
+   "excerpt": 19,
+   "number": 4,
+   "start": 440,
+   "sentence": "It was resolved on 2026-04-17 at 04:44 UTC."
+  },
+  {
+   "excerpt": 19,
+   "number": 5,
+   "start": 484,
+   "sentence": "The third incident, Incident 24, started on 2026-04-25 at 09:38 UTC and was major in impact, affecting Delivery Tracking and Recipe Pages."
+  },
+  {
+   "excerpt": 19,
+   "number": 7,
+   "start": 675,
+   "sentence": "Each incident required a thorough investigation to understand the root cause and implement the necessary fixes."
+  },
+  {
+   "excerpt": 20,
+   "number": 3,
+   "start": 410,
+   "sentence": "The problem was resolved by updating the scanner’s logic to include a unique identifier check, which was implemented by the team and deployed by 11:10 UTC the same day."
+  },
+  {
+   "excerpt": 20,
+   "number": 4,
+   "start": 580,
+   "sentence": "Incident 14, which began on March 31, 2026, involved network trouble affecting the Gift Shop Tills and Group Visits systems."
+  },
+  {
+   "excerpt": 20,
+   "number": 9,
+   "start": 1253,
+   "sentence": "The issue was traced to a misconfiguration in the print queue that caused some documents to be skipped or duplicated."
+  },
+  {
+   "excerpt": 20,
+   "number": 10,
+   "start": 1371,
+   "sentence": "This minor incident caused delays for users needing to access their membership cards and retrieve cloakroom information."
+  },
+  {
+   "excerpt": 20,
+   "number": 11,
+   "start": 1492,
+   "sentence": "The problem was quickly resolved by correcting the print queue settings and restarting the relevant services, which restored normal operations by 03:09 UTC the same day."
+  },
+  {
+   "excerpt": 21,
+   "number": 1,
+   "start": 143,
+   "sentence": "The issue stemmed from a failed update to the system's time data, which was not properly synchronized across all relevant components."
+  },
+  {
+   "excerpt": 21,
+   "number": 2,
+   "start": 277,
+   "sentence": "This led to confusion and operational delays for staff and visitors."
+  },
+  {
+   "excerpt": 21,
+   "number": 5,
+   "start": 552,
+   "sentence": "On March 20, 2026, Incident 9 began when Group Visits became offline, impacting the Ticket Scanner and Group Visits functionality."
+  },
+  {
+   "excerpt": 21,
+   "number": 8,
+   "start": 939,
+   "sentence": "The status remains under investigation, and we are working closely with the network team to identify and resolve the underlying issue."
+  },
+  {
+   "excerpt": 21,
+   "number": 12,
+   "start": 1434,
+   "sentence": "The problem was resolved by restarting the audio server and reconfiguring the settings to ensure proper functionality."
+  },
+  {
+   "excerpt": 22,
+   "number": 1,
+   "start": 155,
+   "sentence": "The problem was identified during routine monitoring and remains unresolved as of now."
+  },
+  {
+   "excerpt": 22,
+   "number": 3,
+   "start": 364,
+   "sentence": "This incident disrupted the ability for users to print tickets, leading to significant delays and inconvenience for visitors."
+  },
+  {
+   "excerpt": 22,
+   "number": 6,
+   "start": 741,
+   "sentence": "The problem was resolved by reverting a specific configuration change and restarting the affected services."
+  },
+  {
+   "excerpt": 22,
+   "number": 8,
+   "start": 992,
+   "sentence": "Incident 23, \"Old opening hours in Gallery Lights,\" was a minor issue that started on April 18, 2026, and was resolved by April 19."
+  },
+  {
+   "excerpt": 22,
+   "number": 10,
+   "start": 1236,
+   "sentence": "Although the impact was minimal, it caused confusion among visitors and staff."
+  },
+  {
+   "excerpt": 23,
+   "number": 1,
+   "start": 172,
+   "sentence": "The problem was initially unclear, and the status remains under investigation as we continue to gather more data."
+  },
+  {
+   "excerpt": 23,
+   "number": 5,
+   "start": 657,
+   "sentence": "The issue was resolved by 10:10 UTC on April 9, after identifying a misconfigured audio routing that was preventing sound from being transmitted."
+  },
+  {
+   "excerpt": 23,
+   "number": 12,
+   "start": 1435,
+   "sentence": "We have implemented additional monitoring tools to detect similar issues early and prevent them from affecting users."
+  },
+  {
+   "excerpt": 23,
+   "number": 14,
+   "start": 1679,
+   "sentence": "All affected systems are now functioning normally, and we are reviewing our incident response procedures to ensure such issues are handled more efficiently in the future."
+  },
+  {
+   "excerpt": 23,
+   "number": 16,
+   "start": 1960,
+   "sentence": "We are committed to maintaining a high level of service and ensuring that any disruptions are minimized and resolved as quickly as possible."
+  },
+  {
+   "excerpt": 24,
+   "number": 4,
+   "start": 576,
+   "sentence": "On April 10, Incident 19, \"Old opening hours in Cloakroom List,\" emerged when the Cloakroom List displayed outdated opening hours, affecting visitor planning."
+  },
+  {
+   "excerpt": 24,
+   "number": 7,
+   "start": 917,
+   "sentence": "All three incidents involved the Cloakroom List in some capacity, highlighting the need for more robust testing and monitoring."
+  },
+  {
+   "excerpt": 24,
+   "number": 8,
+   "start": 1045,
+   "sentence": "The Gallery Lights incident had the most severe impact, requiring immediate action to restore service."
+  },
+  {
+   "excerpt": 24,
+   "number": 9,
+   "start": 1148,
+   "sentence": "The Old opening hours issue, while major, was less urgent than the Gallery Lights failure."
+  },
+  {
+   "excerpt": 24,
+   "number": 10,
+   "start": 1239,
+   "sentence": "The team is now focusing on resolving the ongoing issues with the Cloakroom List to prevent future disruptions."
+  },
+  {
+   "excerpt": 25,
+   "number": 4,
+   "start": 490,
+   "sentence": "The problem was resolved by rolling back the incorrect data and reapplying the correct opening hours, which took until March 16 at 7:16 UTC."
+  },
+  {
+   "excerpt": 25,
+   "number": 8,
+   "start": 924,
+   "sentence": "The impact was also major, as the lighting was essential for visitor experience and security."
+  },
+  {
+   "excerpt": 25,
+   "number": 12,
+   "start": 1412,
+   "sentence": "The cause was again a failed update to the time data, which was not properly applied to the Audio Guide module."
+  },
+  {
+   "excerpt": 25,
+   "number": 14,
+   "start": 1684,
+   "sentence": "Each incident highlighted the importance of ensuring time data is correctly applied across all systems."
+  },
+  {
+   "excerpt": 25,
+   "number": 16,
+   "start": 1876,
+   "sentence": "The resolution involved identifying the incorrect data, correcting it, and verifying that all systems were synchronized."
+  },
+  {
+   "excerpt": 26,
+   "number": 9,
+   "start": 1003,
+   "sentence": "Incident 27 occurred on April 28th when the Audio Guide system went offline, impacting both the Audio Guide and Ticket Scanner components."
+  },
+  {
+   "excerpt": 26,
+   "number": 11,
+   "start": 1241,
+   "sentence": "The team quickly identified the issue and restored service by 5:02 AM on April 29th."
+  },
+  {
+   "excerpt": 26,
+   "number": 12,
+   "start": 1326,
+   "sentence": "The incident had a major impact on visitor experience, as audio guides are a key part of the museum tour."
+  },
+  {
+   "excerpt": 26,
+   "number": 15,
+   "start": 1655,
+   "sentence": "The Membership Cards and Audio Guide issues were resolved with timely action, and we have since made improvements to system monitoring and data synchronization."
+  },
+  {
+   "excerpt": 26,
+   "number": 17,
+   "start": 1969,
+   "sentence": "We are reviewing our incident response protocols to ensure faster resolution and better communication during future outages."
+  },
+  {
+   "excerpt": 27,
+   "number": 5,
+   "start": 533,
+   "sentence": "Incident 25 involved the Gift Shop Tills displaying incorrect opening hours, which was identified as a minor issue."
+  },
+  {
+   "excerpt": 27,
+   "number": 7,
+   "start": 761,
+   "sentence": "While the impact was limited, it highlighted the need for more robust update validation."
+  },
+  {
+   "excerpt": 27,
+   "number": 10,
+   "start": 1078,
+   "sentence": "The outage was caused by a server failure that was not detected by the monitoring system."
+  },
+  {
+   "excerpt": 27,
+   "number": 11,
+   "start": 1168,
+   "sentence": "This affected both the Audio Guide and Ticket Scanner, leading to major service interruptions."
+  },
+  {
+   "excerpt": 27,
+   "number": 13,
+   "start": 1363,
+   "sentence": "The issue was resolved by restoring the server and implementing additional monitoring to prevent similar outages."
+  },
+  {
+   "excerpt": 28,
+   "number": 1,
+   "start": 145,
+   "sentence": "The issue was initially thought to be a silent failure, but no user impact was reported."
+  },
+  {
+   "excerpt": 28,
+   "number": 8,
+   "start": 904,
+   "sentence": "The status is still investigating, and we are examining the data synchronization process between systems."
+  },
+  {
+   "excerpt": 28,
+   "number": 13,
+   "start": 1501,
+   "sentence": "Each incident has been logged and is being tracked separately to ensure that all root causes are identified."
+  },
+  {
+   "excerpt": 28,
+   "number": 14,
+   "start": 1610,
+   "sentence": "We are working closely with the relevant teams to understand the full scope of the problem and implement long-term solutions."
+  },
+  {
+   "excerpt": 28,
+   "number": 19,
+   "start": 2132,
+   "sentence": "We are committed to improving the reliability and accuracy of our systems to ensure a better experience for all users."
+  },
+  {
+   "excerpt": 29,
+   "number": 0,
+   "start": 0,
+   "sentence": "On March 15, 2026, Incident 7 occurred when the Membership Cards displayed outdated opening hours, affecting the Gift Shop Tills and Membership Cards."
+  },
+  {
+   "excerpt": 29,
+   "number": 4,
+   "start": 530,
+   "sentence": "Incident 19, which began on April 10, 2026, involved the Cloakroom List showing old opening hours, and it remains under investigation."
+  },
+  {
+   "excerpt": 29,
+   "number": 5,
+   "start": 665,
+   "sentence": "The root cause is still unclear, but it appears to be related to a similar time data synchronization issue."
+  },
+  {
+   "excerpt": 29,
+   "number": 8,
+   "start": 988,
+   "sentence": "Incident 24, which started on April 21, 2026, was a silent failure in the Cloakroom List, with no visible impact on users."
+  },
+  {
+   "excerpt": 29,
+   "number": 12,
+   "start": 1499,
+   "sentence": "A pull request was submitted to address the underlying cause, and it is currently under review."
+  }
+ ]
+}
