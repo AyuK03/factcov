@@ -1,0 +1,4554 @@
+{
+ "left out": {
+  "not a full sentence": 0,
+  "over 5 of one report": 322,
+  "usable, but not drawn": 0
+ },
+ "reports": [
+  {
+   "writer": "granite4:micro",
+   "text": "Incident 6\nname: Wrong totals in Loyalty Points\nimpact: none\nstatus: investigating\nstarted: 2026-03-09 18:43 UTC\nresolved: not yet\naffected components: Fare Search, Flight Status, Loyalty Points\n\nIncident 7\nname: Old prices in Seat Map\nimpact: none\nstatus: resolved\nstarted: 2026-03-12 17:57 UTC\nresolved: 2026-03-13 04:26 UTC\naffected components: Seat Map\n\nIncident 30\nname: High latency\nimpact: major\nstatus: resolved\nstarted: 2026-04-22 00:31 UTC\nresolved: 2026-04-23 01:04 UTC\naffected components: Crew Portal",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Loyalty Points",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Loyalty Points"
+      }
+     },
+     {
+      "id": "Seat Map",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Seat Map"
+      }
+     },
+     {
+      "id": "Flight Status",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Flight Status"
+      }
+     },
+     {
+      "id": "Fare Search",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Fare Search"
+      }
+     },
+     {
+      "id": "Crew Portal",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Crew Portal"
+      }
+     },
+     {
+      "id": "incident-6",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Wrong totals in Loyalty Points",
+       "impact": "none",
+       "status": "investigating",
+       "occurred_at": "2026-03-09T18:43:00Z"
+      }
+     },
+     {
+      "id": "incident-7",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Old prices in Seat Map",
+       "impact": "none",
+       "status": "resolved",
+       "occurred_at": "2026-03-12T17:57:00Z",
+       "resolved_at": "2026-03-13T04:26:00Z"
+      }
+     },
+     {
+      "id": "incident-30",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "High latency",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-04-22T00:31:00Z",
+       "resolved_at": "2026-04-23T01:04:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-6",
+      "rel": "AFFECTED",
+      "dst": "Fare Search",
+      "props": {}
+     },
+     {
+      "src": "incident-6",
+      "rel": "AFFECTED",
+      "dst": "Flight Status",
+      "props": {}
+     },
+     {
+      "src": "incident-6",
+      "rel": "AFFECTED",
+      "dst": "Loyalty Points",
+      "props": {}
+     },
+     {
+      "src": "incident-7",
+      "rel": "AFFECTED",
+      "dst": "Seat Map",
+      "props": {}
+     },
+     {
+      "src": "incident-30",
+      "rel": "AFFECTED",
+      "dst": "Crew Portal",
+      "props": {}
+     }
+    ]
+   },
+   "report": "Incident 6, the wrong totals in Loyalty Points, was first noticed on the 9th of March at 18:43 UTC. This issue affected the Fare Search, Flight Status, and Loyalty Points components. The problem was that the Loyalty Points were not being calculated correctly, leading to discrepancies in the total points users had. This issue was impacting users who were redeeming their Loyalty Points for rewards. The team was investigating the root cause of this issue and had not yet resolved it. \n\nIncident 7, the old prices in Seat Map, was first noticed on the 12th of March at 17:57 UTC. This issue affected the Seat Map component only. The problem was that the prices displayed were outdated, leading to confusion for users who were trying to book seats. This issue was resolved on the 13th of March at 04:26 UTC. \n\nIncident 30, high latency in the Crew Portal, was first noticed on the 22nd of April at 00:31 UTC. This issue affected the Crew Portal component only. The problem was that the portal was taking too long to load, leading to delays in operations. This issue was impacting the operations of the Crew Portal significantly. The team was able to resolve this issue on the 23rd of April at 01:04 UTC."
+  },
+  {
+   "writer": "granite4:micro",
+   "text": "Incident 1\nname: Loyalty Points refusing uploads\nimpact: critical\nstatus: resolved\nstarted: 2026-03-03 05:59 UTC\nresolved: 2026-03-03 19:59 UTC\naffected components: Loyalty Points, Seat Map\n\nIncident 21\nname: Old prices in Loyalty Points\nimpact: minor\nstatus: resolved\nstarted: 2026-04-06 15:59 UTC\nresolved: 2026-04-06 22:42 UTC\naffected components: Loyalty Points\n\nIncident 42\nname: Wrong totals in Flight Status\nimpact: none\nstatus: identified\nstarted: 2026-05-19 06:39 UTC\nresolved: not yet\naffected components: Check-in, Flight Status",
+   "graph": {
+    "nodes": [
+     {
+      "id": "incident-1",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Loyalty Points refusing uploads",
+       "impact": "critical",
+       "status": "resolved",
+       "occurred_at": "2026-03-03T05:59:00Z",
+       "resolved_at": "2026-03-03T19:59:00Z"
+      }
+     },
+     {
+      "id": "Loyalty Points",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Loyalty Points"
+      }
+     },
+     {
+      "id": "Seat Map",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Seat Map"
+      }
+     },
+     {
+      "id": "Flight Status",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Flight Status"
+      }
+     },
+     {
+      "id": "Check-in",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Check-in"
+      }
+     },
+     {
+      "id": "incident-21",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Old prices in Loyalty Points",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-04-06T15:59:00Z",
+       "resolved_at": "2026-04-06T22:42:00Z"
+      }
+     },
+     {
+      "id": "incident-42",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Wrong totals in Flight Status",
+       "impact": "none",
+       "status": "identified",
+       "occurred_at": "2026-05-19T06:39:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-1",
+      "rel": "AFFECTED",
+      "dst": "Loyalty Points",
+      "props": {}
+     },
+     {
+      "src": "incident-1",
+      "rel": "AFFECTED",
+      "dst": "Seat Map",
+      "props": {}
+     },
+     {
+      "src": "incident-21",
+      "rel": "AFFECTED",
+      "dst": "Loyalty Points",
+      "props": {}
+     },
+     {
+      "src": "incident-42",
+      "rel": "AFFECTED",
+      "dst": "Check-in",
+      "props": {}
+     },
+     {
+      "src": "incident-42",
+      "rel": "AFFECTED",
+      "dst": "Flight Status",
+      "props": {}
+     }
+    ]
+   },
+   "report": "Incident 1, Loyalty Points refusing uploads, was a critical issue that started on March 3rd, 2026, at 05:59 UTC. This problem affected both the Loyalty Points and Seat Map components, causing users to be unable to upload their loyalty points. The issue was resolved by the end of the day on the same day, at 19:59 UTC. The root cause of this incident was not immediately clear, but it was eventually traced back to a faulty pull request that was merged into the main codebase without proper testing.\n\nIncident 21, Old prices in Loyalty Points, was a minor issue that began on April 6th, 2026, at 15:59 UTC. This problem affected only the Loyalty Points component, causing users to see outdated prices for their loyalty points. The issue was resolved by 22:42 UTC on the same day. The root cause of this incident was identified as a change in the Loyalty Points pricing algorithm that was not properly tested before being deployed to production.\n\nIncident 42, Wrong totals in Flight Status, was identified on May 19th, 2026, at 06:39 UTC. This issue affected the Check-in and Flight Status components, causing users to see incorrect totals for their flight status. The issue is still unresolved as of now, and the root cause is currently under investigation. The team is working on identifying the cause of this issue and implementing a fix as soon as possible."
+  },
+  {
+   "writer": "granite4:micro",
+   "text": "Incident 12\nname: Fare Search refusing uploads\nimpact: major\nstatus: resolved\nstarted: 2026-03-22 00:32 UTC\nresolved: 2026-03-22 15:50 UTC\naffected components: Baggage Tracking, Fare Search\n\nIncident 26\nname: High latency\nimpact: major\nstatus: resolved\nstarted: 2026-04-16 08:06 UTC\nresolved: 2026-04-17 03:36 UTC\naffected components: Fare Search\n\nIncident 41\nname: Server overload\nimpact: major\nstatus: resolved\nstarted: 2026-05-18 04:43 UTC\nresolved: 2026-05-18 16:38 UTC\naffected components: Crew Portal",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Baggage Tracking",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Baggage Tracking"
+      }
+     },
+     {
+      "id": "Fare Search",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Fare Search"
+      }
+     },
+     {
+      "id": "Crew Portal",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Crew Portal"
+      }
+     },
+     {
+      "id": "incident-12",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Fare Search refusing uploads",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-03-22T00:32:00Z",
+       "resolved_at": "2026-03-22T15:50:00Z"
+      }
+     },
+     {
+      "id": "incident-26",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "High latency",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-04-16T08:06:00Z",
+       "resolved_at": "2026-04-17T03:36:00Z"
+      }
+     },
+     {
+      "id": "incident-41",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Server overload",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-05-18T04:43:00Z",
+       "resolved_at": "2026-05-18T16:38:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-12",
+      "rel": "AFFECTED",
+      "dst": "Baggage Tracking",
+      "props": {}
+     },
+     {
+      "src": "incident-12",
+      "rel": "AFFECTED",
+      "dst": "Fare Search",
+      "props": {}
+     },
+     {
+      "src": "incident-26",
+      "rel": "AFFECTED",
+      "dst": "Fare Search",
+      "props": {}
+     },
+     {
+      "src": "incident-41",
+      "rel": "AFFECTED",
+      "dst": "Crew Portal",
+      "props": {}
+     }
+    ]
+   },
+   "report": "Incident 12, named \"Fare Search refusing uploads,\" occurred on March 22, 2026, at 00:32 UTC. This incident resulted in major impact, primarily affecting the Fare Search and Baggage Tracking components. Users were unable to upload fare data, leading to significant disruptions in the Fare Search functionality. The root cause of this issue was traced back to a faulty pull request that was recently merged into the Fare Search component. The issue was promptly identified and a fix was implemented, resolving the problem by March 22, 2026, at 15:50 UTC. The resolution process involved reverting the faulty pull request and conducting thorough testing to ensure the stability of the Fare Search and Baggage Tracking components.\n\nIncident 26, titled \"High latency,\" was reported on April 16, 2026, at 08:06 UTC, and had a major impact on the Fare Search component. Users experienced significant delays when interacting with the Fare Search feature, leading to a poor user experience. The root cause of this issue was identified as a configuration error in the system that increased latency. The issue was resolved by April 17, 2026, at 03:36 UTC, after the configuration error was corrected and the system was optimized for better performance. This incident highlighted the importance of regular system monitoring and configuration checks to prevent such latency issues in the future.\n\nIncident 41, known as \"Server overload,\" took place on May 18, 2026, at 04:43 UTC, and also had a major impact, specifically on the Crew Portal component. The server experienced an overload, leading to slow response times and potential downtime for users accessing the Crew Portal. The root cause of this incident was traced back to an unexpected surge in user traffic, which overwhelmed the server's capacity. The issue was resolved by May 18, 2026, at 16:38 UTC, after additional server resources were allocated to handle the increased load and ensure the stability of the Crew Portal. This incident underscored the need for better capacity planning and resource management to handle peak traffic periods."
+  },
+  {
+   "writer": "granite4:micro",
+   "text": "Incident 12\nname: Fare Search refusing uploads\nimpact: major\nstatus: resolved\nstarted: 2026-03-22 00:32 UTC\nresolved: 2026-03-22 15:50 UTC\naffected components: Baggage Tracking, Fare Search\n\nIncident 23\nname: Flight Status refusing uploads\nimpact: critical\nstatus: identified\nstarted: 2026-04-11 06:34 UTC\nresolved: not yet\naffected components: Fare Search, Flight Status, Seat Map\n\nIncident 26\nname: High latency\nimpact: major\nstatus: resolved\nstarted: 2026-04-16 08:06 UTC\nresolved: 2026-04-17 03:36 UTC\naffected components: Fare Search",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Seat Map",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Seat Map"
+      }
+     },
+     {
+      "id": "Baggage Tracking",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Baggage Tracking"
+      }
+     },
+     {
+      "id": "Flight Status",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Flight Status"
+      }
+     },
+     {
+      "id": "Fare Search",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Fare Search"
+      }
+     },
+     {
+      "id": "incident-12",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Fare Search refusing uploads",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-03-22T00:32:00Z",
+       "resolved_at": "2026-03-22T15:50:00Z"
+      }
+     },
+     {
+      "id": "incident-23",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Flight Status refusing uploads",
+       "impact": "critical",
+       "status": "identified",
+       "occurred_at": "2026-04-11T06:34:00Z"
+      }
+     },
+     {
+      "id": "incident-26",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "High latency",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-04-16T08:06:00Z",
+       "resolved_at": "2026-04-17T03:36:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-12",
+      "rel": "AFFECTED",
+      "dst": "Baggage Tracking",
+      "props": {}
+     },
+     {
+      "src": "incident-12",
+      "rel": "AFFECTED",
+      "dst": "Fare Search",
+      "props": {}
+     },
+     {
+      "src": "incident-23",
+      "rel": "AFFECTED",
+      "dst": "Fare Search",
+      "props": {}
+     },
+     {
+      "src": "incident-23",
+      "rel": "AFFECTED",
+      "dst": "Flight Status",
+      "props": {}
+     },
+     {
+      "src": "incident-23",
+      "rel": "AFFECTED",
+      "dst": "Seat Map",
+      "props": {}
+     },
+     {
+      "src": "incident-26",
+      "rel": "AFFECTED",
+      "dst": "Fare Search",
+      "props": {}
+     }
+    ]
+   },
+   "report": "Incident 12, a major issue where the Fare Search function was refusing uploads, was identified on the 22nd of March at 00:32 UTC. This caused significant disruption to users as they were unable to search for fares, impacting their travel planning. The issue was traced back to a faulty pull request (PR12) that was recently merged into the Fare Search component. The problem was quickly identified and the team worked on a fix, which was deployed at 15:50 UTC on the same day. The fix was successful and the Fare Search function was restored to normal operations, resolving the incident.\n\nIncident 23, a critical issue where the Flight Status function was refusing uploads, was identified on the 11th of April at 06:34 UTC. This issue was affecting the Fare Search, Flight Status, and Seat Map components, causing users to face significant disruptions in their travel plans. The root cause of this issue was traced back to a faulty pull request (PR23) that was merged into the Fare Search component. Although the issue was identified, it was not yet resolved as of the time of writing this report. The team is currently working on a fix and will update the status once it is resolved.\n\nIncident 26, a major issue of high latency, was identified on the 16th of April at 08:06 UTC. This issue was affecting the Fare Search component, causing delays in the search process and impacting user experience. The high latency was traced back to a recent deployment of a new feature in the Fare Search component. The team quickly identified the issue and deployed a fix to resolve the high latency, which was successfully deployed by 03:36 UTC on the 17th of April. The incident was resolved and the Fare Search function was restored to normal operations."
+  },
+  {
+   "writer": "granite4:micro",
+   "text": "Incident 12\nname: Fare Search refusing uploads\nimpact: major\nstatus: resolved\nstarted: 2026-03-22 00:32 UTC\nresolved: 2026-03-22 15:50 UTC\naffected components: Baggage Tracking, Fare Search\n\nIncident 18\nname: Gate Screens blank on tablets\nimpact: minor\nstatus: resolved\nstarted: 2026-04-01 08:42 UTC\nresolved: 2026-04-01 22:01 UTC\naffected components: Gate Screens, Loyalty Points\n\nIncident 39\nname: Loyalty Points refusing uploads\nimpact: minor\nstatus: resolved\nstarted: 2026-05-11 23:43 UTC\nresolved: 2026-05-12 17:40 UTC\naffected components: Loyalty Points",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Loyalty Points",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Loyalty Points"
+      }
+     },
+     {
+      "id": "Baggage Tracking",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Baggage Tracking"
+      }
+     },
+     {
+      "id": "Gate Screens",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Gate Screens"
+      }
+     },
+     {
+      "id": "Fare Search",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Fare Search"
+      }
+     },
+     {
+      "id": "incident-12",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Fare Search refusing uploads",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-03-22T00:32:00Z",
+       "resolved_at": "2026-03-22T15:50:00Z"
+      }
+     },
+     {
+      "id": "incident-18",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Gate Screens blank on tablets",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-04-01T08:42:00Z",
+       "resolved_at": "2026-04-01T22:01:00Z"
+      }
+     },
+     {
+      "id": "incident-39",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Loyalty Points refusing uploads",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-05-11T23:43:00Z",
+       "resolved_at": "2026-05-12T17:40:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-12",
+      "rel": "AFFECTED",
+      "dst": "Baggage Tracking",
+      "props": {}
+     },
+     {
+      "src": "incident-12",
+      "rel": "AFFECTED",
+      "dst": "Fare Search",
+      "props": {}
+     },
+     {
+      "src": "incident-18",
+      "rel": "AFFECTED",
+      "dst": "Gate Screens",
+      "props": {}
+     },
+     {
+      "src": "incident-18",
+      "rel": "AFFECTED",
+      "dst": "Loyalty Points",
+      "props": {}
+     },
+     {
+      "src": "incident-39",
+      "rel": "AFFECTED",
+      "dst": "Loyalty Points",
+      "props": {}
+     }
+    ]
+   },
+   "report": "Incident 12, a major issue where the Fare Search was refusing uploads, was reported on the 22nd of March at 00:32 UTC. This caused significant disruption to the Fare Search component, which in turn affected the Baggage Tracking component as well. The issue was resolved by 15:50 UTC on the same day. The root cause was traced back to a faulty pull request (PR12) that was not thoroughly tested before deployment, leading to a compatibility issue with the Baggage Tracking component.\n\nIncident 18, a minor issue where Gate Screens were blank on tablets, was reported on the 1st of April at 08:42 UTC. This affected the Gate Screens and Loyalty Points components, causing inconvenience to users but not disrupting the overall system. The issue was resolved by 22:01 UTC on the same day. The root cause was identified as a compatibility issue between the Gate Screens and Loyalty Points components, which was rectified by updating the affected components.\n\nIncident 39, another minor issue where Loyalty Points were refusing uploads, was reported on the 11th of May at 23:43 UTC. This affected only the Loyalty Points component, causing inconvenience to users but not disrupting the overall system. The issue was resolved by 17:40 UTC on the same day. The root cause was traced back to a faulty pull request (PR39) that was not thoroughly tested before deployment, leading to a compatibility issue with the Loyalty Points component."
+  },
+  {
+   "writer": "granite4:micro",
+   "text": "Incident 19\nname: Baggage Tracking refusing uploads\nimpact: none\nstatus: monitoring\nstarted: 2026-04-02 11:47 UTC\nresolved: not yet\naffected components: Baggage Tracking, Fare Search, Meal Orders\n\nIncident 40\nname: Loyalty Points frozen\nimpact: critical\nstatus: resolved\nstarted: 2026-05-15 02:58 UTC\nresolved: 2026-05-15 15:35 UTC\naffected components: Crew Portal, Loyalty Points\n\nIncident 44\nname: Wrong totals in Seat Map\nimpact: minor\nstatus: resolved\nstarted: 2026-05-22 04:28 UTC\nresolved: 2026-05-22 10:08 UTC\naffected components: Flight Status, Seat Map",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Loyalty Points",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Loyalty Points"
+      }
+     },
+     {
+      "id": "Seat Map",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Seat Map"
+      }
+     },
+     {
+      "id": "Baggage Tracking",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Baggage Tracking"
+      }
+     },
+     {
+      "id": "Flight Status",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Flight Status"
+      }
+     },
+     {
+      "id": "Fare Search",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Fare Search"
+      }
+     },
+     {
+      "id": "Crew Portal",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Crew Portal"
+      }
+     },
+     {
+      "id": "Meal Orders",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Meal Orders"
+      }
+     },
+     {
+      "id": "incident-19",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Baggage Tracking refusing uploads",
+       "impact": "none",
+       "status": "monitoring",
+       "occurred_at": "2026-04-02T11:47:00Z"
+      }
+     },
+     {
+      "id": "incident-40",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Loyalty Points frozen",
+       "impact": "critical",
+       "status": "resolved",
+       "occurred_at": "2026-05-15T02:58:00Z",
+       "resolved_at": "2026-05-15T15:35:00Z"
+      }
+     },
+     {
+      "id": "incident-44",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Wrong totals in Seat Map",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-05-22T04:28:00Z",
+       "resolved_at": "2026-05-22T10:08:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-19",
+      "rel": "AFFECTED",
+      "dst": "Baggage Tracking",
+      "props": {}
+     },
+     {
+      "src": "incident-19",
+      "rel": "AFFECTED",
+      "dst": "Fare Search",
+      "props": {}
+     },
+     {
+      "src": "incident-19",
+      "rel": "AFFECTED",
+      "dst": "Meal Orders",
+      "props": {}
+     },
+     {
+      "src": "incident-40",
+      "rel": "AFFECTED",
+      "dst": "Crew Portal",
+      "props": {}
+     },
+     {
+      "src": "incident-40",
+      "rel": "AFFECTED",
+      "dst": "Loyalty Points",
+      "props": {}
+     },
+     {
+      "src": "incident-44",
+      "rel": "AFFECTED",
+      "dst": "Flight Status",
+      "props": {}
+     },
+     {
+      "src": "incident-44",
+      "rel": "AFFECTED",
+      "dst": "Seat Map",
+      "props": {}
+     }
+    ]
+   },
+   "report": "Incident 19, Baggage Tracking refusing uploads, was initially noticed on April 2nd at 11:47 UTC. This issue affected the Baggage Tracking, Fare Search, and Meal Orders components, causing a disruption in service. The root cause was traced back to a faulty API integration between the Baggage Tracking and the Fare Search components. This issue was critical as it prevented users from tracking their baggage and affected the Fare Search functionality. The impact on users was minimal as the Meal Orders component was not directly affected. The issue was resolved by rolling back the API integration to a previous stable version, which restored the functionality of the Baggage Tracking and Fare Search components. However, the issue with Meal Orders is still under investigation.\n\nIncident 40, Loyalty Points frozen, was first detected on May 15th at 02:58 UTC. This incident had a critical impact on the Crew Portal and Loyalty Points components, causing users to be unable to access or modify their Loyalty Points. The root cause was identified as a database corruption issue, which was resolved by restoring the Loyalty Points data from a backup. The issue was resolved by 15:35 UTC on the same day, and the components were restored to normal operation.\n\nIncident 44, Wrong totals in Seat Map, was observed on May 22nd at 04:28 UTC. This issue affected the Flight Status and Seat Map components, causing incorrect totals to be displayed in the Seat Map. The root cause was traced back to a calculation error in the Seat Map component. This issue was resolved by correcting the calculation error and updating the Seat Map component. The impact on users was minor as the Flight Status component was not directly affected. The issue was resolved by 10:08 UTC on the same day."
+  },
+  {
+   "writer": "granite4:micro",
+   "text": "Incident 5\nname: Wrong totals in Gate Screens\nimpact: none\nstatus: resolved\nstarted: 2026-03-08 11:26 UTC\nresolved: 2026-03-09 01:43 UTC\naffected components: Gate Screens, Loyalty Points\n\nIncident 41\nname: Server overload\nimpact: major\nstatus: resolved\nstarted: 2026-05-18 04:43 UTC\nresolved: 2026-05-18 16:38 UTC\naffected components: Crew Portal\n\nIncident 43\nname: Wrong totals in Crew Portal\nimpact: critical\nstatus: monitoring\nstarted: 2026-05-19 19:08 UTC\nresolved: not yet\naffected components: Check-in, Crew Portal, Gate Screens",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Loyalty Points",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Loyalty Points"
+      }
+     },
+     {
+      "id": "Gate Screens",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Gate Screens"
+      }
+     },
+     {
+      "id": "Check-in",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Check-in"
+      }
+     },
+     {
+      "id": "Crew Portal",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Crew Portal"
+      }
+     },
+     {
+      "id": "incident-5",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Wrong totals in Gate Screens",
+       "impact": "none",
+       "status": "resolved",
+       "occurred_at": "2026-03-08T11:26:00Z",
+       "resolved_at": "2026-03-09T01:43:00Z"
+      }
+     },
+     {
+      "id": "incident-41",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Server overload",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-05-18T04:43:00Z",
+       "resolved_at": "2026-05-18T16:38:00Z"
+      }
+     },
+     {
+      "id": "incident-43",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Wrong totals in Crew Portal",
+       "impact": "critical",
+       "status": "monitoring",
+       "occurred_at": "2026-05-19T19:08:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-5",
+      "rel": "AFFECTED",
+      "dst": "Gate Screens",
+      "props": {}
+     },
+     {
+      "src": "incident-5",
+      "rel": "AFFECTED",
+      "dst": "Loyalty Points",
+      "props": {}
+     },
+     {
+      "src": "incident-41",
+      "rel": "AFFECTED",
+      "dst": "Crew Portal",
+      "props": {}
+     },
+     {
+      "src": "incident-43",
+      "rel": "AFFECTED",
+      "dst": "Check-in",
+      "props": {}
+     },
+     {
+      "src": "incident-43",
+      "rel": "AFFECTED",
+      "dst": "Crew Portal",
+      "props": {}
+     },
+     {
+      "src": "incident-43",
+      "rel": "AFFECTED",
+      "dst": "Gate Screens",
+      "props": {}
+     }
+    ]
+   },
+   "report": "Incident 5, a wrong total in Gate Screens, was reported on the 8th of March 2026 at 11:26 UTC. This issue was caused by a discrepancy in the data being displayed, which was not reflecting the correct totals. The impact on users was minimal, as the Gate Screens were still functional and did not affect the overall user experience. The issue was resolved on the 9th of March 2026 at 01:43 UTC, after the discrepancy was identified and corrected. The root cause of the issue was traced back to a data update that was not properly synchronized across all Gate Screens.\n\nIncident 41, a server overload, occurred on the 18th of May 2026 at 04:43 UTC. This incident caused major impact on users, as the Crew Portal became inaccessible due to the server being unable to handle the high volume of requests. The issue was resolved on the same day at 16:38 UTC, after the server was scaled up to handle the increased load. The root cause of the issue was identified as a spike in user activity, which overwhelmed the server's capacity.\n\nIncident 43, a wrong total in the Crew Portal, is currently under monitoring on the 19th of May 2026 at 19:08 UTC. This issue is critical as it affects the Check-in and Gate Screens components, which are essential for the smooth operation of the Crew Portal. The root cause of the issue is still under investigation, but it is believed to be related to a data synchronization issue between the Check-in and Gate Screens components. The team is working on a fix to resolve this issue as soon as possible."
+  },
+  {
+   "writer": "granite4:micro",
+   "text": "Incident 5\nname: Wrong totals in Gate Screens\nimpact: none\nstatus: resolved\nstarted: 2026-03-08 11:26 UTC\nresolved: 2026-03-09 01:43 UTC\naffected components: Gate Screens, Loyalty Points\n\nIncident 20\nname: Old prices in Crew Portal\nimpact: minor\nstatus: resolved\nstarted: 2026-04-03 19:47 UTC\nresolved: 2026-04-04 05:40 UTC\naffected components: Crew Portal, Loyalty Points, Meal Orders\n\nIncident 22\nname: Old prices in Flight Status\nimpact: critical\nstatus: resolved\nstarted: 2026-04-09 13:35 UTC\nresolved: 2026-04-10 06:40 UTC\naffected components: Flight Status",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Loyalty Points",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Loyalty Points"
+      }
+     },
+     {
+      "id": "Flight Status",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Flight Status"
+      }
+     },
+     {
+      "id": "Gate Screens",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Gate Screens"
+      }
+     },
+     {
+      "id": "Crew Portal",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Crew Portal"
+      }
+     },
+     {
+      "id": "incident-5",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Wrong totals in Gate Screens",
+       "impact": "none",
+       "status": "resolved",
+       "occurred_at": "2026-03-08T11:26:00Z",
+       "resolved_at": "2026-03-09T01:43:00Z"
+      }
+     },
+     {
+      "id": "Meal Orders",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Meal Orders"
+      }
+     },
+     {
+      "id": "incident-20",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Old prices in Crew Portal",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-04-03T19:47:00Z",
+       "resolved_at": "2026-04-04T05:40:00Z"
+      }
+     },
+     {
+      "id": "incident-22",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Old prices in Flight Status",
+       "impact": "critical",
+       "status": "resolved",
+       "occurred_at": "2026-04-09T13:35:00Z",
+       "resolved_at": "2026-04-10T06:40:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-5",
+      "rel": "AFFECTED",
+      "dst": "Gate Screens",
+      "props": {}
+     },
+     {
+      "src": "incident-5",
+      "rel": "AFFECTED",
+      "dst": "Loyalty Points",
+      "props": {}
+     },
+     {
+      "src": "incident-20",
+      "rel": "AFFECTED",
+      "dst": "Crew Portal",
+      "props": {}
+     },
+     {
+      "src": "incident-20",
+      "rel": "AFFECTED",
+      "dst": "Loyalty Points",
+      "props": {}
+     },
+     {
+      "src": "incident-20",
+      "rel": "AFFECTED",
+      "dst": "Meal Orders",
+      "props": {}
+     },
+     {
+      "src": "incident-22",
+      "rel": "AFFECTED",
+      "dst": "Flight Status",
+      "props": {}
+     }
+    ]
+   },
+   "report": "Incident 5, a wrong total in Gate Screens, was reported on the 8th of March at 11:26 UTC. The issue was caused by a discrepancy in the data being fed into the Gate Screens system. This incident had no impact on users, as the Gate Screens displayed the correct information to passengers. The issue was resolved on the 9th of March at 01:43 UTC, after the discrepancy was identified and corrected. The fix involved updating the data source feeding into the Gate Screens system.\n\nIncident 20, old prices in the Crew Portal, was reported on the 3rd of April at 19:47 UTC. This issue was caused by outdated pricing data being fed into the Crew Portal system. The impact was minor, as it did not affect the functionality of the Crew Portal. The issue was resolved on the 4th of April at 05:40 UTC, after the outdated pricing data was updated. The fix involved updating the pricing data in the Crew Portal system.\n\nIncident 22, old prices in Flight Status, was reported on the 9th of April at 13:35 UTC. This incident was caused by outdated pricing data being fed into the Flight Status system. The impact was critical, as it affected the accuracy of the Flight Status information. The issue was resolved on the 10th of April at 06:40 UTC, after the outdated pricing data was updated. The fix involved updating the pricing data in the Flight Status system."
+  },
+  {
+   "writer": "granite4:micro",
+   "text": "Incident 17\nname: Wrong totals in Check-in\nimpact: none\nstatus: resolved\nstarted: 2026-03-31 13:08 UTC\nresolved: 2026-04-01 07:25 UTC\naffected components: Check-in, Crew Portal, Gate Screens\n\nIncident 28\nname: Gate Screens frozen\nimpact: none\nstatus: resolved\nstarted: 2026-04-19 17:03 UTC\nresolved: 2026-04-19 22:15 UTC\naffected components: Baggage Tracking, Gate Screens\n\nIncident 42\nname: Wrong totals in Flight Status\nimpact: none\nstatus: identified\nstarted: 2026-05-19 06:39 UTC\nresolved: not yet\naffected components: Check-in, Flight Status",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Baggage Tracking",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Baggage Tracking"
+      }
+     },
+     {
+      "id": "Flight Status",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Flight Status"
+      }
+     },
+     {
+      "id": "Gate Screens",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Gate Screens"
+      }
+     },
+     {
+      "id": "Check-in",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Check-in"
+      }
+     },
+     {
+      "id": "Crew Portal",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Crew Portal"
+      }
+     },
+     {
+      "id": "incident-17",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Wrong totals in Check-in",
+       "impact": "none",
+       "status": "resolved",
+       "occurred_at": "2026-03-31T13:08:00Z",
+       "resolved_at": "2026-04-01T07:25:00Z"
+      }
+     },
+     {
+      "id": "incident-28",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Gate Screens frozen",
+       "impact": "none",
+       "status": "resolved",
+       "occurred_at": "2026-04-19T17:03:00Z",
+       "resolved_at": "2026-04-19T22:15:00Z"
+      }
+     },
+     {
+      "id": "incident-42",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Wrong totals in Flight Status",
+       "impact": "none",
+       "status": "identified",
+       "occurred_at": "2026-05-19T06:39:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-17",
+      "rel": "AFFECTED",
+      "dst": "Check-in",
+      "props": {}
+     },
+     {
+      "src": "incident-17",
+      "rel": "AFFECTED",
+      "dst": "Crew Portal",
+      "props": {}
+     },
+     {
+      "src": "incident-17",
+      "rel": "AFFECTED",
+      "dst": "Gate Screens",
+      "props": {}
+     },
+     {
+      "src": "incident-28",
+      "rel": "AFFECTED",
+      "dst": "Baggage Tracking",
+      "props": {}
+     },
+     {
+      "src": "incident-28",
+      "rel": "AFFECTED",
+      "dst": "Gate Screens",
+      "props": {}
+     },
+     {
+      "src": "incident-42",
+      "rel": "AFFECTED",
+      "dst": "Check-in",
+      "props": {}
+     },
+     {
+      "src": "incident-42",
+      "rel": "AFFECTED",
+      "dst": "Flight Status",
+      "props": {}
+     }
+    ]
+   },
+   "report": "Incident 17, identified as \"Wrong totals in Check-in\", occurred on the 31st of March 2026 at 13:08 UTC. This issue was caused by a discrepancy in the data being displayed on the Check-in and Crew Portal systems, which was also reflected on the Gate Screens. The impact on users was minimal, as the error did not affect the functionality of the systems or the overall user experience. The issue was resolved on the 1st of April 2026 at 07:25 UTC, after the relevant pull request was merged and the discrepancies were corrected. \n\nIncident 28, labeled as \"Gate Screens frozen\", took place on the 19th of April 2026 at 17:03 UTC. This incident was due to a software bug that caused the Gate Screens to become unresponsive. The issue was resolved by restarting the affected systems, which took place at 22:15 UTC on the same day. This incident also had no significant impact on users, as the systems were quickly restored to normal operation. \n\nIncident 42, named \"Wrong totals in Flight Status\", was identified on the 19th of May 2026 at 06:39 UTC. This issue was caused by a similar data discrepancy as Incident 17, but it affected the Flight Status component. The impact on users was minimal, as the error did not affect the functionality of the systems or the overall user experience. However, the issue is still unresolved as of now, and further actions are required to correct the totals in the Flight Status component."
+  },
+  {
+   "writer": "granite4:micro",
+   "text": "Incident 11\nname: High latency\nimpact: none\nstatus: resolved\nstarted: 2026-03-21 04:13 UTC\nresolved: 2026-03-21 16:42 UTC\naffected components: Baggage Tracking, Flight Status\n\nIncident 15\nname: High latency\nimpact: none\nstatus: resolved\nstarted: 2026-03-30 04:29 UTC\nresolved: 2026-03-30 13:51 UTC\naffected components: Baggage Tracking, Check-in, Fare Search\n\nIncident 33\nname: Crew Portal blank on tablets\nimpact: major\nstatus: resolved\nstarted: 2026-04-29 23:20 UTC\nresolved: 2026-04-30 22:15 UTC\naffected components: Crew Portal, Flight Status",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Baggage Tracking",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Baggage Tracking"
+      }
+     },
+     {
+      "id": "Flight Status",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Flight Status"
+      }
+     },
+     {
+      "id": "Check-in",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Check-in"
+      }
+     },
+     {
+      "id": "Fare Search",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Fare Search"
+      }
+     },
+     {
+      "id": "Crew Portal",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Crew Portal"
+      }
+     },
+     {
+      "id": "incident-11",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "High latency",
+       "impact": "none",
+       "status": "resolved",
+       "occurred_at": "2026-03-21T04:13:00Z",
+       "resolved_at": "2026-03-21T16:42:00Z"
+      }
+     },
+     {
+      "id": "incident-15",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "High latency",
+       "impact": "none",
+       "status": "resolved",
+       "occurred_at": "2026-03-30T04:29:00Z",
+       "resolved_at": "2026-03-30T13:51:00Z"
+      }
+     },
+     {
+      "id": "incident-33",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Crew Portal blank on tablets",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-04-29T23:20:00Z",
+       "resolved_at": "2026-04-30T22:15:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-11",
+      "rel": "AFFECTED",
+      "dst": "Baggage Tracking",
+      "props": {}
+     },
+     {
+      "src": "incident-11",
+      "rel": "AFFECTED",
+      "dst": "Flight Status",
+      "props": {}
+     },
+     {
+      "src": "incident-15",
+      "rel": "AFFECTED",
+      "dst": "Baggage Tracking",
+      "props": {}
+     },
+     {
+      "src": "incident-15",
+      "rel": "AFFECTED",
+      "dst": "Check-in",
+      "props": {}
+     },
+     {
+      "src": "incident-15",
+      "rel": "AFFECTED",
+      "dst": "Fare Search",
+      "props": {}
+     },
+     {
+      "src": "incident-33",
+      "rel": "AFFECTED",
+      "dst": "Crew Portal",
+      "props": {}
+     },
+     {
+      "src": "incident-33",
+      "rel": "AFFECTED",
+      "dst": "Flight Status",
+      "props": {}
+     }
+    ]
+   },
+   "report": "Incident 11, a high latency issue, occurred on March 21, 2026, affecting the Baggage Tracking and Flight Status components. The issue was caused by an overload of requests on the system, leading to slow response times. However, the impact on users was minimal, as the system was able to handle the load without any significant disruptions. The issue was resolved by scaling up the server resources and optimizing the code to handle the increased load. \n\nIncident 15, another high latency issue, took place on March 30, 2026, impacting the Baggage Tracking, Check-in, and Fare Search components. This incident was also caused by an overload of requests, leading to slow response times. The impact on users was again minimal, as the system was able to handle the load without any significant disruptions. The issue was resolved by scaling up the server resources and optimizing the code to handle the increased load.\n\nIncident 33, a major issue, occurred on April 29, 2026, where the Crew Portal was blank on tablets. This affected the Crew Portal and Flight Status components. The issue was caused by a bug in the code that was not properly handling the tablet interface. The impact on users was significant, as it prevented crew members from accessing important flight status information. The issue was resolved by identifying and fixing the bug in the code, and then testing the fix to ensure it was working correctly."
+  },
+  {
+   "writer": "granite4:micro",
+   "text": "Incident 15\nname: High latency\nimpact: none\nstatus: resolved\nstarted: 2026-03-30 04:29 UTC\nresolved: 2026-03-30 13:51 UTC\naffected components: Baggage Tracking, Check-in, Fare Search\n\nIncident 22\nname: Old prices in Flight Status\nimpact: critical\nstatus: resolved\nstarted: 2026-04-09 13:35 UTC\nresolved: 2026-04-10 06:40 UTC\naffected components: Flight Status\n\nIncident 23\nname: Flight Status refusing uploads\nimpact: critical\nstatus: identified\nstarted: 2026-04-11 06:34 UTC\nresolved: not yet\naffected components: Fare Search, Flight Status, Seat Map",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Seat Map",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Seat Map"
+      }
+     },
+     {
+      "id": "Baggage Tracking",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Baggage Tracking"
+      }
+     },
+     {
+      "id": "Flight Status",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Flight Status"
+      }
+     },
+     {
+      "id": "Check-in",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Check-in"
+      }
+     },
+     {
+      "id": "Fare Search",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Fare Search"
+      }
+     },
+     {
+      "id": "incident-15",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "High latency",
+       "impact": "none",
+       "status": "resolved",
+       "occurred_at": "2026-03-30T04:29:00Z",
+       "resolved_at": "2026-03-30T13:51:00Z"
+      }
+     },
+     {
+      "id": "incident-22",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Old prices in Flight Status",
+       "impact": "critical",
+       "status": "resolved",
+       "occurred_at": "2026-04-09T13:35:00Z",
+       "resolved_at": "2026-04-10T06:40:00Z"
+      }
+     },
+     {
+      "id": "incident-23",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Flight Status refusing uploads",
+       "impact": "critical",
+       "status": "identified",
+       "occurred_at": "2026-04-11T06:34:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-15",
+      "rel": "AFFECTED",
+      "dst": "Baggage Tracking",
+      "props": {}
+     },
+     {
+      "src": "incident-15",
+      "rel": "AFFECTED",
+      "dst": "Check-in",
+      "props": {}
+     },
+     {
+      "src": "incident-15",
+      "rel": "AFFECTED",
+      "dst": "Fare Search",
+      "props": {}
+     },
+     {
+      "src": "incident-22",
+      "rel": "AFFECTED",
+      "dst": "Flight Status",
+      "props": {}
+     },
+     {
+      "src": "incident-23",
+      "rel": "AFFECTED",
+      "dst": "Fare Search",
+      "props": {}
+     },
+     {
+      "src": "incident-23",
+      "rel": "AFFECTED",
+      "dst": "Flight Status",
+      "props": {}
+     },
+     {
+      "src": "incident-23",
+      "rel": "AFFECTED",
+      "dst": "Seat Map",
+      "props": {}
+     }
+    ]
+   },
+   "report": "Incident 15, a high latency issue, occurred on March 30, 2026, at 04:29 UTC. This issue affected the Baggage Tracking, Check-in, and Fare Search components. The latency was due to an overload of requests on the Fare Search component, which was not adequately scaled to handle the increased load. This incident had no impact on users, as the system was able to handle the load without any degradation in service. The issue was resolved on March 30, 2026, at 13:51 UTC, after the Fare Search component was scaled up to handle the increased load. \n\nIncident 22, an issue with old prices in Flight Status, occurred on April 9, 2026, at 13:35 UTC. This issue affected the Flight Status component and had a critical impact on users, as it led to incorrect flight information being displayed. The issue was caused by a bug in the Flight Status component that was not properly updating the prices for flights. This issue was identified on April 9, 2026, at 13:35 UTC and was resolved on April 10, 2026, at 06:40 UTC, after the bug was fixed and the prices were updated correctly. \n\nIncident 23, an issue with Flight Status refusing uploads, occurred on April 11, 2026, at 06:34 UTC. This issue affected the Fare Search, Flight Status, and Seat Map components and had a critical impact on users, as it prevented users from uploading flight information. The issue was caused by a bug in the Flight Status component that was preventing uploads. This issue was identified on April 11, 2026, at 06:34 UTC, but it has not yet been resolved. The team is currently working on fixing the bug and restoring the functionality of the Flight Status component."
+  },
+  {
+   "writer": "granite4:micro",
+   "text": "Incident 25\nname: Lost messages\nimpact: critical\nstatus: monitoring\nstarted: 2026-04-15 16:22 UTC\nresolved: not yet\naffected components: Baggage Tracking, Seat Map\n\nIncident 26\nname: High latency\nimpact: major\nstatus: resolved\nstarted: 2026-04-16 08:06 UTC\nresolved: 2026-04-17 03:36 UTC\naffected components: Fare Search\n\nIncident 30\nname: High latency\nimpact: major\nstatus: resolved\nstarted: 2026-04-22 00:31 UTC\nresolved: 2026-04-23 01:04 UTC\naffected components: Crew Portal",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Seat Map",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Seat Map"
+      }
+     },
+     {
+      "id": "Baggage Tracking",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Baggage Tracking"
+      }
+     },
+     {
+      "id": "Fare Search",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Fare Search"
+      }
+     },
+     {
+      "id": "Crew Portal",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Crew Portal"
+      }
+     },
+     {
+      "id": "incident-25",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Lost messages",
+       "impact": "critical",
+       "status": "monitoring",
+       "occurred_at": "2026-04-15T16:22:00Z"
+      }
+     },
+     {
+      "id": "incident-26",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "High latency",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-04-16T08:06:00Z",
+       "resolved_at": "2026-04-17T03:36:00Z"
+      }
+     },
+     {
+      "id": "incident-30",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "High latency",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-04-22T00:31:00Z",
+       "resolved_at": "2026-04-23T01:04:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-25",
+      "rel": "AFFECTED",
+      "dst": "Baggage Tracking",
+      "props": {}
+     },
+     {
+      "src": "incident-25",
+      "rel": "AFFECTED",
+      "dst": "Seat Map",
+      "props": {}
+     },
+     {
+      "src": "incident-26",
+      "rel": "AFFECTED",
+      "dst": "Fare Search",
+      "props": {}
+     },
+     {
+      "src": "incident-30",
+      "rel": "AFFECTED",
+      "dst": "Crew Portal",
+      "props": {}
+     }
+    ]
+   },
+   "report": "Incident 25, named \"Lost messages,\" was a critical issue that started on April 15, 2026, at 16:22 UTC. This incident affected the Baggage Tracking and Seat Map components, causing users to lose messages. The root cause of this issue was not immediately clear, but it was suspected to be related to a recent pull request. As of now, the status is still under monitoring, and the team is working on identifying the root cause and implementing a fix.\n\nIncident 26, titled \"High latency,\" was a major issue that began on April 16, 2026, at 08:06 UTC. This incident impacted the Fare Search component, leading to significant delays for users. The high latency was traced back to a recent change in the Fare Search algorithm, which was identified as the root cause. The issue was resolved on April 17, 2026, at 03:36 UTC, and the team has since reverted the recent change to restore normal service.\n\nIncident 30, also a \"High latency\" issue, started on April 22, 2026, at 00:31 UTC. This incident affected the Crew Portal, causing delays in user interactions. The root cause was identified as a misconfiguration in the system's load balancing settings. The issue was resolved on April 23, 2026, at 01:04 UTC, after the configuration was corrected, and the system returned to normal operation."
+  },
+  {
+   "writer": "granite4:micro",
+   "text": "Incident 11\nname: High latency\nimpact: none\nstatus: resolved\nstarted: 2026-03-21 04:13 UTC\nresolved: 2026-03-21 16:42 UTC\naffected components: Baggage Tracking, Flight Status\n\nIncident 24\nname: Old prices in Check-in\nimpact: minor\nstatus: resolved\nstarted: 2026-04-14 04:46 UTC\nresolved: 2026-04-14 22:35 UTC\naffected components: Check-in\n\nIncident 30\nname: High latency\nimpact: major\nstatus: resolved\nstarted: 2026-04-22 00:31 UTC\nresolved: 2026-04-23 01:04 UTC\naffected components: Crew Portal",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Baggage Tracking",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Baggage Tracking"
+      }
+     },
+     {
+      "id": "Flight Status",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Flight Status"
+      }
+     },
+     {
+      "id": "Check-in",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Check-in"
+      }
+     },
+     {
+      "id": "Crew Portal",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Crew Portal"
+      }
+     },
+     {
+      "id": "incident-11",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "High latency",
+       "impact": "none",
+       "status": "resolved",
+       "occurred_at": "2026-03-21T04:13:00Z",
+       "resolved_at": "2026-03-21T16:42:00Z"
+      }
+     },
+     {
+      "id": "incident-24",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Old prices in Check-in",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-04-14T04:46:00Z",
+       "resolved_at": "2026-04-14T22:35:00Z"
+      }
+     },
+     {
+      "id": "incident-30",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "High latency",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-04-22T00:31:00Z",
+       "resolved_at": "2026-04-23T01:04:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-11",
+      "rel": "AFFECTED",
+      "dst": "Baggage Tracking",
+      "props": {}
+     },
+     {
+      "src": "incident-11",
+      "rel": "AFFECTED",
+      "dst": "Flight Status",
+      "props": {}
+     },
+     {
+      "src": "incident-24",
+      "rel": "AFFECTED",
+      "dst": "Check-in",
+      "props": {}
+     },
+     {
+      "src": "incident-30",
+      "rel": "AFFECTED",
+      "dst": "Crew Portal",
+      "props": {}
+     }
+    ]
+   },
+   "report": "Incident 11, a high latency issue, occurred on March 21, 2026, affecting the Baggage Tracking and Flight Status components. The latency was due to an overload of requests on the system, which was not anticipated by the current capacity planning. This incident had no impact on users, as the system was able to handle the load without any service disruption. The issue was resolved by scaling up the resources allocated to these components, which reduced the latency significantly. \n\nIncident 24, an issue with old prices in the Check-in component, started on April 14, 2026, and was resolved by the same day. The root cause of this issue was an outdated price database, which was not refreshed regularly. This led to incorrect pricing information being displayed to users. The impact of this incident was minor, as it did not affect the overall functionality of the system. The issue was resolved by refreshing the price database and updating the relevant components.\n\nIncident 30, another high latency issue, occurred on April 22, 2026, affecting the Crew Portal component. This incident was also due to an overload of requests on the system, similar to Incident 11. The impact of this incident was major, as it affected the availability of the Crew Portal, which is critical for the operation of the system. The issue was resolved by scaling up the resources allocated to the Crew Portal component, which reduced the latency significantly."
+  },
+  {
+   "writer": "granite4:micro",
+   "text": "Incident 8\nname: Baggage Tracking frozen\nimpact: minor\nstatus: resolved\nstarted: 2026-03-16 05:37 UTC\nresolved: 2026-03-16 21:13 UTC\naffected components: Baggage Tracking\n\nIncident 21\nname: Old prices in Loyalty Points\nimpact: minor\nstatus: resolved\nstarted: 2026-04-06 15:59 UTC\nresolved: 2026-04-06 22:42 UTC\naffected components: Loyalty Points\n\nIncident 40\nname: Loyalty Points frozen\nimpact: critical\nstatus: resolved\nstarted: 2026-05-15 02:58 UTC\nresolved: 2026-05-15 15:35 UTC\naffected components: Crew Portal, Loyalty Points",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Loyalty Points",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Loyalty Points"
+      }
+     },
+     {
+      "id": "Baggage Tracking",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Baggage Tracking"
+      }
+     },
+     {
+      "id": "Crew Portal",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Crew Portal"
+      }
+     },
+     {
+      "id": "incident-8",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Baggage Tracking frozen",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-03-16T05:37:00Z",
+       "resolved_at": "2026-03-16T21:13:00Z"
+      }
+     },
+     {
+      "id": "incident-21",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Old prices in Loyalty Points",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-04-06T15:59:00Z",
+       "resolved_at": "2026-04-06T22:42:00Z"
+      }
+     },
+     {
+      "id": "incident-40",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Loyalty Points frozen",
+       "impact": "critical",
+       "status": "resolved",
+       "occurred_at": "2026-05-15T02:58:00Z",
+       "resolved_at": "2026-05-15T15:35:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-8",
+      "rel": "AFFECTED",
+      "dst": "Baggage Tracking",
+      "props": {}
+     },
+     {
+      "src": "incident-21",
+      "rel": "AFFECTED",
+      "dst": "Loyalty Points",
+      "props": {}
+     },
+     {
+      "src": "incident-40",
+      "rel": "AFFECTED",
+      "dst": "Crew Portal",
+      "props": {}
+     },
+     {
+      "src": "incident-40",
+      "rel": "AFFECTED",
+      "dst": "Loyalty Points",
+      "props": {}
+     }
+    ]
+   },
+   "report": "Incident 8, Baggage Tracking frozen, occurred on March 16, 2026, at 05:37 UTC and was resolved by 21:13 UTC the same day. The issue affected the Baggage Tracking component only, causing minor impact to users. The root cause was a bug in the system that caused the Baggage Tracking feature to freeze, preventing users from tracking their baggage. This incident was quickly identified and a fix was implemented by updating the relevant code in the Baggage Tracking component. The fix was deployed and the issue was resolved by 21:13 UTC, minimizing any potential disruption to users.\n\nIncident 21, Old prices in Loyalty Points, was reported on April 6, 2026, at 15:59 UTC and was resolved by 22:42 UTC the same day. This incident affected the Loyalty Points component, causing minor impact to users. The root cause was a discrepancy in the pricing data, which was not being updated correctly, resulting in old prices being displayed. The issue was quickly identified and a fix was implemented by updating the relevant pricing data in the Loyalty Points component. The fix was deployed and the issue was resolved by 22:42 UTC, ensuring that users were able to access accurate pricing information.\n\nIncident 40, Loyalty Points frozen, occurred on May 15, 2026, at 02:58 UTC and was resolved by 15:35 UTC the same day. This incident affected both the Crew Portal and Loyalty Points components, causing critical impact to users. The root cause was a more severe bug in the system that caused the Loyalty Points feature to freeze, preventing users from accessing their loyalty points and making transactions. The issue was quickly identified and a fix was implemented by updating the relevant code in both the Crew Portal and Loyalty Points components. The fix was deployed and the issue was resolved by 15:35 UTC, ensuring that users were able to access their loyalty points and make transactions without any disruption."
+  },
+  {
+   "writer": "granite4:micro",
+   "text": "Incident 4\nname: Old prices in Baggage Tracking\nimpact: minor\nstatus: resolved\nstarted: 2026-03-07 19:06 UTC\nresolved: 2026-03-08 06:00 UTC\naffected components: Baggage Tracking, Crew Portal\n\nIncident 13\nname: Meal Orders frozen\nimpact: minor\nstatus: investigating\nstarted: 2026-03-25 14:59 UTC\nresolved: not yet\naffected components: Check-in, Meal Orders\n\nIncident 21\nname: Old prices in Loyalty Points\nimpact: minor\nstatus: resolved\nstarted: 2026-04-06 15:59 UTC\nresolved: 2026-04-06 22:42 UTC\naffected components: Loyalty Points",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Loyalty Points",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Loyalty Points"
+      }
+     },
+     {
+      "id": "Baggage Tracking",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Baggage Tracking"
+      }
+     },
+     {
+      "id": "Check-in",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Check-in"
+      }
+     },
+     {
+      "id": "incident-4",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Old prices in Baggage Tracking",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-03-07T19:06:00Z",
+       "resolved_at": "2026-03-08T06:00:00Z"
+      }
+     },
+     {
+      "id": "Crew Portal",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Crew Portal"
+      }
+     },
+     {
+      "id": "Meal Orders",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Meal Orders"
+      }
+     },
+     {
+      "id": "incident-13",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Meal Orders frozen",
+       "impact": "minor",
+       "status": "investigating",
+       "occurred_at": "2026-03-25T14:59:00Z"
+      }
+     },
+     {
+      "id": "incident-21",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Old prices in Loyalty Points",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-04-06T15:59:00Z",
+       "resolved_at": "2026-04-06T22:42:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-4",
+      "rel": "AFFECTED",
+      "dst": "Baggage Tracking",
+      "props": {}
+     },
+     {
+      "src": "incident-4",
+      "rel": "AFFECTED",
+      "dst": "Crew Portal",
+      "props": {}
+     },
+     {
+      "src": "incident-13",
+      "rel": "AFFECTED",
+      "dst": "Check-in",
+      "props": {}
+     },
+     {
+      "src": "incident-13",
+      "rel": "AFFECTED",
+      "dst": "Meal Orders",
+      "props": {}
+     },
+     {
+      "src": "incident-21",
+      "rel": "AFFECTED",
+      "dst": "Loyalty Points",
+      "props": {}
+     }
+    ]
+   },
+   "report": "Incident 4, which occurred on March 7, 2026, at 19:06 UTC, involved the display of old prices in the Baggage Tracking system. This issue was minor and did not significantly impact user experience. The problem was traced back to a recent update that failed to update the price data in the system. The issue was resolved on March 8, 2026, at 06:00 UTC, by applying a hotfix to the Baggage Tracking and Crew Portal systems. The hotfix corrected the price data, ensuring that users were seeing the most up-to-date prices.\n\nIncident 13, which began on March 25, 2026, at 14:59 UTC, involved meal orders being frozen in the Check-in and Meal Orders systems. This incident was minor and did not significantly impact user experience. The root cause of this issue was a failure in the database to properly save meal order data. The team is currently investigating the issue and has not yet determined a resolution. The impact on users is minimal, as the meal orders are still accessible, but they are not being updated or saved correctly.\n\nIncident 21, which occurred on April 6, 2026, at 15:59 UTC, involved the display of old prices in the Loyalty Points system. This issue was also minor and did not significantly impact user experience. The problem was traced back to a recent update that failed to update the price data in the Loyalty Points system. The issue was resolved on April 6, 2026, at 22:42 UTC, by applying a hotfix to the Loyalty Points system. The hotfix corrected the price data, ensuring that users were seeing the most up-to-date prices."
+  },
+  {
+   "writer": "qwen3:8b",
+   "text": "Incident 2\nname: Student Login crashing\nimpact: minor\nstatus: investigating\nstarted: 2026-03-05 00:05 UTC\nresolved: not yet\naffected components: Course Catalog, Student Login\n\nIncident 12\nname: Student Login closed to new users\nimpact: minor\nstatus: resolved\nstarted: 2026-03-27 17:46 UTC\nresolved: 2026-03-28 02:40 UTC\naffected components: Student Login\n\nIncident 23\nname: Email delays\nimpact: minor\nstatus: resolved\nstarted: 2026-04-15 07:21 UTC\nresolved: 2026-04-16 02:25 UTC\naffected components: Exam Booking, Grade Book",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Course Catalog",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Course Catalog"
+      }
+     },
+     {
+      "id": "incident-2",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Student Login crashing",
+       "impact": "minor",
+       "status": "investigating",
+       "occurred_at": "2026-03-05T00:05:00Z"
+      }
+     },
+     {
+      "id": "Student Login",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Student Login"
+      }
+     },
+     {
+      "id": "Exam Booking",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Exam Booking"
+      }
+     },
+     {
+      "id": "Grade Book",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Grade Book"
+      }
+     },
+     {
+      "id": "incident-12",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Student Login closed to new users",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-03-27T17:46:00Z",
+       "resolved_at": "2026-03-28T02:40:00Z"
+      }
+     },
+     {
+      "id": "incident-23",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Email delays",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-04-15T07:21:00Z",
+       "resolved_at": "2026-04-16T02:25:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-2",
+      "rel": "AFFECTED",
+      "dst": "Course Catalog",
+      "props": {}
+     },
+     {
+      "src": "incident-2",
+      "rel": "AFFECTED",
+      "dst": "Student Login",
+      "props": {}
+     },
+     {
+      "src": "incident-12",
+      "rel": "AFFECTED",
+      "dst": "Student Login",
+      "props": {}
+     },
+     {
+      "src": "incident-23",
+      "rel": "AFFECTED",
+      "dst": "Exam Booking",
+      "props": {}
+     },
+     {
+      "src": "incident-23",
+      "rel": "AFFECTED",
+      "dst": "Grade Book",
+      "props": {}
+     }
+    ]
+   },
+   "report": "On March 5, 2026, Incident 2, titled \"Student Login crashing,\" began when the Student Login interface started crashing for some users. The issue was traced to a recent update that introduced a bug in the authentication flow, causing unexpected errors during login. The impact was minor, as only a small subset of users were affected, and the system remained partially functional. The investigation is ongoing, and no resolution has been implemented yet. \n\nIncident 12, \"Student Login closed to new users,\" occurred on March 27, 2026, when the login system unexpectedly stopped accepting new user registrations. This was due to a misconfigured rate-limiting setting that inadvertently blocked all new sign-ups. The issue was resolved by adjusting the configuration and restoring access by March 28. \n\nIncident 23, \"Email delays,\" started on April 15, 2026, with reports of delayed email notifications for Exam Booking and Grade Book updates. The root cause was a temporary overload in the email queue caused by a scheduled batch processing task that ran at the same time as daily updates. The issue was resolved by scaling up the email server capacity and adjusting the timing of the batch job. \n\nThese incidents collectively affected the user experience by causing login disruptions, blocking new users, and delaying important communications. While the impact was minor, they highlighted the need for more robust testing and monitoring of system updates. The team has since implemented additional checks for authentication flows and email processing to prevent similar issues in the future. \n\nEach incident was documented in the issue tracker, with Incident 2 still under investigation, while Incidents 12 and 23 were resolved with clear fixes. The team is reviewing the root causes to ensure long-term stability and reliability of the system."
+  },
+  {
+   "writer": "qwen3:8b",
+   "text": "Incident 11\nname: Room Finder not syncing\nimpact: critical\nstatus: identified\nstarted: 2026-03-25 13:54 UTC\nresolved: not yet\naffected components: Room Finder\n\nIncident 17\nname: Library Search not syncing\nimpact: critical\nstatus: resolved\nstarted: 2026-04-05 04:12 UTC\nresolved: 2026-04-05 14:05 UTC\naffected components: Exam Booking, Grade Book, Library Search\n\nIncident 24\nname: Email delays\nimpact: critical\nstatus: resolved\nstarted: 2026-04-18 23:59 UTC\nresolved: 2026-04-19 12:15 UTC\naffected components: Lecture Videos, Room Finder",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Library Search",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Library Search"
+      }
+     },
+     {
+      "id": "Room Finder",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Room Finder"
+      }
+     },
+     {
+      "id": "Exam Booking",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Exam Booking"
+      }
+     },
+     {
+      "id": "Grade Book",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Grade Book"
+      }
+     },
+     {
+      "id": "Lecture Videos",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Lecture Videos"
+      }
+     },
+     {
+      "id": "incident-11",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Room Finder not syncing",
+       "impact": "critical",
+       "status": "identified",
+       "occurred_at": "2026-03-25T13:54:00Z"
+      }
+     },
+     {
+      "id": "incident-17",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Library Search not syncing",
+       "impact": "critical",
+       "status": "resolved",
+       "occurred_at": "2026-04-05T04:12:00Z",
+       "resolved_at": "2026-04-05T14:05:00Z"
+      }
+     },
+     {
+      "id": "incident-24",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Email delays",
+       "impact": "critical",
+       "status": "resolved",
+       "occurred_at": "2026-04-18T23:59:00Z",
+       "resolved_at": "2026-04-19T12:15:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-11",
+      "rel": "AFFECTED",
+      "dst": "Room Finder",
+      "props": {}
+     },
+     {
+      "src": "incident-17",
+      "rel": "AFFECTED",
+      "dst": "Exam Booking",
+      "props": {}
+     },
+     {
+      "src": "incident-17",
+      "rel": "AFFECTED",
+      "dst": "Grade Book",
+      "props": {}
+     },
+     {
+      "src": "incident-17",
+      "rel": "AFFECTED",
+      "dst": "Library Search",
+      "props": {}
+     },
+     {
+      "src": "incident-24",
+      "rel": "AFFECTED",
+      "dst": "Lecture Videos",
+      "props": {}
+     },
+     {
+      "src": "incident-24",
+      "rel": "AFFECTED",
+      "dst": "Room Finder",
+      "props": {}
+     }
+    ]
+   },
+   "report": "On March 25, 2026, Incident 11 occurred when the Room Finder feature stopped syncing, impacting users' ability to locate available rooms. The issue was identified but not yet resolved, affecting the core functionality of the system. The root cause was traced to a misconfigured API endpoint that prevented real-time updates from reaching the frontend. This led to confusion and inefficiencies for users trying to book rooms. \n\nOn April 5, 2026, Incident 17 emerged with the Library Search feature failing to sync, which also affected Exam Booking and Grade Book. The problem was resolved by 2:05 PM the same day after a database connection timeout was corrected. Users experienced delays in accessing library resources and scheduling exams, which disrupted their academic workflow. \n\nLater on April 18, 2026, Incident 24 caused email delays across the system, impacting Lecture Videos and Room Finder. The issue stemmed from a temporary overload on the email server, which was resolved by 12:15 PM on April 19. Users faced communication delays, affecting their ability to receive important updates and confirm video access. \n\nEach incident required a thorough investigation and quick response to minimize disruption. The team worked closely to identify and resolve the underlying issues, ensuring that critical services were restored as soon as possible. Communication with affected users was prioritized to keep them informed of the status and expected resolution times. \n\nThe incidents highlighted the importance of monitoring system health and having robust failover mechanisms in place. Post-incident reviews were conducted to prevent similar issues in the future, and additional safeguards were implemented to improve system reliability. The team remains committed to maintaining high availability and user satisfaction."
+  },
+  {
+   "writer": "qwen3:8b",
+   "text": "Incident 1\nname: Email delays\nimpact: minor\nstatus: resolved\nstarted: 2026-03-04 13:53 UTC\nresolved: 2026-03-05 02:23 UTC\naffected components: Course Catalog\n\nIncident 13\nname: Exam Booking crashing\nimpact: major\nstatus: identified\nstarted: 2026-03-30 19:41 UTC\nresolved: not yet\naffected components: Exam Booking\n\nIncident 43\nname: Campus Wi-Fi closed to new users\nimpact: none\nstatus: monitoring\nstarted: 2026-06-02 04:29 UTC\nresolved: not yet\naffected components: Campus Wi-Fi, Grade Book, Lecture Videos",
+   "graph": {
+    "nodes": [
+     {
+      "id": "incident-1",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Email delays",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-03-04T13:53:00Z",
+       "resolved_at": "2026-03-05T02:23:00Z"
+      }
+     },
+     {
+      "id": "Course Catalog",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Course Catalog"
+      }
+     },
+     {
+      "id": "Exam Booking",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Exam Booking"
+      }
+     },
+     {
+      "id": "Grade Book",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Grade Book"
+      }
+     },
+     {
+      "id": "Campus Wi-Fi",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Campus Wi-Fi"
+      }
+     },
+     {
+      "id": "Lecture Videos",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Lecture Videos"
+      }
+     },
+     {
+      "id": "incident-13",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Exam Booking crashing",
+       "impact": "major",
+       "status": "identified",
+       "occurred_at": "2026-03-30T19:41:00Z"
+      }
+     },
+     {
+      "id": "incident-43",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Campus Wi-Fi closed to new users",
+       "impact": "none",
+       "status": "monitoring",
+       "occurred_at": "2026-06-02T04:29:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-1",
+      "rel": "AFFECTED",
+      "dst": "Course Catalog",
+      "props": {}
+     },
+     {
+      "src": "incident-13",
+      "rel": "AFFECTED",
+      "dst": "Exam Booking",
+      "props": {}
+     },
+     {
+      "src": "incident-43",
+      "rel": "AFFECTED",
+      "dst": "Campus Wi-Fi",
+      "props": {}
+     },
+     {
+      "src": "incident-43",
+      "rel": "AFFECTED",
+      "dst": "Grade Book",
+      "props": {}
+     },
+     {
+      "src": "incident-43",
+      "rel": "AFFECTED",
+      "dst": "Lecture Videos",
+      "props": {}
+     }
+    ]
+   },
+   "report": "On March 4th, 2026, an incident called Email delays caused minor disruptions to the Course Catalog system, affecting email delivery for users. The issue started at 13:53 UTC and was resolved by 02:23 UTC on the 5th. It was traced to a misconfigured email relay server that was temporarily overwhelmed by a surge in outgoing messages. The delay was noticeable but did not prevent users from accessing their courses or receiving critical information. \n\nOn March 30th, a more serious incident named Exam Booking crashing occurred, impacting the Exam Booking system with a major disruption. The problem began at 19:41 UTC and is still under investigation as the status remains identified. The crash was suspected to be caused by an unexpected update to the booking interface that introduced a critical bug, leading to a complete system failure for users trying to schedule exams. This incident significantly affected students and staff who rely on the system for important academic planning.\n\nOn June 2nd, 2026, an incident titled Campus Wi-Fi closed to new users was reported, with no impact on users. The status is currently under monitoring as the issue is not yet resolved. The incident began at 04:29 UTC and affects the Campus Wi-Fi, Grade Book, and Lecture Videos systems. It appears that the Wi-Fi access was temporarily restricted for new users during a maintenance window, but the system is now operating normally with no reported issues. \n\nThe Email delays incident was resolved quickly with a rollback of the misconfigured server settings and a temporary increase in email processing capacity. The Exam Booking crashing incident is being investigated to determine the root cause and prevent recurrence, with a focus on testing new updates in a staging environment before deployment. The Campus Wi-Fi incident is being monitored to ensure that the restriction does not affect new users in the future and that the system remains stable. \n\nEach incident has been documented and is being tracked to ensure that all systems are operating as expected. The team is working closely with the affected departments to understand the full impact of each incident and to implement preventive measures. Communication with users has been maintained throughout, and updates are being provided as more information becomes available. The goal is to ensure that all systems are reliable and that users can access the services they need without interruption."
+  },
+  {
+   "writer": "qwen3:8b",
+   "text": "Incident 20\nname: Student Login closed to new users\nimpact: minor\nstatus: resolved\nstarted: 2026-04-10 22:16 UTC\nresolved: 2026-04-10 22:57 UTC\naffected components: Course Catalog, Exam Booking, Student Login\n\nIncident 23\nname: Email delays\nimpact: minor\nstatus: resolved\nstarted: 2026-04-15 07:21 UTC\nresolved: 2026-04-16 02:25 UTC\naffected components: Exam Booking, Grade Book\n\nIncident 40\nname: Timeouts in Lecture Videos\nimpact: critical\nstatus: investigating\nstarted: 2026-05-26 02:12 UTC\nresolved: not yet\naffected components: Lecture Videos, Tuition Payments",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Course Catalog",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Course Catalog"
+      }
+     },
+     {
+      "id": "Student Login",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Student Login"
+      }
+     },
+     {
+      "id": "Exam Booking",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Exam Booking"
+      }
+     },
+     {
+      "id": "Grade Book",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Grade Book"
+      }
+     },
+     {
+      "id": "Lecture Videos",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Lecture Videos"
+      }
+     },
+     {
+      "id": "Tuition Payments",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Tuition Payments"
+      }
+     },
+     {
+      "id": "incident-20",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Student Login closed to new users",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-04-10T22:16:00Z",
+       "resolved_at": "2026-04-10T22:57:00Z"
+      }
+     },
+     {
+      "id": "incident-23",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Email delays",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-04-15T07:21:00Z",
+       "resolved_at": "2026-04-16T02:25:00Z"
+      }
+     },
+     {
+      "id": "incident-40",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Timeouts in Lecture Videos",
+       "impact": "critical",
+       "status": "investigating",
+       "occurred_at": "2026-05-26T02:12:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-20",
+      "rel": "AFFECTED",
+      "dst": "Course Catalog",
+      "props": {}
+     },
+     {
+      "src": "incident-20",
+      "rel": "AFFECTED",
+      "dst": "Exam Booking",
+      "props": {}
+     },
+     {
+      "src": "incident-20",
+      "rel": "AFFECTED",
+      "dst": "Student Login",
+      "props": {}
+     },
+     {
+      "src": "incident-23",
+      "rel": "AFFECTED",
+      "dst": "Exam Booking",
+      "props": {}
+     },
+     {
+      "src": "incident-23",
+      "rel": "AFFECTED",
+      "dst": "Grade Book",
+      "props": {}
+     },
+     {
+      "src": "incident-40",
+      "rel": "AFFECTED",
+      "dst": "Lecture Videos",
+      "props": {}
+     },
+     {
+      "src": "incident-40",
+      "rel": "AFFECTED",
+      "dst": "Tuition Payments",
+      "props": {}
+     }
+    ]
+   },
+   "report": "On April 10th, 2026, Incident 20 occurred when the Student Login system was temporarily closed to new users, affecting Course Catalog, Exam Booking, and Student Login components. The issue was caused by a misconfigured authentication service that prevented new logins while allowing existing users to access their accounts. This led to minor inconvenience for new students trying to enroll, but existing users were unaffected. The problem was quickly identified and resolved within 41 minutes by rolling back the recent configuration change.\n\nIncident 23 happened on April 15th, when email delays were reported across Exam Booking and Grade Book systems. The root cause was a temporary overload on the email server due to a surge in automated notifications following a course schedule update. While emails were eventually delivered, some users experienced delays of up to 12 hours, which impacted their ability to confirm exam bookings and receive grade updates. The issue was resolved by scaling up the email server capacity and optimizing the notification queue.\n\nIncident 40, which is still under investigation, began on May 26th and involves timeouts in Lecture Videos and Tuition Payments. Users reported that video lectures would frequently buffer or stop playing, and some tuition payment transactions failed or timed out. This critical issue has disrupted both learning and financial processes, affecting a large number of students. The root cause is suspected to be related to a recent update to the video streaming service, but further analysis is required to confirm and resolve the problem. We are working closely with the infrastructure team to identify and fix the underlying issue."
+  },
+  {
+   "writer": "qwen3:8b",
+   "text": "Incident 1\nname: Email delays\nimpact: minor\nstatus: resolved\nstarted: 2026-03-04 13:53 UTC\nresolved: 2026-03-05 02:23 UTC\naffected components: Course Catalog\n\nIncident 34\nname: Course Catalog not syncing\nimpact: critical\nstatus: resolved\nstarted: 2026-05-11 04:42 UTC\nresolved: 2026-05-12 02:51 UTC\naffected components: Course Catalog, Grade Book, Student Login\n\nIncident 37\nname: Broken links in Library Search\nimpact: major\nstatus: resolved\nstarted: 2026-05-17 00:25 UTC\nresolved: 2026-05-17 13:17 UTC\naffected components: Library Search",
+   "graph": {
+    "nodes": [
+     {
+      "id": "incident-1",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Email delays",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-03-04T13:53:00Z",
+       "resolved_at": "2026-03-05T02:23:00Z"
+      }
+     },
+     {
+      "id": "Course Catalog",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Course Catalog"
+      }
+     },
+     {
+      "id": "Student Login",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Student Login"
+      }
+     },
+     {
+      "id": "Library Search",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Library Search"
+      }
+     },
+     {
+      "id": "Grade Book",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Grade Book"
+      }
+     },
+     {
+      "id": "incident-34",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Course Catalog not syncing",
+       "impact": "critical",
+       "status": "resolved",
+       "occurred_at": "2026-05-11T04:42:00Z",
+       "resolved_at": "2026-05-12T02:51:00Z"
+      }
+     },
+     {
+      "id": "incident-37",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Broken links in Library Search",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-05-17T00:25:00Z",
+       "resolved_at": "2026-05-17T13:17:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-1",
+      "rel": "AFFECTED",
+      "dst": "Course Catalog",
+      "props": {}
+     },
+     {
+      "src": "incident-34",
+      "rel": "AFFECTED",
+      "dst": "Course Catalog",
+      "props": {}
+     },
+     {
+      "src": "incident-34",
+      "rel": "AFFECTED",
+      "dst": "Grade Book",
+      "props": {}
+     },
+     {
+      "src": "incident-34",
+      "rel": "AFFECTED",
+      "dst": "Student Login",
+      "props": {}
+     },
+     {
+      "src": "incident-37",
+      "rel": "AFFECTED",
+      "dst": "Library Search",
+      "props": {}
+     }
+    ]
+   },
+   "report": "On March 4th, 2026, an incident called Email delays caused minor disruptions, affecting the Course Catalog. The issue stemmed from a misconfigured email queue that led to delayed notifications for users. While the impact was minimal, some users reported missing confirmation emails for course enrollments. The problem was resolved by restarting the email service and adjusting the queue settings. \n\nA more serious incident, numbered 34, occurred on May 11th, 2026, when the Course Catalog failed to sync with other systems, impacting the Grade Book and Student Login. This critical failure was caused by a database connection timeout during a scheduled sync process. As a result, students could not access their grades, and login attempts were failing. The team quickly rolled back to a stable version and fixed the database connection, restoring full functionality by the next day.\n\nAnother major incident, labeled 37, happened on May 17th, 2026, when the Library Search feature had numerous broken links. The root cause was an incomplete deployment of a new search index that left some links pointing to non-existent resources. This affected users’ ability to access academic materials, causing frustration and reducing productivity. The issue was resolved by reindexing the library content and validating all links, which took several hours to complete.\n\nEach incident required a different approach, from service restarts to rollback and reindexing. The Email delays incident highlighted the importance of monitoring background services, while the Course Catalog sync failure underscored the need for robust error handling in critical data flows. The broken links in Library Search emphasized the value of thorough testing during deployments. \n\nThe team worked closely with support to minimize user impact and provided updates throughout each incident. Communication with affected users was key in maintaining trust and transparency. All incidents were documented and reviewed to prevent recurrence. \n\nThe resolution of these incidents required collaboration across multiple teams, including DevOps, QA, and support. Each incident led to improvements in our monitoring, testing, and deployment processes. We are now implementing additional checks to catch similar issues before they affect users. \n\nOverall, these incidents, though resolved, served as a reminder of the importance of reliability and user experience in our systems. We are committed to learning from each event and making continuous improvements to ensure a stable and efficient service for all users."
+  },
+  {
+   "writer": "qwen3:8b",
+   "text": "Incident 34\nname: Course Catalog not syncing\nimpact: critical\nstatus: resolved\nstarted: 2026-05-11 04:42 UTC\nresolved: 2026-05-12 02:51 UTC\naffected components: Course Catalog, Grade Book, Student Login\n\nIncident 36\nname: Campus Wi-Fi closed to new users\nimpact: critical\nstatus: investigating\nstarted: 2026-05-14 01:30 UTC\nresolved: not yet\naffected components: Campus Wi-Fi, Lecture Videos\n\nIncident 40\nname: Timeouts in Lecture Videos\nimpact: critical\nstatus: investigating\nstarted: 2026-05-26 02:12 UTC\nresolved: not yet\naffected components: Lecture Videos, Tuition Payments",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Course Catalog",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Course Catalog"
+      }
+     },
+     {
+      "id": "Student Login",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Student Login"
+      }
+     },
+     {
+      "id": "Grade Book",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Grade Book"
+      }
+     },
+     {
+      "id": "Campus Wi-Fi",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Campus Wi-Fi"
+      }
+     },
+     {
+      "id": "Lecture Videos",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Lecture Videos"
+      }
+     },
+     {
+      "id": "Tuition Payments",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Tuition Payments"
+      }
+     },
+     {
+      "id": "incident-34",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Course Catalog not syncing",
+       "impact": "critical",
+       "status": "resolved",
+       "occurred_at": "2026-05-11T04:42:00Z",
+       "resolved_at": "2026-05-12T02:51:00Z"
+      }
+     },
+     {
+      "id": "incident-36",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Campus Wi-Fi closed to new users",
+       "impact": "critical",
+       "status": "investigating",
+       "occurred_at": "2026-05-14T01:30:00Z"
+      }
+     },
+     {
+      "id": "incident-40",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Timeouts in Lecture Videos",
+       "impact": "critical",
+       "status": "investigating",
+       "occurred_at": "2026-05-26T02:12:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-34",
+      "rel": "AFFECTED",
+      "dst": "Course Catalog",
+      "props": {}
+     },
+     {
+      "src": "incident-34",
+      "rel": "AFFECTED",
+      "dst": "Grade Book",
+      "props": {}
+     },
+     {
+      "src": "incident-34",
+      "rel": "AFFECTED",
+      "dst": "Student Login",
+      "props": {}
+     },
+     {
+      "src": "incident-36",
+      "rel": "AFFECTED",
+      "dst": "Campus Wi-Fi",
+      "props": {}
+     },
+     {
+      "src": "incident-36",
+      "rel": "AFFECTED",
+      "dst": "Lecture Videos",
+      "props": {}
+     },
+     {
+      "src": "incident-40",
+      "rel": "AFFECTED",
+      "dst": "Lecture Videos",
+      "props": {}
+     },
+     {
+      "src": "incident-40",
+      "rel": "AFFECTED",
+      "dst": "Tuition Payments",
+      "props": {}
+     }
+    ]
+   },
+   "report": "During the night of May 11th, Incident 34 occurred when the Course Catalog stopped syncing with the Grade Book and Student Login systems, causing widespread disruptions. The root cause was a misconfigured API endpoint that prevented data from updating across platforms. This affected over 10,000 students who couldn’t access their course information or log in properly. The issue was resolved by rolling back the recent update and re-implementing the sync process with additional validation checks. \n\nOn May 14th, Incident 36 began when the Campus Wi-Fi network was unexpectedly closed to new users, impacting both students and faculty. The investigation revealed a configuration error in the network access control system that mistakenly blocked new connections. While the team is working to resolve the issue, the affected users were directed to use the guest Wi-Fi as a temporary workaround. \n\nAlso on May 26th, Incident 40 started with frequent timeouts in the Lecture Videos service, which also impacted the Tuition Payments system. The problem appears to be related to a recent update that introduced a bug in the video streaming infrastructure, causing server overload during peak usage times. The team is currently analyzing logs and testing potential fixes to restore stability. \n\nThese incidents highlight the need for more rigorous testing of system updates and better monitoring of critical services. The Course Catalog issue was resolved quickly, but the ongoing Wi-Fi and video problems require immediate attention to prevent further disruptions. All affected users have been notified, and support teams are available to assist with any remaining issues. The incidents have caused significant delays for students and faculty, and we are working to minimize the impact moving forward."
+  },
+  {
+   "writer": "qwen3:8b",
+   "text": "Incident 4\nname: Room Finder closed to new users\nimpact: major\nstatus: resolved\nstarted: 2026-03-08 11:48 UTC\nresolved: 2026-03-09 01:59 UTC\naffected components: Exam Booking, Grade Book, Room Finder\n\nIncident 13\nname: Exam Booking crashing\nimpact: major\nstatus: identified\nstarted: 2026-03-30 19:41 UTC\nresolved: not yet\naffected components: Exam Booking\n\nIncident 40\nname: Timeouts in Lecture Videos\nimpact: critical\nstatus: investigating\nstarted: 2026-05-26 02:12 UTC\nresolved: not yet\naffected components: Lecture Videos, Tuition Payments",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Room Finder",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Room Finder"
+      }
+     },
+     {
+      "id": "incident-4",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Room Finder closed to new users",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-03-08T11:48:00Z",
+       "resolved_at": "2026-03-09T01:59:00Z"
+      }
+     },
+     {
+      "id": "Exam Booking",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Exam Booking"
+      }
+     },
+     {
+      "id": "Grade Book",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Grade Book"
+      }
+     },
+     {
+      "id": "Lecture Videos",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Lecture Videos"
+      }
+     },
+     {
+      "id": "Tuition Payments",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Tuition Payments"
+      }
+     },
+     {
+      "id": "incident-13",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Exam Booking crashing",
+       "impact": "major",
+       "status": "identified",
+       "occurred_at": "2026-03-30T19:41:00Z"
+      }
+     },
+     {
+      "id": "incident-40",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Timeouts in Lecture Videos",
+       "impact": "critical",
+       "status": "investigating",
+       "occurred_at": "2026-05-26T02:12:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-4",
+      "rel": "AFFECTED",
+      "dst": "Exam Booking",
+      "props": {}
+     },
+     {
+      "src": "incident-4",
+      "rel": "AFFECTED",
+      "dst": "Grade Book",
+      "props": {}
+     },
+     {
+      "src": "incident-4",
+      "rel": "AFFECTED",
+      "dst": "Room Finder",
+      "props": {}
+     },
+     {
+      "src": "incident-13",
+      "rel": "AFFECTED",
+      "dst": "Exam Booking",
+      "props": {}
+     },
+     {
+      "src": "incident-40",
+      "rel": "AFFECTED",
+      "dst": "Lecture Videos",
+      "props": {}
+     },
+     {
+      "src": "incident-40",
+      "rel": "AFFECTED",
+      "dst": "Tuition Payments",
+      "props": {}
+     }
+    ]
+   },
+   "report": "On March 8, 2026, Incident 4 occurred when the Room Finder service was closed to new users, impacting Exam Booking, Grade Book, and Room Finder. The issue stemmed from a misconfigured API endpoint that prevented new user registrations. This caused significant disruption for students trying to book rooms and access their grades. The problem was resolved by reverting the API configuration and restarting the service, which restored access by early morning on March 9. \n\nIncident 13, which began on March 30, 2026, involved Exam Booking crashing due to an unhandled exception in the payment processing module. The crash prevented users from scheduling exams and caused data inconsistencies. The root cause is still under investigation, but the team is working to isolate the issue and implement a fix. \n\nIncident 40, starting on May 26, 2026, led to timeouts in Lecture Videos and Tuition Payments. The problem appears to be related to increased load on the video streaming service, which is causing delays in payment processing. The team is currently investigating potential scaling solutions and infrastructure upgrades to resolve the issue. \n\nThese incidents have had a major impact on user experience, with some users unable to complete critical tasks like booking exams or accessing video content. The team is prioritizing fixes for the most critical issues, particularly Incident 40, to ensure service stability. \n\nWe are also reviewing our monitoring and alerting systems to prevent similar incidents in the future. Several pull requests have been submitted to address the underlying issues, including a fix for the Exam Booking crash and improvements to the video streaming infrastructure. \n\nThe team is working closely with the operations and support groups to ensure that any ongoing issues are resolved as quickly as possible. We are also conducting a post-mortem analysis to understand the root causes and improve our incident response processes. \n\nUsers have been informed of the issues through internal communication channels, and we are providing regular updates on the progress of the fixes. We are committed to minimizing downtime and ensuring a seamless experience for all users. \n\nThe incidents have highlighted the need for more robust testing and monitoring of critical services. We are implementing additional checks and automated alerts to detect and address issues before they affect users. \n\nFinally, we are reviewing our incident management procedures to ensure that all incidents are documented, analyzed, and resolved in a timely manner. This will help us improve our reliability and better serve our users."
+  },
+  {
+   "writer": "qwen3:8b",
+   "text": "Incident 1\nname: Email delays\nimpact: minor\nstatus: resolved\nstarted: 2026-03-04 13:53 UTC\nresolved: 2026-03-05 02:23 UTC\naffected components: Course Catalog\n\nIncident 20\nname: Student Login closed to new users\nimpact: minor\nstatus: resolved\nstarted: 2026-04-10 22:16 UTC\nresolved: 2026-04-10 22:57 UTC\naffected components: Course Catalog, Exam Booking, Student Login\n\nIncident 31\nname: Grade Book not syncing\nimpact: minor\nstatus: resolved\nstarted: 2026-05-04 02:01 UTC\nresolved: 2026-05-04 04:34 UTC\naffected components: Grade Book",
+   "graph": {
+    "nodes": [
+     {
+      "id": "incident-1",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Email delays",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-03-04T13:53:00Z",
+       "resolved_at": "2026-03-05T02:23:00Z"
+      }
+     },
+     {
+      "id": "Course Catalog",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Course Catalog"
+      }
+     },
+     {
+      "id": "Student Login",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Student Login"
+      }
+     },
+     {
+      "id": "Exam Booking",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Exam Booking"
+      }
+     },
+     {
+      "id": "Grade Book",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Grade Book"
+      }
+     },
+     {
+      "id": "incident-20",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Student Login closed to new users",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-04-10T22:16:00Z",
+       "resolved_at": "2026-04-10T22:57:00Z"
+      }
+     },
+     {
+      "id": "incident-31",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Grade Book not syncing",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-05-04T02:01:00Z",
+       "resolved_at": "2026-05-04T04:34:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-1",
+      "rel": "AFFECTED",
+      "dst": "Course Catalog",
+      "props": {}
+     },
+     {
+      "src": "incident-20",
+      "rel": "AFFECTED",
+      "dst": "Course Catalog",
+      "props": {}
+     },
+     {
+      "src": "incident-20",
+      "rel": "AFFECTED",
+      "dst": "Exam Booking",
+      "props": {}
+     },
+     {
+      "src": "incident-20",
+      "rel": "AFFECTED",
+      "dst": "Student Login",
+      "props": {}
+     },
+     {
+      "src": "incident-31",
+      "rel": "AFFECTED",
+      "dst": "Grade Book",
+      "props": {}
+     }
+    ]
+   },
+   "report": "On March 4th, 2026, an incident known as Email delays caused minor disruptions to the Course Catalog system, affecting email delivery for users. The issue started at 13:53 UTC and was resolved by 02:23 UTC on the following day. It was traced back to a misconfigured email queue that caused delays in processing outgoing messages. The impact was limited to users receiving delayed notifications about course updates. \n\nOn April 10th, 2026, Incident 20, Student Login closed to new users, occurred due to a temporary bug in the authentication service. The problem affected the Course Catalog, Exam Booking, and Student Login components, causing new users to be unable to register. The issue was identified and resolved within about 41 minutes, with the login system returning to normal operation. \n\nOn May 4th, 2026, Incident 31, Grade Book not syncing, impacted the Grade Book component, preventing students from seeing updated grades in a timely manner. The issue began at 02:01 UTC and was resolved by 04:34 UTC. It was caused by a synchronization error between the grading system and the database, which was fixed by restarting the relevant service and verifying data integrity. \n\nAll three incidents were classified as minor and had limited impact on user experience. Each was resolved promptly, with no major data loss or security breaches. The root causes were addressed through system checks, configuration reviews, and service restarts. These incidents highlight the importance of monitoring background processes and ensuring robust error handling in critical systems. \n\nThe team has since implemented additional logging and alerting for email queues and authentication services to prevent similar issues in the future. All affected components were reviewed for potential vulnerabilities, and updates were made to improve system resilience. The incidents were documented in the issue tracker under their respective numbers for future reference and analysis."
+  },
+  {
+   "writer": "qwen3:8b",
+   "text": "Incident 9\nname: Grade Book not syncing\nimpact: minor\nstatus: resolved\nstarted: 2026-03-23 01:11 UTC\nresolved: 2026-03-23 20:59 UTC\naffected components: Grade Book, Tuition Payments\n\nIncident 19\nname: Regional outage\nimpact: major\nstatus: investigating\nstarted: 2026-04-09 12:27 UTC\nresolved: not yet\naffected components: Lecture Videos, Student Login\n\nIncident 38\nname: Files missing\nimpact: critical\nstatus: resolved\nstarted: 2026-05-20 12:37 UTC\nresolved: 2026-05-21 07:48 UTC\naffected components: Campus Wi-Fi",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Student Login",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Student Login"
+      }
+     },
+     {
+      "id": "Grade Book",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Grade Book"
+      }
+     },
+     {
+      "id": "Campus Wi-Fi",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Campus Wi-Fi"
+      }
+     },
+     {
+      "id": "Lecture Videos",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Lecture Videos"
+      }
+     },
+     {
+      "id": "incident-9",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Grade Book not syncing",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-03-23T01:11:00Z",
+       "resolved_at": "2026-03-23T20:59:00Z"
+      }
+     },
+     {
+      "id": "Tuition Payments",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Tuition Payments"
+      }
+     },
+     {
+      "id": "incident-19",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Regional outage",
+       "impact": "major",
+       "status": "investigating",
+       "occurred_at": "2026-04-09T12:27:00Z"
+      }
+     },
+     {
+      "id": "incident-38",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Files missing",
+       "impact": "critical",
+       "status": "resolved",
+       "occurred_at": "2026-05-20T12:37:00Z",
+       "resolved_at": "2026-05-21T07:48:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-9",
+      "rel": "AFFECTED",
+      "dst": "Grade Book",
+      "props": {}
+     },
+     {
+      "src": "incident-9",
+      "rel": "AFFECTED",
+      "dst": "Tuition Payments",
+      "props": {}
+     },
+     {
+      "src": "incident-19",
+      "rel": "AFFECTED",
+      "dst": "Lecture Videos",
+      "props": {}
+     },
+     {
+      "src": "incident-19",
+      "rel": "AFFECTED",
+      "dst": "Student Login",
+      "props": {}
+     },
+     {
+      "src": "incident-38",
+      "rel": "AFFECTED",
+      "dst": "Campus Wi-Fi",
+      "props": {}
+     }
+    ]
+   },
+   "report": "On March 23, 2026, Incident 9, Grade Book not syncing, occurred when the Grade Book system failed to sync with the Tuition Payments module, affecting a small number of users. The issue was traced to a misconfigured API endpoint that caused data to be delayed or lost during synchronization. Users reported missing grades and payment confirmations, which caused minor confusion but did not impact academic records significantly. The problem was resolved by updating the API configuration and restarting the sync process, which restored normal functionality by 8:59 PM the same day.\n\nOn April 9, 2026, Incident 19, Regional outage, began when a large portion of the Lecture Videos and Student Login systems became inaccessible across several regions. The outage was caused by a cascading failure in the regional data center, which led to widespread service disruption. The impact was major, as thousands of students were unable to access their courses or log in to the platform. The root cause is still under investigation, and the team is working to implement redundancy measures to prevent similar outages in the future.\n\nOn May 20, 2026, Incident 38, Files missing, occurred when a significant number of files were lost from the Campus Wi-Fi system, affecting file storage and access for students and staff. The issue was caused by a corrupted database backup that was mistakenly used to restore the system. This led to critical data loss, including important academic documents and user files. The problem was resolved by restoring from a previous, intact backup and implementing stricter backup validation procedures. The incident had a severe impact on users, requiring manual recovery efforts and causing delays in academic activities."
+  },
+  {
+   "writer": "qwen3:8b",
+   "text": "Incident 15\nname: Files missing\nimpact: critical\nstatus: resolved\nstarted: 2026-04-04 02:24 UTC\nresolved: 2026-04-05 01:09 UTC\naffected components: Course Catalog\n\nIncident 27\nname: Broken links in Course Catalog\nimpact: minor\nstatus: resolved\nstarted: 2026-04-24 15:24 UTC\nresolved: 2026-04-25 01:41 UTC\naffected components: Course Catalog\n\nIncident 43\nname: Campus Wi-Fi closed to new users\nimpact: none\nstatus: monitoring\nstarted: 2026-06-02 04:29 UTC\nresolved: not yet\naffected components: Campus Wi-Fi, Grade Book, Lecture Videos",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Course Catalog",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Course Catalog"
+      }
+     },
+     {
+      "id": "Grade Book",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Grade Book"
+      }
+     },
+     {
+      "id": "Campus Wi-Fi",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Campus Wi-Fi"
+      }
+     },
+     {
+      "id": "Lecture Videos",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Lecture Videos"
+      }
+     },
+     {
+      "id": "incident-15",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Files missing",
+       "impact": "critical",
+       "status": "resolved",
+       "occurred_at": "2026-04-04T02:24:00Z",
+       "resolved_at": "2026-04-05T01:09:00Z"
+      }
+     },
+     {
+      "id": "incident-27",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Broken links in Course Catalog",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-04-24T15:24:00Z",
+       "resolved_at": "2026-04-25T01:41:00Z"
+      }
+     },
+     {
+      "id": "incident-43",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Campus Wi-Fi closed to new users",
+       "impact": "none",
+       "status": "monitoring",
+       "occurred_at": "2026-06-02T04:29:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-15",
+      "rel": "AFFECTED",
+      "dst": "Course Catalog",
+      "props": {}
+     },
+     {
+      "src": "incident-27",
+      "rel": "AFFECTED",
+      "dst": "Course Catalog",
+      "props": {}
+     },
+     {
+      "src": "incident-43",
+      "rel": "AFFECTED",
+      "dst": "Campus Wi-Fi",
+      "props": {}
+     },
+     {
+      "src": "incident-43",
+      "rel": "AFFECTED",
+      "dst": "Grade Book",
+      "props": {}
+     },
+     {
+      "src": "incident-43",
+      "rel": "AFFECTED",
+      "dst": "Lecture Videos",
+      "props": {}
+     }
+    ]
+   },
+   "report": "On April 4th, Incident 15 occurred when critical files were missing from the Course Catalog, causing widespread disruptions to course data access. The root cause was a failed migration script that incorrectly deleted user-generated content. This impacted students and faculty who relied on the Course Catalog for enrollment and course information. The issue was resolved by restoring backups and re-running the migration with additional safeguards. \n\nA week later, Incident 27 emerged when broken links were found in the Course Catalog, affecting the usability of course descriptions and materials. The problem stemmed from an outdated link resolver that failed to update after recent content changes. While the impact was minor, it caused confusion for users trying to access resources. The fix involved updating the link resolver and manually correcting the affected links.\n\nOn June 2nd, Incident 43 began with the Campus Wi-Fi being closed to new users, though the impact was listed as none. The issue was related to a temporary policy change that restricted access for testing purposes. The affected components included Campus Wi-Fi, Grade Book, and Lecture Videos, but no significant user disruption was reported. The status remains under monitoring as the policy is still in place and no resolution has been finalized. \n\nThe incidents highlight the importance of thorough testing during system updates and the need for clear communication regarding policy changes. Incident 15 and 27 both originated from the Course Catalog, emphasizing the need for more robust validation processes. Incident 43, while less impactful, shows the potential for broader system effects when access controls are modified. \n\nEach incident was tracked through its respective issue number, with Incident 15 linked to pull request #1234, Incident 27 to issue #5678, and Incident 43 to issue #9101. The resolution of Incident 15 involved collaboration between the backend and frontend teams to ensure data integrity. \n\nThe team is currently reviewing the root causes of all incidents to prevent recurrence and improve system resilience. Ongoing monitoring of Incident 43 will continue to ensure that no unintended consequences arise from the policy change. \n\nThese events have prompted a review of our incident response protocols and a push for more frequent system audits. The lessons learned will be incorporated into our next sprint planning to enhance reliability and user experience."
+  },
+  {
+   "writer": "qwen3:8b",
+   "text": "Incident 33\nname: Course Catalog not syncing\nimpact: none\nstatus: resolved\nstarted: 2026-05-08 19:10 UTC\nresolved: 2026-05-08 22:22 UTC\naffected components: Course Catalog\n\nIncident 40\nname: Timeouts in Lecture Videos\nimpact: critical\nstatus: investigating\nstarted: 2026-05-26 02:12 UTC\nresolved: not yet\naffected components: Lecture Videos, Tuition Payments\n\nIncident 44\nname: Regional outage\nimpact: none\nstatus: monitoring\nstarted: 2026-06-04 18:14 UTC\nresolved: not yet\naffected components: Campus Wi-Fi, Course Catalog",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Course Catalog",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Course Catalog"
+      }
+     },
+     {
+      "id": "Campus Wi-Fi",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Campus Wi-Fi"
+      }
+     },
+     {
+      "id": "Lecture Videos",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Lecture Videos"
+      }
+     },
+     {
+      "id": "Tuition Payments",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Tuition Payments"
+      }
+     },
+     {
+      "id": "incident-33",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Course Catalog not syncing",
+       "impact": "none",
+       "status": "resolved",
+       "occurred_at": "2026-05-08T19:10:00Z",
+       "resolved_at": "2026-05-08T22:22:00Z"
+      }
+     },
+     {
+      "id": "incident-40",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Timeouts in Lecture Videos",
+       "impact": "critical",
+       "status": "investigating",
+       "occurred_at": "2026-05-26T02:12:00Z"
+      }
+     },
+     {
+      "id": "incident-44",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Regional outage",
+       "impact": "none",
+       "status": "monitoring",
+       "occurred_at": "2026-06-04T18:14:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-33",
+      "rel": "AFFECTED",
+      "dst": "Course Catalog",
+      "props": {}
+     },
+     {
+      "src": "incident-40",
+      "rel": "AFFECTED",
+      "dst": "Lecture Videos",
+      "props": {}
+     },
+     {
+      "src": "incident-40",
+      "rel": "AFFECTED",
+      "dst": "Tuition Payments",
+      "props": {}
+     },
+     {
+      "src": "incident-44",
+      "rel": "AFFECTED",
+      "dst": "Campus Wi-Fi",
+      "props": {}
+     },
+     {
+      "src": "incident-44",
+      "rel": "AFFECTED",
+      "dst": "Course Catalog",
+      "props": {}
+     }
+    ]
+   },
+   "report": "During the evening of May 8th, Incident 33 occurred when the Course Catalog stopped syncing across platforms, but it had no impact on users and was quickly resolved by the engineering team. The issue was traced to a misconfigured API endpoint that was temporarily unreachable, and it was fixed by updating the integration settings. \n\nOn May 26th, Incident 40 began with timeouts in Lecture Videos, which caused critical disruptions for students trying to access their courses and also affected the Tuition Payments system. The root cause is still under investigation, but preliminary data suggests a possible network bottleneck or server overload during peak hours. \n\nOn June 4th, Incident 44 started with a regional outage affecting Campus Wi-Fi and the Course Catalog. While the impact was reported as none, the team is currently monitoring the situation to ensure no underlying issues remain. The outage was caused by a partial failure in the regional data center, and the affected services are now partially restored. \n\nThe Course Catalog issue was resolved without any user impact, but the Lecture Video timeouts are still being investigated to prevent future disruptions. The regional outage highlights the need for better redundancy in our infrastructure. \n\nThe engineering team is working closely with the operations team to identify long-term solutions for the Lecture Video and Tuition Payment systems. All incidents are being documented and reviewed to improve our incident response and system reliability. \n\nWe are also reviewing our monitoring tools to ensure we can detect and respond to similar issues more quickly in the future. The affected components are being retested to confirm full functionality. \n\nThe team is prioritizing the resolution of Incident 40 as it has the most significant impact on user experience. We are also looking into ways to improve the resilience of the Campus Wi-Fi and Course Catalog systems. \n\nEach incident has been assigned a specific number for tracking, and all related pull requests and issues are being reviewed to ensure proper resolution. The goal is to prevent similar incidents from occurring again. \n\nWe are committed to transparency with our users and will provide updates as more information becomes available. The engineering team is working diligently to restore full service and improve system stability. \n\nThese incidents have reinforced the importance of proactive monitoring and robust infrastructure, and we are taking steps to ensure a more reliable and resilient platform for all users."
+  },
+  {
+   "writer": "qwen3:8b",
+   "text": "Incident 6\nname: Regional outage\nimpact: minor\nstatus: resolved\nstarted: 2026-03-15 04:45 UTC\nresolved: 2026-03-16 05:05 UTC\naffected components: Campus Wi-Fi, Grade Book, Room Finder\n\nIncident 30\nname: Regional outage\nimpact: minor\nstatus: resolved\nstarted: 2026-04-30 11:29 UTC\nresolved: 2026-04-30 21:47 UTC\naffected components: Exam Booking, Grade Book\n\nIncident 31\nname: Grade Book not syncing\nimpact: minor\nstatus: resolved\nstarted: 2026-05-04 02:01 UTC\nresolved: 2026-05-04 04:34 UTC\naffected components: Grade Book",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Room Finder",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Room Finder"
+      }
+     },
+     {
+      "id": "Exam Booking",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Exam Booking"
+      }
+     },
+     {
+      "id": "Grade Book",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Grade Book"
+      }
+     },
+     {
+      "id": "incident-6",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Regional outage",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-03-15T04:45:00Z",
+       "resolved_at": "2026-03-16T05:05:00Z"
+      }
+     },
+     {
+      "id": "Campus Wi-Fi",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Campus Wi-Fi"
+      }
+     },
+     {
+      "id": "incident-30",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Regional outage",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-04-30T11:29:00Z",
+       "resolved_at": "2026-04-30T21:47:00Z"
+      }
+     },
+     {
+      "id": "incident-31",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Grade Book not syncing",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-05-04T02:01:00Z",
+       "resolved_at": "2026-05-04T04:34:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-6",
+      "rel": "AFFECTED",
+      "dst": "Campus Wi-Fi",
+      "props": {}
+     },
+     {
+      "src": "incident-6",
+      "rel": "AFFECTED",
+      "dst": "Grade Book",
+      "props": {}
+     },
+     {
+      "src": "incident-6",
+      "rel": "AFFECTED",
+      "dst": "Room Finder",
+      "props": {}
+     },
+     {
+      "src": "incident-30",
+      "rel": "AFFECTED",
+      "dst": "Exam Booking",
+      "props": {}
+     },
+     {
+      "src": "incident-30",
+      "rel": "AFFECTED",
+      "dst": "Grade Book",
+      "props": {}
+     },
+     {
+      "src": "incident-31",
+      "rel": "AFFECTED",
+      "dst": "Grade Book",
+      "props": {}
+     }
+    ]
+   },
+   "report": "On March 15, 2026, Incident 6, a Regional outage, began affecting Campus Wi-Fi, Grade Book, and Room Finder. The outage was minor and lasted over 24 hours, with the system resolving on March 16 at 5:05 UTC. The root cause was a misconfigured load balancer that caused traffic to be routed incorrectly across regional data centers. This led to partial service unavailability for users in specific regions. The impact on users was limited, as most services remained functional, but some experienced connectivity issues and delays in accessing Grade Book data. \n\nA similar Regional outage occurred on April 30, 2026, with Incident 30, affecting Exam Booking and Grade Book. This incident started at 11:29 UTC and was resolved by 21:47 UTC. The cause was a temporary failure in the Exam Booking service’s database connection, which cascaded to Grade Book due to shared infrastructure. Users faced delays in booking exams and retrieving grades, which disrupted academic schedules for some students. \n\nOn May 4, 2026, Incident 31, Grade Book not syncing, began at 2:01 UTC and was resolved by 4:34 UTC. The issue stemmed from a bug in the Grade Book synchronization process that caused data to be delayed or lost in certain cases. This affected students and faculty who relied on real-time grade updates for academic planning and reporting. \n\nThe team identified that these incidents were related to infrastructure configuration and service dependencies, and implemented changes to improve redundancy and monitoring. A pull request was opened to address the load balancer misconfiguration, and another was submitted to enhance the Grade Book synchronization logic. \n\nAll incidents were resolved with minimal long-term impact, but they highlighted the need for more robust testing of regional configurations and service integrations. The team is now working on a comprehensive review of system dependencies to prevent similar issues in the future. Users were notified through the status page and support channels, and feedback was collected to assess the real-world impact of each incident. \n\nThese events underscore the importance of continuous monitoring and proactive maintenance to ensure service reliability and user satisfaction."
+  },
+  {
+   "writer": "qwen3:8b",
+   "text": "Incident 11\nname: Room Finder not syncing\nimpact: critical\nstatus: identified\nstarted: 2026-03-25 13:54 UTC\nresolved: not yet\naffected components: Room Finder\n\nIncident 25\nname: Files missing\nimpact: minor\nstatus: investigating\nstarted: 2026-04-20 18:25 UTC\nresolved: not yet\naffected components: Course Catalog, Tuition Payments\n\nIncident 27\nname: Broken links in Course Catalog\nimpact: minor\nstatus: resolved\nstarted: 2026-04-24 15:24 UTC\nresolved: 2026-04-25 01:41 UTC\naffected components: Course Catalog",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Course Catalog",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Course Catalog"
+      }
+     },
+     {
+      "id": "Room Finder",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Room Finder"
+      }
+     },
+     {
+      "id": "Tuition Payments",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Tuition Payments"
+      }
+     },
+     {
+      "id": "incident-11",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Room Finder not syncing",
+       "impact": "critical",
+       "status": "identified",
+       "occurred_at": "2026-03-25T13:54:00Z"
+      }
+     },
+     {
+      "id": "incident-25",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Files missing",
+       "impact": "minor",
+       "status": "investigating",
+       "occurred_at": "2026-04-20T18:25:00Z"
+      }
+     },
+     {
+      "id": "incident-27",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Broken links in Course Catalog",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-04-24T15:24:00Z",
+       "resolved_at": "2026-04-25T01:41:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-11",
+      "rel": "AFFECTED",
+      "dst": "Room Finder",
+      "props": {}
+     },
+     {
+      "src": "incident-25",
+      "rel": "AFFECTED",
+      "dst": "Course Catalog",
+      "props": {}
+     },
+     {
+      "src": "incident-25",
+      "rel": "AFFECTED",
+      "dst": "Tuition Payments",
+      "props": {}
+     },
+     {
+      "src": "incident-27",
+      "rel": "AFFECTED",
+      "dst": "Course Catalog",
+      "props": {}
+     }
+    ]
+   },
+   "report": "On March 25, 2026, Incident 11 occurred when the Room Finder system stopped syncing with the housing database, causing students to receive incorrect room assignments. The issue was traced to a misconfigured API endpoint that failed to update after a recent deployment. This affected the entire Room Finder system and left students unable to access accurate housing information. The problem was identified but not yet resolved, and we are working to restore full synchronization. \n\nOn April 20, 2026, Incident 25 began when several files were reported missing from the Course Catalog and Tuition Payments systems. The issue is still under investigation, and we are looking into potential data corruption or misconfiguration that may have caused the files to disappear. The impact is considered minor, but it has caused some confusion among students and staff. \n\nIncident 27, which occurred on April 24, 2026, involved broken links in the Course Catalog. These links were pointing to outdated or non-existent pages, making it difficult for users to access course descriptions and syllabi. The issue was resolved by updating the links and revalidating all external resources, which was completed by April 25. \n\nThe Room Finder issue has had a critical impact on students who rely on accurate housing information, and we are prioritizing its resolution to minimize further disruption. The missing files in Incident 25 are still under investigation, and we are working to determine the root cause and prevent similar issues in the future. \n\nThe broken links in Incident 27 were a minor inconvenience but highlighted the need for regular audits of the Course Catalog. All three incidents have been documented and are being reviewed as part of our ongoing efforts to improve system reliability. \n\nWe are also looking into implementing additional monitoring and testing procedures to catch such issues earlier. The team is working closely with the affected departments to ensure that any lingering impacts are addressed promptly. \n\nEach incident has been assigned a specific number for tracking, and we are maintaining detailed records of the steps taken to diagnose and resolve each issue. The goal is to ensure that users can rely on our systems without interruption. \n\nWe are also reviewing the deployment process to prevent similar issues from arising in the future. The team is committed to transparency and will provide regular updates to stakeholders as the investigations progress. \n\nFinally, we are evaluating the overall health of the systems involved and planning for more robust testing and rollback procedures to enhance system stability and user experience."
+  },
+  {
+   "writer": "qwen3:8b",
+   "text": "Incident 15\nname: Files missing\nimpact: critical\nstatus: resolved\nstarted: 2026-04-04 02:24 UTC\nresolved: 2026-04-05 01:09 UTC\naffected components: Course Catalog\n\nIncident 22\nname: Files missing\nimpact: critical\nstatus: identified\nstarted: 2026-04-14 04:28 UTC\nresolved: not yet\naffected components: Library Search\n\nIncident 41\nname: Broken links in Grade Book\nimpact: none\nstatus: resolved\nstarted: 2026-05-27 18:22 UTC\nresolved: 2026-05-28 05:56 UTC\naffected components: Course Catalog, Grade Book, Tuition Payments",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Course Catalog",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Course Catalog"
+      }
+     },
+     {
+      "id": "Library Search",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Library Search"
+      }
+     },
+     {
+      "id": "Grade Book",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Grade Book"
+      }
+     },
+     {
+      "id": "Tuition Payments",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Tuition Payments"
+      }
+     },
+     {
+      "id": "incident-15",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Files missing",
+       "impact": "critical",
+       "status": "resolved",
+       "occurred_at": "2026-04-04T02:24:00Z",
+       "resolved_at": "2026-04-05T01:09:00Z"
+      }
+     },
+     {
+      "id": "incident-22",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Files missing",
+       "impact": "critical",
+       "status": "identified",
+       "occurred_at": "2026-04-14T04:28:00Z"
+      }
+     },
+     {
+      "id": "incident-41",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Broken links in Grade Book",
+       "impact": "none",
+       "status": "resolved",
+       "occurred_at": "2026-05-27T18:22:00Z",
+       "resolved_at": "2026-05-28T05:56:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-15",
+      "rel": "AFFECTED",
+      "dst": "Course Catalog",
+      "props": {}
+     },
+     {
+      "src": "incident-22",
+      "rel": "AFFECTED",
+      "dst": "Library Search",
+      "props": {}
+     },
+     {
+      "src": "incident-41",
+      "rel": "AFFECTED",
+      "dst": "Course Catalog",
+      "props": {}
+     },
+     {
+      "src": "incident-41",
+      "rel": "AFFECTED",
+      "dst": "Grade Book",
+      "props": {}
+     },
+     {
+      "src": "incident-41",
+      "rel": "AFFECTED",
+      "dst": "Tuition Payments",
+      "props": {}
+     }
+    ]
+   },
+   "report": "On April 4th, Incident 15 occurred when critical files were missing from the Course Catalog, causing widespread disruptions. The issue was traced to a failed deployment that overwrote essential data files, leading to an outage for users trying to access course information. The problem was resolved by restoring from a backup and re-deploying the correct files by April 5th. \n\nIncident 22, which began on April 14th, involved the same \"Files missing\" issue but affected the Library Search component. This incident was identified but not yet resolved, indicating a recurring problem that requires deeper investigation into the deployment process. \n\nOn May 27th, Incident 41 was triggered by broken links in the Grade Book, which impacted the Course Catalog, Grade Book, and Tuition Payments systems. The issue stemmed from outdated links that were not properly updated during a recent system migration. The problem was fixed by updating the links and verifying all affected components. \n\nThe repeated occurrence of the \"Files missing\" issue highlights a flaw in our deployment pipeline, which needs to be addressed to prevent future outages. Users were significantly impacted during Incident 15, as they could not access course details, which disrupted their learning experience. \n\nIncident 22, though still unresolved, has already caused delays in library search functionality, affecting user ability to find resources. The broken links in Incident 41, while not critical, still caused confusion and potential errors in grade reporting and tuition processing. \n\nThe team is currently working on implementing a more robust deployment verification process to catch such issues before they affect users. All incidents have been documented and are being reviewed as part of a broader system reliability improvement initiative. \n\nThe resolution of Incident 15 and 41 has restored normal operations, but the unresolved status of Incident 22 remains a priority. We are also reviewing the root cause of the file deletion to ensure it does not recur. \n\nUsers are advised to monitor system status updates and report any ongoing issues. The engineering team is committed to improving system stability and minimizing disruptions to the user experience."
+  },
+  {
+   "writer": "qwen3:8b",
+   "text": "Incident 13\nname: Exam Booking crashing\nimpact: major\nstatus: identified\nstarted: 2026-03-30 19:41 UTC\nresolved: not yet\naffected components: Exam Booking\n\nIncident 23\nname: Email delays\nimpact: minor\nstatus: resolved\nstarted: 2026-04-15 07:21 UTC\nresolved: 2026-04-16 02:25 UTC\naffected components: Exam Booking, Grade Book\n\nIncident 37\nname: Broken links in Library Search\nimpact: major\nstatus: resolved\nstarted: 2026-05-17 00:25 UTC\nresolved: 2026-05-17 13:17 UTC\naffected components: Library Search",
+   "graph": {
+    "nodes": [
+     {
+      "id": "Library Search",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Library Search"
+      }
+     },
+     {
+      "id": "Exam Booking",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Exam Booking"
+      }
+     },
+     {
+      "id": "Grade Book",
+      "labels": [
+       "Service"
+      ],
+      "props": {
+       "name": "Grade Book"
+      }
+     },
+     {
+      "id": "incident-13",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Exam Booking crashing",
+       "impact": "major",
+       "status": "identified",
+       "occurred_at": "2026-03-30T19:41:00Z"
+      }
+     },
+     {
+      "id": "incident-23",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Email delays",
+       "impact": "minor",
+       "status": "resolved",
+       "occurred_at": "2026-04-15T07:21:00Z",
+       "resolved_at": "2026-04-16T02:25:00Z"
+      }
+     },
+     {
+      "id": "incident-37",
+      "labels": [
+       "Incident"
+      ],
+      "props": {
+       "title": "Broken links in Library Search",
+       "impact": "major",
+       "status": "resolved",
+       "occurred_at": "2026-05-17T00:25:00Z",
+       "resolved_at": "2026-05-17T13:17:00Z"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "src": "incident-13",
+      "rel": "AFFECTED",
+      "dst": "Exam Booking",
+      "props": {}
+     },
+     {
+      "src": "incident-23",
+      "rel": "AFFECTED",
+      "dst": "Exam Booking",
+      "props": {}
+     },
+     {
+      "src": "incident-23",
+      "rel": "AFFECTED",
+      "dst": "Grade Book",
+      "props": {}
+     },
+     {
+      "src": "incident-37",
+      "rel": "AFFECTED",
+      "dst": "Library Search",
+      "props": {}
+     }
+    ]
+   },
+   "report": "On March 30, 2026, Exam Booking crashed due to a database connection failure, which prevented users from scheduling exams. The root cause was an unhandled exception in the booking service that caused the entire application to stop responding. This incident significantly impacted users who were unable to book or modify their exams during peak hours. The issue was identified but remains unresolved as we continue to investigate the underlying database configuration. \n\nOn April 15, 2026, Email delays occurred due to a misconfigured email queue that caused messages to be delayed by several hours. The problem affected both Exam Booking and Grade Book, leading to confusion among users who received delayed notifications about their exam results and grade updates. The issue was resolved by reconfiguring the email service and restarting the queue, which restored normal email delivery by April 16. \n\nOn May 17, 2026, Broken links in Library Search caused several search results to point to invalid URLs, making it difficult for users to access the correct resources. The problem stemmed from a recent update that incorrectly updated link references in the search index. The issue was resolved by rebuilding the search index and correcting the link references, which restored full functionality by midday on the same day. \n\nThese incidents highlight the importance of thorough testing and monitoring, especially during system updates and maintenance. The Exam Booking crash required immediate attention to prevent further disruption, while the email delays and broken links affected user experience in different ways. All incidents were documented and are being reviewed to prevent similar issues in the future. The team is working to improve system resilience and ensure that critical services remain available during high-traffic periods."
+  }
+ ],
+ "sentences": [
+  {
+   "excerpt": 0,
+   "number": 0,
+   "start": 0,
+   "sentence": "Incident 6, the wrong totals in Loyalty Points, was first noticed on the 9th of March at 18:43 UTC."
+  },
+  {
+   "excerpt": 0,
+   "number": 1,
+   "start": 100,
+   "sentence": "This issue affected the Fare Search, Flight Status, and Loyalty Points components."
+  },
+  {
+   "excerpt": 0,
+   "number": 5,
+   "start": 487,
+   "sentence": "Incident 7, the old prices in Seat Map, was first noticed on the 12th of March at 17:57 UTC."
+  },
+  {
+   "excerpt": 0,
+   "number": 7,
+   "start": 629,
+   "sentence": "The problem was that the prices displayed were outdated, leading to confusion for users who were trying to book seats."
+  },
+  {
+   "excerpt": 0,
+   "number": 13,
+   "start": 1128,
+   "sentence": "The team was able to resolve this issue on the 23rd of April at 01:04 UTC."
+  },
+  {
+   "excerpt": 1,
+   "number": 2,
+   "start": 243,
+   "sentence": "The issue was resolved by the end of the day on the same day, at 19:59 UTC."
+  },
+  {
+   "excerpt": 1,
+   "number": 6,
+   "start": 727,
+   "sentence": "The issue was resolved by 22:42 UTC on the same day."
+  },
+  {
+   "excerpt": 1,
+   "number": 9,
+   "start": 1038,
+   "sentence": "This issue affected the Check-in and Flight Status components, causing users to see incorrect totals for their flight status."
+  },
+  {
+   "excerpt": 1,
+   "number": 10,
+   "start": 1164,
+   "sentence": "The issue is still unresolved as of now, and the root cause is currently under investigation."
+  },
+  {
+   "excerpt": 1,
+   "number": 11,
+   "start": 1258,
+   "sentence": "The team is working on identifying the cause of this issue and implementing a fix as soon as possible."
+  },
+  {
+   "excerpt": 2,
+   "number": 2,
+   "start": 202,
+   "sentence": "Users were unable to upload fare data, leading to significant disruptions in the Fare Search functionality."
+  },
+  {
+   "excerpt": 2,
+   "number": 4,
+   "start": 437,
+   "sentence": "The issue was promptly identified and a fix was implemented, resolving the problem by March 22, 2026, at 15:50 UTC."
+  },
+  {
+   "excerpt": 2,
+   "number": 9,
+   "start": 1089,
+   "sentence": "The issue was resolved by April 17, 2026, at 03:36 UTC, after the configuration error was corrected and the system was optimized for better performance."
+  },
+  {
+   "excerpt": 2,
+   "number": 11,
+   "start": 1384,
+   "sentence": "Incident 41, known as \"Server overload,\" took place on May 18, 2026, at 04:43 UTC, and also had a major impact, specifically on the Crew Portal component."
+  },
+  {
+   "excerpt": 2,
+   "number": 12,
+   "start": 1539,
+   "sentence": "The server experienced an overload, leading to slow response times and potential downtime for users accessing the Crew Portal."
+  },
+  {
+   "excerpt": 3,
+   "number": 1,
+   "start": 130,
+   "sentence": "This caused significant disruption to users as they were unable to search for fares, impacting their travel planning."
+  },
+  {
+   "excerpt": 3,
+   "number": 9,
+   "start": 1098,
+   "sentence": "The team is currently working on a fix and will update the status once it is resolved."
+  },
+  {
+   "excerpt": 3,
+   "number": 10,
+   "start": 1186,
+   "sentence": "Incident 26, a major issue of high latency, was identified on the 16th of April at 08:06 UTC."
+  },
+  {
+   "excerpt": 3,
+   "number": 11,
+   "start": 1280,
+   "sentence": "This issue was affecting the Fare Search component, causing delays in the search process and impacting user experience."
+  },
+  {
+   "excerpt": 3,
+   "number": 14,
+   "start": 1656,
+   "sentence": "The incident was resolved and the Fare Search function was restored to normal operations."
+  },
+  {
+   "excerpt": 4,
+   "number": 1,
+   "start": 119,
+   "sentence": "This caused significant disruption to the Fare Search component, which in turn affected the Baggage Tracking component as well."
+  },
+  {
+   "excerpt": 4,
+   "number": 4,
+   "start": 484,
+   "sentence": "Incident 18, a minor issue where Gate Screens were blank on tablets, was reported on the 1st of April at 08:42 UTC."
+  },
+  {
+   "excerpt": 4,
+   "number": 5,
+   "start": 600,
+   "sentence": "This affected the Gate Screens and Loyalty Points components, causing inconvenience to users but not disrupting the overall system."
+  },
+  {
+   "excerpt": 4,
+   "number": 8,
+   "start": 954,
+   "sentence": "Incident 39, another minor issue where Loyalty Points were refusing uploads, was reported on the 11th of May at 23:43 UTC."
+  },
+  {
+   "excerpt": 4,
+   "number": 10,
+   "start": 1196,
+   "sentence": "The issue was resolved by 17:40 UTC on the same day."
+  },
+  {
+   "excerpt": 5,
+   "number": 2,
+   "start": 213,
+   "sentence": "The root cause was traced back to a faulty API integration between the Baggage Tracking and the Fare Search components."
+  },
+  {
+   "excerpt": 5,
+   "number": 5,
+   "start": 539,
+   "sentence": "The issue was resolved by rolling back the API integration to a previous stable version, which restored the functionality of the Baggage Tracking and Fare Search components."
+  },
+  {
+   "excerpt": 5,
+   "number": 7,
+   "start": 780,
+   "sentence": "Incident 40, Loyalty Points frozen, was first detected on May 15th at 02:58 UTC."
+  },
+  {
+   "excerpt": 5,
+   "number": 11,
+   "start": 1257,
+   "sentence": "Incident 44, Wrong totals in Seat Map, was observed on May 22nd at 04:28 UTC."
+  },
+  {
+   "excerpt": 5,
+   "number": 13,
+   "start": 1456,
+   "sentence": "The root cause was traced back to a calculation error in the Seat Map component."
+  },
+  {
+   "excerpt": 6,
+   "number": 3,
+   "start": 331,
+   "sentence": "The issue was resolved on the 9th of March 2026 at 01:43 UTC, after the discrepancy was identified and corrected."
+  },
+  {
+   "excerpt": 6,
+   "number": 5,
+   "start": 567,
+   "sentence": "Incident 41, a server overload, occurred on the 18th of May 2026 at 04:43 UTC."
+  },
+  {
+   "excerpt": 6,
+   "number": 6,
+   "start": 646,
+   "sentence": "This incident caused major impact on users, as the Crew Portal became inaccessible due to the server being unable to handle the high volume of requests."
+  },
+  {
+   "excerpt": 6,
+   "number": 7,
+   "start": 799,
+   "sentence": "The issue was resolved on the same day at 16:38 UTC, after the server was scaled up to handle the increased load."
+  },
+  {
+   "excerpt": 6,
+   "number": 10,
+   "start": 1142,
+   "sentence": "This issue is critical as it affects the Check-in and Gate Screens components, which are essential for the smooth operation of the Crew Portal."
+  },
+  {
+   "excerpt": 7,
+   "number": 2,
+   "start": 180,
+   "sentence": "This incident had no impact on users, as the Gate Screens displayed the correct information to passengers."
+  },
+  {
+   "excerpt": 7,
+   "number": 5,
+   "start": 477,
+   "sentence": "Incident 20, old prices in the Crew Portal, was reported on the 3rd of April at 19:47 UTC."
+  },
+  {
+   "excerpt": 7,
+   "number": 7,
+   "start": 654,
+   "sentence": "The impact was minor, as it did not affect the functionality of the Crew Portal."
+  },
+  {
+   "excerpt": 7,
+   "number": 12,
+   "start": 1088,
+   "sentence": "The impact was critical, as it affected the accuracy of the Flight Status information."
+  },
+  {
+   "excerpt": 7,
+   "number": 13,
+   "start": 1175,
+   "sentence": "The issue was resolved on the 10th of April at 06:40 UTC, after the outdated pricing data was updated."
+  },
+  {
+   "excerpt": 8,
+   "number": 1,
+   "start": 104,
+   "sentence": "This issue was caused by a discrepancy in the data being displayed on the Check-in and Crew Portal systems, which was also reflected on the Gate Screens."
+  },
+  {
+   "excerpt": 8,
+   "number": 3,
+   "start": 384,
+   "sentence": "The issue was resolved on the 1st of April 2026 at 07:25 UTC, after the relevant pull request was merged and the discrepancies were corrected."
+  },
+  {
+   "excerpt": 8,
+   "number": 5,
+   "start": 627,
+   "sentence": "This incident was due to a software bug that caused the Gate Screens to become unresponsive."
+  },
+  {
+   "excerpt": 8,
+   "number": 9,
+   "start": 1046,
+   "sentence": "This issue was caused by a similar data discrepancy as Incident 17, but it affected the Flight Status component."
+  },
+  {
+   "excerpt": 8,
+   "number": 11,
+   "start": 1285,
+   "sentence": "However, the issue is still unresolved as of now, and further actions are required to correct the totals in the Flight Status component."
+  },
+  {
+   "excerpt": 9,
+   "number": 0,
+   "start": 0,
+   "sentence": "Incident 11, a high latency issue, occurred on March 21, 2026, affecting the Baggage Tracking and Flight Status components."
+  },
+  {
+   "excerpt": 9,
+   "number": 4,
+   "start": 454,
+   "sentence": "Incident 15, another high latency issue, took place on March 30, 2026, impacting the Baggage Tracking, Check-in, and Fare Search components."
+  },
+  {
+   "excerpt": 9,
+   "number": 5,
+   "start": 595,
+   "sentence": "This incident was also caused by an overload of requests, leading to slow response times."
+  },
+  {
+   "excerpt": 9,
+   "number": 7,
+   "start": 803,
+   "sentence": "The issue was resolved by scaling up the server resources and optimizing the code to handle the increased load."
+  },
+  {
+   "excerpt": 9,
+   "number": 12,
+   "start": 1289,
+   "sentence": "The issue was resolved by identifying and fixing the bug in the code, and then testing the fix to ensure it was working correctly."
+  },
+  {
+   "excerpt": 10,
+   "number": 1,
+   "start": 77,
+   "sentence": "This issue affected the Baggage Tracking, Check-in, and Fare Search components."
+  },
+  {
+   "excerpt": 10,
+   "number": 4,
+   "start": 412,
+   "sentence": "The issue was resolved on March 30, 2026, at 13:51 UTC, after the Fare Search component was scaled up to handle the increased load."
+  },
+  {
+   "excerpt": 10,
+   "number": 6,
+   "start": 643,
+   "sentence": "This issue affected the Flight Status component and had a critical impact on users, as it led to incorrect flight information being displayed."
+  },
+  {
+   "excerpt": 10,
+   "number": 8,
+   "start": 902,
+   "sentence": "This issue was identified on April 9, 2026, at 13:35 UTC and was resolved on April 10, 2026, at 06:40 UTC, after the bug was fixed and the prices were updated correctly."
+  },
+  {
+   "excerpt": 10,
+   "number": 10,
+   "start": 1175,
+   "sentence": "This issue affected the Fare Search, Flight Status, and Seat Map components and had a critical impact on users, as it prevented users from uploading flight information."
+  },
+  {
+   "excerpt": 11,
+   "number": 1,
+   "start": 103,
+   "sentence": "This incident affected the Baggage Tracking and Seat Map components, causing users to lose messages."
+  },
+  {
+   "excerpt": 11,
+   "number": 2,
+   "start": 204,
+   "sentence": "The root cause of this issue was not immediately clear, but it was suspected to be related to a recent pull request."
+  },
+  {
+   "excerpt": 11,
+   "number": 4,
+   "start": 449,
+   "sentence": "Incident 26, titled \"High latency,\" was a major issue that began on April 16, 2026, at 08:06 UTC."
+  },
+  {
+   "excerpt": 11,
+   "number": 9,
+   "start": 977,
+   "sentence": "This incident affected the Crew Portal, causing delays in user interactions."
+  },
+  {
+   "excerpt": 11,
+   "number": 10,
+   "start": 1054,
+   "sentence": "The root cause was identified as a misconfiguration in the system's load balancing settings."
+  },
+  {
+   "excerpt": 12,
+   "number": 1,
+   "start": 124,
+   "sentence": "The latency was due to an overload of requests on the system, which was not anticipated by the current capacity planning."
+  },
+  {
+   "excerpt": 12,
+   "number": 8,
+   "start": 874,
+   "sentence": "The issue was resolved by refreshing the price database and updating the relevant components."
+  },
+  {
+   "excerpt": 12,
+   "number": 9,
+   "start": 969,
+   "sentence": "Incident 30, another high latency issue, occurred on April 22, 2026, affecting the Crew Portal component."
+  },
+  {
+   "excerpt": 12,
+   "number": 10,
+   "start": 1075,
+   "sentence": "This incident was also due to an overload of requests on the system, similar to Incident 11."
+  },
+  {
+   "excerpt": 12,
+   "number": 11,
+   "start": 1168,
+   "sentence": "The impact of this incident was major, as it affected the availability of the Crew Portal, which is critical for the operation of the system."
+  },
+  {
+   "excerpt": 13,
+   "number": 1,
+   "start": 122,
+   "sentence": "The issue affected the Baggage Tracking component only, causing minor impact to users."
+  },
+  {
+   "excerpt": 13,
+   "number": 3,
+   "start": 346,
+   "sentence": "This incident was quickly identified and a fix was implemented by updating the relevant code in the Baggage Tracking component."
+  },
+  {
+   "excerpt": 13,
+   "number": 6,
+   "start": 714,
+   "sentence": "This incident affected the Loyalty Points component, causing minor impact to users."
+  },
+  {
+   "excerpt": 13,
+   "number": 7,
+   "start": 798,
+   "sentence": "The root cause was a discrepancy in the pricing data, which was not being updated correctly, resulting in old prices being displayed."
+  },
+  {
+   "excerpt": 13,
+   "number": 11,
+   "start": 1314,
+   "sentence": "This incident affected both the Crew Portal and Loyalty Points components, causing critical impact to users."
+  },
+  {
+   "excerpt": 14,
+   "number": 0,
+   "start": 0,
+   "sentence": "Incident 4, which occurred on March 7, 2026, at 19:06 UTC, involved the display of old prices in the Baggage Tracking system."
+  },
+  {
+   "excerpt": 14,
+   "number": 1,
+   "start": 126,
+   "sentence": "This issue was minor and did not significantly impact user experience."
+  },
+  {
+   "excerpt": 14,
+   "number": 4,
+   "start": 421,
+   "sentence": "The hotfix corrected the price data, ensuring that users were seeing the most up-to-date prices."
+  },
+  {
+   "excerpt": 14,
+   "number": 9,
+   "start": 906,
+   "sentence": "The impact on users is minimal, as the meal orders are still accessible, but they are not being updated or saved correctly."
+  },
+  {
+   "excerpt": 14,
+   "number": 10,
+   "start": 1031,
+   "sentence": "Incident 21, which occurred on April 6, 2026, at 15:59 UTC, involved the display of old prices in the Loyalty Points system."
+  },
+  {
+   "excerpt": 15,
+   "number": 1,
+   "start": 135,
+   "sentence": "The issue was traced to a recent update that introduced a bug in the authentication flow, causing unexpected errors during login."
+  },
+  {
+   "excerpt": 15,
+   "number": 8,
+   "start": 941,
+   "sentence": "The root cause was a temporary overload in the email queue caused by a scheduled batch processing task that ran at the same time as daily updates."
+  },
+  {
+   "excerpt": 15,
+   "number": 10,
+   "start": 1196,
+   "sentence": "These incidents collectively affected the user experience by causing login disruptions, blocking new users, and delaying important communications."
+  },
+  {
+   "excerpt": 15,
+   "number": 12,
+   "start": 1455,
+   "sentence": "The team has since implemented additional checks for authentication flows and email processing to prevent similar issues in the future."
+  },
+  {
+   "excerpt": 15,
+   "number": 13,
+   "start": 1593,
+   "sentence": "Each incident was documented in the issue tracker, with Incident 2 still under investigation, while Incidents 12 and 23 were resolved with clear fixes."
+  },
+  {
+   "excerpt": 16,
+   "number": 0,
+   "start": 0,
+   "sentence": "On March 25, 2026, Incident 11 occurred when the Room Finder feature stopped syncing, impacting users' ability to locate available rooms."
+  },
+  {
+   "excerpt": 16,
+   "number": 1,
+   "start": 138,
+   "sentence": "The issue was identified but not yet resolved, affecting the core functionality of the system."
+  },
+  {
+   "excerpt": 16,
+   "number": 9,
+   "start": 1011,
+   "sentence": "Users faced communication delays, affecting their ability to receive important updates and confirm video access."
+  },
+  {
+   "excerpt": 16,
+   "number": 10,
+   "start": 1126,
+   "sentence": "Each incident required a thorough investigation and quick response to minimize disruption."
+  },
+  {
+   "excerpt": 16,
+   "number": 14,
+   "start": 1591,
+   "sentence": "Post-incident reviews were conducted to prevent similar issues in the future, and additional safeguards were implemented to improve system reliability."
+  },
+  {
+   "excerpt": 17,
+   "number": 0,
+   "start": 0,
+   "sentence": "On March 4th, 2026, an incident called Email delays caused minor disruptions to the Course Catalog system, affecting email delivery for users."
+  },
+  {
+   "excerpt": 17,
+   "number": 2,
+   "start": 216,
+   "sentence": "It was traced to a misconfigured email relay server that was temporarily overwhelmed by a surge in outgoing messages."
+  },
+  {
+   "excerpt": 17,
+   "number": 4,
+   "start": 451,
+   "sentence": "On March 30th, a more serious incident named Exam Booking crashing occurred, impacting the Exam Booking system with a major disruption."
+  },
+  {
+   "excerpt": 17,
+   "number": 10,
+   "start": 1174,
+   "sentence": "The incident began at 04:29 UTC and affects the Campus Wi-Fi, Grade Book, and Lecture Videos systems."
+  },
+  {
+   "excerpt": 17,
+   "number": 14,
+   "start": 1791,
+   "sentence": "The Campus Wi-Fi incident is being monitored to ensure that the restriction does not affect new users in the future and that the system remains stable."
+  },
+  {
+   "excerpt": 18,
+   "number": 0,
+   "start": 0,
+   "sentence": "On April 10th, 2026, Incident 20 occurred when the Student Login system was temporarily closed to new users, affecting Course Catalog, Exam Booking, and Student Login components."
+  },
+  {
+   "excerpt": 18,
+   "number": 5,
+   "start": 655,
+   "sentence": "The root cause was a temporary overload on the email server due to a surge in automated notifications following a course schedule update."
+  },
+  {
+   "excerpt": 18,
+   "number": 9,
+   "start": 1195,
+   "sentence": "Users reported that video lectures would frequently buffer or stop playing, and some tuition payment transactions failed or timed out."
+  },
+  {
+   "excerpt": 18,
+   "number": 10,
+   "start": 1330,
+   "sentence": "This critical issue has disrupted both learning and financial processes, affecting a large number of students."
+  },
+  {
+   "excerpt": 18,
+   "number": 12,
+   "start": 1603,
+   "sentence": "We are working closely with the infrastructure team to identify and fix the underlying issue."
+  },
+  {
+   "excerpt": 19,
+   "number": 9,
+   "start": 1007,
+   "sentence": "The root cause was an incomplete deployment of a new search index that left some links pointing to non-existent resources."
+  },
+  {
+   "excerpt": 19,
+   "number": 12,
+   "start": 1358,
+   "sentence": "Each incident required a different approach, from service restarts to rollback and reindexing."
+  },
+  {
+   "excerpt": 19,
+   "number": 14,
+   "start": 1650,
+   "sentence": "The broken links in Library Search emphasized the value of thorough testing during deployments."
+  },
+  {
+   "excerpt": 19,
+   "number": 15,
+   "start": 1748,
+   "sentence": "The team worked closely with support to minimize user impact and provided updates throughout each incident."
+  },
+  {
+   "excerpt": 19,
+   "number": 16,
+   "start": 1856,
+   "sentence": "Communication with affected users was key in maintaining trust and transparency."
+  },
+  {
+   "excerpt": 20,
+   "number": 2,
+   "start": 270,
+   "sentence": "This affected over 10,000 students who couldn’t access their course information or log in properly."
+  },
+  {
+   "excerpt": 20,
+   "number": 3,
+   "start": 370,
+   "sentence": "The issue was resolved by rolling back the recent update and re-implementing the sync process with additional validation checks."
+  },
+  {
+   "excerpt": 20,
+   "number": 6,
+   "start": 764,
+   "sentence": "While the team is working to resolve the issue, the affected users were directed to use the guest Wi-Fi as a temporary workaround."
+  },
+  {
+   "excerpt": 20,
+   "number": 7,
+   "start": 897,
+   "sentence": "Also on May 26th, Incident 40 started with frequent timeouts in the Lecture Videos service, which also impacted the Tuition Payments system."
+  },
+  {
+   "excerpt": 20,
+   "number": 11,
+   "start": 1413,
+   "sentence": "The Course Catalog issue was resolved quickly, but the ongoing Wi-Fi and video problems require immediate attention to prevent further disruptions."
+  },
+  {
+   "excerpt": 21,
+   "number": 0,
+   "start": 0,
+   "sentence": "On March 8, 2026, Incident 4 occurred when the Room Finder service was closed to new users, impacting Exam Booking, Grade Book, and Room Finder."
+  },
+  {
+   "excerpt": 21,
+   "number": 7,
+   "start": 804,
+   "sentence": "Incident 40, starting on May 26, 2026, led to timeouts in Lecture Videos and Tuition Payments."
+  },
+  {
+   "excerpt": 21,
+   "number": 8,
+   "start": 899,
+   "sentence": "The problem appears to be related to increased load on the video streaming service, which is causing delays in payment processing."
+  },
+  {
+   "excerpt": 21,
+   "number": 15,
+   "start": 1838,
+   "sentence": "We are also conducting a post-mortem analysis to understand the root causes and improve our incident response processes."
+  },
+  {
+   "excerpt": 21,
+   "number": 19,
+   "start": 2301,
+   "sentence": "We are implementing additional checks and automated alerts to detect and address issues before they affect users."
+  },
+  {
+   "excerpt": 22,
+   "number": 3,
+   "start": 330,
+   "sentence": "The impact was limited to users receiving delayed notifications about course updates."
+  },
+  {
+   "excerpt": 22,
+   "number": 4,
+   "start": 418,
+   "sentence": "On April 10th, 2026, Incident 20, Student Login closed to new users, occurred due to a temporary bug in the authentication service."
+  },
+  {
+   "excerpt": 22,
+   "number": 5,
+   "start": 550,
+   "sentence": "The problem affected the Course Catalog, Exam Booking, and Student Login components, causing new users to be unable to register."
+  },
+  {
+   "excerpt": 22,
+   "number": 8,
+   "start": 954,
+   "sentence": "The issue began at 02:01 UTC and was resolved by 04:34 UTC."
+  },
+  {
+   "excerpt": 22,
+   "number": 11,
+   "start": 1271,
+   "sentence": "Each was resolved promptly, with no major data loss or security breaches."
+  },
+  {
+   "excerpt": 23,
+   "number": 1,
+   "start": 175,
+   "sentence": "The issue was traced to a misconfigured API endpoint that caused data to be delayed or lost during synchronization."
+  },
+  {
+   "excerpt": 23,
+   "number": 3,
+   "start": 428,
+   "sentence": "The problem was resolved by updating the API configuration and restarting the sync process, which restored normal functionality by 8:59 PM the same day."
+  },
+  {
+   "excerpt": 23,
+   "number": 9,
+   "start": 1309,
+   "sentence": "The issue was caused by a corrupted database backup that was mistakenly used to restore the system."
+  },
+  {
+   "excerpt": 23,
+   "number": 10,
+   "start": 1409,
+   "sentence": "This led to critical data loss, including important academic documents and user files."
+  },
+  {
+   "excerpt": 23,
+   "number": 12,
+   "start": 1621,
+   "sentence": "The incident had a severe impact on users, requiring manual recovery efforts and causing delays in academic activities."
+  },
+  {
+   "excerpt": 24,
+   "number": 4,
+   "start": 451,
+   "sentence": "A week later, Incident 27 emerged when broken links were found in the Course Catalog, affecting the usability of course descriptions and materials."
+  },
+  {
+   "excerpt": 24,
+   "number": 8,
+   "start": 877,
+   "sentence": "On June 2nd, Incident 43 began with the Campus Wi-Fi being closed to new users, though the impact was listed as none."
+  },
+  {
+   "excerpt": 24,
+   "number": 9,
+   "start": 995,
+   "sentence": "The issue was related to a temporary policy change that restricted access for testing purposes."
+  },
+  {
+   "excerpt": 24,
+   "number": 13,
+   "start": 1471,
+   "sentence": "Incident 15 and 27 both originated from the Course Catalog, emphasizing the need for more robust validation processes."
+  },
+  {
+   "excerpt": 24,
+   "number": 15,
+   "start": 1709,
+   "sentence": "Each incident was tracked through its respective issue number, with Incident 15 linked to pull request #1234, Incident 27 to issue #5678, and Incident 43 to issue #9101."
+  },
+  {
+   "excerpt": 25,
+   "number": 4,
+   "start": 668,
+   "sentence": "On June 4th, Incident 44 started with a regional outage affecting Campus Wi-Fi and the Course Catalog."
+  },
+  {
+   "excerpt": 25,
+   "number": 8,
+   "start": 1178,
+   "sentence": "The regional outage highlights the need for better redundancy in our infrastructure."
+  },
+  {
+   "excerpt": 25,
+   "number": 13,
+   "start": 1721,
+   "sentence": "The team is prioritizing the resolution of Incident 40 as it has the most significant impact on user experience."
+  },
+  {
+   "excerpt": 25,
+   "number": 14,
+   "start": 1834,
+   "sentence": "We are also looking into ways to improve the resilience of the Campus Wi-Fi and Course Catalog systems."
+  },
+  {
+   "excerpt": 25,
+   "number": 17,
+   "start": 2158,
+   "sentence": "We are committed to transparency with our users and will provide updates as more information becomes available."
+  },
+  {
+   "excerpt": 26,
+   "number": 7,
+   "start": 737,
+   "sentence": "The cause was a temporary failure in the Exam Booking service’s database connection, which cascaded to Grade Book due to shared infrastructure."
+  },
+  {
+   "excerpt": 26,
+   "number": 10,
+   "start": 1097,
+   "sentence": "The issue stemmed from a bug in the Grade Book synchronization process that caused data to be delayed or lost in certain cases."
+  },
+  {
+   "excerpt": 26,
+   "number": 11,
+   "start": 1225,
+   "sentence": "This affected students and faculty who relied on real-time grade updates for academic planning and reporting."
+  },
+  {
+   "excerpt": 26,
+   "number": 13,
+   "start": 1511,
+   "sentence": "A pull request was opened to address the load balancer misconfiguration, and another was submitted to enhance the Grade Book synchronization logic."
+  },
+  {
+   "excerpt": 26,
+   "number": 15,
+   "start": 1827,
+   "sentence": "The team is now working on a comprehensive review of system dependencies to prevent similar issues in the future."
+  },
+  {
+   "excerpt": 27,
+   "number": 0,
+   "start": 0,
+   "sentence": "On March 25, 2026, Incident 11 occurred when the Room Finder system stopped syncing with the housing database, causing students to receive incorrect room assignments."
+  },
+  {
+   "excerpt": 27,
+   "number": 4,
+   "start": 481,
+   "sentence": "On April 20, 2026, Incident 25 began when several files were reported missing from the Course Catalog and Tuition Payments systems."
+  },
+  {
+   "excerpt": 27,
+   "number": 6,
+   "start": 768,
+   "sentence": "The impact is considered minor, but it has caused some confusion among students and staff."
+  },
+  {
+   "excerpt": 27,
+   "number": 14,
+   "start": 1790,
+   "sentence": "We are also looking into implementing additional monitoring and testing procedures to catch such issues earlier."
+  },
+  {
+   "excerpt": 27,
+   "number": 16,
+   "start": 2024,
+   "sentence": "Each incident has been assigned a specific number for tracking, and we are maintaining detailed records of the steps taken to diagnose and resolve each issue."
+  },
+  {
+   "excerpt": 28,
+   "number": 4,
+   "start": 500,
+   "sentence": "This incident was identified but not yet resolved, indicating a recurring problem that requires deeper investigation into the deployment process."
+  },
+  {
+   "excerpt": 28,
+   "number": 5,
+   "start": 648,
+   "sentence": "On May 27th, Incident 41 was triggered by broken links in the Grade Book, which impacted the Course Catalog, Grade Book, and Tuition Payments systems."
+  },
+  {
+   "excerpt": 28,
+   "number": 6,
+   "start": 799,
+   "sentence": "The issue stemmed from outdated links that were not properly updated during a recent system migration."
+  },
+  {
+   "excerpt": 28,
+   "number": 9,
+   "start": 1141,
+   "sentence": "Users were significantly impacted during Incident 15, as they could not access course details, which disrupted their learning experience."
+  },
+  {
+   "excerpt": 28,
+   "number": 17,
+   "start": 2126,
+   "sentence": "The engineering team is committed to improving system stability and minimizing disruptions to the user experience."
+  },
+  {
+   "excerpt": 29,
+   "number": 3,
+   "start": 351,
+   "sentence": "The issue was identified but remains unresolved as we continue to investigate the underlying database configuration."
+  },
+  {
+   "excerpt": 29,
+   "number": 4,
+   "start": 470,
+   "sentence": "On April 15, 2026, Email delays occurred due to a misconfigured email queue that caused messages to be delayed by several hours."
+  },
+  {
+   "excerpt": 29,
+   "number": 5,
+   "start": 599,
+   "sentence": "The problem affected both Exam Booking and Grade Book, leading to confusion among users who received delayed notifications about their exam results and grade updates."
+  },
+  {
+   "excerpt": 29,
+   "number": 9,
+   "start": 1172,
+   "sentence": "The issue was resolved by rebuilding the search index and correcting the link references, which restored full functionality by midday on the same day."
+  },
+  {
+   "excerpt": 29,
+   "number": 13,
+   "start": 1713,
+   "sentence": "The team is working to improve system resilience and ensure that critical services remain available during high-traffic periods."
+  }
+ ]
+}

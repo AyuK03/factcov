@@ -46,6 +46,21 @@ flowchart TD
 
 Negated sentences, questions and suppositions are never proved. They are UNDETERMINED.
 
+## Sentences in free wording
+
+The checks above read known sentence forms. Reports written by an AI use many others: "Incident 5, a minor issue where Checkout was slow, was first noticed on 1 May". For a sentence that is left at PARTIAL or UNDETERMINED, [wording.py](../src/factcov/wording.py) takes a second look. There is no AI model in it.
+
+It can only turn the result into SUPPORTED, and only if all of this holds:
+
+1. **One incident.** The sentence names exactly one, or opens with "it", "this" or "the issue" right after a sentence about that incident.
+2. **No unknown word.** Every word is a fact on the record of that incident, a word of its whole title, or on a short list of words that claim nothing alone, such as "issue" and "impact". One other word, such as "swiftly" or "breach", and the sentence stays as it was.
+3. **Every known word stands where it means what the record says.** "A critical issue" can be proved by the impact; "critical services" cannot. "Resolved on 2 May" needs the end time, not the start.
+4. **Small words are checked too.** "Only" needs every affected part to be named, "another" a second such incident on record, and "still" an incident that is open.
+
+Rule 3 is there because an automated reviewer found false sentences made of known words, such as "Incident 6 was reported by monitoring" for an incident with the status "monitoring". Its examples are tests (`tests/attacks.txt`, `tests/test_wording.py`).
+
+An earlier version asked an AI model about the last few unknown words. It was dropped: the reviewer got "Incident 5, a security breach, was reported on May 1" past it.
+
 ## Testing other checkers
 
 `mutate.py` tests a fact checker by changing the records under it:
