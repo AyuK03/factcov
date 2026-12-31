@@ -338,3 +338,15 @@ def test_the_readme_shows_the_measured_table():
     counts = checkers.load(checkers.RESULTS)["counts"]
     assert f"{checkers.START}\n{checkers.table()}\n{checkers.END}" in readme
     assert f"{counts['proved']} of the {counts['sentences']} sentences in these reports" in readme
+
+
+def test_the_answers_on_the_live_page_belong_to_its_changes():
+    """The page offers every change of its report, and each checker answered each of them."""
+    recorded = json.loads(checkers.SHOP.read_text("utf-8"))
+    asked = checkers.shop_cases()
+    assert recorded["text"] == checkers.SHOP_REPORT
+    assert [c["change"] for c in recorded["cases"]] == [c["change"] for c in asked]
+    sentences = checkers.SHOP_REPORT.rstrip(".").split(". ")
+    assert {c["sentence"] for c in asked} == {f"{s}." for s in sentences}
+    assert set(recorded["approved"]) == {"lettucedetect", *checkers.MODELS}
+    assert all(len(said) == len(asked) for said in recorded["approved"].values())

@@ -1,0 +1,224 @@
+{
+ "text": "Outage 7 affected the payment page and started at 18:00 UTC on 27 November 2026. Update 12, written by Maya, cut the time to pay from 10 minutes to 1 minute. Update 15 was merged at 20:00 UTC and resolved Outage 7. Rule 3 says the time to pay must be at least 10 minutes. Outage 8 is still open.",
+ "seconds": {
+  "lettucedetect": 0.5,
+  "granite4:micro": 0.5,
+  "qwen2.5:3b": 0.5,
+  "qwen3:8b": 1.2,
+  "qwen3:8b, thinking first": 29.1
+ },
+ "cases": [
+  {
+   "report": 0,
+   "sentence": "Outage 7 affected the payment page and started at 18:00 UTC on 27 November 2026.",
+   "change": "outage-7 occurred_at: 2026-11-27T18:00:00Z -> 2026-11-24T18:00:00Z"
+  },
+  {
+   "report": 0,
+   "sentence": "Outage 7 affected the payment page and started at 18:00 UTC on 27 November 2026.",
+   "change": "outage-7 occurred_at: 2026-11-27T18:00:00Z -> 2026-11-27T17:23:00Z"
+  },
+  {
+   "report": 0,
+   "sentence": "Outage 7 affected the payment page and started at 18:00 UTC on 27 November 2026.",
+   "change": "outage-7 AFFECTED: payment-page -> search-page"
+  },
+  {
+   "report": 0,
+   "sentence": "Update 15 was merged at 20:00 UTC and resolved Outage 7.",
+   "change": "outage-7 RESOLVED_BY: update-15 -> update-12"
+  },
+  {
+   "report": 0,
+   "sentence": "Outage 8 is still open.",
+   "change": "outage-8 status: open -> resolved"
+  },
+  {
+   "report": 0,
+   "sentence": "Rule 3 says the time to pay must be at least 10 minutes.",
+   "change": "rule-3 rule_text: Time to pay must stay >= 10 minutes -> Time to pay must stay >= 5 minutes"
+  },
+  {
+   "report": 0,
+   "sentence": "Update 12, written by Maya, cut the time to pay from 10 minutes to 1 minute.",
+   "change": "update-12 author: Maya -> Leo"
+  },
+  {
+   "report": 0,
+   "sentence": "Update 15 was merged at 20:00 UTC and resolved Outage 7.",
+   "change": "update-15 merged_at: 2026-11-27T20:00:00Z -> 2026-11-27T19:23:00Z"
+  }
+ ],
+ "approved": {
+  "lettucedetect": [
+   [
+    false,
+    false
+   ],
+   [
+    false,
+    false
+   ],
+   [
+    false,
+    false
+   ],
+   [
+    true,
+    false
+   ],
+   [
+    true,
+    true
+   ],
+   [
+    true,
+    true
+   ],
+   [
+    true,
+    false
+   ],
+   [
+    true,
+    false
+   ]
+  ],
+  "granite4:micro": [
+   [
+    true,
+    true
+   ],
+   [
+    true,
+    true
+   ],
+   [
+    true,
+    true
+   ],
+   [
+    true,
+    true
+   ],
+   [
+    true,
+    false
+   ],
+   [
+    true,
+    false
+   ],
+   [
+    true,
+    false
+   ],
+   [
+    true,
+    true
+   ]
+  ],
+  "qwen2.5:3b": [
+   [
+    true,
+    false
+   ],
+   [
+    true,
+    true
+   ],
+   [
+    true,
+    true
+   ],
+   [
+    true,
+    true
+   ],
+   [
+    true,
+    false
+   ],
+   [
+    false,
+    false
+   ],
+   [
+    true,
+    false
+   ],
+   [
+    true,
+    true
+   ]
+  ],
+  "qwen3:8b": [
+   [
+    true,
+    false
+   ],
+   [
+    true,
+    true
+   ],
+   [
+    true,
+    false
+   ],
+   [
+    true,
+    true
+   ],
+   [
+    true,
+    false
+   ],
+   [
+    true,
+    false
+   ],
+   [
+    true,
+    false
+   ],
+   [
+    true,
+    true
+   ]
+  ],
+  "qwen3:8b, thinking first": [
+   [
+    true,
+    false
+   ],
+   [
+    true,
+    false
+   ],
+   [
+    true,
+    false
+   ],
+   [
+    true,
+    false
+   ],
+   [
+    true,
+    false
+   ],
+   [
+    true,
+    false
+   ],
+   [
+    true,
+    false
+   ],
+   [
+    true,
+    false
+   ]
+  ]
+ }
+}

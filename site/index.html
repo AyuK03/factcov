@@ -16,6 +16,7 @@
 <header class="top">
   <span class="brand">FactCov</span>
   <nav aria-label="Page">
+    <a href="#change">Test an AI checker</a>
     <a href="#how">How it works</a>
     <a href="#results">Results</a>
     <a href="https://github.com/AyuK03/factcov">Code on GitHub</a>
@@ -91,6 +92,27 @@
         <button class="go" type="submit">Read its records</button>
       </div>
     </form>
+  </section>
+
+  <section id="change" aria-labelledby="h-change">
+    <h2 id="h-change">Change one fact. Which AI checkers notice?</h2>
+    <p class="lead">Many teams ask a second AI to check the first one. Does it really compare the report with the records? Below is a true report. Change one fact in the shop’s records, and one sentence is no longer true. A checker that still approves it has missed the change.</p>
+    <div class="bench cols">
+      <section aria-labelledby="h-facts">
+        <h3 id="h-facts">The records: pick a fact to change</h3>
+        <div id="changes" class="changes"></div>
+      </section>
+      <section aria-labelledby="h-true">
+        <h3 id="h-true">The report</h3>
+        <p id="true-report"></p>
+        <p id="ours" role="status"></p>
+        <div class="scroll"><table>
+          <thead><tr><th scope="col">AI checker</th><th scope="col">With your change</th><th scope="col" class="num">Noticed in our test</th></tr></thead>
+          <tbody id="checkers"></tbody>
+        </table></div>
+        <p class="note">Each AI’s answers were recorded earlier on a laptop, for every fact you can change here. The last column is a separate test with other reports. <a href="https://github.com/AyuK03/factcov#test-an-ai-fact-checker">Run this test on your own AI checker</a></p>
+      </section>
+    </div>
   </section>
 
   <section id="how">

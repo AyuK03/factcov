@@ -21,10 +21,11 @@ const worker = new Worker("worker.js", { type: "module" });
 const waiting = new Map();
 let calls = 0;
 let engine = "loading"; // then "ready" or "failed"
-const call = (message) =>
+// `aside` is a question that does not replace the report on screen.
+const call = (message, aside = false) =>
   new Promise((resolve, reject) => {
     const id = ++calls;
-    waiting.set(id, { resolve, reject });
+    waiting.set(id, { resolve, reject, aside });
     worker.postMessage({ ...message, id });
   });
 
@@ -48,7 +49,7 @@ worker.onmessage = ({ data }) => {
   if (data.ready) {
     engine = "ready";
     render();
-    return waiting.size ? undefined : prove(); // the visitor has already asked for something else
+    return [...waiting.values()].every((w) => w.aside) ? prove() : undefined; // else the visitor has already asked for something else
   }
   const { resolve, reject } = waiting.get(data.id) ?? {};
   waiting.delete(data.id);
@@ -59,6 +60,7 @@ worker.onmessage = ({ data }) => {
 // ---- state ----
 let sample = null; // { text, result }, checked by the command-line tool when the page was built
 let graphs = {};
+let facts = null; // the true report, the facts a visitor can change, and the recorded answers
 let repo = null; // the GitHub repository the worker holds: { repo, url, counts, graph, report, read_on }
 // What is on screen. `whole` is the result with every record, `result` the one without the links
 // in `cut`; they are the same object while nothing is removed.
@@ -505,11 +507,57 @@ async function openRepo(message) {
   }
 }
 
-function numbers({ total: { true: right, false: wrong } }) {
+// ---- change a fact: who notices? ----
+function openFacts({ result, changes, checkers }) {
+  const report = ({ parts }, hit) => $("true-report").replaceChildren(...parts.map((part) =>
+    typeof part === "string" ? part : el("span", { className: part === hit ? "hit" : "" },
+      ...part.phrases.map(([words, colour]) => el("span", { className: `report-${colour || "none"}`, textContent: words })))));
+  const rows = (i) => $("checkers").replaceChildren(...checkers.map(({ name, said, noticed, approved }) => {
+    const [before, after] = said[i] ?? [];
+    const [kind, word] = i === undefined ? ["", "–"] : !before ? ["", "Did not approve the true one either"] : after ? ["no", "Missed it"] : ["yes", "Noticed"];
+    return el("tr", {}, el("th", { scope: "row", textContent: name }), el("td", { className: kind, textContent: word }), el("td", { className: "num", textContent: `${noticed} of ${approved}` }));
+  }));
+  let picked;
+  const pickFact = async (i) => {
+    picked = i;
+    [...$("changes").children].forEach((b, n) => { b.ariaPressed = String(n === i); });
+    const hit = sentences(result)[changes[i].sentence];
+    report(result, hit);
+    rows(i);
+    $("ours").textContent = engine === "ready" ? "" : "FactCov is still loading. It will check this change in a few seconds.";
+    try {
+      if (engine === "failed") throw new Error("engine");
+      const { result: now, ms } = await call({ type: "check", graph: `change-${i}`, text: facts.text, cut: [] }, true);
+      if (picked !== i) return;
+      const after = sentences(now)[changes[i].sentence];
+      report(now, after);
+      $("ours").textContent = `FactCov, just now in your browser: ${VERDICTS[after.verdict][1].toLowerCase()} (${Math.max(1, Math.round(ms))} ms). Its rules picked these facts, so this is not a score.`;
+    } catch {
+      if (picked === i) $("ours").textContent = "FactCov could not check this change here. The answers below were recorded earlier.";
+    }
+  };
+  $("changes").replaceChildren(...changes.map(({ record, what, old, new: now }, i) => {
+    const link = WORDS[what];
+    const said = (v) => (link ? called(v) : value(v));
+    return el("button", { type: "button", ariaPressed: "false", onclick: () => pickFact(i) },
+      el("strong", { textContent: `${called(record)} ${link ?? (what === "rule_text" ? "says" : FACTS[what] ?? what)}` }),
+      el("span", { textContent: `${said(old)} → ${said(now)}` }));
+  }));
+  report(result);
+  rows();
+  $("ours").textContent = "Nothing is changed yet, and every sentence is proved.";
+}
+
+function numbers({ total: { true: right, false: wrong }, exam }) {
+  const cells = ([some, all]) => el("td", { className: "num", textContent: `${some} of ${all}` });
   $("numbers").append(
-    el("p", { textContent: "An automated reviewer attacked the rules. First it wrote sentences without reading the code. Of 149 false ones, none was called proved. Of 100 true ones, 71 were fully proved and 3 were wrongly called false." }),
-    el("p", { textContent: "Then it read the code and aimed at weak rules: 69 of 104 false sentences got through. Those causes are fixed, but the fixed version has not had another round like that. Expect more gaps." }),
-    el("p", { textContent: `${wrong.sentences + right.sentences} sentences now run as a regression test. They keep known mistakes fixed, and they are not an accuracy score. How well it does on reports and records from elsewhere is not measured yet. That comes next.` }),
+    el("p", { textContent: "Local AI models wrote reports about invented incidents. We labelled each sentence, with AI help, before any checker read it. FactCov was fixed before the reports were written." }),
+    el("div", { className: "scroll" }, el("table", {},
+      el("thead", {}, el("tr", {}, ...["Checker", "True sentences approved", "False sentences approved"].map((text, i) => el("th", { scope: "col", className: i ? "num" : "", textContent: text })))),
+      el("tbody", {}, ...exam.map((row, i) => el("tr", { className: i ? "" : "ours" }, el("th", { scope: "row", textContent: row.name }), cells(row.true), cells(row.false)))))),
+    el("p", { textContent: "FactCov approved nothing false, but it missed more than half of the true sentences. The AI judges find most true ones and let false ones through. The thinking one is slow, so it read only a part of the false ones. A test with labels from two people outside the project is prepared, and its result will be published, good or bad." }),
+    el("p", { textContent: "An automated reviewer also wrote sentences to fool the rules. Its last two rounds found 19 kinds that got through. They are fixed, but the fixed version has not had another round. Expect more gaps." }),
+    el("p", { textContent: `${wrong.sentences + right.sentences} sentences run as a regression test. They keep known mistakes fixed, and they are not an accuracy score.` }),
     el("p", {}, el("a", { href: "https://github.com/AyuK03/factcov#how-well-does-it-work", textContent: "All numbers and known limits" })),
   );
 }
@@ -536,10 +584,11 @@ new ResizeObserver(([entry]) => {
 }).observe($("graph"));
 
 try {
-  [sample, graphs] = await Promise.all([load("sample.json"), load("graphs.json")]);
+  [sample, graphs, facts] = await Promise.all([load("sample.json"), load("graphs.json"), load("facts.json")]);
   sample.result.saved = true;
   const wanted = document.querySelector("[name=graph]:checked").value;
   openSample();
+  openFacts(facts);
   if (wanted === "github") openRepo({ type: "saved" }); // chosen while the page was loading
   numbers(await load("results.json"));
 } catch {

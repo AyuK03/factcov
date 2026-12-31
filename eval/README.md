@@ -8,7 +8,7 @@ docs is typed by hand: every one comes from a script in this folder.
 | `questions/` | Benchmark questions, one JSON object per line ([format](questions/README.md)) |
 | `check_questions.py` | Checks question text against the store before the questions are frozen |
 | `verifier_cases.yaml`, `verifier_eval.py` | Correct and wrong answers for the verifier, and the script that scores them |
-| `checkers.py` | Changes one record under a true sentence and asks AI fact checkers again (`factcov test-checker`) |
+| `checkers.py` | Changes one record under a true sentence and asks AI fact checkers again (`factcov test-checker`). Its `shop` step records the answers that the live page shows |
 | `exam.py` | Fresh AI-written reports, labelled before the checker reads them: true sentences proved, false ones proved |
 | `results/` | Measured results; the README tables are generated from them |
 

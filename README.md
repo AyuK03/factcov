@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/AyuK03/factcov/actions/workflows/ci.yml/badge.svg)](https://github.com/AyuK03/factcov/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)
 
-**[Try it in your browser](https://ayuk03.github.io/factcov/).** It opens on a coloured report. Select a sentence to see the records behind it, remove a link to see what loses its proof, or paste your own text. Nothing to install, no account, no key.
+**[Try it in your browser](https://ayuk03.github.io/factcov/).** It opens on a coloured report. Select a sentence to see the records behind it, remove a link to see what loses its proof, or paste your own text. Then change one fact in the records and see which AI checkers notice. Nothing to install, no account, no key.
 
 Built by Ayushi and Harshit Kandpal.
 
@@ -76,7 +76,7 @@ export OLLAMA_HOST=127.0.0.1:11434
 uv run factcov test-checker report.md --store repo.rl --checker "python examples/ollama_checker.py qwen3:8b"
 ```
 
-It lists each change that went unnoticed. It exits with 1 if there is one, or if the checker approved nothing. Any program can be the checker: it reads one JSON line a question, and prints `supported` or `not supported`. [The example](examples/ollama_checker.py) is short enough to copy.
+It lists each change that went unnoticed. It exits with 1 if there is one, or if the checker approved nothing. [On the live page](https://ayuk03.github.io/factcov/#change) you can change a fact yourself and see what five AI checkers said, recorded beforehand. Any program can be the checker: it reads one JSON line a question, and prints `supported` or `not supported`. [The example](examples/ollama_checker.py) is short enough to copy.
 
 **Result on AI-written reports about invented incidents.** Every checker got the same sentences, each from another incident and with one changed record:
 

@@ -30,7 +30,10 @@ _COLOURS = {
 
 def read_all(db: relate.Connection) -> dict[str, list[dict[str, Any]]]:
     """The whole store as JSON, which checker() takes."""
-    graph = read_store(db)
+    return as_json(read_store(db))
+
+
+def as_json(graph: Subgraph) -> dict[str, list[dict[str, Any]]]:
     return {
         "nodes": [
             {"id": n.id, "labels": list(n.labels), "props": dict(n.props)} for n in graph.nodes
