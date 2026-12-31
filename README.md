@@ -94,7 +94,7 @@ It lists each change that went unnoticed. It exits with 1 if there is one, or if
 
 - The range is the 95% interval.
 - FactCov is not in the table. Its rules choose the changes, so it would score full marks by design.
-- Only sentences that the rules prove can be tested: 75 of the 578 sentences in these reports. They are the simply worded ones.
+- Only sentences that the rules prove can be tested: 75 of the 578 sentences in these reports, with the rules of 31 December 2026 (commit `fa30d10`). They are the simply worded ones.
 - It shows whether a checker sees a changed fact. It does not show whether a checker sees an invented cause.
 - A fair change makes the sentence untrue. An automated reviewer found unfair ones in earlier versions, such as a moved date that the sentence never gave. Those kinds are now left out, and every change behind this table was read one by one. There may be others, so read what the command prints before you blame a checker.
 - `granite4:micro` also wrote the reports. LettuceDetect reads the whole report; the other models see one sentence and what "this incident" means.

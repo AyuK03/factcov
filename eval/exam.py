@@ -35,7 +35,7 @@ REPORTS, LABELS, SPOILED, SAID = (
 )
 START, END = "<!-- exam:start -->", "<!-- exam:end -->"
 # Exam 1 used an airline and a university, 15 reports each, seed 2027 (see its commit).
-COUNT, SEED = 10, 4051
+COUNT, SEED, THOUGHT = 10, 4051, 40
 SERVICES = {
     "granite4:micro": "Room Keys|Front Desk|Spa Bookings|Guest Wi-Fi|Housekeeping Board|"
     "Breakfast Orders|Parking Gate",
@@ -167,22 +167,31 @@ def ask() -> None:
         "sentences": [q["sentence"] for q in asked],
         "approved": {"FactCov": [q["proved"] for q in asked]},
     }
-    lines = [json.dumps(q["ask"]) for q in asked]
-    for name, command in {
-        "qwen3:8b": MODEL,
-        "qwen3:8b, thinking first": [*MODEL, "--think"],
-    }.items():
+    false = [i for i, q in enumerate(asked) if q["label"] in ("wrong", "added")]
+    # Thinking takes about 22 seconds a sentence, so it gets a part of the false ones.
+    skipped = set(false) - set(random.Random(SEED).sample(false, min(THOUGHT, len(false))))
+    for name, command, left_out in (
+        ("qwen3:8b", MODEL, set()),
+        ("qwen3:8b, thinking first", [*MODEL, "--think"], skipped),
+    ):
         save(SAID, said)
-        said["approved"][name] = mutate.ask(shlex.join(command), lines)
-        print(name, sum(said["approved"][name]), "approved", flush=True)
+        rows = [i for i in range(len(asked)) if i not in left_out]
+        lines = [json.dumps(asked[i]["ask"]) for i in rows]
+        answers = dict(zip(rows, mutate.ask(shlex.join(command), lines), strict=True))
+        said["approved"][name] = [answers.get(i) for i in range(len(asked))]
+        print(name, sum(answers.values()), "approved", flush=True)
     save(SAID, said)
 
 
 def table() -> str:
     said = load(SAID)
 
-    def cell(rows: list[bool], keep: Callable[[str], bool]) -> str:
-        some = [r for r, label in zip(rows, said["labels"], strict=True) if keep(label)]
+    def cell(rows: list[bool | None], keep: Callable[[str], bool]) -> str:
+        some = [
+            r
+            for r, label in zip(rows, said["labels"], strict=True)
+            if keep(label) and r is not None
+        ]
         found = share(sum(some), len(some))
         low, high = (f"{x:.0%}" for x in found["interval"])
         return f"{found['count']} of {found['of']} ({low} to {high})"
