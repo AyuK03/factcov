@@ -106,6 +106,12 @@ for (const width of [1280, 375]) {
     assert.equal(await page.locator("#true-report > span:not(.hit) > .report-no").count(), 0, "only one sentence becomes untrue");
     for (const cell of await rows.locator("td:nth-child(2)").allTextContents()) assert.match(cell, /^(Noticed|Missed it|Rejected the true one too)$/);
   }
+  assert.match(await page.locator("#ours").textContent(), /Of the five checks below, \d noticed\.$/);
+  await buttons.last().click(); // a second press puts the fact back
+  assert.equal(await page.locator("#changes [aria-pressed=true], #true-report .hit").count(), 0);
+  assert.equal(await page.locator("#true-report .report-yes").count(), 5);
+  await buttons.last().click();
+  await page.locator("#ours", { hasText: "just now in your browser" }).waitFor();
   assert.match(await buttons.first().textContent(), /Outage 7 started2026-11-27 → 2026-11-24$/);
   assert.match(await buttons.nth(1).textContent(), /Outage 7 started18:00 UTC → 17:23 UTC$/);
   await page.locator("#h-true").evaluate((h) => new Promise((done) => setTimeout(() => done(h), 600)));
@@ -197,8 +203,14 @@ for (const width of [1280, 375]) {
   await page.reload();
   await page.locator("#changes button").first().click();
   await page.locator("#ours", { hasText: "still loading" }).waitFor();
+  assert.equal(await page.locator("#true-report .hit .report-yes").count(), 0, "not proved until it is checked");
   await page.locator("#ours", { hasText: "just now in your browser" }).waitFor({ timeout: 40_000 });
   await says("the same result as the command-line tool");
+  // The report above does not need the new part.
+  await page.route("**/facts.json", (route) => route.fulfill({ status: 200, body: "broken" }), { times: 1 });
+  await page.reload();
+  await says("the same result as the command-line tool");
+  assert.ok(await page.locator("#change").isHidden());
   // What is typed while the checker loads is kept, and the sample's own message does not appear.
   await page.route("**/engine/factcov.zip", async (route) => { await new Promise((r) => setTimeout(r, 1500)); await route.continue(); }, { times: 1 });
   await page.reload();

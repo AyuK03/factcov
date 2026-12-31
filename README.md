@@ -93,6 +93,7 @@ It lists each change that went unnoticed. It exits with 1 if there is one, or if
 <!-- checkers:end -->
 
 - The range is the 95% interval.
+- These are small, free models that run on a laptop. Large hosted ones were not tested.
 - FactCov is not in the table. Its rules choose the changes, so it would score full marks by design.
 - Only sentences that the rules prove can be tested: 75 of the 578 sentences in these reports, with the rules of 31 December 2026 (commit `fa30d10`). They are the simply worded ones.
 - It shows whether a checker sees a changed fact. It does not show whether a checker sees an invented cause.
@@ -103,7 +104,7 @@ Changing the evidence to test a fact checker is not a new idea: see [VitaminC](h
 
 ## How well does it work?
 
-**In two exams it approved no false sentence, and it missed more than half of the true ones.** Local AI models wrote reports about invented incidents. We labelled every sentence before the checker read it, and the checker was fixed before the reports existed:
+**In two exams it approved no false sentence, and it missed more than half of the true ones.** Local AI models wrote reports about invented incidents. Every sentence was labelled before the checker read it, and the rules were committed before any report was opened:
 
 <!-- exam:start -->
 | Exam | Checker | True ones approved | False ones approved | Small untruths approved |
@@ -120,8 +121,10 @@ Changing the evidence to test a fact checker is not a new idea: see [VitaminC](h
 - **A small untruth** is a true sentence to which another AI added an invented detail, such as "due to a storm" or "swiftly".
 - The range is the 95% interval. The thinking model takes about 22 seconds a sentence, so it got 40 of the false sentences, drawn by lot.
 - **Our own target was half of the true sentences, and it is not reached.** On sentences we had already seen, the same version proved about seven in ten. Trust the exam, not the practice.
+- 19 of the 150 sentences in exam 2, and 21 of the 150 in exam 1, are not scored: the records leave open whether they are true, or they claim nothing.
+- In both exams the AI models were already writing when the last rules were committed. No report was opened before that, but the exams would be stronger the other way round.
 - Exam 1 showed which words were missing. They were added before exam 2, which has other companies and one more writer.
-- The labels are ours, made with AI help, not by independent people. A test with 200 other sentences, labelled by two people outside the project, is prepared; its result will be published whether it is good or bad.
+- **The labels are not independent.** They were made by an AI assistant that also helped to write the rules. A test with 200 other sentences, labelled by two people outside the project, is prepared; its result will be published whether it is good or bad.
 - "Not proved" is not an accusation: such a sentence is shown as not checked. The exams did show two false alarms, both on true sentences. "A non-critical issue" was read as critical, which is fixed. The other is listed under the known limits.
 
 There is also a regression test. It holds true and false sentences about [invented software records](src/factcov/seed.cypher). We wrote many of them, the rest come from the review below, and we changed the rules with all of them in view, so this table shows that known mistakes stay fixed. It is not an accuracy score.

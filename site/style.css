@@ -138,6 +138,7 @@ pre { font: .82rem/1.65 var(--mono); background: var(--bg); border-radius: 6px; 
 .steps p { margin: .35rem 0 0; }
 .lead { max-width: 68ch; font-size: 1.05rem; margin: .75rem 0 1.5rem; }
 #change .cols { grid-template-columns: 2fr 3fr; }
+#lesson { font-size: 1.3rem; font-weight: 700; line-height: 1.35; max-width: 48ch; margin: 0 0 1.5rem; }
 .changes { display: grid; gap: .5rem; margin-top: .75rem; }
 .changes button { background: var(--bg); border: 0; border-radius: 6px; padding: .55rem .8rem; text-align: left; overflow-wrap: anywhere; }
 .changes button:hover { background: #dde2e7; }
@@ -168,3 +169,4 @@ footer p { max-width: 75ch; margin: 0 0 .5rem; }
   th, td { padding: .6rem .4rem; }
   th.num { white-space: normal; }
 }
+@media (max-width: 360px) { table { font-size: .85rem; } th, td { padding: .6rem .2rem; } }
