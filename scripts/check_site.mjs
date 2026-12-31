@@ -167,13 +167,48 @@ for (const width of [1280, 375]) {
   assert.match(await page.locator("#proof").textContent(), /says resolved\..*“The outage” was read as Outage 7\./);
   assert.deepEqual(await page.locator("#facts mark").allTextContents(), ["resolved"]);
   await paste("The weather was nice.");
-  await says("No sentence names a record");
+  await says("No sentence is about the invented shop");
+  await paste("https://example.com/report");
+  await says("That is a link");
+  await page.click("#cancel");
   await page.click("#edit");
   await page.click("#reset");
   await says("the same result as the command-line tool");
   await page.click("#all-size");
   await page.locator("#all-list li").nth(9).waitFor();
   assert.equal(await page.locator("#all-list li").count(), 10);
+
+  // The visitor's own incidents: the example, other ones, a line that cannot be read, and a prompt.
+  await page.click("#mine");
+  assert.ok(await page.locator("[name=graph][value=own]").isChecked());
+  await page.click("#editor .go");
+  await says("Checked in your browser");
+  assert.deepEqual(await colours("removing"), ["yes: PR 412 caused INC-42 by", "unsure: removing a password check", "yes: ."]);
+  assert.deepEqual((await colours("13:00")).slice(1, 2), ["no: 13:00 UTC"]);
+  await sentence("affected Login").click();
+  assert.match(await page.locator("#facts").textContent(), /INC-42 incident“Customers could not log in”/);
+  await page.click("#edit");
+  await page.fill("#records", "OPS-9: Slow search\nstarted: yesterday");
+  await page.fill("#draft", "OPS-9 affected Search. OPS-9 is resolved.");
+  await page.click("#editor .go");
+  await says("Line 2 of the records, “started: yesterday”: write a time as");
+  assert.equal(await page.inputValue("#records"), "OPS-9: Slow search\nstarted: yesterday", "an error keeps what was typed");
+  await page.fill("#records", "OPS-9: Slow search\nstatus: monitoring\nservices: Search");
+  await page.click("#editor .go");
+  await says("Checked in your browser");
+  assert.deepEqual(await colours("affected Search"), ["yes: OPS-9 affected Search."]);
+  assert.deepEqual(await colours("is resolved"), ["none: OPS-9", "no: is resolved", "none: ."]);
+  await page.click("#edit");
+  await page.fill("#draft", "The weather was nice.");
+  await page.click("#editor .go");
+  await says("such as “OPS-9”");
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.click("#edit");
+  await page.click("#prompt");
+  await says("Copied. Paste it into any AI");
+  assert.match(await page.evaluate(() => navigator.clipboard.readText()), /call the incident OPS-9, never[^]*Records:\n\nOPS-9: Slow search\nstatus: monitoring/);
+  await page.click("#reset");
+  assert.match(await page.inputValue("#records"), /^INC-42\n/);
 
   // A real repository: the saved copy, then one named by the visitor, then the two refusals.
   await page.locator("[name=graph][value=github]").check();

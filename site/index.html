@@ -30,19 +30,42 @@
   </section>
 
   <section id="demo" class="bench" aria-label="Demo">
+    <fieldset class="graphs">
+      <legend>Check a report about</legend>
+      <label><input type="radio" name="graph" value="sample" checked> <span>An invented online shop</span></label>
+      <label><input type="radio" name="graph" value="own"> <span>Your own incidents</span></label>
+      <label><input type="radio" name="graph" value="github"> <span>Any public GitHub repository</span></label>
+    </fieldset>
+    <form id="repo" hidden>
+      <label class="q" for="repo-name">Public GitHub repository</label>
+      <div class="row">
+        <input id="repo-name" name="repo" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="owner/name, or paste its link" required>
+        <button class="go" type="submit">Read its records</button>
+      </div>
+    </form>
     <div class="cols">
       <section aria-labelledby="h-report">
         <div class="head">
           <h2 id="h-report">The report</h2>
-          <button id="edit" class="plain" type="button">Edit or paste your own</button>
+          <span class="tools"><button id="edit" class="plain" type="button">Edit this report</button><button id="mine" class="plain" type="button">Check your own report</button></span>
         </div>
         <p id="about" class="note"></p>
         <div id="report"></div>
         <form id="editor" hidden>
-          <label class="q" for="draft">Report to check</label>
-          <textarea id="draft" rows="11" spellcheck="false" maxlength="5000"></textarea>
-          <p class="note">Only the records listed below can prove or contradict it.</p>
-          <div class="chips"><button class="go" type="submit">Check it</button><button id="cancel" type="button">Cancel</button><button id="reset" type="button">Bring back the sample</button></div>
+          <p id="how-own" class="note" hidden>FactCov does not search the internet. It compares a report with facts that you already have, so it needs both: your records in box 1, and the report in box 2.</p>
+          <div class="boxes">
+          <div id="own" hidden>
+            <label class="q" for="records">1. Your records: what really happened</label>
+            <textarea id="records" rows="10" spellcheck="false" maxlength="40000" aria-describedby="records-help"></textarea>
+            <p id="records-help" class="note">This is an example. Replace it with your own incidents, one block for each. Leave out any line you do not know. Times are in UTC. What you type stays on this page.</p>
+          </div>
+          <div>
+          <label class="q" for="draft" id="draft-label">Report to check</label>
+          <textarea id="draft" rows="11" spellcheck="false" maxlength="5000" aria-describedby="draft-help"></textarea>
+          <p class="note" id="draft-help"></p>
+          </div>
+          </div>
+          <div class="chips"><button class="go" type="submit">Check it</button><button id="cancel" type="button">Cancel</button><button id="reset" type="button">Bring back the sample</button><button id="prompt" type="button" hidden>Copy a prompt to write one with AI</button></div>
         </form>
         <div id="score">
           <p><strong id="percent"></strong> of the words that carry meaning are proved by a record</p>
@@ -79,19 +102,6 @@
       <summary id="all-size"></summary>
       <ul id="all-list"></ul>
     </details>
-
-    <fieldset class="graphs">
-      <legend>Records</legend>
-      <label><input type="radio" name="graph" value="sample" checked> <span>An invented online shop</span></label>
-      <label><input type="radio" name="graph" value="github"> <span>Any public GitHub repository</span></label>
-    </fieldset>
-    <form id="repo" hidden>
-      <label class="q" for="repo-name">Public GitHub repository</label>
-      <div class="row">
-        <input id="repo-name" name="repo" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="owner/name, or paste its link" required>
-        <button class="go" type="submit">Read its records</button>
-      </div>
-    </form>
   </section>
 
   <section id="change" aria-labelledby="h-change">

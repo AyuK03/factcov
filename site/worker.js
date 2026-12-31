@@ -53,7 +53,7 @@ async function start() {
   py.globals.set("from_github", fromGitHub);
   py.runPython(`
 import json
-from factcov import explorer, github
+from factcov import explorer, github, notes
 graphs = json.loads(graphs_json)
 checkers = {}  # one for each graph and set of removed links used so far
 
@@ -64,11 +64,13 @@ async def handle(text):
         if key not in checkers:
             checkers[key] = explorer.checker(graphs[m["graph"]], m["cut"])
         return json.dumps(explorer.coloured(checkers[key], m["text"]), sort_keys=True)
-    if m["type"] == "repo":
+    if m["type"] == "own":
+        out = {"graph": notes.read(m["text"])}
+    elif m["type"] == "repo":
         out = await github.load(m["name"], from_github, pulls=12)  # 4 repositories an hour fit GitHub's limit
     else:
         out = json.loads(m["text"])
-    graphs["github"] = out["graph"]
+    graphs["own" if m["type"] == "own" else "github"] = out["graph"]
     for used in checkers.values():
         used.close()
     checkers.clear()

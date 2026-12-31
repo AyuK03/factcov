@@ -93,7 +93,7 @@ def _subgraph(graph: Mapping[str, Any], cut: Iterable[Any] = ()) -> Subgraph:
     return Subgraph(nodes, (e for e in edges if e.key not in cut))
 
 
-def _write(db: relate.Connection, graph: Mapping[str, Any]) -> None:
+def write_records(db: relate.Connection, graph: Mapping[str, Any]) -> None:
     write_graph(db, _subgraph(graph))
     db.execute(TEXT_INDEX)
 
@@ -107,7 +107,7 @@ def write_store(graph: Mapping[str, Any], out: Path) -> None:
         staged = Path(work) / "store.rl"
         db = relate.connect(str(staged))
         try:
-            _write(db, graph)
+            write_records(db, graph)
         finally:
             db.close()
         os.replace(staged, out)

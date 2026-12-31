@@ -37,6 +37,8 @@ def _open() -> relate.Connection:
     path = store_path()
     if path == "sample":
         return open_fixture(SAMPLE_RECORDS)
+    if path.endswith(".txt"):
+        return adapters.open_source(path)
     return open_fixture() if path == "fixture" else open_store(Path(path))
 
 

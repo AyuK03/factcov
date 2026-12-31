@@ -1,7 +1,8 @@
 """Open a data source as a read-only Relate store, and describe its schema (P4.4).
 
-Two sources: a Relate store (`.rl` file or directory store), and a markdown vault, which is built
-into a temporary store with the Relate CLI first (the vault itself is never written).
+Three sources: a Relate store (`.rl` file or directory store), a `.txt` file of incidents as plain
+lines (notes.py), and a markdown vault, which is built into a temporary store with the Relate CLI
+first (the vault itself is never written).
 """
 
 import atexit
@@ -12,6 +13,7 @@ from pathlib import Path
 
 import relate
 
+from factcov import explorer, notes
 from factcov.store import open_store
 from factcov.vault import build_store
 
@@ -41,10 +43,16 @@ def is_vault(path: Path) -> bool:
 
 
 def open_source(path: str | Path) -> relate.Connection:
-    """Open a Relate store read-only, or build a vault into a temporary store and open that.
+    """Open a Relate store read-only, read a text file into memory, or build a vault into a temporary
+    store and open that.
 
     The temporary store is removed when the process exits."""
     path = Path(path)
+    if path.suffix == ".txt":
+        graph = notes.read(path.read_text(encoding="utf-8"))
+        db = relate.connect(":memory:")
+        explorer.write_records(db, graph)
+        return db
     if not is_vault(path):
         return open_store(path)
     work = Path(tempfile.mkdtemp(prefix="factcov-vault-"))

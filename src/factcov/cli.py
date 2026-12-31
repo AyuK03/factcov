@@ -219,7 +219,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = commands.add_parser("check", help="check a report against every record of a store")
     p.add_argument("report", nargs="?", help="a text file, or - for standard input")
-    p.add_argument("--store", default="sample", help="a Relate store; default: the sample records")
+    p.add_argument(
+        "--store",
+        default="sample",
+        help="a Relate store, or a .txt file of incidents; default: the sample records",
+    )
     p.add_argument("--json", action="store_true", help="print the result as JSON")
     p.set_defaults(run=_check)
 
@@ -227,7 +231,11 @@ def build_parser() -> argparse.ArgumentParser:
         "test-checker", help="change one record at a time and see whether a fact checker notices"
     )
     p.add_argument("report", nargs="?", help="a text file, or - for standard input")
-    p.add_argument("--store", default="sample", help="a Relate store; default: the sample records")
+    p.add_argument(
+        "--store",
+        default="sample",
+        help="a Relate store, or a .txt file of incidents; default: the sample records",
+    )
     p.add_argument(
         "--checker",
         required=True,
