@@ -248,3 +248,9 @@ def test_known_words_in_a_false_sentence(sentence):
 def test_words_of_the_title_or_status_in_a_false_sentence(props, sentence):
     graph = store(closed(9, **props), links=[(9, "Search")])
     assert last(sentence, graph).verdict is not Verdict.SUPPORTED
+
+
+def test_non_critical_is_not_read_as_critical():
+    graph = store(incident(9, title="Slow", impact="none", status="resolved", occurred_at=DAY))
+    assert last("Incident 9 was a non-critical issue.", graph).verdict is Verdict.UNDETERMINED
+    assert last("Incident 9 was a critical issue.", graph).verdict is Verdict.CONTRADICTED

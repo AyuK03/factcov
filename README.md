@@ -103,9 +103,19 @@ Changing the evidence to test a fact checker is not a new idea: see [VitaminC](h
 
 ## How well does it work?
 
-**Not measured yet on text we did not write.** That is the next step, and the result will be published whether it is good or bad.
+**In two exams it approved no false sentence, and it missed more than half of the true ones.** Local AI models wrote reports about invented incidents. We labelled every sentence before the checker read it, and the checker was fixed before the reports existed:
 
-What exists today is a regression test. It holds true and false sentences about [invented software records](src/factcov/seed.cypher). We wrote many of them, the rest come from the review below, and we changed the rules with all of them in view, so this table shows that known mistakes stay fixed. It is not an accuracy score.
+<!-- exam:start -->
+<!-- exam:end -->
+
+- **A small untruth** is a true sentence to which another AI added an invented detail, such as "due to a storm" or "swiftly".
+- The range is the 95% interval. The thinking model takes about 22 seconds a sentence, so it got 40 of the false sentences, drawn by lot.
+- **Our own target was half of the true sentences, and it is not reached.** On sentences we had already seen, the same version proved about seven in ten. Trust the exam, not the practice.
+- Exam 1 showed which words were missing. They were added before exam 2, which has other companies and one more writer.
+- The labels are ours, made with AI help, not by independent people. A test with 200 other sentences, labelled by two people outside the project, is prepared; its result will be published whether it is good or bad.
+- "Not proved" is not an accusation: such a sentence is shown as not checked. The exams did show two false alarms, both on true sentences. "A non-critical issue" was read as critical, which is fixed. The other is listed under the known limits.
+
+There is also a regression test. It holds true and false sentences about [invented software records](src/factcov/seed.cypher). We wrote many of them, the rest come from the review below, and we changed the rules with all of them in view, so this table shows that known mistakes stay fixed. It is not an accuracy score.
 
 <!-- verifier-results:start -->
 | Kind of sentence | False: refuted | False: part or all not checked | False: proved | True: proved | True: part or all not checked | True: refuted |
@@ -127,13 +137,17 @@ What exists today is a regression test. It holds true and false sentences about 
 | 100 true, written the same way | 71 | 3 |
 | 104 false, written after reading the code, to hit weak rules | 69 | – |
 
-The last row matters most: someone who knows the rules can find sentences that slip through. The causes it found were fixed afterwards, and examples of each became tests, but the new version has not had another round. Expect more gaps of this kind.
+The last row matters most: someone who knows the rules can find sentences that slip through. The causes it found were fixed afterwards, and examples of each became tests.
+
+**Two more rounds, 31 December 2026,** with more than 400 sentences written to fool the newest rules, found 19 more kinds of false sentences that were called proved, such as "Incident 6 was reported by monitoring" for an incident with the status "monitoring". All are fixed and are now tests. The version after the last round has not been attacked again, so expect more gaps of this kind.
 
 ### Known limits
 
 - It knows only what is recorded. A true sentence about something nobody recorded is "not checked".
 - It reads English sentences that name the records: "Outage 7", "PR 412", "checkout-api". "This incident", "the outage", "the issue" and "this PR" mean the one named last in the same paragraph, and the result says which one it took. "It" and "the service" are not followed.
-- Unusual wording is reported as not checked, even when it is true.
+- Unusual wording is reported as not checked, even when it is true: more than half of the true sentences in the exams above.
+- "The issue" is the incident named last, also if it was only named to compare: after "similar to Incident 17", a sentence about "the issue" is checked against incident 17.
+- "Began on 22 April at 16:30 and was resolved by 10:55" is called proved, although it hides that the end was a day later.
 - It compares text with records. If a record is wrong, a sentence that repeats it is still "proved".
 - Two true statements side by side can suggest a link that no record holds: "Outage 7 is resolved: Update 12 cut the time to pay" is called proved.
 - A wrong date is called contradicted only after a word such as "started" or "merged". In "Outage 7 affected the payment page on 28 November 2026" it is only "not checked".

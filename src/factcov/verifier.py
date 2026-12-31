@@ -55,7 +55,7 @@ _SENTENCE_END = re.compile(
 )  # "... INC-88. [N695]" is one sentence
 _NEGATION = re.compile(
     r"\b(?:not|never|no|neither|nor|without|cannot|rather than|instead of|unlike|except|false|"
-    r"falsely|untrue|incorrect(?:ly)?|wrong(?:ly)?|failed to)\b|n['’]t\b",
+    r"falsely|untrue|incorrect(?:ly)?|wrong(?:ly)?|failed to|non(?=-))\b|n['’]t\b",
     re.IGNORECASE,
 )
 _ABSTAINS = re.compile(

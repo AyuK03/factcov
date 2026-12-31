@@ -15,7 +15,6 @@ import json
 import random
 import shlex
 import sys
-from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
@@ -184,27 +183,27 @@ def ask() -> None:
 
 
 def table() -> str:
-    said = load(SAID)
-
-    def cell(rows: list[bool | None], keep: Callable[[str], bool]) -> str:
+    def cell(said: dict[str, Any], rows: list[bool | None], *labels: str) -> str:
         some = [
             r
             for r, label in zip(rows, said["labels"], strict=True)
-            if keep(label) and r is not None
+            if label in labels and r is not None
         ]
         found = share(sum(some), len(some))
         low, high = (f"{x:.0%}" for x in found["interval"])
         return f"{found['count']} of {found['of']} ({low} to {high})"
 
     lines = [
-        "| Checker | True sentences approved | False sentences approved | Small untruths approved |",
-        "| --- | --- | --- | --- |",
+        "| Exam | Checker | True ones approved | False ones approved | Small untruths approved |",
+        "| --- | --- | --- | --- | --- |",
     ]
-    for name, rows in said["approved"].items():
-        true = cell(rows, lambda label: label == "true")
-        false = cell(rows, lambda label: label in ("wrong", "added"))
-        small = cell(rows, lambda label: label == "spoiled")
-        lines.append(f"| {name} | {true} | {false} | {small} |")
+    for number in range(1, ROUND + 1):
+        said = load(SAID.with_name(f"exam{number}_said.json"))
+        for name, rows in said["approved"].items():
+            true = cell(said, rows, "true")
+            false = cell(said, rows, "wrong", "added")
+            small = cell(said, rows, "spoiled")
+            lines.append(f"| {number} | {name} | {true} | {false} | {small} |")
     return "\n".join(lines)
 
 
