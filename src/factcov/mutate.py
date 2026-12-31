@@ -139,9 +139,13 @@ def _looser(rule: str) -> str | None:
 def _others(graph: Subgraph, node: Node, prop: str) -> Iterator[Any]:
     """Other values that a property of a record could have had, if no text tells the old one too."""
     value = node.props[prop]
-    for new in _moved(prop, value):
-        if not _states(_text(node, prop), value, new):
-            yield new
+    # Another record of the very same moment, such as the setting that an update changed, still tells it.
+    if not any(
+        "T" in str(value) and value in n.props.values() for n in graph.nodes if n.id != node.id
+    ):
+        for new in _moved(prop, value):
+            if not _states(_text(node, prop), value, new):
+                yield new
     if prop == "rule_text" and (looser := _looser(str(value))):
         yield looser
     if prop not in (*_OTHER, "status", "state") or _told(graph, node, prop):
@@ -165,6 +169,7 @@ class Change:
     node: Node  # the record as it was
     moved: tuple[str, str] | None = None  # the old and the new time, if it is one
     ended: bool = False
+    end: str | None = None  # the record that a changed link leads to now
 
     def breaks(self, sentence: str, behind: Iterable[Node]) -> bool:
         """Whether a sentence that was proved by the records `behind` is untrue after the change, and
@@ -212,7 +217,7 @@ def changes(graph: Subgraph, ids: Iterable[str]) -> Iterator[Change]:
                 if other.labels == end.labels and other.id not in linked | {node.id}:
                     edges = [e if e != edge else replace(e, dst_id=other.id) for e in graph.edges]
                     text = f"{node.id} {edge.rel_type}: {edge.dst_id} -> {other.id}"
-                    yield Change(text, Subgraph(graph.nodes, edges), node)
+                    yield Change(text, Subgraph(graph.nodes, edges), node, end=other.id)
                     break
 
 
@@ -246,24 +251,25 @@ def plan(graph: Subgraph, report: str) -> Plan:
     used = sorted(set().union(*(behind[i] for i in proved)))
     named = set().union(*behind)
     shown = named | {e.other(i) for i in named for e in graph.edges_at(i)}
-    tests = []
+    kept = []
     for change in changes(graph, used):
         with Verifier.of_records(change.graph) as rules:
             after = rules.verify(report).findings
-        shows = shown | {e.dst_id for i in shown for e in change.graph.edges_at(i)}
-        tests += [
-            Test(i, change.text, as_text(change.graph, shows))
+        kept += [
+            (i, change)
             for i in proved
             if after[i].verdict is not Verdict.SUPPORTED
             and change.breaks(before[i].sentence, (graph.node(x) for x in behind[i]))
         ]
+    # The same records are shown each time, so that nothing but the changed one differs.
+    shown |= {c.end for _, c in kept if c.end}
     return Plan(
         report,
         tuple(f.sentence for f in before),
         tuple(dict(f.meant) for f in before),
         proved,
         as_text(graph, shown),
-        tuple(tests),
+        tuple(Test(i, c.text, as_text(c.graph, shown)) for i, c in kept),
     )
 
 

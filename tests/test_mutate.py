@@ -124,18 +124,18 @@ def test_a_date_that_the_sentence_does_not_state_is_not_changed():
 def test_a_day_that_is_only_implied_is_not_changed():
     # A reader takes "the same day" from the sentence before, and that day has not moved.
     found = made(
-        shop(resolved_at="2026-05-01T12:00:00Z"),
+        shop(resolved_at="2026-05-01T12:05:00Z"),
         "Incident 5 started on May 1, 2026 at 10:00 UTC. It is over. "
-        "Incident 5 was resolved at 12:00 UTC on the same day.",
+        "Incident 5 was resolved at 12:05 UTC on the same day.",
     )
     assert "incident-5 occurred_at: 2026-05-01T10:00:00Z -> 2026-04-28T10:00:00Z" in found
     plan = mutate.plan(
-        shop(resolved_at="2026-05-01T12:00:00Z"),
-        "Incident 5 was resolved at 12:00 UTC on the same day.",
+        shop(resolved_at="2026-05-01T12:05:00Z"),
+        "Incident 5 was resolved at 12:05 UTC on the same day.",
     )
     assert plan.proved == (0,)
     assert [t.change for t in plan.tests] == [
-        "incident-5 resolved_at: 2026-05-01T12:00:00Z -> 2026-05-01T12:37:00Z"
+        "incident-5 resolved_at: 2026-05-01T12:05:00Z -> 2026-05-01T12:42:00Z"
     ]
 
 
@@ -350,3 +350,19 @@ def test_the_answers_on_the_live_page_belong_to_its_changes():
     assert {c["sentence"] for c in asked} == {f"{s}." for s in sentences}
     assert set(recorded["approved"]) == {"lettucedetect", *checkers.MODELS}
     assert all(len(said) == len(asked) for said in recorded["approved"].values())
+
+
+def test_a_test_changes_one_record_and_nothing_else(graph):
+    for text in (REPORT, checkers.SHOP_REPORT):
+        plan = mutate.plan(graph, text)
+        before = plan.records.split("\n\n")
+        for test in plan.tests:
+            after = test.records.split("\n\n")
+            assert len(after) == len(before)
+            assert sum(a != b for a, b in zip(before, after, strict=True)) == 1, test.change
+
+
+def test_a_moment_that_another_record_still_tells_is_not_moved(graph):
+    """The setting that update 15 changed was updated in the same minute."""
+    made = [t.change for t in mutate.plan(graph, "Update 15 was merged at 20:00 UTC.").tests]
+    assert not made
