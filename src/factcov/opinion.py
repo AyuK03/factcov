@@ -144,18 +144,6 @@ def doubt(graph: Subgraph, finding: Finding) -> str | None:
     return None
 
 
-def _stated(change: mutate.Change, sentence: str, graph: Subgraph) -> bool:
-    if not change.breaks(sentence, [change.node]):
-        return False
-    if change.moved:
-        return True
-    old = change.old
-    names = [old]
-    if old in {n.id for n in graph.nodes}:
-        names += [v for k in ("name", "title") if (v := graph.node(old).props.get(k))]
-    return mutate._has(sentence, names)
-
-
 def second_opinion(
     graph: Subgraph, report: str, ask: Callable[[list[str]], list[bool]]
 ) -> Iterator[Opinion]:
@@ -175,7 +163,8 @@ def second_opinion(
         tests[i] = [
             (c, mutate.question(c.graph, shown, report, f))
             for c in mutate.changes(graph, [node.id])
-            if _stated(c, f.sentence, graph)
+            # Only a fact that the sentence states: now it has to be in doubt.
+            if c.breaks(f.sentence, [node]) and doubt(c.graph, f)
         ]
         if tests[i]:
             waiting.append((i, mutate.question(graph, shown, report, f)))

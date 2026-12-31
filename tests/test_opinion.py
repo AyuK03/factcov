@@ -117,6 +117,22 @@ def test_an_approval_that_survives_a_change_does_not_count():
     assert not said.approved
 
 
+def test_a_time_that_the_sentence_does_not_state_is_not_changed():
+    # It ended on the day it began, and the sentence is about the beginning.
+    times = {"occurred_at": "2026-05-01T08:00:00Z", "resolved_at": "2026-05-01T09:00:00Z"}
+    node = incident(7, title="Slow", **times)
+    asked = []
+
+    def ask(questions):
+        asked.append([json.loads(q)["records"] for q in questions])
+        return ["occurred_at: 2026-05-01" in records for records in asked[-1]]
+
+    report = "Incident 7, a nuisance, was reported on May 1, 2026."
+    [said] = opinion.second_opinion(Subgraph([node]), report, ask)
+    assert said.approved
+    assert len(asked[1]) == 1
+
+
 def test_a_model_that_says_no_is_not_asked_again():
     [said], asked = opinions(lambda q: False)
     assert not said.approved
