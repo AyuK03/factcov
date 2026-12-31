@@ -27,7 +27,7 @@ FactCov does one thing: it shows which parts of an AI-written incident report th
 
 - `factcov test-checker` changes one record at a time and shows which changes a fact checker misses.
 - The rules prove more true sentences, still without an AI model inside. A second opinion by a model was built and dropped (D-084). This version is locked before any label of milestone 3 is opened, and is scored in a row of its own.
-- On the live page, a visitor changes a fact and sees who notices.
+- On the live page, a visitor changes a fact and sees who notices (D-085).
 
 ## Not planned
 

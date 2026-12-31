@@ -93,6 +93,33 @@ for (const width of [1280, 375]) {
   await link("Put back the link: payment page reads time to pay").click(); // the picture undoes it too
   await says("back, and so is the result");
 
+  // Change a fact: the sentence loses its proof here, and each checker's recorded answer is shown.
+  const rows = page.locator("#checkers tr");
+  assert.equal(await rows.count(), 5);
+  assert.equal(await page.locator("#true-report .report-yes").count(), 5, "the report must start out true");
+  const buttons = page.locator("#changes button");
+  for (const button of await buttons.all()) {
+    await button.click();
+    await page.locator("#ours", { hasText: /FactCov, just now in your browser: (contradicted|not on record|partly proved|not checked)/ }).waitFor();
+    assert.equal(await page.locator("#changes [aria-pressed=true]").count(), 1);
+    assert.equal(await page.locator("#true-report .hit").count(), 1);
+    assert.equal(await page.locator("#true-report > span:not(.hit) > .report-no").count(), 0, "only one sentence becomes untrue");
+    for (const cell of await rows.locator("td:nth-child(2)").allTextContents()) assert.match(cell, /^(Noticed|Missed it|Rejected the true one too)$/);
+  }
+  assert.match(await page.locator("#ours").textContent(), /Of the five checks below, \d noticed\.$/);
+  await buttons.last().click(); // a second press puts the fact back
+  assert.equal(await page.locator("#changes [aria-pressed=true], #true-report .hit").count(), 0);
+  assert.equal(await page.locator("#true-report .report-yes").count(), 5);
+  await buttons.last().click();
+  await page.locator("#ours", { hasText: "just now in your browser" }).waitFor();
+  assert.match(await buttons.first().textContent(), /Outage 7 started2026-11-27 → 2026-11-24$/);
+  assert.match(await buttons.nth(1).textContent(), /Outage 7 started18:00 UTC → 17:23 UTC$/);
+  await page.locator("#h-true").evaluate((h) => new Promise((done) => setTimeout(() => done(h), 600)));
+  assert.ok(await page.locator("#ours").evaluate((e) => e.getBoundingClientRect().top < innerHeight), "the result must be in view");
+  for (const table of await page.locator(".scroll").all())
+    assert.ok(await table.evaluate((t) => t.scrollWidth <= t.clientWidth), "a table must not hide a column");
+  assert.equal(await page.locator("#percent").textContent(), score, "the report above stays as it was");
+
   // A sentence that is wrong either way still says that its result changed.
   await sentence("30 minutes").click();
   await link("Remove the link: Outage 7 resolved by Update 15").click();
@@ -171,6 +198,19 @@ for (const width of [1280, 375]) {
   await paste("@bob wrote pr-8.");
   await says("Checked in your browser");
   assert.deepEqual(await colours("@bob"), ["yes: @bob wrote pr-8."], "the last repository is still there");
+  // A fact changed while the checker loads is checked later, and the sample is still compared.
+  await page.route("**/engine/factcov.zip", async (route) => { await new Promise((r) => setTimeout(r, 1500)); await route.continue(); }, { times: 1 });
+  await page.reload();
+  await page.locator("#changes button").first().click();
+  await page.locator("#ours", { hasText: "still loading" }).waitFor();
+  assert.equal(await page.locator("#true-report .hit .report-yes").count(), 0, "not proved until it is checked");
+  await page.locator("#ours", { hasText: "just now in your browser" }).waitFor({ timeout: 40_000 });
+  await says("the same result as the command-line tool");
+  // The report above does not need the new part.
+  await page.route("**/facts.json", (route) => route.fulfill({ status: 200, body: "broken" }), { times: 1 });
+  await page.reload();
+  await says("the same result as the command-line tool");
+  assert.ok(await page.locator("#change").isHidden());
   // What is typed while the checker loads is kept, and the sample's own message does not appear.
   await page.route("**/engine/factcov.zip", async (route) => { await new Promise((r) => setTimeout(r, 1500)); await route.continue(); }, { times: 1 });
   await page.reload();

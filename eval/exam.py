@@ -5,8 +5,9 @@
     uv run python -m eval.exam ask     # FactCov, and a local model at once and thinking first
     uv run python -m eval.exam table   # the table in README.md
 
-Each version of the checker gets an exam of its own (ROUND): it was fixed (committed) before
-`write`, and the sentences were labelled in examN_labels.json before `ask`. The first exam
+Each version of the checker gets an exam of its own (ROUND): it was committed before any
+report was opened, though `write` had started by then, and the sentences were labelled in
+examN_labels.json before `ask`. The first exam
 showed which words were missing, so only the second one counts for the version after it.
 Needs Ollama (OLLAMA_HOST).
 """

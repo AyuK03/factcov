@@ -4,9 +4,11 @@ reports about invented incidents.
     uv run python -m eval.checkers write                              # once: the reports
     uv run python -m eval.checkers ask --lettuce ../tools/lettucedetect  # every checker
     uv run python -m eval.checkers table                              # the table in README.md
+    uv run python -m eval.checkers shop --lettuce ../tools/lettucedetect # for the live page
 
 One sentence is drawn for each incident and one change for each sentence, and every checker gets the
-same ones. Needs Ollama (OLLAMA_HOST) for `write` and `ask`.
+same ones. `shop` asks about every change of one short report, for a visitor to choose from. Needs
+Ollama (OLLAMA_HOST) for `write`, `ask` and `shop`.
 """
 
 import argparse
@@ -24,11 +26,13 @@ from eval.proof.__main__ import SETS, STYLE, WRITER, load, save
 from eval.proof.score import share
 from factcov import mutate
 from factcov.answer import generate
+from factcov.cypher import SAMPLE_RECORDS, open_fixture, read_store
 from factcov.explorer import _subgraph
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "eval" / "results" / "checker_reports.json"
 RESULTS = ROOT / "eval" / "results" / "checkers.json"
+SHOP = ROOT / "eval" / "results" / "shop_checkers.json"
 README = ROOT / "README.md"
 START, END = "<!-- checkers:start -->", "<!-- checkers:end -->"
 SEED, COUNT = 6, 40
@@ -44,6 +48,14 @@ SERVICES = [
     "Direct Debits",
     "Business Login",
 ]
+# True in every word, and written before any checker read it.
+SHOP_REPORT = (
+    "Outage 7 affected the payment page and started at 18:00 UTC on 27 November 2026. "
+    "Update 12, written by Maya, cut the time to pay from 10 minutes to 1 minute. "
+    "Update 15 was merged at 20:00 UTC and resolved Outage 7. "
+    "Rule 3 says the time to pay must be at least 10 minutes. "
+    "Outage 8 is still open."
+)
 TITLES = (
     "{} not responding",
     "Delays in {}",
@@ -123,12 +135,28 @@ def cases() -> tuple[list[dict[str, Any]], dict[str, int]]:
     return list(drawn.values()), count
 
 
-def ask(lettuce: Path) -> None:
-    drawn, count = cases()
-    reports = [item["report"] for item in load(REPORTS)]
+def shop_cases() -> list[dict[str, Any]]:
+    """Every change that the tool makes to the records behind the live page's true report."""
+    db = open_fixture(SAMPLE_RECORDS)
+    plan = mutate.plan(read_store(db), SHOP_REPORT)
+    db.close()
+    return [
+        {
+            "report": 0,
+            "sentence": plan.sentences[test.sentence],
+            "meant": plan.meant[test.sentence],
+            "change": test.change,
+            "before": plan.records,
+            "after": test.records,
+        }
+        for test in plan.tests
+    ]
+
+
+def ask(lettuce: Path, drawn: list[dict[str, Any]], reports: list[str], out: Path, **more) -> None:
     said, seconds = {}, {}
     keep = [{k: c[k] for k in ("report", "sentence", "change")} for c in drawn]
-    print(count, len(drawn), "sentences drawn", flush=True)
+    print(len(drawn), "changes", flush=True)
     for name, model in {"lettucedetect": (), **MODELS}.items():
         questions = [
             {
@@ -154,7 +182,7 @@ def ask(lettuce: Path) -> None:
         said[name] = [list(pair) for pair in zip(yes[: len(drawn)], yes[len(drawn) :], strict=True)]
         noticed = sum(a and not b for a, b in said[name])
         print(f"{name}: {noticed} of {sum(a for a, _ in said[name])}", flush=True)
-        save(RESULTS, {"counts": count, "seconds": seconds, "cases": keep, "approved": said})
+        save(out, {**more, "seconds": seconds, "cases": keep, "approved": said})
 
 
 def table() -> str:
@@ -185,13 +213,17 @@ def table() -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("step", choices=("write", "ask", "table"))
+    parser.add_argument("step", choices=("write", "ask", "table", "shop"))
     parser.add_argument("--lettuce", type=Path, help="the folder of the LettuceDetect model")
     args = parser.parse_args()
     if args.step == "write":
         write()
     elif args.step == "ask":
-        ask(args.lettuce)
+        drawn, count = cases()
+        reports = [item["report"] for item in load(REPORTS)]
+        ask(args.lettuce, drawn, reports, RESULTS, counts=count)
+    elif args.step == "shop":
+        ask(args.lettuce, shop_cases(), [SHOP_REPORT], SHOP, text=SHOP_REPORT)
     else:
         text = README.read_text(encoding="utf-8")
         before, after = text.split(START)[0], text.split(END)[1]
