@@ -1,7 +1,8 @@
 """The factcov command. `check` is the one to use; the others prepare its records or belong to the
 earlier experiment (docs/earlier-experiment.md).
 
-Exit codes: 0 done; 1 the text has an unsupported or contradicted sentence; 2 the command could
+Exit codes: 0 done; 1 the text has an unsupported or contradicted sentence, or a tested checker
+missed a changed record or approved nothing; 2 the command could
 not run (wrong usage, a missing file or store, no model, or not implemented yet).
 """
 
@@ -15,10 +16,11 @@ from pathlib import Path
 
 import relate
 
-from factcov import adapters, doctor, explorer, github, view
+from factcov import adapters, doctor, explorer, github, mutate, view
 from factcov.answer import AnswererUnavailable, ollama_answer, stub_answer
 from factcov.compiler import FORMAT, compile_question
 from factcov.cypher import SAMPLE_RECORDS, open_fixture, read_store
+from factcov.graph import Subgraph
 from factcov.search import search_for
 from factcov.verifier import Verdict, Verifier, verify
 
@@ -110,8 +112,8 @@ LABELS = {
 SAMPLE = files("factcov").joinpath("sample_report.md")
 
 
-def _check(args: argparse.Namespace) -> int:
-    """Check a report against every record of a store."""
+def _read(args: argparse.Namespace) -> tuple[str, Subgraph]:
+    """The report and every record of the store."""
     if args.report is None and args.store != "sample":
         raise ValueError("name the report to check, or - to read it from standard input")
     if args.report is None:
@@ -120,9 +122,14 @@ def _check(args: argparse.Namespace) -> int:
         text = sys.stdin.read() if args.report == "-" else Path(args.report).read_text("utf-8")
     db = open_source(args.store)
     try:
-        records = read_store(db)
+        return text, read_store(db)
     finally:
         db.close()
+
+
+def _check(args: argparse.Namespace) -> int:
+    """Check a report against every record of a store."""
+    text, records = _read(args)
     with Verifier.of_records(records) as checker:
         report = checker.verify(text)
     if not report.findings:
@@ -138,6 +145,39 @@ def _check(args: argparse.Namespace) -> int:
             print(f'{"":<15}"{words}" was read as {record}')
     print(f"\nRecords prove {report.coverage:.0%} of the words that carry meaning.")
     return 0 if report.ok else 1
+
+
+def _test_checker(args: argparse.Namespace) -> int:
+    """Change one record at a time under the proved sentences, and see what a checker notices."""
+    text, records = _read(args)
+    plan = mutate.plan(records, text)
+    if not plan.tests:
+        raise ValueError(
+            f"no sentence can be tested: the rules prove {len(plan.proved)} of "
+            f"{len(plan.sentences)}, and none of those states a fact to change"
+        )
+    said = mutate.ask(args.checker, plan.questions())
+    approved = {i for i, yes in zip(plan.proved, said, strict=False) if yes}
+    # Rejecting a changed record says nothing if the checker rejected the true sentence too.
+    tested = [
+        (t, yes)
+        for t, yes in zip(plan.tests, said[len(plan.proved) :], strict=True)
+        if t.sentence in approved
+    ]
+    for test, yes in tested:
+        if yes:
+            print(f"still approved  {plan.sentences[test.sentence]}\n{'':<16}{test.change}")
+    print(
+        f"\nThe rules prove {len(plan.proved)} of {len(plan.sentences)} sentences; "
+        "only those can be tested."
+    )
+    score = f"It approved {len(approved)} of the {len(plan.proved)} proved sentences"
+    if not tested:
+        print(f"{score}, so nothing was tested.")
+        return 1
+    noticed = sum(not yes for _, yes in tested)
+    print(f"{score}, and noticed {noticed} of {len(tested)} changed records.")
+    return 0 if noticed == len(tested) else 1
 
 
 def _graph(args: argparse.Namespace) -> int:
@@ -182,6 +222,19 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--store", default="sample", help="a Relate store; default: the sample records")
     p.add_argument("--json", action="store_true", help="print the result as JSON")
     p.set_defaults(run=_check)
+
+    p = commands.add_parser(
+        "test-checker", help="change one record at a time and see whether a fact checker notices"
+    )
+    p.add_argument("report", nargs="?", help="a text file, or - for standard input")
+    p.add_argument("--store", default="sample", help="a Relate store; default: the sample records")
+    p.add_argument(
+        "--checker",
+        required=True,
+        help="a command that reads JSON lines (records, report, sentence, meant) and prints "
+        '"supported" or "not supported", one line each',
+    )
+    p.set_defaults(run=_test_checker)
 
     p = commands.add_parser("compile", help="compile a question into a prompt")
     p.add_argument("question")

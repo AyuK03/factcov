@@ -12,7 +12,7 @@ Built by Ayushi and Harshit Kandpal.
 
 Teams let AI write incident reports, and the reports can contain invented facts. In [a study at Google](https://www.usenix.org/system/files/soups2025-kramer.pdf), 18 analysts reviewed summaries of 50 real security incidents and noted factual errors in 42% of the comparisons that involved AI-only summaries. The engineer who signs the report has to find them.
 
-A second AI can check the first, but its verdict can be wrong too. FactCov uses fixed rules instead, and shows what it could not check.
+A second AI can check the first, but its verdict can be wrong too: [we measured how often](#test-an-ai-fact-checker) a checker misses a changed fact. FactCov uses fixed rules instead, and shows what it could not check.
 
 ## What it does
 
@@ -66,6 +66,40 @@ factcov check report.md --store repo.rl    # exit code 1 if a sentence is contra
 - `--store` also takes any [Relate](https://github.com/relatedb/relate) store or folder of Markdown notes that follows the [data guide](docs/DATA_GUIDE.md).
 - `--json` prints the result for another program. `-` reads the report from standard input.
 - **In an AI app:** `factcov-mcp` offers the same check as one MCP tool, `check_report`. Copy [mcp_config.example.json](mcp_config.example.json) into the app's settings, and set `FACTCOV_STORE` to use your own records.
+
+## Test an AI fact checker
+
+An AI that approves a report may not have compared it with the records. `test-checker` finds out: it changes **one record**, so that a sentence the checker just approved is no longer true, and asks again. Software teams test their tests in the same way, by breaking the code on purpose (mutation testing).
+
+```bash
+export OLLAMA_HOST=127.0.0.1:11434
+uv run factcov test-checker report.md --store repo.rl --checker "python examples/ollama_checker.py qwen3:8b"
+```
+
+It lists each change that went unnoticed. It exits with 1 if there is one, or if the checker approved nothing. Any program can be the checker: it reads one JSON line a question, and prints `supported` or `not supported`. [The example](examples/ollama_checker.py) is short enough to copy.
+
+**Result on AI-written reports about invented incidents.** Every checker got the same sentences, each from another incident and with one changed record:
+
+<!-- checkers:start -->
+| Checker | True sentences approved | Changed records noticed | Seconds an answer |
+| --- | --- | --- | --- |
+| lettucedetect | 39 of 50 | 18 of 39 (32% to 61%) | 0.2 |
+| granite4:micro | 50 of 50 | 17 of 50 (22% to 48%) | 0.4 |
+| qwen2.5:3b | 49 of 50 | 20 of 49 (28% to 55%) | 0.4 |
+| qwen3:8b | 50 of 50 | 28 of 50 (42% to 69%) | 1.0 |
+| qwen3:8b, thinking first | 50 of 50 | 50 of 50 (93% to 100%) | 22.4 |
+
+**The same model, on the same 50 sentences, noticed 28 changes when it answered at once and 50 when it could think first.**
+<!-- checkers:end -->
+
+- The range is the 95% interval.
+- FactCov is not in the table. Its rules choose the changes, so it would score full marks by design.
+- Only sentences that the rules prove can be tested: 75 of the 578 sentences in these reports. They are the simply worded ones.
+- It shows whether a checker sees a changed fact. It does not show whether a checker sees an invented cause.
+- A fair change makes the sentence untrue. An automated reviewer found unfair ones in earlier versions, such as a moved date that the sentence never gave. Those kinds are now left out, and every change behind this table was read one by one. There may be others, so read what the command prints before you blame a checker.
+- `granite4:micro` also wrote the reports. LettuceDetect reads the whole report; the other models see one sentence and what "this incident" means.
+
+Changing the evidence to test a fact checker is not a new idea: see [VitaminC](https://arxiv.org/abs/2103.08541), a fixed set of examples from Wikipedia, and [Can We Trust the Judges?](https://arxiv.org/abs/2609.15561), which changes the answer instead. What FactCov adds is a command that does it with your own records, report and checker.
 
 ## How well does it work?
 
@@ -135,7 +169,8 @@ uv sync && uv run pytest
 | --- | --- |
 | `src/factcov/` | The checker (`verifier.py`), the command, the MCP server and the GitHub reader |
 | `site/` | The live page, which runs the same Python in your browser |
-| `eval/` | The regression sentences, and the earlier experiment |
+| `examples/` | A fact checker to test, for local models |
+| `eval/` | The regression sentences, the test of AI checkers, and the earlier experiment |
 | `data/` | Invented engineering records, and Relate's documentation as a graph |
 | `docs/` | [Design](docs/ARCHITECTURE.md), [plan](docs/PLAN.md), [decisions](docs/DECISIONS.md), [data guide](docs/DATA_GUIDE.md), [lessons](docs/LESSONS.md), [tested Relate syntax](docs/relate-dialect-findings.md) |
 
