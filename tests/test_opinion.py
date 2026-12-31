@@ -1,10 +1,13 @@
 """The second opinion: which sentences a model is asked about, and which of its approvals count."""
 
 import json
+import shlex
+import sys
 
 import pytest
 
 from factcov import opinion
+from factcov.cli import main
 from factcov.graph import Edge, Node, Subgraph
 from factcov.verifier import Verdict, Verifier
 
@@ -127,3 +130,24 @@ def test_nobody_is_asked_about_proved_or_doubtful_sentences():
     )
     assert asked == []
     assert [(o.sentence, o.approved) for o in said] == [(1, False)]
+
+
+def test_the_command_shows_an_opinion_and_still_says_not_proved(tmp_path, capsys):
+    report = tmp_path / "report.md"
+    # The sample outage 7 began on 27 November 2026.
+    report.write_text("Outage 7, a nuisance, was first seen on 27 November 2026.")
+    body = (
+        "import json, sys\n"
+        "for line in sys.stdin:\n"
+        "    seen = 'occurred_at: 2026-11-27' in json.loads(line)['records']\n"
+        "    print('supported' if seen else 'not supported')\n"
+    )
+    command = shlex.join([sys.executable, "-c", body])
+    code = main(["check", str(report), "--second-opinion", command])
+    said = capsys.readouterr().out
+    assert "AI opinion: supported (approved, and taken back for 1 of 1 changed facts)" in said
+    assert not said.startswith("proved")
+    assert main(["check", str(report), "--json", "--second-opinion", command]) == code
+    [sentence] = json.loads(capsys.readouterr().out)["sentences"]
+    assert sentence["ai_opinion"]["approved"]
+    assert sentence["verdict"] != "supported"
