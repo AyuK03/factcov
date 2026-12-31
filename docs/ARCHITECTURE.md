@@ -46,6 +46,24 @@ flowchart TD
 
 Negated sentences, questions and suppositions are never proved. They are UNDETERMINED.
 
+## Testing other checkers
+
+`mutate.py` tests a fact checker by changing the records under it:
+
+1. The rules above find the sentences of a report that the records prove.
+2. For each record such a sentence uses, one fact is changed at a time: a day, a time, a severity, status, tier or author, the limit of a rule, or the record that a link leads to.
+3. The rules check the report again. A change that ends the proof of a sentence becomes a test of that sentence.
+4. The checker answers for the original records and for the changed ones. Only sentences it approved at first count.
+
+A checker must never be blamed for approving a sentence that is still true, so many changes are left out:
+
+- A day or a time is moved only under a sentence that gives it, and not if another record behind the sentence has the same one. "PR 9 fixed incident 5" stays true whenever PR 9 was merged.
+- A link or a value is left alone if a text tells it too, such as the title "Fix #5" or "SEV-1: payments down".
+- A status changes only between open and over, not if a fix is linked and not under a sentence such as "was open". A record that is opened again loses its end time.
+- The limit of a rule becomes looser. After a stricter one, "at least 10 minutes" would still follow.
+
+These cases came from reading the changes and from two rounds of automated review, and each is a test in `tests/test_mutate.py`. More may exist: read the changes that `test-checker` prints before you blame a checker.
+
 ## Where it runs
 
 ```mermaid

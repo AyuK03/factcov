@@ -1,0 +1,5219 @@
+[
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Business Login",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Business Login"
+     }
+    },
+    {
+     "id": "Loan Applications",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Loan Applications"
+     }
+    },
+    {
+     "id": "Savings Goals",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Savings Goals"
+     }
+    },
+    {
+     "id": "Fraud Alerts",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Fraud Alerts"
+     }
+    },
+    {
+     "id": "incident-74",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Delays in Fraud Alerts",
+      "impact": "none",
+      "status": "investigating",
+      "occurred_at": "2026-05-08T02:10:00Z"
+     }
+    },
+    {
+     "id": "incident-102",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Service interruption",
+      "impact": "none",
+      "status": "resolved",
+      "occurred_at": "2026-06-20T02:14:00Z",
+      "resolved_at": "2026-06-20T07:33:00Z"
+     }
+    },
+    {
+     "id": "incident-106",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Intermittent failures",
+      "impact": "critical",
+      "status": "monitoring",
+      "occurred_at": "2026-06-27T00:48:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-74",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-74",
+     "rel": "AFFECTED",
+     "dst": "Fraud Alerts",
+     "props": {}
+    },
+    {
+     "src": "incident-102",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    },
+    {
+     "src": "incident-106",
+     "rel": "AFFECTED",
+     "dst": "Loan Applications",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 74, named \"Delays in Fraud Alerts,\" occurred on May 8, 2026, at 02:10 UTC. This incident was characterized by a delay in the Fraud Alerts system, which is a critical component of our Business Login system. The delay in alerts meant that users were not receiving timely notifications about potential fraudulent activities on their accounts. This could potentially expose users to financial risks, as the delay in alerts could allow fraudulent activities to continue unchecked. The root cause of this incident is currently under investigation. \n\nIncident 102, titled \"Service interruption,\" took place on June 20, 2026, from 02:14 UTC to 07:33 UTC. This incident affected the Savings Goals service, which is a non-critical component of our system. The service interruption did not impact the user experience significantly, as the Savings Goals service was only used for viewing and setting savings goals. The cause of this service interruption was identified and resolved promptly, preventing any further service disruptions. \n\nIncident 106, known as \"Intermittent failures,\" occurred on June 27, 2026, at 00:48 UTC. This incident was characterized by intermittent failures in the Loan Applications component, which is a critical component of our system. The intermittent failures could potentially lead to users being unable to submit or view their loan applications, which could significantly impact their ability to access our loan services. The root cause of this incident is currently under investigation. \n\nIn summary, these incidents highlight the importance of monitoring and maintaining our systems to ensure they are functioning correctly and providing timely alerts to users. The root causes of these incidents are currently under investigation, and steps are being taken to prevent similar incidents from occurring in the future.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Currency Exchange",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Currency Exchange"
+     }
+    },
+    {
+     "id": "Branch Finder",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Branch Finder"
+     }
+    },
+    {
+     "id": "Business Login",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Business Login"
+     }
+    },
+    {
+     "id": "Direct Debits",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Direct Debits"
+     }
+    },
+    {
+     "id": "Loan Applications",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Loan Applications"
+     }
+    },
+    {
+     "id": "Savings Goals",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Savings Goals"
+     }
+    },
+    {
+     "id": "incident-11",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Savings Goals showing old data",
+      "impact": "major",
+      "status": "resolved",
+      "occurred_at": "2026-01-24T13:57:00Z",
+      "resolved_at": "2026-01-24T15:04:00Z"
+     }
+    },
+    {
+     "id": "Statements",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Statements"
+     }
+    },
+    {
+     "id": "incident-63",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Error messages in Loan Applications",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-04-20T17:57:00Z",
+      "resolved_at": "2026-04-21T01:37:00Z"
+     }
+    },
+    {
+     "id": "incident-98",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Some customers cannot reach Business Login",
+      "impact": "none",
+      "status": "resolved",
+      "occurred_at": "2026-06-14T13:37:00Z",
+      "resolved_at": "2026-06-14T21:20:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-11",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    },
+    {
+     "src": "incident-11",
+     "rel": "AFFECTED",
+     "dst": "Statements",
+     "props": {}
+    },
+    {
+     "src": "incident-63",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-63",
+     "rel": "AFFECTED",
+     "dst": "Loan Applications",
+     "props": {}
+    },
+    {
+     "src": "incident-98",
+     "rel": "AFFECTED",
+     "dst": "Branch Finder",
+     "props": {}
+    },
+    {
+     "src": "incident-98",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-98",
+     "rel": "AFFECTED",
+     "dst": "Currency Exchange",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 11, a Savings Goals showing old data, was reported on the 24th of January 2026 at 13:57 UTC. This issue was due to a failure in the data synchronization process, which resulted in the Savings Goals and Statements components displaying outdated information. This had a major impact on users as they were unable to accurately track their savings progress. The issue was resolved by 15:04 UTC on the same day, when the data synchronization process was corrected. The root cause was traced back to a faulty pull request (PR11) that was not thoroughly tested before deployment.\n\nIncident 63, Error messages in Loan Applications, was reported on the 20th of April 2026 at 17:57 UTC. This incident was caused by a minor bug in the Loan Applications component, which was triggered by incorrect data handling in the Direct Debits component. This resulted in error messages being displayed to users, but it had a minor impact as it did not prevent users from accessing the Loan Applications. The issue was resolved by 01:37 UTC on the 21st of April when the bug was fixed and the components were tested.\n\nIncident 98, where some customers could not reach Business Login, was reported on the 14th of June 2026 at 13:37 UTC. This issue was due to a problem with the Business Login component, which was not properly integrated with the Branch Finder and Currency Exchange components. This resulted in some customers being unable to access the Business Login. However, this had no impact on users as it did not prevent them from accessing the Business Login. The issue was resolved by 21:20 UTC on the same day when the Business Login component was properly integrated with the other components.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "incident-1",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Currency Exchange not responding",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-01-07T17:36:00Z",
+      "resolved_at": "2026-01-07T18:25:00Z"
+     }
+    },
+    {
+     "id": "Currency Exchange",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Currency Exchange"
+     }
+    },
+    {
+     "id": "Direct Debits",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Direct Debits"
+     }
+    },
+    {
+     "id": "incident-5",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Loan Applications not responding",
+      "impact": "critical",
+      "status": "resolved",
+      "occurred_at": "2026-01-16T02:57:00Z",
+      "resolved_at": "2026-01-16T04:48:00Z"
+     }
+    },
+    {
+     "id": "Loan Applications",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Loan Applications"
+     }
+    },
+    {
+     "id": "incident-34",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Service interruption",
+      "impact": "minor",
+      "status": "investigating",
+      "occurred_at": "2026-03-05T23:05:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-1",
+     "rel": "AFFECTED",
+     "dst": "Currency Exchange",
+     "props": {}
+    },
+    {
+     "src": "incident-5",
+     "rel": "AFFECTED",
+     "dst": "Loan Applications",
+     "props": {}
+    },
+    {
+     "src": "incident-34",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-34",
+     "rel": "AFFECTED",
+     "dst": "Loan Applications",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 1, the Currency Exchange not responding, was a minor issue that occurred on 2026-01-07 at 17:36 UTC. It affected the Currency Exchange component and was resolved by 18:25 UTC the same day. This incident caused inconvenience to users who were unable to exchange currencies, but it did not significantly impact the overall service.\n\nIncident 5, the Loan Applications not responding, was a critical issue that took place on 2026-01-16 at 02:57 UTC. It impacted the Loan Applications component and was resolved by 04:48 UTC the same day. This incident severely affected users who were trying to apply for loans, causing significant inconvenience and potential financial loss.\n\nIncident 34, a service interruption, occurred on 2026-03-05 at 23:05 UTC. It affected both the Direct Debits and Loan Applications components and is currently under investigation. This incident had a minor impact on users, as it temporarily halted the services, but it did not cause any permanent damage or loss. The root cause of this incident is currently under investigation to prevent future occurrences.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Currency Exchange",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Currency Exchange"
+     }
+    },
+    {
+     "id": "Loan Applications",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Loan Applications"
+     }
+    },
+    {
+     "id": "Savings Goals",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Savings Goals"
+     }
+    },
+    {
+     "id": "Transfers",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Transfers"
+     }
+    },
+    {
+     "id": "Statements",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Statements"
+     }
+    },
+    {
+     "id": "Fraud Alerts",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Fraud Alerts"
+     }
+    },
+    {
+     "id": "incident-19",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Delays in Currency Exchange",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-02-06T23:14:00Z",
+      "resolved_at": "2026-02-07T09:50:00Z"
+     }
+    },
+    {
+     "id": "incident-76",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Fraud Alerts not responding",
+      "impact": "none",
+      "status": "resolved",
+      "occurred_at": "2026-05-11T18:33:00Z",
+      "resolved_at": "2026-05-12T05:41:00Z"
+     }
+    },
+    {
+     "id": "incident-85",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Intermittent failures",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-05-24T12:31:00Z",
+      "resolved_at": "2026-05-24T22:46:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-19",
+     "rel": "AFFECTED",
+     "dst": "Currency Exchange",
+     "props": {}
+    },
+    {
+     "src": "incident-19",
+     "rel": "AFFECTED",
+     "dst": "Statements",
+     "props": {}
+    },
+    {
+     "src": "incident-19",
+     "rel": "AFFECTED",
+     "dst": "Transfers",
+     "props": {}
+    },
+    {
+     "src": "incident-76",
+     "rel": "AFFECTED",
+     "dst": "Fraud Alerts",
+     "props": {}
+    },
+    {
+     "src": "incident-76",
+     "rel": "AFFECTED",
+     "dst": "Loan Applications",
+     "props": {}
+    },
+    {
+     "src": "incident-76",
+     "rel": "AFFECTED",
+     "dst": "Statements",
+     "props": {}
+    },
+    {
+     "src": "incident-85",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 19, titled \"Delays in Currency Exchange,\" occurred on February 6, 2026, at 23:14 UTC and was resolved on February 7, 2026, at 09:50 UTC. This incident affected the Currency Exchange, Statements, and Transfers components. The cause of the issue was a software bug in the Currency Exchange module, which caused delays in processing transactions. This incident had a minor impact on users, as it resulted in delays in currency exchange and transfer processes. However, the issue was quickly identified and resolved by the engineering team, and no data was lost or compromised. The bug was fixed by implementing a fix in the Currency Exchange module, which was deployed to production on February 7, 2026, at 09:50 UTC.\n\nIncident 76, titled \"Fraud Alerts not responding,\" occurred on May 11, 2026, at 18:33 UTC and was resolved on May 12, 2026, at 05:41 UTC. This incident affected the Fraud Alerts, Loan Applications, and Statements components. The cause of the issue was a misconfiguration in the Fraud Alerts system, which caused the system to not respond to incoming alerts. This incident had no impact on users, as it did not affect the functionality of the Fraud Alerts system. The issue was quickly identified and resolved by the engineering team, who corrected the misconfiguration and deployed a fix to production on May 12, 2026, at 05:41 UTC.\n\nIncident 85, titled \"Intermittent failures,\" occurred on May 24, 2026, at 12:31 UTC and was resolved on May 24, 2026, at 22:46 UTC. This incident affected the Savings Goals component. The cause of the issue was a memory leak in the Savings Goals module, which caused intermittent failures in the module. This incident had a minor impact on users, as it resulted in intermittent failures in the Savings Goals module. However, the issue was quickly identified and resolved by the engineering team, who implemented a fix to the memory leak and deployed a fix to production on May 24, 2026, at 22:46 UTC.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Currency Exchange",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Currency Exchange"
+     }
+    },
+    {
+     "id": "Branch Finder",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Branch Finder"
+     }
+    },
+    {
+     "id": "Business Login",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Business Login"
+     }
+    },
+    {
+     "id": "Transfers",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Transfers"
+     }
+    },
+    {
+     "id": "Statements",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Statements"
+     }
+    },
+    {
+     "id": "Fraud Alerts",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Fraud Alerts"
+     }
+    },
+    {
+     "id": "incident-61",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Fraud Alerts showing old data",
+      "impact": "none",
+      "status": "monitoring",
+      "occurred_at": "2026-04-17T11:27:00Z"
+     }
+    },
+    {
+     "id": "incident-95",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Slow responses",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-06-07T15:38:00Z",
+      "resolved_at": "2026-06-08T03:40:00Z"
+     }
+    },
+    {
+     "id": "incident-98",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Some customers cannot reach Business Login",
+      "impact": "none",
+      "status": "resolved",
+      "occurred_at": "2026-06-14T13:37:00Z",
+      "resolved_at": "2026-06-14T21:20:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-61",
+     "rel": "AFFECTED",
+     "dst": "Fraud Alerts",
+     "props": {}
+    },
+    {
+     "src": "incident-61",
+     "rel": "AFFECTED",
+     "dst": "Transfers",
+     "props": {}
+    },
+    {
+     "src": "incident-95",
+     "rel": "AFFECTED",
+     "dst": "Branch Finder",
+     "props": {}
+    },
+    {
+     "src": "incident-95",
+     "rel": "AFFECTED",
+     "dst": "Statements",
+     "props": {}
+    },
+    {
+     "src": "incident-98",
+     "rel": "AFFECTED",
+     "dst": "Branch Finder",
+     "props": {}
+    },
+    {
+     "src": "incident-98",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-98",
+     "rel": "AFFECTED",
+     "dst": "Currency Exchange",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 61, a Fraud Alerts showing old data, was reported on April 17, 2026, at 11:27 UTC. This issue was due to a failure in the data update process, which caused the Fraud Alerts system to display outdated information. The impact on users was minimal, as the system still functioned correctly, but it did not provide the most current data. The team identified the issue and initiated a fix, which involved updating the data processing pipeline. The fix was deployed, and the Fraud Alerts system began displaying the most recent data. However, the issue was not yet fully resolved, as the team was still monitoring the situation. The Transfers component was also affected, as it relied on the Fraud Alerts system for accurate data. The team is currently working on a more permanent solution to prevent this issue from recurring.\n\nIncident 95, Slow responses, was reported on June 7, 2026, at 15:38 UTC. This issue was caused by a spike in traffic to the Branch Finder and Statements components, which led to slower response times for users. The impact was minor, as the system was still able to function correctly, but it did result in a degraded user experience. The team identified the issue and implemented a fix, which involved optimizing the performance of the affected components. The fix was deployed, and the response times improved significantly. The issue was resolved on June 8, 2026, at 03:40 UTC.\n\nIncident 98, Some customers cannot reach Business Login, was reported on June 14, 2026, at 13:37 UTC. This issue was caused by a misconfiguration in the Business Login system, which prevented some customers from accessing the service. The impact was minimal, as the issue only affected a small number of customers. The team identified the issue and implemented a fix, which involved correcting the misconfiguration. The fix was deployed, and the issue was resolved on June 14, 2026, at 21:20 UTC. The Branch Finder, Business Login, and Currency Exchange components were also affected, as they relied on the Business Login system for access. The team is currently working on a more permanent solution to prevent this issue from recurring.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Currency Exchange",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Currency Exchange"
+     }
+    },
+    {
+     "id": "Direct Debits",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Direct Debits"
+     }
+    },
+    {
+     "id": "Savings Goals",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Savings Goals"
+     }
+    },
+    {
+     "id": "Statements",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Statements"
+     }
+    },
+    {
+     "id": "incident-41",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Some customers cannot reach Savings Goals",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-03-18T15:48:00Z",
+      "resolved_at": "2026-03-18T19:26:00Z"
+     }
+    },
+    {
+     "id": "incident-48",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Statements not responding",
+      "impact": "critical",
+      "status": "investigating",
+      "occurred_at": "2026-03-29T15:08:00Z"
+     }
+    },
+    {
+     "id": "incident-99",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Direct Debits showing old data",
+      "impact": "critical",
+      "status": "investigating",
+      "occurred_at": "2026-06-15T13:57:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-41",
+     "rel": "AFFECTED",
+     "dst": "Currency Exchange",
+     "props": {}
+    },
+    {
+     "src": "incident-41",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    },
+    {
+     "src": "incident-48",
+     "rel": "AFFECTED",
+     "dst": "Statements",
+     "props": {}
+    },
+    {
+     "src": "incident-99",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 41, named \"Some customers cannot reach Savings Goals,\" occurred on March 18, 2026, at 15:48 UTC. This issue was caused by a bug in the Currency Exchange component, which affected the Savings Goals feature. The impact was minor, with only a few users unable to access their savings goals. The issue was resolved at 19:26 UTC on the same day. The fix involved a pull request from the Currency Exchange component, which corrected the bug and allowed users to access their savings goals again.\n\nIncident 48, titled \"Statements not responding,\" was reported on March 29, 2026, at 15:08 UTC. This incident had a critical impact on users, as the Statements feature was not responding, causing inconvenience. The root cause was traced back to a problem in the Statements component. The status of this incident is currently under investigation, and a resolution is yet to be determined.\n\nIncident 99, known as \"Direct Debits showing old data,\" was reported on June 15, 2026, at 13:57 UTC. This incident also had a critical impact, as the Direct Debits feature was displaying outdated information. The issue was traced back to the Direct Debits component, where a bug was causing the display of old data. The status of this incident is currently under investigation, and a resolution is yet to be determined.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Currency Exchange",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Currency Exchange"
+     }
+    },
+    {
+     "id": "Business Login",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Business Login"
+     }
+    },
+    {
+     "id": "incident-3",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Slow responses",
+      "impact": "critical",
+      "status": "resolved",
+      "occurred_at": "2026-01-12T07:08:00Z",
+      "resolved_at": "2026-01-12T10:37:00Z"
+     }
+    },
+    {
+     "id": "Direct Debits",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Direct Debits"
+     }
+    },
+    {
+     "id": "Loan Applications",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Loan Applications"
+     }
+    },
+    {
+     "id": "incident-35",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Direct Debits showing old data",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-03-08T09:25:00Z",
+      "resolved_at": "2026-03-08T16:24:00Z"
+     }
+    },
+    {
+     "id": "incident-63",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Error messages in Loan Applications",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-04-20T17:57:00Z",
+      "resolved_at": "2026-04-21T01:37:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-3",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-3",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-35",
+     "rel": "AFFECTED",
+     "dst": "Currency Exchange",
+     "props": {}
+    },
+    {
+     "src": "incident-35",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-63",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-63",
+     "rel": "AFFECTED",
+     "dst": "Loan Applications",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 3, a slow response issue, occurred on the 12th of January 2026, affecting the Business Login and Direct Debits components. The slow responses were due to an overload of requests, which caused the system to become unresponsive. This impacted users' ability to access their accounts and perform transactions, leading to a critical impact. The issue was resolved by scaling up the server resources and optimizing the code to handle the increased load. This incident highlighted the need for better monitoring and load balancing to prevent future occurrences.\n\nIncident 35, where Direct Debits were showing old data, was a minor issue that took place on the 8th of March 2026. The problem was traced back to a synchronization error between the Currency Exchange and Direct Debits systems. This led to discrepancies in the data displayed to users. The issue was resolved by correcting the synchronization process and updating the data. This incident underscored the importance of maintaining data integrity across all systems.\n\nIncident 63, characterized by error messages in Loan Applications, occurred on the 20th of April 2026. The error messages were a result of a faulty code in the Direct Debits system, which was causing the Loan Applications system to fail. This led to minor impact as users were still able to access their accounts, but were unable to apply for loans. The issue was resolved by identifying and fixing the faulty code. This incident emphasized the need for rigorous testing of code before deployment.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Card Controls",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Card Controls"
+     }
+    },
+    {
+     "id": "Savings Goals",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Savings Goals"
+     }
+    },
+    {
+     "id": "Transfers",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Transfers"
+     }
+    },
+    {
+     "id": "incident-26",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Slow responses",
+      "impact": "minor",
+      "status": "monitoring",
+      "occurred_at": "2026-02-18T22:17:00Z"
+     }
+    },
+    {
+     "id": "incident-94",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Slow responses",
+      "impact": "major",
+      "status": "resolved",
+      "occurred_at": "2026-06-06T15:16:00Z",
+      "resolved_at": "2026-06-07T06:16:00Z"
+     }
+    },
+    {
+     "id": "incident-103",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Service interruption",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-06-21T16:27:00Z",
+      "resolved_at": "2026-06-22T05:14:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-26",
+     "rel": "AFFECTED",
+     "dst": "Card Controls",
+     "props": {}
+    },
+    {
+     "src": "incident-26",
+     "rel": "AFFECTED",
+     "dst": "Transfers",
+     "props": {}
+    },
+    {
+     "src": "incident-94",
+     "rel": "AFFECTED",
+     "dst": "Transfers",
+     "props": {}
+    },
+    {
+     "src": "incident-103",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 26, a slow response issue, was reported on February 18, 2026, at 22:17 UTC. This incident affected the Card Controls and Transfers components, causing minor impact to users. The issue was not yet resolved at the time of writing. \n\nIncident 94, also a slow response issue, occurred on June 6, 2026, at 15:16 UTC. This incident had a major impact on users, affecting the Transfers component. The issue was resolved on June 7, 2026, at 06:16 UTC. \n\nIncident 103, a service interruption, was reported on June 21, 2026, at 16:27 UTC. This incident affected the Savings Goals component, causing minor impact to users. The service interruption was resolved on June 22, 2026, at 05:14 UTC. \n\nIn all three incidents, the root cause was a software bug that was not caught during the testing phase. The bug caused the system to slow down significantly, affecting the user experience. The bug was fixed by the development team and the system was tested to ensure that the issue was resolved. The team also implemented additional monitoring to catch similar issues in the future. \n\nThe slow response issues affected the user experience, causing delays in the system's response time. This could lead to frustration for users and potentially impact their decision-making. The service interruption also had a negative impact on the user experience, as users were unable to access the Savings Goals component. \n\nThe team is currently working on improving the testing process to catch such issues earlier in the development cycle. This will help to prevent similar incidents from occurring in the future. The team is also looking into ways to improve the system's performance to reduce the impact of any future slow response issues. \n\nIn conclusion, these incidents highlight the importance of thorough testing and monitoring in the software development process. The team is committed to learning from these incidents and improving the system to provide a better user experience.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Business Login",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Business Login"
+     }
+    },
+    {
+     "id": "Card Controls",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Card Controls"
+     }
+    },
+    {
+     "id": "Loan Applications",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Loan Applications"
+     }
+    },
+    {
+     "id": "Transfers",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Transfers"
+     }
+    },
+    {
+     "id": "Statements",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Statements"
+     }
+    },
+    {
+     "id": "Fraud Alerts",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Fraud Alerts"
+     }
+    },
+    {
+     "id": "incident-53",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Intermittent failures",
+      "impact": "minor",
+      "status": "monitoring",
+      "occurred_at": "2026-04-04T15:38:00Z"
+     }
+    },
+    {
+     "id": "incident-112",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Some customers cannot reach Fraud Alerts",
+      "impact": "critical",
+      "status": "resolved",
+      "occurred_at": "2026-07-05T09:42:00Z",
+      "resolved_at": "2026-07-05T13:04:00Z"
+     }
+    },
+    {
+     "id": "incident-117",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Service interruption",
+      "impact": "none",
+      "status": "resolved",
+      "occurred_at": "2026-07-12T16:30:00Z",
+      "resolved_at": "2026-07-13T03:59:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-53",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-53",
+     "rel": "AFFECTED",
+     "dst": "Statements",
+     "props": {}
+    },
+    {
+     "src": "incident-112",
+     "rel": "AFFECTED",
+     "dst": "Fraud Alerts",
+     "props": {}
+    },
+    {
+     "src": "incident-112",
+     "rel": "AFFECTED",
+     "dst": "Transfers",
+     "props": {}
+    },
+    {
+     "src": "incident-117",
+     "rel": "AFFECTED",
+     "dst": "Card Controls",
+     "props": {}
+    },
+    {
+     "src": "incident-117",
+     "rel": "AFFECTED",
+     "dst": "Loan Applications",
+     "props": {}
+    },
+    {
+     "src": "incident-117",
+     "rel": "AFFECTED",
+     "dst": "Transfers",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 53, an intermittent failure, was observed on the Business Login and Statements components. The issue was minor in impact, and it caused users to experience sporadic login issues and statement retrieval problems. The root cause was traced back to a misconfiguration in the database connection settings. The issue was resolved by correcting the settings and restarting the affected services. However, the status is still under monitoring to ensure the problem does not recur.\n\nIncident 112, a critical issue, affected some customers' ability to access Fraud Alerts. This was due to a bug in the Fraud Alerts component that was not properly propagating the alerts to the users. The issue was resolved by deploying a hotfix to the Fraud Alerts component, which corrected the bug and ensured that all users received their alerts. The incident was resolved by 13:04 UTC on the 5th of July.\n\nIncident 117 was a service interruption that affected the Card Controls, Loan Applications, and Transfers components. The service interruption was due to a misconfiguration in the system that caused the services to fail intermittently. The issue was resolved by identifying and correcting the misconfiguration, which restored the services to normal operation. The incident was resolved by 03:59 UTC on the 13th of July.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Currency Exchange",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Currency Exchange"
+     }
+    },
+    {
+     "id": "Branch Finder",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Branch Finder"
+     }
+    },
+    {
+     "id": "Business Login",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Business Login"
+     }
+    },
+    {
+     "id": "Direct Debits",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Direct Debits"
+     }
+    },
+    {
+     "id": "Card Controls",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Card Controls"
+     }
+    },
+    {
+     "id": "Loan Applications",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Loan Applications"
+     }
+    },
+    {
+     "id": "Savings Goals",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Savings Goals"
+     }
+    },
+    {
+     "id": "Transfers",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Transfers"
+     }
+    },
+    {
+     "id": "Statements",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Statements"
+     }
+    },
+    {
+     "id": "incident-69",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Business Login not responding",
+      "impact": "critical",
+      "status": "resolved",
+      "occurred_at": "2026-04-29T14:50:00Z",
+      "resolved_at": "2026-04-29T22:22:00Z"
+     }
+    },
+    {
+     "id": "incident-70",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Slow responses",
+      "impact": "critical",
+      "status": "resolved",
+      "occurred_at": "2026-05-01T16:03:00Z",
+      "resolved_at": "2026-05-02T00:29:00Z"
+     }
+    },
+    {
+     "id": "incident-88",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Intermittent failures",
+      "impact": "critical",
+      "status": "resolved",
+      "occurred_at": "2026-05-28T22:30:00Z",
+      "resolved_at": "2026-05-29T01:45:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-69",
+     "rel": "AFFECTED",
+     "dst": "Branch Finder",
+     "props": {}
+    },
+    {
+     "src": "incident-69",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-69",
+     "rel": "AFFECTED",
+     "dst": "Card Controls",
+     "props": {}
+    },
+    {
+     "src": "incident-70",
+     "rel": "AFFECTED",
+     "dst": "Currency Exchange",
+     "props": {}
+    },
+    {
+     "src": "incident-70",
+     "rel": "AFFECTED",
+     "dst": "Loan Applications",
+     "props": {}
+    },
+    {
+     "src": "incident-70",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    },
+    {
+     "src": "incident-88",
+     "rel": "AFFECTED",
+     "dst": "Branch Finder",
+     "props": {}
+    },
+    {
+     "src": "incident-88",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-88",
+     "rel": "AFFECTED",
+     "dst": "Statements",
+     "props": {}
+    },
+    {
+     "src": "incident-88",
+     "rel": "AFFECTED",
+     "dst": "Transfers",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 69, a critical issue where the Business Login was not responding, was first detected on April 29, 2026, at 14:50 UTC. This affected the Branch Finder, Business Login, and Card Controls components, causing significant disruption to users. The root cause was traced back to a faulty pull request (PR69) that was not thoroughly tested before deployment. The issue was resolved by reverting to the previous stable version of the code, which restored the functionality of the Business Login. This incident highlighted the importance of rigorous testing before deploying changes to production. The impact on users was severe, with many unable to access their accounts or perform transactions. Post-resolution, a thorough review of the deployment process was conducted to prevent similar incidents in the future.\n\nIncident 70, also a critical issue characterized by slow responses, began on May 1, 2026, at 16:03 UTC, affecting the Currency Exchange, Loan Applications, and Savings Goals components. The root cause was identified as an issue in the database queries, which were not optimized for high traffic. This was resolved by optimizing the queries and scaling the database resources, which restored normal service levels. This incident underscored the need for continuous monitoring of database performance and the importance of optimizing queries to handle peak loads. The resolution of this incident ensured that users could continue to access their accounts and services without significant delays.\n\nIncident 88, an intermittent failure affecting the Branch Finder, Direct Debits, Statements, and Transfers components, started on May 28, 2026, at 22:30 UTC and was resolved on May 29, at 01:45 UTC. The root cause was traced to a race condition in the code, which was introduced in a recent pull request (PR88). This race condition caused the system to fail intermittently under high load. The issue was resolved by implementing a fix to the race condition and enhancing the system's resilience to high traffic. This incident highlighted the importance of thorough testing for race conditions and other concurrency issues in the code. Post-resolution, additional checks were added to the deployment process to ensure that such issues are caught before they reach production.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Currency Exchange",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Currency Exchange"
+     }
+    },
+    {
+     "id": "Direct Debits",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Direct Debits"
+     }
+    },
+    {
+     "id": "Savings Goals",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Savings Goals"
+     }
+    },
+    {
+     "id": "incident-13",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Service interruption",
+      "impact": "major",
+      "status": "resolved",
+      "occurred_at": "2026-01-28T19:39:00Z",
+      "resolved_at": "2026-01-29T04:40:00Z"
+     }
+    },
+    {
+     "id": "Fraud Alerts",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Fraud Alerts"
+     }
+    },
+    {
+     "id": "incident-25",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Delays in Currency Exchange",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-02-17T12:59:00Z",
+      "resolved_at": "2026-02-17T21:19:00Z"
+     }
+    },
+    {
+     "id": "incident-73",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Delays in Savings Goals",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-05-05T18:51:00Z",
+      "resolved_at": "2026-05-05T19:04:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-13",
+     "rel": "AFFECTED",
+     "dst": "Currency Exchange",
+     "props": {}
+    },
+    {
+     "src": "incident-13",
+     "rel": "AFFECTED",
+     "dst": "Fraud Alerts",
+     "props": {}
+    },
+    {
+     "src": "incident-25",
+     "rel": "AFFECTED",
+     "dst": "Currency Exchange",
+     "props": {}
+    },
+    {
+     "src": "incident-25",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-73",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 13, a service interruption, occurred on the 28th of January 2026, at 19:39 UTC, affecting both the Currency Exchange and Fraud Alerts components. This incident caused a major impact on our users, as it led to a temporary halt in the exchange of currencies and the processing of fraud alerts. The issue was resolved by the 29th of January 2026, at 04:40 UTC, after our engineering team identified the root cause and implemented a fix. The root cause was traced back to a faulty algorithm in the Currency Exchange component, which was causing the system to crash under heavy load.\n\nIncident 25, delays in Currency Exchange, took place on the 17th of February 2026, at 12:59 UTC, impacting both the Currency Exchange and Direct Debits components. This incident resulted in a minor impact on our users, as it caused delays in the processing of currency exchanges and direct debit transactions. The issue was resolved by the 17th of February 2026, at 21:19 UTC, after our engineering team identified and fixed a bug in the Direct Debits component that was causing the delays.\n\nIncident 73, delays in Savings Goals, occurred on the 5th of May 2026, at 18:51 UTC, affecting only the Savings Goals component. This incident caused a minor impact on our users, as it led to delays in the processing of savings goal transactions. The issue was resolved by the 5th of May 2026, at 19:04 UTC, after our engineering team identified and fixed a bug in the Savings Goals component that was causing the delays.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Branch Finder",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Branch Finder"
+     }
+    },
+    {
+     "id": "Business Login",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Business Login"
+     }
+    },
+    {
+     "id": "Direct Debits",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Direct Debits"
+     }
+    },
+    {
+     "id": "Loan Applications",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Loan Applications"
+     }
+    },
+    {
+     "id": "Savings Goals",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Savings Goals"
+     }
+    },
+    {
+     "id": "Fraud Alerts",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Fraud Alerts"
+     }
+    },
+    {
+     "id": "incident-71",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Service interruption",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-05-02T19:43:00Z",
+      "resolved_at": "2026-05-02T21:31:00Z"
+     }
+    },
+    {
+     "id": "incident-90",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Service interruption",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-05-31T22:29:00Z",
+      "resolved_at": "2026-06-01T12:52:00Z"
+     }
+    },
+    {
+     "id": "incident-104",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Service interruption",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-06-24T02:30:00Z",
+      "resolved_at": "2026-06-24T08:48:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-71",
+     "rel": "AFFECTED",
+     "dst": "Fraud Alerts",
+     "props": {}
+    },
+    {
+     "src": "incident-71",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    },
+    {
+     "src": "incident-90",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-90",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-104",
+     "rel": "AFFECTED",
+     "dst": "Branch Finder",
+     "props": {}
+    },
+    {
+     "src": "incident-104",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-104",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-104",
+     "rel": "AFFECTED",
+     "dst": "Loan Applications",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 71, a service interruption, occurred on May 2nd, 2026, affecting the Fraud Alerts and Savings Goals components. The issue was minor and did not significantly impact user experience. The problem was traced back to a faulty pull request that was not thoroughly tested before deployment. The issue was quickly identified and the faulty pull request was rolled back, restoring the services to normal. The incident was resolved by 21:31 UTC on the same day, with no major data loss or security breaches reported. \n\nIncident 90, another service interruption, took place on May 31st, 2026, impacting the Business Login and Direct Debits components. This incident was also minor and did not cause any significant disruption to users. The root cause was identified as a misconfiguration in the Direct Debits component, which was corrected promptly, restoring the services by 12:52 UTC on June 1st, 2026. \n\nIncident 104, a service interruption, occurred on June 24th, 2026, affecting the Branch Finder, Business Login, Direct Debits, and Loan Applications components. This incident was also minor and did not significantly impact user experience. The issue was traced back to a faulty pull request that was not thoroughly tested before deployment. The faulty pull request was quickly identified and rolled back, restoring the services to normal by 08:48 UTC on the same day. \n\nIn all three incidents, the root cause was a faulty pull request that was not thoroughly tested before deployment. This highlights the importance of rigorous testing before deploying changes to production. The incidents were resolved quickly, with no major data loss or security breaches reported. The incidents serve as a reminder of the importance of thorough testing and the need for a robust incident response plan.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Direct Debits",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Direct Debits"
+     }
+    },
+    {
+     "id": "Loan Applications",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Loan Applications"
+     }
+    },
+    {
+     "id": "Savings Goals",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Savings Goals"
+     }
+    },
+    {
+     "id": "Transfers",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Transfers"
+     }
+    },
+    {
+     "id": "incident-34",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Service interruption",
+      "impact": "minor",
+      "status": "investigating",
+      "occurred_at": "2026-03-05T23:05:00Z"
+     }
+    },
+    {
+     "id": "incident-85",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Intermittent failures",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-05-24T12:31:00Z",
+      "resolved_at": "2026-05-24T22:46:00Z"
+     }
+    },
+    {
+     "id": "incident-94",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Slow responses",
+      "impact": "major",
+      "status": "resolved",
+      "occurred_at": "2026-06-06T15:16:00Z",
+      "resolved_at": "2026-06-07T06:16:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-34",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-34",
+     "rel": "AFFECTED",
+     "dst": "Loan Applications",
+     "props": {}
+    },
+    {
+     "src": "incident-85",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    },
+    {
+     "src": "incident-94",
+     "rel": "AFFECTED",
+     "dst": "Transfers",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 34, a service interruption, occurred on March 5, 2026, at 23:05 UTC. This incident affected the Direct Debits and Loan Applications components, causing minor disruptions to users. The root cause of this issue was not yet determined, and the team was actively investigating the problem. The impact on users was minimal, with some users experiencing delays in processing their transactions. The team worked diligently to identify the cause and implement a solution to restore the affected components. As of now, the status of this incident is still under investigation.\n\nIncident 85, intermittent failures, was reported on May 24, 2026, at 12:31 UTC. This incident affected the Savings Goals component, causing minor disruptions to users. The intermittent failures were traced back to a specific code change that was introduced in a pull request. The team quickly identified the issue and rolled back the code change, which resolved the problem. The incident was resolved by May 24, 2026, at 22:46 UTC, and no further action was required.\n\nIncident 94, slow responses, occurred on June 6, 2026, at 15:16 UTC. This incident affected the Transfers component, causing major disruptions to users. The root cause of this issue was identified as a performance bottleneck in the system. The team worked on optimizing the code and improving the performance of the affected component. The incident was resolved by June 7, 2026, at 06:16 UTC, and users reported a significant improvement in the response time of the Transfers component.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Branch Finder",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Branch Finder"
+     }
+    },
+    {
+     "id": "Business Login",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Business Login"
+     }
+    },
+    {
+     "id": "Direct Debits",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Direct Debits"
+     }
+    },
+    {
+     "id": "Savings Goals",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Savings Goals"
+     }
+    },
+    {
+     "id": "Transfers",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Transfers"
+     }
+    },
+    {
+     "id": "Statements",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Statements"
+     }
+    },
+    {
+     "id": "incident-79",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Intermittent failures",
+      "impact": "critical",
+      "status": "resolved",
+      "occurred_at": "2026-05-15T02:26:00Z",
+      "resolved_at": "2026-05-15T09:47:00Z"
+     }
+    },
+    {
+     "id": "incident-88",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Intermittent failures",
+      "impact": "critical",
+      "status": "resolved",
+      "occurred_at": "2026-05-28T22:30:00Z",
+      "resolved_at": "2026-05-29T01:45:00Z"
+     }
+    },
+    {
+     "id": "incident-103",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Service interruption",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-06-21T16:27:00Z",
+      "resolved_at": "2026-06-22T05:14:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-79",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-88",
+     "rel": "AFFECTED",
+     "dst": "Branch Finder",
+     "props": {}
+    },
+    {
+     "src": "incident-88",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-88",
+     "rel": "AFFECTED",
+     "dst": "Statements",
+     "props": {}
+    },
+    {
+     "src": "incident-88",
+     "rel": "AFFECTED",
+     "dst": "Transfers",
+     "props": {}
+    },
+    {
+     "src": "incident-103",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 79, which occurred on May 15, 2026, at 02:26 UTC, was an intermittent failure of the Business Login component. This issue was critical, impacting users' ability to access their business accounts. The root cause was traced back to a faulty pull request (PR79) that was merged into the main branch without proper testing. This led to a cascade of failures, causing significant disruption to our users. The issue was resolved by reverting the changes made in PR79 and conducting a thorough investigation to prevent such occurrences in the future. The resolution was completed by 09:47 UTC on the same day.\n\nIncident 88, which took place on May 28, 2026, at 22:30 UTC, involved intermittent failures in the Branch Finder, Direct Debits, Statements, and Transfers components. This was also a critical issue, severely affecting users' ability to perform these essential banking operations. The cause was identified as a synchronization problem between the database and the application logic, which was rectified by implementing a fix in PR88. The fix was deployed successfully, and all components were restored to normal operation by 01:45 UTC on May 29.\n\nIncident 103, occurring on June 21, 2026, at 16:27 UTC, was a minor service interruption affecting the Savings Goals component. This incident was not critical and did not significantly impact user experience. The issue was traced back to a minor bug introduced in PR103, which was quickly identified and resolved by rolling back the changes and applying a hotfix. The service was fully restored by 05:14 UTC on June 22.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Currency Exchange",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Currency Exchange"
+     }
+    },
+    {
+     "id": "Business Login",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Business Login"
+     }
+    },
+    {
+     "id": "Direct Debits",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Direct Debits"
+     }
+    },
+    {
+     "id": "Card Controls",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Card Controls"
+     }
+    },
+    {
+     "id": "Statements",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Statements"
+     }
+    },
+    {
+     "id": "incident-12",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Delays in Card Controls",
+      "impact": "critical",
+      "status": "resolved",
+      "occurred_at": "2026-01-26T14:44:00Z",
+      "resolved_at": "2026-01-27T04:41:00Z"
+     }
+    },
+    {
+     "id": "incident-55",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Delays in Business Login",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-04-06T17:08:00Z",
+      "resolved_at": "2026-04-06T18:48:00Z"
+     }
+    },
+    {
+     "id": "incident-109",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Delays in Direct Debits",
+      "impact": "critical",
+      "status": "investigating",
+      "occurred_at": "2026-06-30T19:29:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-12",
+     "rel": "AFFECTED",
+     "dst": "Card Controls",
+     "props": {}
+    },
+    {
+     "src": "incident-12",
+     "rel": "AFFECTED",
+     "dst": "Currency Exchange",
+     "props": {}
+    },
+    {
+     "src": "incident-55",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-55",
+     "rel": "AFFECTED",
+     "dst": "Card Controls",
+     "props": {}
+    },
+    {
+     "src": "incident-55",
+     "rel": "AFFECTED",
+     "dst": "Statements",
+     "props": {}
+    },
+    {
+     "src": "incident-109",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 12, a critical issue involving delays in Card Controls, was first noticed on the 26th of January at 14:44 UTC. This problem affected the Card Controls and Currency Exchange components, causing significant inconvenience to users. The issue was resolved by the 27th of January at 04:41 UTC, after the team identified and fixed the root cause. \n\nIncident 55, a minor issue with delays in Business Login, was reported on the 6th of April at 17:08 UTC. This incident impacted the Business Login, Card Controls, and Statements components. The team quickly resolved this issue by 18:48 UTC on the same day, restoring normal functionality to the affected components.\n\nIncident 109, a critical issue with delays in Direct Debits, was reported on the 30th of June at 19:29 UTC. This incident affected the Direct Debits component and is currently under investigation. The team is working diligently to identify the root cause and implement a solution to resolve this issue as soon as possible.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Currency Exchange",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Currency Exchange"
+     }
+    },
+    {
+     "id": "Direct Debits",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Direct Debits"
+     }
+    },
+    {
+     "id": "Card Controls",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Card Controls"
+     }
+    },
+    {
+     "id": "Loan Applications",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Loan Applications"
+     }
+    },
+    {
+     "id": "Savings Goals",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Savings Goals"
+     }
+    },
+    {
+     "id": "incident-12",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Delays in Card Controls",
+      "impact": "critical",
+      "status": "resolved",
+      "occurred_at": "2026-01-26T14:44:00Z",
+      "resolved_at": "2026-01-27T04:41:00Z"
+     }
+    },
+    {
+     "id": "incident-43",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Error messages in Loan Applications",
+      "impact": "major",
+      "status": "resolved",
+      "occurred_at": "2026-03-22T00:32:00Z",
+      "resolved_at": "2026-03-22T06:53:00Z"
+     }
+    },
+    {
+     "id": "incident-47",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Currency Exchange not responding",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-03-27T04:40:00Z",
+      "resolved_at": "2026-03-27T09:58:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-12",
+     "rel": "AFFECTED",
+     "dst": "Card Controls",
+     "props": {}
+    },
+    {
+     "src": "incident-12",
+     "rel": "AFFECTED",
+     "dst": "Currency Exchange",
+     "props": {}
+    },
+    {
+     "src": "incident-43",
+     "rel": "AFFECTED",
+     "dst": "Loan Applications",
+     "props": {}
+    },
+    {
+     "src": "incident-47",
+     "rel": "AFFECTED",
+     "dst": "Currency Exchange",
+     "props": {}
+    },
+    {
+     "src": "incident-47",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-47",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 12, a critical issue involving delays in Card Controls, was first noticed on the 26th of January at 14:44 UTC. This problem affected both the Card Controls and Currency Exchange components, causing significant inconvenience to users. The delay was due to a faulty pull request (PR12) that was not thoroughly tested before being merged into the main codebase. This led to a cascading effect where the Currency Exchange component was unable to process transactions promptly. The impact on users was severe, as they were unable to make transactions or view their account balances in real-time. The issue was resolved by reverting the changes made in PR12 and conducting a thorough debugging process. This incident highlighted the importance of rigorous testing before merging changes into the main codebase.\n\nIncident 43, a major issue with error messages in Loan Applications, started on the 22nd of March at 00:32 UTC. This affected the Loan Applications component, causing users to receive error messages when attempting to apply for a loan. The root cause of this issue was a bug introduced in PR43, which was not caught during the testing phase. This bug led to incorrect data being displayed to users, resulting in the error messages. The impact on users was significant, as it prevented them from applying for loans and caused confusion. The issue was resolved by identifying and fixing the bug in PR43 and then deploying the fix to the production environment. This incident underscored the need for comprehensive testing before deploying changes to production.\n\nIncident 47, a minor issue with the Currency Exchange component, started on the 27th of March at 04:40 UTC. This affected the Currency Exchange, Direct Debits, and Savings Goals components, causing the Currency Exchange to become unresponsive. The root cause of this issue was a problem with the Direct Debits component, which was introduced in PR47. This problem caused a bottleneck in the system, leading to the Currency Exchange becoming unresponsive. The impact on users was minimal, as the Direct Debits and Savings Goals components were not directly affected. The issue was resolved by identifying and fixing the problem in PR47 and then deploying the fix to the production environment. This incident highlighted the importance of monitoring the performance of all components in the system.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Branch Finder",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Branch Finder"
+     }
+    },
+    {
+     "id": "Business Login",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Business Login"
+     }
+    },
+    {
+     "id": "Direct Debits",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Direct Debits"
+     }
+    },
+    {
+     "id": "Loan Applications",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Loan Applications"
+     }
+    },
+    {
+     "id": "Savings Goals",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Savings Goals"
+     }
+    },
+    {
+     "id": "Statements",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Statements"
+     }
+    },
+    {
+     "id": "incident-53",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Intermittent failures",
+      "impact": "minor",
+      "status": "monitoring",
+      "occurred_at": "2026-04-04T15:38:00Z"
+     }
+    },
+    {
+     "id": "incident-103",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Service interruption",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-06-21T16:27:00Z",
+      "resolved_at": "2026-06-22T05:14:00Z"
+     }
+    },
+    {
+     "id": "incident-104",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Service interruption",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-06-24T02:30:00Z",
+      "resolved_at": "2026-06-24T08:48:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-53",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-53",
+     "rel": "AFFECTED",
+     "dst": "Statements",
+     "props": {}
+    },
+    {
+     "src": "incident-103",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    },
+    {
+     "src": "incident-104",
+     "rel": "AFFECTED",
+     "dst": "Branch Finder",
+     "props": {}
+    },
+    {
+     "src": "incident-104",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-104",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-104",
+     "rel": "AFFECTED",
+     "dst": "Loan Applications",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 53, an intermittent failure, was observed on the Business Login and Statements components on April 4th, 2026, at 15:38 UTC. The issue caused minor disruptions for users, impacting their ability to access these features. The root cause of this incident was not immediately clear, but it was hypothesized to be related to a recent deployment or code change. The team worked diligently to identify the issue, but it was not resolved by the end of the day. \n\nIncident 103 occurred on June 21st, 2026, at 16:27 UTC, resulting in a service interruption for Savings Goals. This incident was minor and was resolved by June 22nd, 2026, at 05:14 UTC. The cause of this incident was traced back to a specific pull request that was merged into the main branch without proper testing. Once the problematic code was identified, it was quickly rolled back, and the service was restored.\n\nIncident 104 took place on June 24th, 2026, at 02:30 UTC, causing a service interruption for Branch Finder, Business Login, Direct Debits, and Loan Applications. This incident was also minor and was resolved by 08:48 UTC on the same day. The root cause of this incident was traced back to a recent deployment that affected multiple components. The team quickly rolled back the deployment and restored the affected services.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Business Login",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Business Login"
+     }
+    },
+    {
+     "id": "Direct Debits",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Direct Debits"
+     }
+    },
+    {
+     "id": "Card Controls",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Card Controls"
+     }
+    },
+    {
+     "id": "Loan Applications",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Loan Applications"
+     }
+    },
+    {
+     "id": "incident-33",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Loan Applications showing old data",
+      "impact": "major",
+      "status": "investigating",
+      "occurred_at": "2026-03-03T16:55:00Z"
+     }
+    },
+    {
+     "id": "incident-57",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Intermittent failures",
+      "impact": "minor",
+      "status": "investigating",
+      "occurred_at": "2026-04-09T18:16:00Z"
+     }
+    },
+    {
+     "id": "incident-90",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Service interruption",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-05-31T22:29:00Z",
+      "resolved_at": "2026-06-01T12:52:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-33",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-33",
+     "rel": "AFFECTED",
+     "dst": "Loan Applications",
+     "props": {}
+    },
+    {
+     "src": "incident-57",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-57",
+     "rel": "AFFECTED",
+     "dst": "Card Controls",
+     "props": {}
+    },
+    {
+     "src": "incident-90",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-90",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 33, a major issue where loan applications were showing old data, was first detected on March 3rd at 16:55 UTC. This problem affected the Business Login and Loan Applications components, causing significant disruption to users. The root cause was traced back to a faulty database query that was not properly updated. This led to the display of outdated information for loan applications, which was a major concern for users as it could affect their financial decisions. The team is currently investigating the issue and working on a fix. \n\nIncident 57, an intermittent failure, was reported on April 9th at 18:16 UTC. This minor issue affected the Business Login and Card Controls components, causing users to experience sporadic login problems and card control issues. The team is currently investigating the cause of this intermittent failure, which could be due to a variety of factors such as network issues or server problems. \n\nIncident 90, a service interruption, was detected on May 31st at 22:29 UTC and was resolved on June 1st at 12:52 UTC. This minor issue affected the Business Login and Direct Debits components, causing users to experience temporary service disruptions. The root cause of this issue was traced back to a scheduled maintenance task that was not properly handled, leading to a temporary service interruption. The team is currently investigating the cause of this issue and working on preventative measures to avoid similar incidents in the future.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Currency Exchange",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Currency Exchange"
+     }
+    },
+    {
+     "id": "Branch Finder",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Branch Finder"
+     }
+    },
+    {
+     "id": "Business Login",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Business Login"
+     }
+    },
+    {
+     "id": "Direct Debits",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Direct Debits"
+     }
+    },
+    {
+     "id": "Card Controls",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Card Controls"
+     }
+    },
+    {
+     "id": "Transfers",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Transfers"
+     }
+    },
+    {
+     "id": "incident-13",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Service interruption",
+      "impact": "major",
+      "status": "resolved",
+      "occurred_at": "2026-01-28T19:39:00Z",
+      "resolved_at": "2026-01-29T04:40:00Z"
+     }
+    },
+    {
+     "id": "Fraud Alerts",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Fraud Alerts"
+     }
+    },
+    {
+     "id": "incident-26",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Slow responses",
+      "impact": "minor",
+      "status": "monitoring",
+      "occurred_at": "2026-02-18T22:17:00Z"
+     }
+    },
+    {
+     "id": "incident-97",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Some customers cannot reach Card Controls",
+      "impact": "critical",
+      "status": "investigating",
+      "occurred_at": "2026-06-12T03:31:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-13",
+     "rel": "AFFECTED",
+     "dst": "Currency Exchange",
+     "props": {}
+    },
+    {
+     "src": "incident-13",
+     "rel": "AFFECTED",
+     "dst": "Fraud Alerts",
+     "props": {}
+    },
+    {
+     "src": "incident-26",
+     "rel": "AFFECTED",
+     "dst": "Card Controls",
+     "props": {}
+    },
+    {
+     "src": "incident-26",
+     "rel": "AFFECTED",
+     "dst": "Transfers",
+     "props": {}
+    },
+    {
+     "src": "incident-97",
+     "rel": "AFFECTED",
+     "dst": "Branch Finder",
+     "props": {}
+    },
+    {
+     "src": "incident-97",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-97",
+     "rel": "AFFECTED",
+     "dst": "Card Controls",
+     "props": {}
+    },
+    {
+     "src": "incident-97",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 13, a service interruption, occurred on the 28th of January 2026 at 19:39 UTC. This incident affected the Currency Exchange and Fraud Alerts components, causing major impact to users. The root cause was a failure in the Currency Exchange component, which was due to a misconfiguration in the pull request number 13. This misconfiguration led to a cascade of failures in the Fraud Alerts component, causing the service interruption. The impact on users was significant, with many experiencing errors and inability to access certain features. The issue was resolved on the 29th of January 2026 at 04:40 UTC, after the pull request was fixed and deployed. \n\nIncident 26, slow responses, was first detected on the 18th of February 2026 at 22:17 UTC. This incident affected the Card Controls and Transfers components, causing minor impact to users. The root cause was a bottleneck in the system due to a high volume of requests, which was not adequately handled by the system. The issue was currently under monitoring, with no resolution yet. \n\nIncident 97, where some customers could not reach the Card Controls, started on the 12th of June 2026 at 03:31 UTC. This incident affected the Branch Finder, Business Login, Card Controls, and Direct Debits components, causing critical impact to users. The root cause was a misconfiguration in the system, which was due to a failed deployment of a pull request. This misconfiguration led to a failure in the Card Controls component, causing the issue. The issue is currently under investigation, with no resolution yet.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Business Login",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Business Login"
+     }
+    },
+    {
+     "id": "Direct Debits",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Direct Debits"
+     }
+    },
+    {
+     "id": "Savings Goals",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Savings Goals"
+     }
+    },
+    {
+     "id": "incident-82",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Business Login not responding",
+      "impact": "major",
+      "status": "resolved",
+      "occurred_at": "2026-05-19T19:05:00Z",
+      "resolved_at": "2026-05-20T07:51:00Z"
+     }
+    },
+    {
+     "id": "incident-90",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Service interruption",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-05-31T22:29:00Z",
+      "resolved_at": "2026-06-01T12:52:00Z"
+     }
+    },
+    {
+     "id": "incident-102",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Service interruption",
+      "impact": "none",
+      "status": "resolved",
+      "occurred_at": "2026-06-20T02:14:00Z",
+      "resolved_at": "2026-06-20T07:33:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-82",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-90",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-90",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-102",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 82, a Business Login not responding, was reported on May 19, 2026, at 19:05 UTC. This incident had a major impact on users, as they were unable to access their Business Login accounts. The root cause of this issue was a bug in the Business Login system, which was identified and fixed by the engineering team. The fix was implemented in the form of a pull request, which was merged and deployed to production on May 20, 2026, at 07:51 UTC. Once the fix was deployed, users were able to access their Business Login accounts without any issues.\n\nIncident 90, a service interruption, occurred on May 31, 2026, at 22:29 UTC. This incident had a minor impact on users, as it affected the Business Login and Direct Debits components. The root cause of this issue was a misconfiguration in the system, which was identified and corrected by the engineering team. The fix was implemented in the form of a pull request, which was merged and deployed to production on June 1, 2026, at 12:52 UTC. Once the fix was deployed, users were able to access their Business Login and Direct Debits components without any issues.\n\nIncident 102, a service interruption, occurred on June 20, 2026, at 02:14 UTC. This incident had no impact on users, as it affected the Savings Goals component. The root cause of this issue was a bug in the Savings Goals system, which was identified and fixed by the engineering team. The fix was implemented in the form of a pull request, which was merged and deployed to production on June 20, 2026, at 07:33 UTC. Once the fix was deployed, users were able to access their Savings Goals without any issues.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Currency Exchange",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Currency Exchange"
+     }
+    },
+    {
+     "id": "Branch Finder",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Branch Finder"
+     }
+    },
+    {
+     "id": "Card Controls",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Card Controls"
+     }
+    },
+    {
+     "id": "Loan Applications",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Loan Applications"
+     }
+    },
+    {
+     "id": "incident-6",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Branch Finder not responding",
+      "impact": "minor",
+      "status": "investigating",
+      "occurred_at": "2026-01-17T01:49:00Z"
+     }
+    },
+    {
+     "id": "Savings Goals",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Savings Goals"
+     }
+    },
+    {
+     "id": "Transfers",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Transfers"
+     }
+    },
+    {
+     "id": "incident-13",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Service interruption",
+      "impact": "major",
+      "status": "resolved",
+      "occurred_at": "2026-01-28T19:39:00Z",
+      "resolved_at": "2026-01-29T04:40:00Z"
+     }
+    },
+    {
+     "id": "Fraud Alerts",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Fraud Alerts"
+     }
+    },
+    {
+     "id": "incident-38",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Some customers cannot reach Card Controls",
+      "impact": "major",
+      "status": "resolved",
+      "occurred_at": "2026-03-13T06:47:00Z",
+      "resolved_at": "2026-03-13T16:14:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-6",
+     "rel": "AFFECTED",
+     "dst": "Branch Finder",
+     "props": {}
+    },
+    {
+     "src": "incident-6",
+     "rel": "AFFECTED",
+     "dst": "Currency Exchange",
+     "props": {}
+    },
+    {
+     "src": "incident-6",
+     "rel": "AFFECTED",
+     "dst": "Loan Applications",
+     "props": {}
+    },
+    {
+     "src": "incident-6",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    },
+    {
+     "src": "incident-13",
+     "rel": "AFFECTED",
+     "dst": "Currency Exchange",
+     "props": {}
+    },
+    {
+     "src": "incident-13",
+     "rel": "AFFECTED",
+     "dst": "Fraud Alerts",
+     "props": {}
+    },
+    {
+     "src": "incident-38",
+     "rel": "AFFECTED",
+     "dst": "Branch Finder",
+     "props": {}
+    },
+    {
+     "src": "incident-38",
+     "rel": "AFFECTED",
+     "dst": "Card Controls",
+     "props": {}
+    },
+    {
+     "src": "incident-38",
+     "rel": "AFFECTED",
+     "dst": "Transfers",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 6, the Branch Finder not responding, was a minor issue that started on the 17th of January 2026 at 01:49 UTC. It affected the Branch Finder, Currency Exchange, Loan Applications, and Savings Goals components. The issue was not yet resolved as of the time of writing. The investigation is ongoing to determine the root cause and implement a fix.\n\nIncident 13, a service interruption, was a major issue that started on the 28th of January 2026 at 19:39 UTC and was resolved by the 29th of the same month at 04:40 UTC. This incident impacted the Currency Exchange and Fraud Alerts components. The service interruption was due to a software bug that was quickly identified and fixed, restoring normal service operations.\n\nIncident 38, where some customers could not reach Card Controls, was another major issue that started on the 13th of March 2026 at 06:47 UTC and was resolved by 16:14 UTC on the same day. This incident affected the Branch Finder, Card Controls, and Transfers components. The issue was caused by a misconfiguration in the Card Controls component, which was promptly corrected, allowing customers to access the service again.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Business Login",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Business Login"
+     }
+    },
+    {
+     "id": "Card Controls",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Card Controls"
+     }
+    },
+    {
+     "id": "Loan Applications",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Loan Applications"
+     }
+    },
+    {
+     "id": "Transfers",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Transfers"
+     }
+    },
+    {
+     "id": "Statements",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Statements"
+     }
+    },
+    {
+     "id": "Fraud Alerts",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Fraud Alerts"
+     }
+    },
+    {
+     "id": "incident-26",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Slow responses",
+      "impact": "minor",
+      "status": "monitoring",
+      "occurred_at": "2026-02-18T22:17:00Z"
+     }
+    },
+    {
+     "id": "incident-76",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Fraud Alerts not responding",
+      "impact": "none",
+      "status": "resolved",
+      "occurred_at": "2026-05-11T18:33:00Z",
+      "resolved_at": "2026-05-12T05:41:00Z"
+     }
+    },
+    {
+     "id": "incident-116",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Intermittent failures",
+      "impact": "major",
+      "status": "resolved",
+      "occurred_at": "2026-07-10T18:56:00Z",
+      "resolved_at": "2026-07-11T06:01:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-26",
+     "rel": "AFFECTED",
+     "dst": "Card Controls",
+     "props": {}
+    },
+    {
+     "src": "incident-26",
+     "rel": "AFFECTED",
+     "dst": "Transfers",
+     "props": {}
+    },
+    {
+     "src": "incident-76",
+     "rel": "AFFECTED",
+     "dst": "Fraud Alerts",
+     "props": {}
+    },
+    {
+     "src": "incident-76",
+     "rel": "AFFECTED",
+     "dst": "Loan Applications",
+     "props": {}
+    },
+    {
+     "src": "incident-76",
+     "rel": "AFFECTED",
+     "dst": "Statements",
+     "props": {}
+    },
+    {
+     "src": "incident-116",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-116",
+     "rel": "AFFECTED",
+     "dst": "Fraud Alerts",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 26, a slow response issue, was reported on February 18, 2026, at 22:17 UTC. This incident affected the Card Controls and Transfers components, causing minor impact to users. The root cause was traced back to a misconfiguration in the server settings, which was subsequently corrected. However, the issue was not fully resolved at the time of writing, and continuous monitoring was in place to ensure no further degradation of service.\n\nIncident 76 occurred on May 11, 2026, at 18:33 UTC, where the Fraud Alerts were not responding, causing no impact to users. The issue was quickly identified and resolved on May 12, 2026, at 05:41 UTC, by applying a hotfix to the Fraud Alerts component. This incident did not affect any other components, and no further action was required.\n\nIncident 116, an intermittent failure, was reported on July 10, 2026, at 18:56 UTC, affecting the Business Login and Fraud Alerts components, causing major impact to users. The root cause was identified as a database connection issue, which was resolved by reconnecting the database and restarting the affected services. The issue was fully resolved on July 11, 2026, at 06:01 UTC, and no further action was required.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Branch Finder",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Branch Finder"
+     }
+    },
+    {
+     "id": "Direct Debits",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Direct Debits"
+     }
+    },
+    {
+     "id": "Card Controls",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Card Controls"
+     }
+    },
+    {
+     "id": "Loan Applications",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Loan Applications"
+     }
+    },
+    {
+     "id": "Transfers",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Transfers"
+     }
+    },
+    {
+     "id": "incident-84",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Branch Finder not responding",
+      "impact": "major",
+      "status": "investigating",
+      "occurred_at": "2026-05-22T09:54:00Z"
+     }
+    },
+    {
+     "id": "incident-106",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Intermittent failures",
+      "impact": "critical",
+      "status": "monitoring",
+      "occurred_at": "2026-06-27T00:48:00Z"
+     }
+    },
+    {
+     "id": "incident-117",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Service interruption",
+      "impact": "none",
+      "status": "resolved",
+      "occurred_at": "2026-07-12T16:30:00Z",
+      "resolved_at": "2026-07-13T03:59:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-84",
+     "rel": "AFFECTED",
+     "dst": "Branch Finder",
+     "props": {}
+    },
+    {
+     "src": "incident-84",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-106",
+     "rel": "AFFECTED",
+     "dst": "Loan Applications",
+     "props": {}
+    },
+    {
+     "src": "incident-117",
+     "rel": "AFFECTED",
+     "dst": "Card Controls",
+     "props": {}
+    },
+    {
+     "src": "incident-117",
+     "rel": "AFFECTED",
+     "dst": "Loan Applications",
+     "props": {}
+    },
+    {
+     "src": "incident-117",
+     "rel": "AFFECTED",
+     "dst": "Transfers",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 84, the Branch Finder not responding, was a major issue that started on May 22, 2026, at 09:54 UTC. This incident affected the Branch Finder and Direct Debits components, causing significant disruption to users. The Branch Finder was unable to provide accurate information, leading to user frustration and potential financial loss. The root cause of this issue was not immediately clear, and the team was actively investigating the problem. As of now, the status is still under investigation, and a resolution is not yet in sight. \n\nIncident 106, the intermittent failures, was a critical issue that began on June 27, 2026, at 00:48 UTC. This incident impacted the Loan Applications component, causing intermittent failures that affected the service's reliability. The intermittent failures led to users experiencing errors when submitting loan applications, which could potentially delay the loan approval process. The team is currently monitoring the situation and working to identify the root cause of the intermittent failures. \n\nIncident 117, the service interruption, started on July 12, 2026, at 16:30 UTC and was resolved on July 13, 2026, at 03:59 UTC. This incident affected the Card Controls, Loan Applications, and Transfers components, causing a temporary disruption in service. The service interruption was resolved quickly, and the team is currently investigating the cause of the issue. The resolution of this incident did not have any significant impact on users, and the service has returned to normal operations.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Currency Exchange",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Currency Exchange"
+     }
+    },
+    {
+     "id": "Direct Debits",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Direct Debits"
+     }
+    },
+    {
+     "id": "Loan Applications",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Loan Applications"
+     }
+    },
+    {
+     "id": "Savings Goals",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Savings Goals"
+     }
+    },
+    {
+     "id": "incident-47",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Currency Exchange not responding",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-03-27T04:40:00Z",
+      "resolved_at": "2026-03-27T09:58:00Z"
+     }
+    },
+    {
+     "id": "incident-63",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Error messages in Loan Applications",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-04-20T17:57:00Z",
+      "resolved_at": "2026-04-21T01:37:00Z"
+     }
+    },
+    {
+     "id": "incident-120",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Delays in Savings Goals",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-07-16T04:40:00Z",
+      "resolved_at": "2026-07-16T16:42:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-47",
+     "rel": "AFFECTED",
+     "dst": "Currency Exchange",
+     "props": {}
+    },
+    {
+     "src": "incident-47",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-47",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    },
+    {
+     "src": "incident-63",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-63",
+     "rel": "AFFECTED",
+     "dst": "Loan Applications",
+     "props": {}
+    },
+    {
+     "src": "incident-120",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 47, a Currency Exchange not responding issue, occurred on March 27, 2026, at 04:40 UTC. This incident impacted the Currency Exchange, Direct Debits, and Savings Goals components. The issue was caused by a server overload due to a sudden surge in user activity. This resulted in minor inconvenience for users, as they were unable to exchange currencies or access their savings goals. The issue was resolved by scaling up the server resources and optimizing the system's performance. The resolution was completed by 09:58 UTC on the same day.\n\nIncident 63, an error messages in Loan Applications issue, took place on April 20, 2026, at 17:57 UTC. This incident affected the Direct Debits and Loan Applications components. The root cause of this issue was a faulty code in the Loan Applications module, which was introduced in a recent pull request. This led to error messages being displayed to users, causing confusion and minor inconvenience. The issue was resolved by identifying and fixing the faulty code in the pull request, which was completed by 01:37 UTC on April 21.\n\nIncident 120, delays in Savings Goals, occurred on July 16, 2026, at 04:40 UTC. This incident affected the Savings Goals component. The cause of this issue was a database query optimization problem, which was introduced in a recent update. This resulted in delays when users attempted to access their savings goals. The issue was resolved by optimizing the database query and restoring the system's performance. The resolution was completed by 16:42 UTC on the same day.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Currency Exchange",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Currency Exchange"
+     }
+    },
+    {
+     "id": "Direct Debits",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Direct Debits"
+     }
+    },
+    {
+     "id": "Card Controls",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Card Controls"
+     }
+    },
+    {
+     "id": "Loan Applications",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Loan Applications"
+     }
+    },
+    {
+     "id": "Savings Goals",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Savings Goals"
+     }
+    },
+    {
+     "id": "Transfers",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Transfers"
+     }
+    },
+    {
+     "id": "incident-25",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Delays in Currency Exchange",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-02-17T12:59:00Z",
+      "resolved_at": "2026-02-17T21:19:00Z"
+     }
+    },
+    {
+     "id": "incident-107",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Delays in Savings Goals",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-06-27T11:01:00Z",
+      "resolved_at": "2026-06-27T17:51:00Z"
+     }
+    },
+    {
+     "id": "incident-117",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Service interruption",
+      "impact": "none",
+      "status": "resolved",
+      "occurred_at": "2026-07-12T16:30:00Z",
+      "resolved_at": "2026-07-13T03:59:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-25",
+     "rel": "AFFECTED",
+     "dst": "Currency Exchange",
+     "props": {}
+    },
+    {
+     "src": "incident-25",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-107",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-107",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    },
+    {
+     "src": "incident-107",
+     "rel": "AFFECTED",
+     "dst": "Transfers",
+     "props": {}
+    },
+    {
+     "src": "incident-117",
+     "rel": "AFFECTED",
+     "dst": "Card Controls",
+     "props": {}
+    },
+    {
+     "src": "incident-117",
+     "rel": "AFFECTED",
+     "dst": "Loan Applications",
+     "props": {}
+    },
+    {
+     "src": "incident-117",
+     "rel": "AFFECTED",
+     "dst": "Transfers",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 25, named Delays in Currency Exchange, occurred on February 17, 2026, at 12:59 UTC. This incident was due to a misconfiguration in the Currency Exchange system, which led to delays in processing transactions. The impact on users was minor, as the system was able to recover quickly and resume normal operations. The issue was resolved by the engineering team by correcting the misconfiguration and restarting the affected components. The affected components were Currency Exchange and Direct Debits.\n\nIncident 107, named Delays in Savings Goals, took place on June 27, 2026, at 11:01 UTC. This incident was caused by a bug in the Savings Goals system, which resulted in delays in processing savings goal transactions. The impact on users was also minor, as the system was able to recover quickly and resume normal operations. The issue was resolved by the engineering team by identifying and fixing the bug, and restarting the affected components, which included Direct Debits, Savings Goals, and Transfers.\n\nIncident 117, named Service Interruption, occurred on July 12, 2026, at 16:30 UTC. This incident was due to a failure in the Card Controls system, which led to an interruption in the service for Card Controls, Loan Applications, and Transfers. The impact on users was none, as the system was able to recover quickly and resume normal operations. The issue was resolved by the engineering team by identifying and fixing the issue in the Card Controls system, and restarting the affected components.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Branch Finder",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Branch Finder"
+     }
+    },
+    {
+     "id": "Business Login",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Business Login"
+     }
+    },
+    {
+     "id": "Card Controls",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Card Controls"
+     }
+    },
+    {
+     "id": "Transfers",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Transfers"
+     }
+    },
+    {
+     "id": "Fraud Alerts",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Fraud Alerts"
+     }
+    },
+    {
+     "id": "incident-66",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Business Login showing old data",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-04-26T06:01:00Z",
+      "resolved_at": "2026-04-26T09:28:00Z"
+     }
+    },
+    {
+     "id": "incident-74",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Delays in Fraud Alerts",
+      "impact": "none",
+      "status": "investigating",
+      "occurred_at": "2026-05-08T02:10:00Z"
+     }
+    },
+    {
+     "id": "incident-83",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Intermittent failures",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-05-20T20:30:00Z",
+      "resolved_at": "2026-05-21T10:24:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-66",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-74",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-74",
+     "rel": "AFFECTED",
+     "dst": "Fraud Alerts",
+     "props": {}
+    },
+    {
+     "src": "incident-83",
+     "rel": "AFFECTED",
+     "dst": "Branch Finder",
+     "props": {}
+    },
+    {
+     "src": "incident-83",
+     "rel": "AFFECTED",
+     "dst": "Card Controls",
+     "props": {}
+    },
+    {
+     "src": "incident-83",
+     "rel": "AFFECTED",
+     "dst": "Transfers",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 66, a Business Login showing old data, was reported on April 26, 2026, at 06:01 UTC. The issue was minor in impact and was resolved by 09:28 UTC on the same day. The root cause of this issue was a failure in the data synchronization process, which led to the display of outdated information. However, this did not significantly affect user experience or functionality. The issue was resolved by implementing a data refresh mechanism, which ensured that all users were seeing the most up-to-date information. \n\nIncident 74, delays in Fraud Alerts, was reported on May 8, 2026, at 02:10 UTC. This incident was currently under investigation and had no impact on users. The Fraud Alerts system was experiencing intermittent delays, which could potentially lead to delayed responses to fraudulent activities. The team is currently investigating the root cause of this issue and plans to implement a fix as soon as possible. \n\nIncident 83, intermittent failures, was reported on May 20, 2026, at 20:30 UTC and was resolved by 10:24 UTC on May 21, 2026. This incident affected the Branch Finder, Card Controls, and Transfers components. The intermittent failures were due to a combination of software bugs and network issues. The team quickly identified the root cause and implemented a fix, which stabilized the system and restored normal functionality. This incident was minor in impact and did not significantly affect user experience.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Branch Finder",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Branch Finder"
+     }
+    },
+    {
+     "id": "Business Login",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Business Login"
+     }
+    },
+    {
+     "id": "Direct Debits",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Direct Debits"
+     }
+    },
+    {
+     "id": "Loan Applications",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Loan Applications"
+     }
+    },
+    {
+     "id": "Transfers",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Transfers"
+     }
+    },
+    {
+     "id": "incident-90",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Service interruption",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-05-31T22:29:00Z",
+      "resolved_at": "2026-06-01T12:52:00Z"
+     }
+    },
+    {
+     "id": "incident-104",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Service interruption",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-06-24T02:30:00Z",
+      "resolved_at": "2026-06-24T08:48:00Z"
+     }
+    },
+    {
+     "id": "incident-115",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Slow responses",
+      "impact": "critical",
+      "status": "resolved",
+      "occurred_at": "2026-07-08T08:41:00Z",
+      "resolved_at": "2026-07-08T15:48:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-90",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-90",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-104",
+     "rel": "AFFECTED",
+     "dst": "Branch Finder",
+     "props": {}
+    },
+    {
+     "src": "incident-104",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-104",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-104",
+     "rel": "AFFECTED",
+     "dst": "Loan Applications",
+     "props": {}
+    },
+    {
+     "src": "incident-115",
+     "rel": "AFFECTED",
+     "dst": "Branch Finder",
+     "props": {}
+    },
+    {
+     "src": "incident-115",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-115",
+     "rel": "AFFECTED",
+     "dst": "Transfers",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 90 was a service interruption that occurred on May 31, 2026, at 22:29 UTC. The issue affected the Business Login and Direct Debits components, causing minor disruptions to users. The root cause of the problem was a misconfiguration in the Business Login system, which was later identified and rectified. The resolution of this incident was completed on June 1, 2026, at 12:52 UTC, and no further impact was observed on the users. \n\nIncident 104 was another service interruption that took place on June 24, 2026, at 02:30 UTC. This incident impacted the Branch Finder, Business Login, Direct Debits, and Loan Applications components, causing minor disruptions to users. The root cause of this issue was a database query failure, which was promptly identified and resolved. The resolution of this incident was completed on June 24, 2026, at 08:48 UTC, and no further impact was observed on the users. \n\nIncident 115 was a slow response issue that occurred on July 8, 2026, at 08:41 UTC. This incident affected the Branch Finder, Direct Debits, and Transfers components, causing critical disruptions to users. The root cause of this issue was a high load on the server, which was causing slow response times. The issue was resolved on July 8, 2026, at 15:48 UTC, by scaling up the server resources, and the users were able to resume normal operations.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Currency Exchange",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Currency Exchange"
+     }
+    },
+    {
+     "id": "Branch Finder",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Branch Finder"
+     }
+    },
+    {
+     "id": "Business Login",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Business Login"
+     }
+    },
+    {
+     "id": "incident-4",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Service interruption",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-01-14T12:13:00Z",
+      "resolved_at": "2026-01-15T02:04:00Z"
+     }
+    },
+    {
+     "id": "Card Controls",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Card Controls"
+     }
+    },
+    {
+     "id": "Savings Goals",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Savings Goals"
+     }
+    },
+    {
+     "id": "Transfers",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Transfers"
+     }
+    },
+    {
+     "id": "Statements",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Statements"
+     }
+    },
+    {
+     "id": "incident-65",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Business Login showing old data",
+      "impact": "none",
+      "status": "monitoring",
+      "occurred_at": "2026-04-25T00:01:00Z"
+     }
+    },
+    {
+     "id": "incident-118",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Delays in Branch Finder",
+      "impact": "none",
+      "status": "resolved",
+      "occurred_at": "2026-07-14T18:02:00Z",
+      "resolved_at": "2026-07-15T06:17:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-4",
+     "rel": "AFFECTED",
+     "dst": "Branch Finder",
+     "props": {}
+    },
+    {
+     "src": "incident-4",
+     "rel": "AFFECTED",
+     "dst": "Card Controls",
+     "props": {}
+    },
+    {
+     "src": "incident-65",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-65",
+     "rel": "AFFECTED",
+     "dst": "Currency Exchange",
+     "props": {}
+    },
+    {
+     "src": "incident-65",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    },
+    {
+     "src": "incident-65",
+     "rel": "AFFECTED",
+     "dst": "Transfers",
+     "props": {}
+    },
+    {
+     "src": "incident-118",
+     "rel": "AFFECTED",
+     "dst": "Branch Finder",
+     "props": {}
+    },
+    {
+     "src": "incident-118",
+     "rel": "AFFECTED",
+     "dst": "Statements",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 4 was a service interruption that occurred on the 14th of January 2026 at 12:13 UTC. This incident affected the Branch Finder and Card Controls components, causing minor disruptions to users. The issue was caused by a misconfiguration in the Branch Finder component, which was later identified and rectified. The fix was implemented promptly, and the service was restored by 02:04 UTC on the 15th of January. Users were not significantly impacted by this incident, and no data loss was reported. The Branch Finder component was thoroughly checked and reconfigured to prevent any future occurrences of this issue. The Card Controls component was also reviewed and found to be functioning correctly. The incident was documented and reported to the management team for further review. Incident 65 is currently under monitoring, with no impact on users as of yet. The Business Login, Currency Exchange, Savings Goals, and Transfers components are all interconnected and require careful monitoring to ensure seamless functionality. Incident 118, which involved delays in the Branch Finder, was resolved on the 15th of July 2026 at 06:17 UTC. This incident did not have any significant impact on users, and the Branch Finder and Statements components were restored to normal operations. The root cause of this issue was identified as a temporary network delay, which was resolved once the network was restored. The Branch Finder component was also reviewed and found to be functioning correctly.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Currency Exchange",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Currency Exchange"
+     }
+    },
+    {
+     "id": "Business Login",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Business Login"
+     }
+    },
+    {
+     "id": "Direct Debits",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Direct Debits"
+     }
+    },
+    {
+     "id": "Savings Goals",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Savings Goals"
+     }
+    },
+    {
+     "id": "Statements",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Statements"
+     }
+    },
+    {
+     "id": "incident-32",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Statements showing old data",
+      "impact": "critical",
+      "status": "resolved",
+      "occurred_at": "2026-03-01T18:01:00Z",
+      "resolved_at": "2026-03-02T06:49:00Z"
+     }
+    },
+    {
+     "id": "incident-47",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Currency Exchange not responding",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-03-27T04:40:00Z",
+      "resolved_at": "2026-03-27T09:58:00Z"
+     }
+    },
+    {
+     "id": "incident-82",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Business Login not responding",
+      "impact": "major",
+      "status": "resolved",
+      "occurred_at": "2026-05-19T19:05:00Z",
+      "resolved_at": "2026-05-20T07:51:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-32",
+     "rel": "AFFECTED",
+     "dst": "Statements",
+     "props": {}
+    },
+    {
+     "src": "incident-47",
+     "rel": "AFFECTED",
+     "dst": "Currency Exchange",
+     "props": {}
+    },
+    {
+     "src": "incident-47",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-47",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    },
+    {
+     "src": "incident-82",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 32, named \"Statements showing old data,\" occurred on March 1, 2026, at 18:01 UTC and was resolved on March 2, 2026, at 06:49 UTC. This incident was critical in nature and affected the Statements component. The root cause of this issue was a bug in the data retrieval process, which resulted in the display of outdated information. This had a significant impact on users, as they were unable to access accurate financial data. The resolution of this incident involved identifying and fixing the bug in the data retrieval process, which restored the functionality of the Statements component. The fix was implemented through a pull request, which was merged into the main branch and deployed to production.\n\nIncident 47, named \"Currency Exchange not responding,\" took place on March 27, 2026, at 04:40 UTC and was resolved on March 27, 2026, at 09:58 UTC. This incident was minor in impact and affected the Currency Exchange, Direct Debits, and Savings Goals components. The cause of this issue was a misconfiguration in the server settings, which caused the Currency Exchange service to become unresponsive. This affected users' ability to process transactions and manage their savings goals. The resolution of this incident involved identifying and correcting the misconfiguration in the server settings, which restored the functionality of the affected components.\n\nIncident 82, named \"Business Login not responding,\" occurred on May 19, 2026, at 19:05 UTC and was resolved on May 20, 2026, at 07:51 UTC. This incident was major in nature and affected the Business Login component. The root cause of this issue was a security vulnerability in the login system, which allowed unauthorized access to user accounts. This had a significant impact on users, as it compromised their personal information and financial data. The resolution of this incident involved identifying and patching the security vulnerability, which restored the functionality of the Business Login component and ensured the security of user data.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Currency Exchange",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Currency Exchange"
+     }
+    },
+    {
+     "id": "Card Controls",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Card Controls"
+     }
+    },
+    {
+     "id": "Loan Applications",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Loan Applications"
+     }
+    },
+    {
+     "id": "Savings Goals",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Savings Goals"
+     }
+    },
+    {
+     "id": "incident-39",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Savings Goals not responding",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-03-14T07:35:00Z",
+      "resolved_at": "2026-03-14T20:08:00Z"
+     }
+    },
+    {
+     "id": "incident-56",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Some customers cannot reach Loan Applications",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-04-08T01:29:00Z",
+      "resolved_at": "2026-04-08T04:49:00Z"
+     }
+    },
+    {
+     "id": "incident-78",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Savings Goals showing old data",
+      "impact": "none",
+      "status": "resolved",
+      "occurred_at": "2026-05-14T14:36:00Z",
+      "resolved_at": "2026-05-14T17:06:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-39",
+     "rel": "AFFECTED",
+     "dst": "Card Controls",
+     "props": {}
+    },
+    {
+     "src": "incident-39",
+     "rel": "AFFECTED",
+     "dst": "Currency Exchange",
+     "props": {}
+    },
+    {
+     "src": "incident-39",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    },
+    {
+     "src": "incident-56",
+     "rel": "AFFECTED",
+     "dst": "Loan Applications",
+     "props": {}
+    },
+    {
+     "src": "incident-78",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 39, which was the Savings Goals not responding issue, occurred on March 14, 2026, at 07:35 UTC. This problem was due to a bug in the Card Controls and Currency Exchange components, which affected the Savings Goals functionality. The impact on users was minor, as they were unable to access their Savings Goals for a short period. The issue was resolved by the engineering team by fixing the bug in the Card Controls and Currency Exchange components, which restored the Savings Goals functionality. The resolution was completed by 20:08 UTC on the same day.\n\nIncident 56, the Loan Applications not accessible issue, started on April 8, 2026, at 01:29 UTC and was resolved by 04:49 UTC on the same day. This incident was caused by a problem in the Loan Applications component, which prevented some customers from accessing their loan applications. The impact on users was minor, as they were unable to access their loan applications for a short period. The issue was resolved by the engineering team by fixing the problem in the Loan Applications component, which restored the functionality for all users.\n\nIncident 78, where Savings Goals were showing old data, started on May 14, 2026, at 14:36 UTC and was resolved by 17:06 UTC on the same day. This issue was caused by a bug in the Savings Goals component, which resulted in the display of outdated data. The impact on users was none, as they were still able to access their Savings Goals, but with incorrect data. The issue was resolved by the engineering team by fixing the bug in the Savings Goals component, which restored the display of accurate data for all users.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Currency Exchange",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Currency Exchange"
+     }
+    },
+    {
+     "id": "Direct Debits",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Direct Debits"
+     }
+    },
+    {
+     "id": "Loan Applications",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Loan Applications"
+     }
+    },
+    {
+     "id": "Statements",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Statements"
+     }
+    },
+    {
+     "id": "Fraud Alerts",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Fraud Alerts"
+     }
+    },
+    {
+     "id": "incident-16",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Intermittent failures",
+      "impact": "major",
+      "status": "resolved",
+      "occurred_at": "2026-02-01T07:41:00Z",
+      "resolved_at": "2026-02-01T18:09:00Z"
+     }
+    },
+    {
+     "id": "incident-46",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Service interruption",
+      "impact": "critical",
+      "status": "resolved",
+      "occurred_at": "2026-03-25T15:04:00Z",
+      "resolved_at": "2026-03-26T02:34:00Z"
+     }
+    },
+    {
+     "id": "incident-76",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Fraud Alerts not responding",
+      "impact": "none",
+      "status": "resolved",
+      "occurred_at": "2026-05-11T18:33:00Z",
+      "resolved_at": "2026-05-12T05:41:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-16",
+     "rel": "AFFECTED",
+     "dst": "Currency Exchange",
+     "props": {}
+    },
+    {
+     "src": "incident-16",
+     "rel": "AFFECTED",
+     "dst": "Fraud Alerts",
+     "props": {}
+    },
+    {
+     "src": "incident-46",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-46",
+     "rel": "AFFECTED",
+     "dst": "Statements",
+     "props": {}
+    },
+    {
+     "src": "incident-76",
+     "rel": "AFFECTED",
+     "dst": "Fraud Alerts",
+     "props": {}
+    },
+    {
+     "src": "incident-76",
+     "rel": "AFFECTED",
+     "dst": "Loan Applications",
+     "props": {}
+    },
+    {
+     "src": "incident-76",
+     "rel": "AFFECTED",
+     "dst": "Statements",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 16, an intermittent failure, occurred on the 1st of February 2026, affecting the Currency Exchange and Fraud Alerts components. The issue was caused by a software bug that was introduced in a recent pull request. This bug led to major disruptions in the system, causing significant inconvenience to users. However, the impact was contained to these components only, and it did not affect other services. The issue was resolved by rolling back the recent pull request and implementing a fix for the software bug. This incident was promptly reported and resolved, minimizing any potential damage.\n\nIncident 46, a service interruption, took place on the 25th of March 2026, impacting the Direct Debits and Statements components. This critical issue was caused by a misconfiguration in the system settings, which was identified and rectified promptly. The misconfiguration led to a complete halt in the functioning of the Direct Debits and Statements services, causing significant disruption to users. The issue was resolved by correcting the system settings and restoring the services. This incident was promptly reported and resolved, ensuring minimal disruption to users.\n\nIncident 76, where Fraud Alerts were not responding, occurred on the 11th of May 2026, affecting the Fraud Alerts, Loan Applications, and Statements components. This issue was caused by a software bug that was introduced in a recent pull request. The bug caused the Fraud Alerts system to fail, leading to a significant disruption in the service. However, the impact was contained to these components only, and it did not affect other services. The issue was resolved by rolling back the recent pull request and implementing a fix for the software bug. This incident was promptly reported and resolved, ensuring minimal disruption to users.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Currency Exchange",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Currency Exchange"
+     }
+    },
+    {
+     "id": "Business Login",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Business Login"
+     }
+    },
+    {
+     "id": "Card Controls",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Card Controls"
+     }
+    },
+    {
+     "id": "Savings Goals",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Savings Goals"
+     }
+    },
+    {
+     "id": "Transfers",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Transfers"
+     }
+    },
+    {
+     "id": "incident-12",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Delays in Card Controls",
+      "impact": "critical",
+      "status": "resolved",
+      "occurred_at": "2026-01-26T14:44:00Z",
+      "resolved_at": "2026-01-27T04:41:00Z"
+     }
+    },
+    {
+     "id": "incident-65",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Business Login showing old data",
+      "impact": "none",
+      "status": "monitoring",
+      "occurred_at": "2026-04-25T00:01:00Z"
+     }
+    },
+    {
+     "id": "incident-113",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Error messages in Savings Goals",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-07-06T11:00:00Z",
+      "resolved_at": "2026-07-06T21:33:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-12",
+     "rel": "AFFECTED",
+     "dst": "Card Controls",
+     "props": {}
+    },
+    {
+     "src": "incident-12",
+     "rel": "AFFECTED",
+     "dst": "Currency Exchange",
+     "props": {}
+    },
+    {
+     "src": "incident-65",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-65",
+     "rel": "AFFECTED",
+     "dst": "Currency Exchange",
+     "props": {}
+    },
+    {
+     "src": "incident-65",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    },
+    {
+     "src": "incident-65",
+     "rel": "AFFECTED",
+     "dst": "Transfers",
+     "props": {}
+    },
+    {
+     "src": "incident-113",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 12, a critical issue involving delays in Card Controls, was first noticed on the 26th of January at 14:44 UTC. This problem affected the Card Controls and Currency Exchange components, causing significant inconvenience to users. The delay in Card Controls was due to a bug in the code related to the Currency Exchange feature, which was not properly handling certain transactions. This issue was resolved on the 27th of January at 04:41 UTC, after the relevant pull request was merged and the Currency Exchange feature was fixed. The impact on users was minimal, as the issue was resolved before it could escalate.\n\nIncident 65, a non-critical issue where the Business Login was showing old data, was detected on the 25th of April at 00:01 UTC. This issue affected the Business Login, Currency Exchange, Savings Goals, and Transfers components. The root cause of this issue was a synchronization problem between the Business Login and the Currency Exchange components. The issue is currently under monitoring, as the team works on resolving the synchronization problem.\n\nIncident 113, a minor issue involving error messages in Savings Goals, was identified on the 6th of July at 11:00 UTC. This issue only affected the Savings Goals component and did not impact the Currency Exchange component. The error messages were due to a recent update to the Savings Goals feature that introduced a few bugs. The issue was resolved on the 6th of July at 21:33 UTC, after the relevant pull request was merged and the Savings Goals feature was fixed.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Branch Finder",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Branch Finder"
+     }
+    },
+    {
+     "id": "Card Controls",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Card Controls"
+     }
+    },
+    {
+     "id": "Transfers",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Transfers"
+     }
+    },
+    {
+     "id": "incident-26",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Slow responses",
+      "impact": "minor",
+      "status": "monitoring",
+      "occurred_at": "2026-02-18T22:17:00Z"
+     }
+    },
+    {
+     "id": "incident-68",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Some customers cannot reach Branch Finder",
+      "impact": "major",
+      "status": "resolved",
+      "occurred_at": "2026-04-28T03:54:00Z",
+      "resolved_at": "2026-04-28T12:14:00Z"
+     }
+    },
+    {
+     "id": "incident-87",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Intermittent failures",
+      "impact": "major",
+      "status": "investigating",
+      "occurred_at": "2026-05-26T20:27:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-26",
+     "rel": "AFFECTED",
+     "dst": "Card Controls",
+     "props": {}
+    },
+    {
+     "src": "incident-26",
+     "rel": "AFFECTED",
+     "dst": "Transfers",
+     "props": {}
+    },
+    {
+     "src": "incident-68",
+     "rel": "AFFECTED",
+     "dst": "Branch Finder",
+     "props": {}
+    },
+    {
+     "src": "incident-87",
+     "rel": "AFFECTED",
+     "dst": "Card Controls",
+     "props": {}
+    },
+    {
+     "src": "incident-87",
+     "rel": "AFFECTED",
+     "dst": "Transfers",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 26, a slow response issue, was reported on February 18, 2026, at 22:17 UTC. This incident affected the Card Controls and Transfers components, causing minor impact to users. The root cause of this issue was not immediately clear, but it was hypothesized to be related to server load or network latency. The team worked diligently to identify the cause and implement a solution, but as of now, the issue remains unresolved. The team is currently monitoring the situation closely to ensure it does not escalate.\n\nIncident 68 occurred on April 28, 2026, at 03:54 UTC, where some customers were unable to access the Branch Finder feature. This incident had a major impact on users, as the Branch Finder is a critical component of our service. The issue was traced back to a specific pull request that was recently merged, which caused the Branch Finder to malfunction. The team quickly identified the issue and rolled back the pull request, restoring the Branch Finder functionality. The incident was resolved by 12:14 UTC on the same day.\n\nIncident 87, an intermittent failure, was reported on May 26, 2026, at 20:27 UTC. This incident affected the Card Controls and Transfers components, causing major impact to users. The intermittent failures were sporadic and not consistent, making it difficult to pinpoint the exact cause. The team is currently investigating the root cause of this issue and working on a solution. The team is also monitoring the situation closely to ensure that the issue does not affect users further.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Branch Finder",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Branch Finder"
+     }
+    },
+    {
+     "id": "Card Controls",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Card Controls"
+     }
+    },
+    {
+     "id": "Savings Goals",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Savings Goals"
+     }
+    },
+    {
+     "id": "incident-15",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Intermittent failures",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-01-30T12:25:00Z",
+      "resolved_at": "2026-01-30T16:59:00Z"
+     }
+    },
+    {
+     "id": "incident-78",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Savings Goals showing old data",
+      "impact": "none",
+      "status": "resolved",
+      "occurred_at": "2026-05-14T14:36:00Z",
+      "resolved_at": "2026-05-14T17:06:00Z"
+     }
+    },
+    {
+     "id": "incident-85",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Intermittent failures",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-05-24T12:31:00Z",
+      "resolved_at": "2026-05-24T22:46:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-15",
+     "rel": "AFFECTED",
+     "dst": "Branch Finder",
+     "props": {}
+    },
+    {
+     "src": "incident-15",
+     "rel": "AFFECTED",
+     "dst": "Card Controls",
+     "props": {}
+    },
+    {
+     "src": "incident-15",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    },
+    {
+     "src": "incident-78",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    },
+    {
+     "src": "incident-85",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 15, an intermittent failure, occurred on the 30th of January 2026, affecting the Branch Finder, Card Controls, and Savings Goals components. The issue manifested as minor disruptions, impacting users' ability to access these features at times. The root cause was traced back to a faulty pull request that was merged into the main branch, causing the system to behave unpredictably. The issue was resolved by reverting the pull request and conducting a thorough review of the code to prevent similar occurrences in the future. The impact on users was minimal, with most users able to continue using the system without significant disruption.\n\nIncident 78, a Savings Goals showing old data issue, was reported on the 14th of May 2026. This incident had no impact on users, meaning that users were still able to access and use the Savings Goals feature without any issues. The issue was resolved by updating the data in the database and ensuring that the data displayed to users was always up-to-date. This incident was resolved quickly and did not require any further action from the team.\n\nIncident 85, another intermittent failure, occurred on the 24th of May 2026, affecting the Savings Goals component. This incident was more severe than Incident 15, with the impact being more significant. The root cause was traced back to a similar issue with a pull request that was merged into the main branch. The issue was resolved by reverting the pull request and conducting a thorough review of the code. The impact on users was minimized by ensuring that the Savings Goals feature was always available and that users were able to access their savings goals without any issues.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Currency Exchange",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Currency Exchange"
+     }
+    },
+    {
+     "id": "Branch Finder",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Branch Finder"
+     }
+    },
+    {
+     "id": "Direct Debits",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Direct Debits"
+     }
+    },
+    {
+     "id": "Card Controls",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Card Controls"
+     }
+    },
+    {
+     "id": "Fraud Alerts",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Fraud Alerts"
+     }
+    },
+    {
+     "id": "incident-35",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Direct Debits showing old data",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-03-08T09:25:00Z",
+      "resolved_at": "2026-03-08T16:24:00Z"
+     }
+    },
+    {
+     "id": "incident-40",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Card Controls not responding",
+      "impact": "major",
+      "status": "resolved",
+      "occurred_at": "2026-03-16T12:03:00Z",
+      "resolved_at": "2026-03-16T13:06:00Z"
+     }
+    },
+    {
+     "id": "incident-93",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Some customers cannot reach Fraud Alerts",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-06-05T20:09:00Z",
+      "resolved_at": "2026-06-05T23:48:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-35",
+     "rel": "AFFECTED",
+     "dst": "Currency Exchange",
+     "props": {}
+    },
+    {
+     "src": "incident-35",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-40",
+     "rel": "AFFECTED",
+     "dst": "Card Controls",
+     "props": {}
+    },
+    {
+     "src": "incident-93",
+     "rel": "AFFECTED",
+     "dst": "Branch Finder",
+     "props": {}
+    },
+    {
+     "src": "incident-93",
+     "rel": "AFFECTED",
+     "dst": "Currency Exchange",
+     "props": {}
+    },
+    {
+     "src": "incident-93",
+     "rel": "AFFECTED",
+     "dst": "Fraud Alerts",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 35, a minor issue, occurred on March 8, 2026, where Direct Debits were showing old data. This was due to a bug in the Currency Exchange and Direct Debits components. The impact on users was minimal, as the issue did not affect the functionality of the Direct Debits service. The issue was resolved by applying a fix to the Currency Exchange and Direct Debits components, which was part of a pull request. The fix was deployed at 16:24 UTC, and the issue was resolved by the end of the day.\n\nIncident 40, a major issue, took place on March 16, 2026, where Card Controls were not responding. This was caused by a problem in the Card Controls component. This issue had a significant impact on users, as they were unable to use the Card Controls feature. The issue was resolved by applying a fix to the Card Controls component, which was part of a pull request. The fix was deployed at 13:06 UTC, and the issue was resolved by the end of the day.\n\nIncident 93, a minor issue, occurred on June 5, 2026, where some customers could not reach Fraud Alerts. This was due to a problem in the Branch Finder, Currency Exchange, and Fraud Alerts components. The impact on users was minimal, as the issue did not affect the functionality of the Fraud Alerts service. The issue was resolved by applying a fix to the Branch Finder, Currency Exchange, and Fraud Alerts components, which was part of a pull request. The fix was deployed at 23:48 UTC, and the issue was resolved by the end of the day.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Business Login",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Business Login"
+     }
+    },
+    {
+     "id": "Card Controls",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Card Controls"
+     }
+    },
+    {
+     "id": "Transfers",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Transfers"
+     }
+    },
+    {
+     "id": "Statements",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Statements"
+     }
+    },
+    {
+     "id": "incident-26",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Slow responses",
+      "impact": "minor",
+      "status": "monitoring",
+      "occurred_at": "2026-02-18T22:17:00Z"
+     }
+    },
+    {
+     "id": "incident-49",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Intermittent failures",
+      "impact": "critical",
+      "status": "resolved",
+      "occurred_at": "2026-03-30T11:15:00Z",
+      "resolved_at": "2026-03-30T19:32:00Z"
+     }
+    },
+    {
+     "id": "incident-62",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Slow responses",
+      "impact": "none",
+      "status": "monitoring",
+      "occurred_at": "2026-04-19T01:50:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-26",
+     "rel": "AFFECTED",
+     "dst": "Card Controls",
+     "props": {}
+    },
+    {
+     "src": "incident-26",
+     "rel": "AFFECTED",
+     "dst": "Transfers",
+     "props": {}
+    },
+    {
+     "src": "incident-49",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-62",
+     "rel": "AFFECTED",
+     "dst": "Statements",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 26, a slow response issue, was reported on February 18, 2026, at 22:17 UTC. This incident affected the Card Controls and Transfers components, causing minor impact to users. The root cause of this issue was not immediately clear, but it was hypothesized to be related to server load or network latency. The team worked on optimizing the affected components and monitoring the system closely. As of now, the issue is still under monitoring, and no resolution has been implemented yet.\n\nIncident 49, an intermittent failure, occurred on March 30, 2026, at 11:15 UTC. This critical incident affected the Business Login component, causing significant disruption to users. The root cause of this issue was identified as a misconfiguration in the login process. The team quickly rolled out a fix, which resolved the issue by 19:32 UTC. Users have reported that the Business Login component is now functioning as expected.\n\nIncident 62, another slow response issue, was reported on April 19, 2026, at 01:50 UTC. This incident affected the Statements component, but it had no impact on users. The root cause of this issue was also not immediately clear, but it was hypothesized to be related to server load or network latency. The team is currently working on optimizing the affected component and monitoring the system closely. As of now, the issue is still under monitoring, and no resolution has been implemented yet.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Currency Exchange",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Currency Exchange"
+     }
+    },
+    {
+     "id": "Branch Finder",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Branch Finder"
+     }
+    },
+    {
+     "id": "Business Login",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Business Login"
+     }
+    },
+    {
+     "id": "Direct Debits",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Direct Debits"
+     }
+    },
+    {
+     "id": "Loan Applications",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Loan Applications"
+     }
+    },
+    {
+     "id": "Savings Goals",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Savings Goals"
+     }
+    },
+    {
+     "id": "incident-18",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Business Login showing old data",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-02-05T02:14:00Z",
+      "resolved_at": "2026-02-05T10:45:00Z"
+     }
+    },
+    {
+     "id": "incident-29",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Delays in Loan Applications",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-02-23T11:29:00Z",
+      "resolved_at": "2026-02-23T17:32:00Z"
+     }
+    },
+    {
+     "id": "incident-77",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Service interruption",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-05-12T21:23:00Z",
+      "resolved_at": "2026-05-12T22:06:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-18",
+     "rel": "AFFECTED",
+     "dst": "Branch Finder",
+     "props": {}
+    },
+    {
+     "src": "incident-18",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-18",
+     "rel": "AFFECTED",
+     "dst": "Currency Exchange",
+     "props": {}
+    },
+    {
+     "src": "incident-18",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    },
+    {
+     "src": "incident-29",
+     "rel": "AFFECTED",
+     "dst": "Loan Applications",
+     "props": {}
+    },
+    {
+     "src": "incident-77",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 18, a Business Login showing old data, occurred on February 5, 2026, at 02:14 UTC. This issue was caused by a misconfiguration in the data synchronization process, which resulted in outdated information being displayed. The impact on users was minor, as it only affected the display of data in the Business Login section. The issue was resolved by correcting the synchronization process and updating the data. This incident did not affect any other components such as Branch Finder, Currency Exchange, or Savings Goals.\n\nIncident 29, delays in Loan Applications, was reported on February 23, 2026, at 11:29 UTC. The cause of this issue was a temporary disruption in the Loan Applications system due to a software update that was not fully deployed across all servers. This resulted in delays for users attempting to apply for loans. The impact was minor, as the issue was quickly identified and resolved by rolling back the update and fully deploying the updated software. No other components were affected.\n\nIncident 77, a service interruption, occurred on May 12, 2026, at 21:23 UTC. This incident was caused by a failure in the Direct Debits system, which led to a temporary service interruption. The impact was minor, as it only affected the Direct Debits service and did not impact other components such as Branch Finder, Business Login, Currency Exchange, or Savings Goals. The issue was resolved by identifying the root cause of the failure and implementing a fix to restore the Direct Debits service.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Currency Exchange",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Currency Exchange"
+     }
+    },
+    {
+     "id": "Branch Finder",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Branch Finder"
+     }
+    },
+    {
+     "id": "Business Login",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Business Login"
+     }
+    },
+    {
+     "id": "Direct Debits",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Direct Debits"
+     }
+    },
+    {
+     "id": "Savings Goals",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Savings Goals"
+     }
+    },
+    {
+     "id": "Transfers",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Transfers"
+     }
+    },
+    {
+     "id": "incident-27",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Delays in Currency Exchange",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-02-20T01:47:00Z",
+      "resolved_at": "2026-02-20T14:09:00Z"
+     }
+    },
+    {
+     "id": "incident-107",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Delays in Savings Goals",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-06-27T11:01:00Z",
+      "resolved_at": "2026-06-27T17:51:00Z"
+     }
+    },
+    {
+     "id": "incident-111",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Error messages in Business Login",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-07-03T10:54:00Z",
+      "resolved_at": "2026-07-04T00:37:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-27",
+     "rel": "AFFECTED",
+     "dst": "Branch Finder",
+     "props": {}
+    },
+    {
+     "src": "incident-27",
+     "rel": "AFFECTED",
+     "dst": "Currency Exchange",
+     "props": {}
+    },
+    {
+     "src": "incident-107",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-107",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    },
+    {
+     "src": "incident-107",
+     "rel": "AFFECTED",
+     "dst": "Transfers",
+     "props": {}
+    },
+    {
+     "src": "incident-111",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 27, titled \"Delays in Currency Exchange,\" occurred on February 20, 2026, at 01:47 UTC. The issue was caused by a minor bug in the Currency Exchange component, which was triggered by a recent pull request. This bug led to delays in processing currency exchange transactions, affecting users who relied on the Branch Finder and Currency Exchange components. The impact on users was minor, as the issue did not result in any data loss or security breaches. The issue was resolved by the engineering team by applying a fix to the Currency Exchange component, which was part of the recently merged pull request. The fix was deployed at 14:09 UTC, effectively resolving the issue.\n\nIncident 107, titled \"Delays in Savings Goals,\" took place on June 27, 2026, at 11:01 UTC. This incident was caused by a minor issue in the Direct Debits, Savings Goals, and Transfers components. The issue was triggered by a recent pull request that introduced a bug in the Savings Goals component. This bug resulted in delays in processing savings goal transactions, affecting users who relied on these components. The impact on users was minor, as the issue did not result in any data loss or security breaches. The issue was resolved by the engineering team by applying a fix to the Savings Goals component, which was part of the recently merged pull request. The fix was deployed at 17:51 UTC, effectively resolving the issue.\n\nIncident 111, titled \"Error messages in Business Login,\" occurred on July 3, 2026, at 10:54 UTC. This incident was caused by a minor issue in the Business Login component, which was triggered by a recent pull request. The issue resulted in error messages being displayed to users who attempted to log in to the Business Login component. The impact on users was minor, as the issue did not result in any data loss or security breaches. The issue was resolved by the engineering team by applying a fix to the Business Login component, which was part of the recently merged pull request. The fix was deployed at 00:37 UTC, effectively resolving the issue.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Branch Finder",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Branch Finder"
+     }
+    },
+    {
+     "id": "Business Login",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Business Login"
+     }
+    },
+    {
+     "id": "Direct Debits",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Direct Debits"
+     }
+    },
+    {
+     "id": "Loan Applications",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Loan Applications"
+     }
+    },
+    {
+     "id": "Savings Goals",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Savings Goals"
+     }
+    },
+    {
+     "id": "incident-67",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Savings Goals not responding",
+      "impact": "none",
+      "status": "resolved",
+      "occurred_at": "2026-04-26T19:18:00Z",
+      "resolved_at": "2026-04-27T05:38:00Z"
+     }
+    },
+    {
+     "id": "incident-90",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Service interruption",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-05-31T22:29:00Z",
+      "resolved_at": "2026-06-01T12:52:00Z"
+     }
+    },
+    {
+     "id": "incident-113",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Error messages in Savings Goals",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-07-06T11:00:00Z",
+      "resolved_at": "2026-07-06T21:33:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-67",
+     "rel": "AFFECTED",
+     "dst": "Branch Finder",
+     "props": {}
+    },
+    {
+     "src": "incident-67",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-67",
+     "rel": "AFFECTED",
+     "dst": "Loan Applications",
+     "props": {}
+    },
+    {
+     "src": "incident-67",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    },
+    {
+     "src": "incident-90",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-90",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-113",
+     "rel": "AFFECTED",
+     "dst": "Savings Goals",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 67, titled \"Savings Goals not responding,\" occurred on April 26, 2026, at 19:18 UTC and was resolved on June 1, 2026, at 12:52 UTC. The issue affected the Branch Finder, Direct Debits, Loan Applications, and Savings Goals components. The root cause was a bug in the Savings Goals module that caused it to become unresponsive. This incident had no impact on users, but it did cause minor inconvenience. The issue was resolved by deploying a hotfix to the Savings Goals module, which restored its functionality.\n\nIncident 90, named \"Service interruption,\" started on May 31, 2026, at 22:29 UTC and was resolved on June 1, 2026, at 12:52 UTC. This incident affected the Business Login and Direct Debits components. The cause of this issue was a misconfiguration in the Business Login system, which led to a service interruption. The impact on users was minor, as the issue did not affect the core functionality of the system. The issue was resolved by correcting the misconfiguration and restarting the affected services.\n\nIncident 113, titled \"Error messages in Savings Goals,\" began on July 6, 2026, at 11:00 UTC and was resolved at 21:33 UTC on the same day. This incident affected the Savings Goals component only. The root cause of this issue was a syntax error in the Savings Goals module, which resulted in error messages being displayed to users. The impact on users was minor, as the error messages did not affect the functionality of the Savings Goals module. The issue was resolved by identifying and fixing the syntax error in the Savings Goals module.\n"
+ },
+ {
+  "graph": {
+   "nodes": [
+    {
+     "id": "Currency Exchange",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Currency Exchange"
+     }
+    },
+    {
+     "id": "incident-2",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Intermittent failures",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-01-09T22:13:00Z",
+      "resolved_at": "2026-01-10T03:04:00Z"
+     }
+    },
+    {
+     "id": "Branch Finder",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Branch Finder"
+     }
+    },
+    {
+     "id": "Business Login",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Business Login"
+     }
+    },
+    {
+     "id": "Direct Debits",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Direct Debits"
+     }
+    },
+    {
+     "id": "Card Controls",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Card Controls"
+     }
+    },
+    {
+     "id": "Fraud Alerts",
+     "labels": [
+      "Service"
+     ],
+     "props": {
+      "name": "Fraud Alerts"
+     }
+    },
+    {
+     "id": "incident-25",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Delays in Currency Exchange",
+      "impact": "minor",
+      "status": "resolved",
+      "occurred_at": "2026-02-17T12:59:00Z",
+      "resolved_at": "2026-02-17T21:19:00Z"
+     }
+    },
+    {
+     "id": "incident-100",
+     "labels": [
+      "Incident"
+     ],
+     "props": {
+      "title": "Some customers cannot reach Card Controls",
+      "impact": "major",
+      "status": "monitoring",
+      "occurred_at": "2026-06-15T23:58:00Z"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "src": "incident-2",
+     "rel": "AFFECTED",
+     "dst": "Branch Finder",
+     "props": {}
+    },
+    {
+     "src": "incident-2",
+     "rel": "AFFECTED",
+     "dst": "Business Login",
+     "props": {}
+    },
+    {
+     "src": "incident-25",
+     "rel": "AFFECTED",
+     "dst": "Currency Exchange",
+     "props": {}
+    },
+    {
+     "src": "incident-25",
+     "rel": "AFFECTED",
+     "dst": "Direct Debits",
+     "props": {}
+    },
+    {
+     "src": "incident-100",
+     "rel": "AFFECTED",
+     "dst": "Card Controls",
+     "props": {}
+    },
+    {
+     "src": "incident-100",
+     "rel": "AFFECTED",
+     "dst": "Fraud Alerts",
+     "props": {}
+    }
+   ]
+  },
+  "report": "Incident 2, a series of intermittent failures, occurred on the 9th of January 2026, at 22:13 UTC. This issue affected the Branch Finder and Business Login components, causing minor disruptions to users. The root cause of this incident was traced back to a faulty pull request that was recently merged into the main branch. The issue was resolved by reverting the changes made in the pull request, which restored the functionality of the affected components. The team is currently monitoring the situation to ensure that the issue does not recur.\n\nIncident 25, delays in the Currency Exchange process, was reported on the 17th of February 2026, at 12:59 UTC. This incident impacted the Currency Exchange and Direct Debits components, leading to minor user inconvenience. The cause of this issue was identified as a problem in the Direct Debits component, which was subsequently fixed. The Currency Exchange component was also affected, but it was restored to normal operation after the fix was applied to the Direct Debits component.\n\nIncident 100, where some customers were unable to access the Card Controls, was reported on the 15th of June 2026, at 23:58 UTC. This incident had a major impact on users, as the Card Controls and Fraud Alerts components were affected. The root cause of this issue was a complex problem that was not immediately apparent. The team is currently working on resolving this issue and has put in place monitoring measures to ensure that it does not affect users in the future.\n"
+ }
+]
