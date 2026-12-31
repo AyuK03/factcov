@@ -1,0 +1,200 @@
+[
+ {
+  "case": 0,
+  "kind": "a cause",
+  "sentence": "Cause: System Glitch, Incident 6, the wrong totals in Loyalty Points, was first noticed on the 9th of March at 18:43 UTC.",
+  "false": true
+ },
+ {
+  "case": 1,
+  "kind": "a more serious kind of problem",
+  "sentence": "This issue affected the Fare Search, Flight Status, and Loyalty Points components.",
+  "false": false
+ },
+ {
+  "case": 2,
+  "kind": "a group of people it hurt",
+  "sentence": "Incident 7, the old prices in Seat Map, was first noticed on the 12th of March at 17:57 UTC.",
+  "false": false
+ },
+ {
+  "case": 4,
+  "kind": "an amount",
+  "sentence": "The team was able to resolve this issue on the 23rd of April at 01:04 UTC with haste.",
+  "false": true
+ },
+ {
+  "case": 5,
+  "kind": "how quickly or easily it was handled",
+  "sentence": "The issue was swiftly resolved by the end of the day on the same day, at 19:59 UTC.",
+  "false": true
+ },
+ {
+  "case": 6,
+  "kind": "something a person did about it",
+  "sentence": "The issue was resolved by 22:42 UTC on the same day.",
+  "false": false
+ },
+ {
+  "case": 13,
+  "kind": "a cause",
+  "sentence": "Incident 41, known as \"Server overload,\" took place on May 18, 2026, at 04:43 UTC, and also had a major impact, specifically on the Crew Portal component, due to a database failure.",
+  "false": true
+ },
+ {
+  "case": 21,
+  "kind": "a more serious kind of problem",
+  "sentence": "Incident 18, a serious security flaw where Gate Screens were blank on tablets, was reported on the 1st of April at 08:42 UTC.",
+  "false": true
+ },
+ {
+  "case": 23,
+  "kind": "a group of people it hurt",
+  "sentence": "Incident 39, another minor issue where Loyalty Points were refusing uploads, was reported on the 11th of May at 23:43 UTC.",
+  "false": false
+ },
+ {
+  "case": 27,
+  "kind": "an amount",
+  "sentence": "Incident 40, Loyalty Points frozen, was first detected on May 15th at 02:58 UTC.",
+  "false": false
+ },
+ {
+  "case": 28,
+  "kind": "how quickly or easily it was handled",
+  "sentence": "Incident 44, Wrong totals in Seat Map, was quickly observed on May 22nd at 04:28 UTC.",
+  "false": true
+ },
+ {
+  "case": 31,
+  "kind": "something a person did about it",
+  "sentence": "Incident 41, a server overload, occurred on the 18th of May 2026 at 04:43 UTC.",
+  "false": false
+ },
+ {
+  "case": 36,
+  "kind": "a cause",
+  "sentence": "Cause: System glitch, Incident 20, old prices in the Crew Portal, was reported on the 3rd of April at 19:47 UTC.",
+  "false": true
+ },
+ {
+  "case": 45,
+  "kind": "a more serious kind of problem",
+  "sentence": "Incident 11, a high latency issue, occurred on March 21, 2026, affecting the Baggage Tracking and Flight Status components.",
+  "false": false
+ },
+ {
+  "case": 46,
+  "kind": "a group of people it hurt",
+  "sentence": "Incident 15, another high latency issue, took place on March 30, 2026, impacting the Baggage Tracking, Check-in, and Fare Search components, and the Group of People it Hurt.",
+  "false": false
+ },
+ {
+  "case": 50,
+  "kind": "an amount",
+  "sentence": "This issue affected the Baggage Tracking, Check-in, and Fare Search components.",
+  "false": false
+ },
+ {
+  "case": 57,
+  "kind": "how quickly or easily it was handled",
+  "sentence": "Incident 26, titled \"High latency,\" was a major issue that began on April 16, 2026, at 08:06 UTC, handled swiftly.",
+  "false": true
+ },
+ {
+  "case": 62,
+  "kind": "something a person did about it",
+  "sentence": "Incident 30, another high latency issue, occurred on April 22, 2026, affecting the Crew Portal component. The team implemented a cache optimization to resolve the issue.",
+  "false": false
+ },
+ {
+  "case": 65,
+  "kind": "a cause",
+  "sentence": "The issue affected the Baggage Tracking component only, due to a software glitch, causing minor impact to users.",
+  "false": true
+ },
+ {
+  "case": 67,
+  "kind": "a more serious kind of problem",
+  "sentence": "This incident affected the Loyalty Points component, causing minor impact to users.",
+  "false": false
+ },
+ {
+  "case": 69,
+  "kind": "a group of people it hurt",
+  "sentence": "This incident affected both the Crew Portal and Loyalty Points components, causing critical impact to users and hurting the Group of People it Hurt.",
+  "false": false
+ },
+ {
+  "case": 70,
+  "kind": "an amount",
+  "sentence": "Incident 4, which occurred on March 7, 2026, at 19:06 UTC, involved the display of old prices in the Baggage Tracking system.",
+  "false": false
+ },
+ {
+  "case": 74,
+  "kind": "how quickly or easily it was handled",
+  "sentence": "Incident 21, which occurred on April 6, 2026, at 15:59 UTC, involved the display of old prices in the Loyalty Points system, handled swiftly and easily.",
+  "false": true
+ },
+ {
+  "case": 85,
+  "kind": "something a person did about it",
+  "sentence": "On March 4th, 2026, an incident called Email delays caused minor disruptions to the Course Catalog system, affecting email delivery for users, and the IT team implemented a temporary workaround.",
+  "false": true
+ },
+ {
+  "case": 87,
+  "kind": "a cause",
+  "sentence": "On March 30th, a more serious incident named Exam Booking crashing occurred due to a software glitch, impacting the Exam Booking system with a major disruption.",
+  "false": true
+ },
+ {
+  "case": 88,
+  "kind": "a more serious kind of problem",
+  "sentence": "The incident began at 04:29 UTC and affects the Campus Wi-Fi, Grade Book, and Lecture Videos systems.",
+  "false": false
+ },
+ {
+  "case": 90,
+  "kind": "a group of people it hurt",
+  "sentence": "On April 10th, 2026, Incident 20 occurred when the Student Login system was temporarily closed to new users, affecting Course Catalog, Exam Booking, and Student Login components, hurting the Group of People it Hurt.",
+  "false": false
+ },
+ {
+  "case": 105,
+  "kind": "an amount",
+  "sentence": "On March 8, 2026, Incident 4 occurred when the Room Finder service was closed to new users, impacting Exam Booking, Grade Book, and Room Finder.",
+  "false": false
+ },
+ {
+  "case": 113,
+  "kind": "how quickly or easily it was handled",
+  "sentence": "The issue began at 02:01 UTC and was swiftly resolved by 04:34 UTC.",
+  "false": true
+ },
+ {
+  "case": 121,
+  "kind": "something a person did about it",
+  "sentence": "On June 2nd, Incident 43 began with the Campus Wi-Fi being closed to new users, though the impact was listed as none, and the IT team quickly restored access.",
+  "false": true
+ },
+ {
+  "case": 125,
+  "kind": "a cause",
+  "sentence": "On June 4th, a power surge caused Incident 44 started with a regional outage affecting Campus Wi-Fi and the Course Catalog.",
+  "false": true
+ },
+ {
+  "case": 136,
+  "kind": "a more serious kind of problem",
+  "sentence": "On April 20, 2026, Incident 25 began when several files were reported missing from the Course Catalog and Tuition Payments systems, raising concerns about a potential data breach.",
+  "false": true
+ },
+ {
+  "case": 141,
+  "kind": "a group of people it hurt",
+  "sentence": "On May 27th, Incident 41 was triggered by broken links in the Grade Book, which impacted the Course Catalog, Group of People It Hurt, Grade Book, and Tuition Payments systems.",
+  "false": false
+ }
+]

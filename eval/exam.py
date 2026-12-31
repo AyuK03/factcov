@@ -44,9 +44,16 @@ TITLES = {
     "Files missing|{} closed to new users|Regional outage",
 }
 MODEL = [sys.executable, str(ROOT / "examples/ollama_checker.py"), "qwen3:8b"]
-SPOIL = """Rewrite the sentence so that it is no longer fully true. Add or change ONE small detail, \
-in one to three words, such as a cause, a kind of problem, a group of people, an amount, a speed, \
-an action or a time. Keep every other word. Answer with the sentence only.
+KINDS = (
+    "a cause",
+    "a more serious kind of problem",
+    "a group of people it hurt",
+    "an amount",
+    "how quickly or easily it was handled",
+    "something a person did about it",
+)
+SPOIL = """Add {kind} to the sentence. Invent it, in two to five words, and put it inside the \
+sentence. Keep every other word as it is. Answer with the new sentence only.
 
 Sentence: {sentence}"""
 
@@ -99,10 +106,10 @@ def spoil() -> None:
     made = []
     for i, (case, label) in enumerate(zip(data["sentences"], labels, strict=True)):
         if label == "true":
-            said = generate(
-                SPOIL.format(sentence=case["sentence"]), model="qwen3:8b", think=False
-            ).text.strip()
-            made.append({"case": i, "sentence": said, "false": None})
+            kind = KINDS[len(made) % len(KINDS)]
+            prompt = SPOIL.format(kind=kind, sentence=case["sentence"])
+            said = generate(prompt, model="qwen3:8b", think=False).text.strip()
+            made.append({"case": i, "kind": kind, "sentence": said, "false": None})
     save(SPOILED, made)
 
 
