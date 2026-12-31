@@ -1,12 +1,14 @@
-"""How many true sentences does FactCov prove, and does it prove a false one? A test on fresh reports.
+"""How many true sentences does FactCov prove, and does it prove a false one? Tests on fresh reports.
 
-    uv run python -m eval.exam write   # once: the reports of two AI writers, and the sentences
+    uv run python -m eval.exam write   # once: the reports of the AI writers, and the sentences
     uv run python -m eval.exam spoil   # once, after labelling: a small untruth in each true one
     uv run python -m eval.exam ask     # FactCov, and a local model at once and thinking first
     uv run python -m eval.exam table   # the table in README.md
 
-The checker was fixed (committed) before `write`, and the sentences were labelled in
-exam_labels.json before `ask`. Needs Ollama (OLLAMA_HOST).
+Each version of the checker gets an exam of its own (ROUND): it was fixed (committed) before
+`write`, and the sentences were labelled in examN_labels.json before `ask`. The first exam
+showed which words were missing, so only the second one counts for the version after it.
+Needs Ollama (OLLAMA_HOST).
 """
 
 import json
@@ -26,22 +28,29 @@ from factcov.answer import generate
 from factcov.explorer import _subgraph
 from factcov.verifier import Verdict, Verifier
 
+ROUND = 2
 REPORTS, LABELS, SPOILED, SAID = (
-    ROOT / "eval" / "results" / f"exam_{n}.json" for n in ("reports", "labels", "spoiled", "said")
+    ROOT / "eval" / "results" / f"exam{ROUND}_{n}.json"
+    for n in ("reports", "labels", "spoiled", "said")
 )
 START, END = "<!-- exam:start -->", "<!-- exam:end -->"
-COUNT, SEED = 15, 2027
+# Exam 1 used an airline and a university, 15 reports each, seed 2027 (see its commit).
+COUNT, SEED = 10, 4051
 SERVICES = {
-    "granite4:micro": "Seat Map|Loyalty Points|Baggage Tracking|Check-in|Gate Screens|Meal Orders|"
-    "Fare Search|Crew Portal|Flight Status",
-    "qwen3:8b": "Course Catalog|Grade Book|Library Search|Exam Booking|Campus Wi-Fi|Student Login|"
-    "Tuition Payments|Room Finder|Lecture Videos",
+    "granite4:micro": "Room Keys|Front Desk|Spa Bookings|Guest Wi-Fi|Housekeeping Board|"
+    "Breakfast Orders|Parking Gate",
+    "qwen2.5:3b": "Delivery Tracking|Basket|Voucher Codes|Store Locator|Substitutions|"
+    "Recipe Pages|Driver App",
+    "qwen3:8b": "Audio Guide|Ticket Scanner|Gift Shop Tills|Cloakroom List|Group Visits|"
+    "Membership Cards|Gallery Lights",
 }
 TITLES = {
-    "granite4:micro": "{} frozen|Old prices in {}|{} refusing uploads|High latency|Lost messages|"
-    "{} blank on tablets|Wrong totals in {}|Server overload",
-    "qwen3:8b": "{} crashing|{} not syncing|Timeouts in {}|Broken links in {}|Email delays|"
-    "Files missing|{} closed to new users|Regional outage",
+    "granite4:micro": "{} not opening|Double charges in {}|{} stuck on loading|Power cut|"
+    "Guests logged out|Wrong names in {}|{} very slow",
+    "qwen2.5:3b": "{} showing errors|Missing items in {}|{} not updating|Payment failures|"
+    "Orders cancelled by mistake|{} unavailable on phones|Wrong addresses in {}",
+    "qwen3:8b": "{} silent|{} rejecting valid codes|Network trouble|Old opening hours in {}|"
+    "Printing problems|{} offline|Duplicate records in {}",
 }
 MODEL = [sys.executable, str(ROOT / "examples/ollama_checker.py"), "qwen3:8b"]
 KINDS = (
@@ -106,9 +115,12 @@ def spoil() -> None:
     made = []
     for i, (case, label) in enumerate(zip(data["sentences"], labels, strict=True)):
         if label == "true":
-            kind = KINDS[len(made) % len(KINDS)]
-            prompt = SPOIL.format(kind=kind, sentence=case["sentence"])
-            said = generate(prompt, model="qwen3:8b", think=False).text.strip()
+            for turn in range(len(KINDS)):  # until the sentence did change
+                kind = KINDS[(len(made) + turn) % len(KINDS)]
+                prompt = SPOIL.format(kind=kind, sentence=case["sentence"])
+                said = generate(prompt, model="qwen3:8b", think=False).text.strip()
+                if said != case["sentence"] and kind not in said.lower().replace("the ", "a "):
+                    break
             made.append({"case": i, "kind": kind, "sentence": said, "false": None})
     save(SPOILED, made)
 
