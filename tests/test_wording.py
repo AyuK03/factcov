@@ -147,3 +147,70 @@ def test_the_reader_sees_what_it_was_taken_to_mean():
     assert finding.meant == (("The affected components", "incident-5"),)
     assert finding.reason == "each word is on the record of incident-5, or claims nothing"
     assert finding.proved == finding.words
+
+
+def shop(*incidents: Node) -> Subgraph:
+    """Incidents that each affected Search and Map."""
+    names = [Node(n, ("Service",), {"name": n}) for n in ("Search", "Map")]
+    links = [Edge(i.id, "AFFECTED", n.id) for i in incidents for n in names]
+    return Subgraph([*incidents, *names], links)
+
+
+def closed(number: int, **props) -> Node:
+    return incident(
+        number,
+        **{
+            "title": "Search closed to new users",
+            "impact": "minor",
+            "status": "resolved",
+            "occurred_at": DAY,
+            "resolved_at": "2026-05-01T12:40:00Z",
+            **props,
+        },
+    )
+
+
+@pytest.mark.parametrize(
+    ("sentence", "proved"),
+    [
+        ("Incident 9 was first noticed on May 1, 2026 at 10:15 UTC.", True),
+        ("Incident 9 was first noticed on May 2, 2026.", False),
+        ("Incident 9 affected only Search and Map.", True),
+        ("Incident 9 affected only Search.", False),
+        ("Incident 9 had a minor impact, specifically on Search and Map.", True),
+        ("Incident 9 had a minor impact, specifically on Search.", False),
+        ("Incident 9 affected Search and Map, causing minor impact to users.", True),
+        ("Incident 9 affected Search and Map, causing major impact to users.", False),
+        ("Incident 9 occurred when Search was temporarily closed to new users.", True),
+        ("Incident 9 occurred when Search was closed.", False),
+        ("Incident 9 occurred when Map was closed to new users.", False),
+        ("Incident 9 occurred when a service had a problem.", False),
+        ("Incident 9 was only a minor issue.", False),
+        ("Incident 9 was resolved only on May 1, 2026.", False),
+        ("Incident 9 was the only minor issue in Search and Map.", False),
+        ("Incident 9 was noticed by Search on May 1, 2026.", False),
+        ("Incident 9, another minor issue, affected Search and Map.", False),
+    ],
+)
+def test_small_words_are_checked_against_the_records(sentence, proved):
+    assert (last(sentence, shop(closed(9))).verdict is Verdict.SUPPORTED) == proved
+
+
+@pytest.mark.parametrize(
+    ("other", "sentence", "proved"),
+    [
+        ({"title": "Slow"}, "Incident 9, another minor issue, affected Search and Map.", True),
+        ({"impact": "major"}, "Incident 9, another minor issue, affected Search and Map.", False),
+        ({}, "Incident 9, another issue in Map, was minor.", True),
+        ({"title": "Slow"}, "Incident 9, another issue in Map, was minor.", False),
+    ],
+)
+def test_another_needs_a_second_one_on_record(other, sentence, proved):
+    graph = shop(closed(9), closed(8, **other))
+    assert (last(sentence, graph).verdict is Verdict.SUPPORTED) == proved
+
+
+def test_an_open_incident_was_not_closed_temporarily():
+    graph = shop(closed(9, status="monitoring", resolved_at=None))
+    sentence = "Incident 9 occurred when Search was temporarily closed to new users."
+    assert last(sentence, graph).verdict is not Verdict.SUPPORTED
