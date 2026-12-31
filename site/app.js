@@ -60,6 +60,7 @@ worker.onmessage = ({ data }) => {
 // ---- state ----
 let sample = null; // { text, result }, checked by the command-line tool when the page was built
 let graphs = {};
+let ownRecords = null; // the visitor's own incidents, as they typed them
 let facts = null; // the true report, the facts a visitor can change, and the recorded answers
 let repo = null; // the GitHub repository the worker holds: { repo, url, counts, graph, report, read_on }
 // What is on screen. `whole` is the result with every record, `result` the one without the links
@@ -95,6 +96,7 @@ function show(graph, text, result) {
 async function check(graph, text) {
   const mine = ++turn;
   if (engine === "failed") return failed();
+  if (/^\s*https?:\/\/\S+\s*$/.test(text)) return status("That is a link, and this page does not open links. Copy the text of the report and paste it here.", "bad");
   status(engine === "ready" ? "Checking" : "The report will be checked as soon as the checker has loaded.");
   try {
     const { result, ms } = await call({ type: "check", graph, text, cut: [] });
@@ -103,7 +105,9 @@ async function check(graph, text) {
     show(graph, text, result);
     const known = sentences(result).some((s) => s.named.length);
     if (known) status(`Checked in your browser in ${Math.max(1, Math.round(ms))} ms.`, "ok");
-    else status("No sentence names a record that this page has. Open the list of records to see what it can check.", "bad");
+    else status(
+      graph === "sample" ? "No sentence is about the invented shop, so there was nothing to compare. To check a report about something else, choose “Your own incidents” at the top."
+        : `No sentence names one of the records, so there was nothing to compare. The report must call them by name, such as “${called(graphOf().nodes[0].id)}”.`, "bad");
   } catch (error) {
     if (mine === turn && engine !== "failed") status(`The report could not be checked: ${error.message}`, "bad");
   }
@@ -111,7 +115,7 @@ async function check(graph, text) {
 
 // The sample result was made with the command-line tool. Check it again here and compare.
 async function prove() {
-  if (!shown?.result.saved) return;
+  if (!shown?.result.saved) return status("");
   const mine = turn;
   try {
     const { result, ms } = await call({ type: "check", graph: "sample", text: sample.text, cut: [] });
@@ -166,7 +170,7 @@ const called = (id) => {
 };
 const says = (e) => WORDS[e.rel] ?? e.rel.toLowerCase().replaceAll("_", " ");
 const linkText = (e) => `${called(e.src)} ${says(e)} ${called(e.dst)}`;
-const FACTS = { sev: "severity", occurred_at: "started", merged_at: "merged", updated_at: "updated", decided_at: "decided", opened_at: "opened", closed_at: "closed", prev_value: "before that", rule_text: "rule", oncall_channel: "on call" };
+const FACTS = { sev: "severity", occurred_at: "started", merged_at: "merged", updated_at: "updated", decided_at: "decided", opened_at: "opened", closed_at: "closed", resolved_at: "resolved", prev_value: "before that", rule_text: "rule", oncall_channel: "on call" };
 const value = (v) => String(v).replace(/^(\d{4}-\d\d-\d\d)T(\d\d:\d\d).*$/, "$1 $2 UTC");
 const LEAD = ["prev_value", "value", "title", "summary"]; // these come first, the last of them at the front
 const details = (props) =>
@@ -203,6 +207,7 @@ function why({ verdict, reason, paths, phrases }) {
     if (other) lines.push(`The checker found no record that confirms “${other.split("; ").join("” or “")}”.`);
     return lines.join(" ");
   }
+  if (reason.endsWith("as the opposite")) return "The records join these two the other way: one is the cause and the other is the fix.";
   const pair = plain.match(/: no such path, (.*) to (.*)$/s);
   if (pair) return `No record links ${pair[2]} and ${pair[1]} in this way.`;
   if (reason.endsWith("the direction is wrong")) return "The records say it the other way round.";
@@ -430,6 +435,18 @@ function render() {
   document.querySelector(`[name=graph][value=${graph}]`).checked = true;
   $("repo").hidden = graph !== "github";
   $("editor").hidden = !editing;
+  const own = graph === "own";
+  $("own").hidden = $("prompt").hidden = $("how-own").hidden = !own;
+  $("demo").classList.toggle("own", own && editing);
+  $("h-report").textContent = own && editing ? "Check your own report" : "The report";
+  $("mine").hidden = own || editing;
+  $("edit").textContent = own ? "Edit the records or the report" : "Edit this report";
+  $("cancel").hidden = own && !shown.result.parts.length; // nothing is checked yet to go back to
+  $("reset").textContent = own ? "Bring back the example" : "Bring back the sample";
+  $("draft-label").textContent = own ? "2. The report to check" : "Report to check";
+  $("draft-help").textContent = own ? "Paste the text of a report, from an AI or a person. It must call each incident by its name in the records."
+    : graph === "sample" ? "This can only be about the invented shop. For anything else, choose “Your own incidents” at the top." : "Only the records of this repository can prove or contradict it.";
+  $("all").hidden = !nodes.length;
   $("report").hidden = $("score").hidden = $("edit").hidden = $("about").hidden = editing;
   $("edit").disabled = engine === "failed";
   $("about").replaceChildren(...about());
@@ -441,6 +458,8 @@ function render() {
 }
 
 function about() {
+  if (shown.graph === "own") return ["Your report, compared with your records. Select a sentence to see why.",
+    ...(shown.result.coverage < 0.5 ? [" Much of it could not be checked. It helps to name the incident in each sentence, instead of “it” or “the incident”."] : [])];
   const own = shown.text !== (shown.graph === "github" ? repo.report : sample.text);
   const what = own ? "Your text." : shown.graph === "github" ? "Made from the repository’s records, with mistakes put in." : "An online shop gives customers a limited time to pay. One evening, payments fail. This invented report says why, and some of it is wrong.";
   if (shown.graph !== "github") return [`${what} Select a sentence to compare it with the shop’s records.`];
@@ -464,11 +483,50 @@ function edit() {
   ++turn; // an answer still on its way must not close the editor
   editing = true;
   $("draft").value = drafts[shown.graph] ?? shown.text;
+  $("records").value = ownRecords;
   render();
-  $("draft").focus();
+  $(shown.graph === "own" ? "records" : "draft").focus({ preventScroll: true });
 }
 
-const original = () => (document.querySelector("[name=graph]:checked").value === "github" ? openRepo({ type: "saved" }) : openSample());
+const chosen = () => document.querySelector("[name=graph]:checked").value;
+const original = () => (chosen() === "github" ? openRepo({ type: "saved" }) : chosen() === "own" ? openOwn() : openSample());
+
+const EXAMPLE = {
+  records: `INC-42
+title: Customers could not log in
+severity: major
+status: resolved
+started: 2026-01-05 09:15
+resolved: 2026-01-05 12:00
+services: Login
+caused by: PR 412
+fixed by: PR 415`,
+  report: "INC-42 started at 09:15 UTC on 5 January 2026 and affected Login. It was a major incident. PR 412 caused INC-42 by removing a password check. PR 415 fixed INC-42. The incident was resolved at 13:00 UTC.",
+};
+
+// The visitor's own incidents. They are checked here in the browser, like everything else.
+function openOwn() {
+  ownRecords ??= EXAMPLE.records;
+  graphs.own ??= { nodes: [], edges: [] };
+  show("own", drafts.own ?? EXAMPLE.report, { coverage: 0, parts: [] });
+  edit();
+  if (engine === "failed") return failed();
+  status(engine === "ready" ? "" : "The checker is still loading. You can type already.");
+}
+
+async function checkOwn() {
+  const mine = ++turn;
+  if (engine === "failed") return failed();
+  status(engine === "ready" ? "Reading your records" : "Your records will be read as soon as the checker has loaded.");
+  try {
+    const { result } = await call({ type: "own", text: ownRecords });
+    if (mine !== turn) return;
+    graphs.own = result.graph;
+    await check("own", $("draft").value);
+  } catch (error) {
+    if (mine === turn && engine !== "failed") status(error.message, "bad");
+  }
+}
 
 function openSample() {
   ++turn;
@@ -581,12 +639,28 @@ function numbers({ total: { true: right, false: wrong }, exam }) {
 $("edit").addEventListener("click", edit);
 $("editor").addEventListener("submit", (event) => {
   event.preventDefault();
-  if ($("draft").value.trim()) check(shown.graph, $("draft").value);
+  if ($("draft").value.trim()) shown.graph === "own" ? checkOwn() : check(shown.graph, $("draft").value);
   else status("There is nothing to check yet. Write or paste a report first.", "bad");
 });
 $("draft").addEventListener("input", () => { drafts[shown.graph] = $("draft").value; });
 $("cancel").addEventListener("click", () => { editing = false; render(); $("edit").focus(); });
-$("reset").addEventListener("click", () => { delete drafts[shown.graph]; original(); });
+$("records").addEventListener("input", () => { ownRecords = $("records").value; });
+$("reset").addEventListener("click", () => { delete drafts[shown.graph]; if (shown.graph === "own") ownRecords = null; original(); });
+$("mine").addEventListener("click", () => { document.querySelector("[name=graph][value=own]").checked = true; openOwn(); });
+// Uses the names of the visitor's own incidents: a made-up example would be copied into the report.
+function writePrompt(records) {
+  const names = [...records.matchAll(/^\s*([A-Za-z][A-Za-z ]*?[ -]?#?\d+)\s*(?::.*)?$/gm)].map((m) => m[1]);
+  return `Write an incident report from the records below. Use plain sentences, without headings, lists or bold text. Put one fact in each sentence. In every sentence, call the incident ${names.join(" or ") || "by its number"}, never by its title, "it" or "the incident". Write dates in full and times in UTC.\n\nRecords:\n\n${records}`;
+}
+$("prompt").addEventListener("click", async () => {
+  const prompt = writePrompt($("records").value);
+  try {
+    await navigator.clipboard.writeText(prompt);
+    status("Copied. Paste it into any AI, then paste the report it writes into box 2.", "ok");
+  } catch {
+    status("Your browser did not allow copying. Ask any AI to write an incident report from the lines in box 1.", "bad");
+  }
+});
 $("all").addEventListener("toggle", () => { if ($("all").open && shown) listAll(); });
 for (const radio of document.querySelectorAll("[name=graph]")) radio.addEventListener("change", () => { if (sample) original(); });
 $("repo").addEventListener("submit", (event) => {
@@ -602,11 +676,12 @@ new ResizeObserver(([entry]) => {
 try {
   [sample, graphs] = await Promise.all([load("sample.json"), load("graphs.json")]);
   sample.result.saved = true;
-  const wanted = document.querySelector("[name=graph]:checked").value;
+  const wanted = chosen();
   openSample();
   // The demo above works without this part.
   load("facts.json").then((found) => openFacts((facts = found))).catch(() => { $("change").hidden = true; });
   if (wanted === "github") openRepo({ type: "saved" }); // chosen while the page was loading
+  if (wanted === "own") openOwn();
   numbers(await load("results.json"));
 } catch {
   status("The demo files could not be loaded. Reload the page to try again.", "bad");

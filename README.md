@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/AyuK03/factcov/actions/workflows/ci.yml/badge.svg)](https://github.com/AyuK03/factcov/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)
 
-**[Try it in your browser](https://ayuk03.github.io/factcov/).** It opens on a coloured report. Select a sentence to see the records behind it, remove a link to see what loses its proof, or paste your own text. Then change one fact in the records and see which AI checkers notice. Nothing to install, no account, no key.
+**[Try it in your browser](https://ayuk03.github.io/factcov/).** It opens on a coloured report. Select a sentence to see the records behind it, or remove a link to see what loses its proof. To check your own report, choose “Your own incidents”, type what really happened, and paste the report. Then change one fact in the records and see which AI checkers notice. Nothing to install, no account, no key.
 
 Built by Ayushi and Harshit Kandpal.
 
@@ -58,9 +58,29 @@ No model is involved, so the same text and records always give the same result. 
 
 ## Use it on your own records
 
+FactCov does not search the internet. It needs two things: the facts you already have, and the report. The simplest way to write down the facts is a text file with one block for each incident. Leave out any line you do not know, and write times in UTC:
+
+```text
+INC-42
+title: Customers could not log in
+severity: major
+status: resolved
+started: 2026-01-05 09:15
+resolved: 2026-01-05 12:00
+services: Login
+caused by: PR 412
+fixed by: PR 415
+```
+
 ```bash
-factcov github owner/name --out repo.rl    # issues and pull requests of a public repository
-factcov check report.md --store repo.rl    # exit code 1 if a sentence is contradicted or not on record
+factcov check report.md --store incidents.txt    # exit code 1 if a sentence is contradicted or not on record
+```
+
+Or use the issues and pull requests of a public repository:
+
+```bash
+factcov github owner/name --out repo.rl
+factcov check report.md --store repo.rl
 ```
 
 - `--store` also takes any [Relate](https://github.com/relatedb/relate) store or folder of Markdown notes that follows the [data guide](docs/DATA_GUIDE.md).
@@ -158,6 +178,8 @@ The last row matters most: someone who knows the rules can find sentences that s
 - It knows only what is recorded. A true sentence about something nobody recorded is "not checked".
 - It reads English sentences that name the records: "Outage 7", "PR 412", "checkout-api". "This incident", "the outage", "the issue" and "this PR" mean the one named last in the same paragraph, and the result says which one it took. "It" and "the service" are not followed.
 - Unusual wording is reported as not checked, even when it is true: more than half of the true sentences in the exams above.
+- A true sentence can be called "not on record". Three forms are known: "Outage 3 affected the Video and Chat services and was caused by Release 88" (the cause is looked up for Chat), "The resolution of INC-7 happened at 09:05" (the time is compared with the start), and an incident called by its title when a service has the same word in its name.
+- Reports that say "it" or "the incident" score low. In a small trial, two local models wrote six reports from typed incidents with the page's prompt, and 20 of 64 sentences were at least partly proved.
 - "The issue" is the incident named last, also if it was only named to compare: after "similar to Incident 17", a sentence about "the issue" is checked against incident 17.
 - "Began on 22 April at 16:30 and was resolved by 10:55" is called proved, although it hides that the end was a day later.
 - It compares text with records. If a record is wrong, a sentence that repeats it is still "proved".
