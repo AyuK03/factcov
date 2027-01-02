@@ -10,11 +10,19 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:17-alpine
+        env: { POSTGRES_USER: factcov, POSTGRES_PASSWORD: factcov, POSTGRES_DB: factcov }
+        ports: ["5433:5432"]
+        options: --health-cmd "pg_isready -U factcov" --health-interval 2s --health-retries 30
+    env:
+      FACTCOV_TEST_DB: postgresql://factcov:factcov@127.0.0.1:5433/factcov
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
       - name: Install dependencies
-        run: uv sync
+        run: uv sync --all-extras
       - name: Install the Relate CLI
         run: |
           mkdir -p "$HOME/.local/bin"

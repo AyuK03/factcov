@@ -166,3 +166,26 @@ The path searches used by the compiler are checked against independent ones, on 
 - **Packer and verifier agree:** every proof path that the packer finds on random graphs is put into words, and the verifier must accept it (`tests/test_verifier_invariant.py`).
 - **Same facts:** before checking an answer, the verifier renders the facts again and compares the prompt and hash.
 - **What this does not show:** how often the checker is right on text we did not write. That is [milestone 3](PLAN.md).
+
+## FactCov Live
+
+```mermaid
+flowchart LR
+  P["Open pages"] -->|"facts and edits (HTTP)"| W["Server"]
+  W -->|"one transaction each"| D[("PostgreSQL")]
+  D -->|"reports that are due"| K["Workers"]
+  K -->|"results"| D
+  D -->|"NOTIFY, then the new log entries"| W
+  W -->|"numbered log entries (WebSocket)"| P
+```
+
+The code is in [src/factcov/live](../src/factcov/live). The design rests on four choices:
+
+- **One numbered log for each team.** Every fact, edit and result first locks the team's row, and then takes the next number. So numbers follow the order in which changes are saved, without gaps. A page that has seen number 7 asks for "after 7" when it reconnects, and misses nothing. The price: a team's changes are saved one at a time.
+- **A report is its own job.** There is no separate queue. A report is due while the facts or the text are newer than its last check. A change can therefore not be saved without its check, and ten quick changes need one check.
+- **Workers can crash or be slow.** A worker takes a due report with `FOR UPDATE SKIP LOCKED`, so no two get the same one, and holds it for 30 seconds. If it crashes, another one takes over after that. If it is only slow, its old result is refused, because a newer one is there.
+- **Bad facts are stopped at the door.** A time such as "yesterday" would stop the check of every report, so the facts are read as a whole before a new one is saved. A fact carries an event id, and the same event sent twice counts once.
+
+Each page reads the newest entries from the server's memory at its own speed. A page that missed more than 500 gets everything anew.
+
+**Not built yet:** checking only the sentences a change can affect, more than one team, sign-in, signed events, and restarting a crashed worker. Until there is a sign-in, the server answers only its own computer, and refuses pages of other websites.

@@ -1,0 +1,13 @@
+# The database of FactCov Live. Only this computer can reach it.
+services:
+  db:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: factcov, POSTGRES_PASSWORD: factcov, POSTGRES_DB: factcov }
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: pg_isready -U factcov
+      interval: 1s
+      retries: 30
+volumes:
+  db:

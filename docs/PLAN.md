@@ -8,6 +8,7 @@ FactCov does one thing: it shows which parts of an AI-written incident report th
 | 2. A demo that explains itself in one minute | Someone who has never seen it can say what it does after a minute, without help | Live. Waiting for an outside reviewer and a first-time user |
 | 3. Proof on text we did not write | Results on about 200 frozen sentences are published, good or bad | Sentences frozen and being labelled |
 | 4. A test for fact checkers | One command shows which changed facts a checker misses, with results for open models | In progress |
+| 5. FactCov Live | When a fact changes, every open report is checked again and every page shows it | Works on one computer; next: check only what a change can affect, then many teams and load |
 
 ## Milestone 2
 
@@ -29,6 +30,12 @@ FactCov does one thing: it shows which parts of an AI-written incident report th
 - The rules prove more true sentences, still without an AI model inside. A second opinion by a model was built and dropped (D-084). This version is locked before any label of milestone 3 is opened, and is scored in a row of its own.
 - On the live page, a visitor changes a fact and sees who notices (D-085).
 - A visitor checks a report of their own against incidents typed as plain lines (D-086).
+
+## Milestone 5: FactCov Live
+
+1. **It works live** (D-087): facts come in, workers check the reports, open pages change.
+2. **It is efficient:** only text that a change can affect is checked again. The result must equal a full check, and that is measured.
+3. **It is safe under load:** signed events, sign-in and separate teams, crashed workers restarted, load numbers.
 
 ## Not planned
 

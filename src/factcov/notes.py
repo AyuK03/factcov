@@ -33,7 +33,7 @@ NAME = re.compile(r"([A-Za-z][A-Za-z ]*?)[ -]?#?(\d+)")
 LIMIT = 200  # incidents
 
 
-def _key(text: str) -> tuple[str, str]:
+def numbered(text: str) -> tuple[str, str]:
     """The id and the name of a numbered record: "INC-42", "Incident 42" or "PR #412"."""
     match = NAME.fullmatch(text.strip())
     if not match:
@@ -73,7 +73,7 @@ def read(text: str) -> dict[str, list[dict[str, Any]]]:
         what = FIELDS.get(field.lower())
         if not colon or (not what and NAME.fullmatch(field)):
             try:
-                node_id, key = _key(field)
+                node_id, key = numbered(field)
             except ValueError:
                 raise ValueError(
                     f"{where}: start an incident with a name and a number, such as INC-42."
@@ -99,7 +99,7 @@ def read(text: str) -> dict[str, list[dict[str, Any]]]:
                 link(what, name)
         elif what.isupper():
             try:
-                change, key = _key(said)
+                change, key = numbered(said)
             except ValueError:
                 raise ValueError(
                     f"{where}: name a numbered change, such as PR 412. A cause in free words cannot be compared."

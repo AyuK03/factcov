@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FactCov Live</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" type="module"></script>
+</head>
+<body>
+<header>
+  <p class="brand">FactCov Live</p>
+  <p id="state" role="status">Connecting</p>
+</header>
+<main>
+  <h1>When a fact changes, every report is checked again.</h1>
+  <p class="lead">Two reports describe the same incident. Correct one fact and watch both change. Open this page in a second window: it changes there too.</p>
+  <p><button id="try" class="go" type="button" disabled>Correct the cause to PR 409</button></p>
+  <p id="top-problem" class="problem" role="alert"></p>
+  <div class="cols">
+    <section aria-labelledby="h-reports">
+      <h2 id="h-reports">The reports</h2>
+      <ul class="key"><li class="yes">Proved</li><li class="no">Contradicted, or not on record</li><li class="unsure">Not checked</li></ul>
+      <div id="reports"></div>
+    </section>
+    <section aria-labelledby="h-facts">
+      <h2 id="h-facts">What is known</h2>
+      <div id="facts"></div>
+      <form id="add">
+        <h3>Add or correct a fact</h3>
+        <label>Incident <input name="incident" required maxlength="60" autocomplete="off" value="INC-42"></label>
+        <label>Field <select name="field"><option>title<option>status<option>severity<option>started<option>resolved<option>services<option>caused by<option>fixed by</select></label>
+        <label>Value <input name="value" required maxlength="300" autocomplete="off" aria-describedby="hint"></label>
+        <p id="hint">Times are in UTC, such as 2026-01-05 09:15.</p>
+        <button class="go" type="submit">Save the fact</button>
+        <p id="problem" class="problem" role="alert"></p>
+      </form>
+      <h2>What just happened</h2>
+      <ol id="log" aria-live="polite"></ol>
+    </section>
+  </div>
+</main>
+</body>
+</html>
