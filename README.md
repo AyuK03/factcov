@@ -89,13 +89,23 @@ factcov check report.md --store repo.rl
 
 ## FactCov Live: reports that stay checked
 
-Facts change while an incident is being worked on: the cause is corrected, the end time moves. FactCov Live keeps the facts and the reports of a team together. When a fact changes, every report is checked again, and every open page shows the sentences that changed.
+Facts change while an incident is being worked on: the cause is corrected, the end time moves. FactCov Live keeps the facts and the reports of a team together. When a fact changes, the paragraphs that can depend on it are checked again, in every report, and every open page shows the sentences that changed.
 
 ```bash
 uv sync --extra live
 docker compose up -d --wait      # PostgreSQL, only reachable from this computer
 uv run factcov live              # http://127.0.0.1:8600
 ```
+
+Time from one saved fact until 100 reports of three paragraphs are up to date, on one laptop with one worker ([eval/live_speed.py](eval/live_speed.py), made-up incidents):
+
+| Incidents on record | Check everything again | Check only what can change | If every report names the changed incident |
+| --: | --: | --: | --: |
+| 200 | 1.5 s | 0.08 s | 0.54 s |
+| 1,000 | 5.1 s | 0.20 s | 0.48 s |
+| 3,000 | 14.6 s | 0.49 s | 0.93 s |
+
+Skipping work is only worth it if nothing is missed. So a test makes random changes to facts and reports, and compares each result with a full check. In the longest runs, 123,400 comparisons found no difference.
 
 Several workers share the checks, a crashed one loses nothing, and a page that was offline gets exactly what it missed. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#factcov-live) explains how. It has one team and no sign-in yet, so it runs on your own computer only.
 

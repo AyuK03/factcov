@@ -184,8 +184,22 @@ The code is in [src/factcov/live](../src/factcov/live). The design rests on four
 - **One numbered log for each team.** Every fact, edit and result first locks the team's row, and then takes the next number. So numbers follow the order in which changes are saved, without gaps. A page that has seen number 7 asks for "after 7" when it reconnects, and misses nothing. The price: a team's changes are saved one at a time.
 - **A report is its own job.** There is no separate queue. A report is due while the facts or the text are newer than its last check. A change can therefore not be saved without its check, and ten quick changes need one check.
 - **Workers can crash or be slow.** A worker takes a due report with `FOR UPDATE SKIP LOCKED`, so no two get the same one, and holds it for 30 seconds. If it crashes, another one takes over after that. If it is only slow, its old result is refused, because a newer one is there.
-- **Bad facts are stopped at the door.** A time such as "yesterday" would stop the check of every report, so the facts are read as a whole before a new one is saved. A fact carries an event id, and the same event sent twice counts once.
+- **Bad facts are stopped at the door.** A time such as "yesterday" would stop the check of every report, so the incident is read with the new fact before that is saved. One name cannot be both an incident and a service or change. A fact carries an event id, and the same event sent twice counts once.
+
+### Checking only what a change can affect
+
+Following each sentence back to the records it used is not enough. "INC-42 is deferred" changes its result when *another* incident gets the status "deferred", because only then is it known as a status word. So the question is turned around:
+
+1. A report is cut into paragraphs, where the checker forgets what "this incident" meant.
+2. [inputs.py](../src/factcov/live/inputs.py) picks the facts that a paragraph can depend on: the records it may name, all that they link to, and the words that only some other record makes known. When it is unsure, it picks too many.
+3. The paragraph is checked against those facts alone. The result is kept under a hash of the paragraph, those facts and the checker's code ([recheck.py](../src/factcov/live/recheck.py)). Build tools such as Bazel reuse results in the same way.
+
+After a change, a paragraph with the same hash keeps its result. There is no list of what to throw away, which is where such caches usually go wrong. The results are stored with the report, so a worker that has just started can use them too.
+
+This is right only if the picked facts give the same result as all facts. `verifier.py` stays as it is, so the rule in `inputs.py` follows it by hand and could miss something. `tests/test_inputs.py` therefore compares the two on random records, texts and changes. To test the test, each of nine parts of the rule was broken on purpose, and the comparison noticed all nine. Two of them, titles and "another", showed up only once or twice in 7,000 texts, so short runs could miss a mistake there.
+
+The limits: each change still reads all facts of the team and looks through all names, so time grows with the number of incidents (0.5 s at 3,000, which is the most a team may have). And a new version of the checker is used from the next change on, not at once.
 
 Each page reads the newest entries from the server's memory at its own speed. A page that missed more than 500 gets everything anew.
 
-**Not built yet:** checking only the sentences a change can affect, more than one team, sign-in, signed events, and restarting a crashed worker. Until there is a sign-in, the server answers only its own computer, and refuses pages of other websites.
+**Not built yet:** more than one team, sign-in, signed events, and restarting a crashed worker. Until there is a sign-in, the server answers only its own computer, and refuses pages of other websites.

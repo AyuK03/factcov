@@ -34,7 +34,7 @@ FactCov does one thing: it shows which parts of an AI-written incident report th
 ## Milestone 5: FactCov Live
 
 1. **It works live** (D-087): facts come in, workers check the reports, open pages change.
-2. **It is efficient:** only text that a change can affect is checked again. The result must equal a full check, and that is measured.
+2. **It is efficient** (D-088): only text that a change can affect is checked again. The result must equal a full check, and that is measured.
 3. **It is safe under load:** signed events, sign-in and separate teams, crashed workers restarted, load numbers.
 
 ## Not planned

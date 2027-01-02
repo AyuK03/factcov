@@ -28,6 +28,7 @@ button:disabled { opacity: .5; cursor: default; }
 .report { border-top: 1px solid var(--line); padding: 1rem 0; }
 .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; }
 .text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.1rem; line-height: 1.9; margin: .25rem 0; }
+#work { margin-bottom: 1rem; }
 .about { color: var(--soft); font-size: .95rem; margin: 0; }
 .reason { border-left: 3px solid var(--no); padding-left: .75rem; margin: .5rem 0; font-size: .95rem; }
 .changed { background: var(--marker); border-radius: 3px; }
@@ -42,7 +43,7 @@ textarea { margin: .5rem 0; line-height: 1.6; resize: vertical; }
 dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; margin: .35rem 0 1rem; }
 dt { color: var(--soft); }
 dd { margin: 0; overflow-wrap: anywhere; display: flex; justify-content: space-between; gap: 1rem; }
-dd .plain { min-height: 0; color: var(--soft); font-size: .95rem; }
+dd .plain { min-height: 0; flex: none; color: var(--soft); font-size: .95rem; }
 #facts h3 { margin-top: .75rem; }
 form { border-top: 1px solid var(--line); padding-top: 1rem; margin-bottom: 1.75rem; display: grid; gap: .6rem; }
 label { font-weight: 650; }

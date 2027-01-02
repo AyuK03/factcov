@@ -37,31 +37,37 @@ BODY = 30_000  # bytes of a request
 KEPT = 500  # log entries in memory; a page that missed more gets everything anew
 CONNECTIONS = 8  # to the database, at one time
 
-FACTS = [
-    ("title", "Customers could not log in"),
-    ("status", "resolved"),
-    ("severity", "major"),
-    ("started", "2026-01-05 09:15"),
-    ("resolved", "2026-01-05 12:00"),
-    ("services", "Login"),
-    ("caused by", "PR 412"),
-    ("fixed by", "PR 415"),
-]
-REPORTS = [
-    (
-        "incident-report",
-        "Incident report",
-        (
-            "INC-42 started at 09:15 UTC on 5 January 2026 and affected Login. It was a major "
-            "incident. PR 412 caused INC-42. PR 415 fixed INC-42."
-        ),
+FACTS = {
+    "INC-42": {
+        "title": "Customers could not log in",
+        "status": "resolved",
+        "severity": "major",
+        "started": "2026-01-05 09:15",
+        "resolved": "2026-01-05 12:00",
+        "services": "Login",
+        "caused by": "PR 412",
+        "fixed by": "PR 415",
+    },
+    "INC-43": {
+        "title": "Search was slow",
+        "status": "monitoring",
+        "severity": "minor",
+        "started": "2026-01-06 14:30",
+        "services": "Search",
+    },
+}
+REPORTS = {
+    "Incident report": (
+        "INC-42 started at 09:15 UTC on 5 January 2026 and affected Login. It was a major "
+        "incident. PR 412 caused INC-42. PR 415 fixed INC-42.\n\n"
+        "INC-43 started at 14:30 UTC on 6 January 2026 and affected Search. It was a minor "
+        "incident."
     ),
-    (
-        "customer-note",
-        "Note to customers",
-        "INC-42 affected Login. INC-42 was caused by PR 412. INC-42 is resolved.",
+    "Customer note": (
+        "INC-42 affected Login. INC-42 was caused by PR 412. INC-42 is resolved.\n\n"
+        "INC-43 affected Search. INC-43 is still being monitored."
     ),
-]
+}
 
 
 def prepare() -> None:
@@ -70,10 +76,11 @@ def prepare() -> None:
         store.create(db)
         if store.snapshot(db, TEAM)["seq"]:
             return
-        for field, value in FACTS:
-            store.add_fact(db, TEAM, f"example-{field}", "INC-42", field, value)
-        for report, title, text in REPORTS:
-            store.save_report(db, TEAM, report, text, 0, title)
+        for incident, facts in FACTS.items():
+            for field, value in facts.items():
+                store.add_fact(db, TEAM, f"example {incident} {field}", incident, field, value)
+        for title, text in REPORTS.items():
+            store.save_report(db, TEAM, title.lower().replace(" ", "-"), text, 0, title)
 
 
 class Feed:

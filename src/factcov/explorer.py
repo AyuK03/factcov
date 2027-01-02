@@ -16,7 +16,7 @@ import relate
 from factcov.cypher import read_store, write_graph
 from factcov.graph import Edge, Node, Subgraph
 from factcov.vault import TEXT_INDEX
-from factcov.verifier import FAILING, Verdict, Verifier
+from factcov.verifier import FAILING, Report, Verdict, Verifier
 
 # The colour of a sentence, and of the words in it that stand apart.
 _COLOURS = {
@@ -51,10 +51,15 @@ def checker(graph: Mapping[str, Any], cut: Iterable[Iterable[str]] = ()) -> Veri
 
 
 def coloured(records: Verifier, text: str) -> dict[str, Any]:
-    """Check a text and return it in order, ready to colour: each part is the text between two
-    sentences, or a sentence with its verdict and its phrases, [words, colour]. A phrase without a
-    colour stands beside the words that a record contradicts, and is not counted as proved."""
+    """Check a text and return its coverage and its parts."""
     report = records.verify(text)
+    return {"coverage": round(report.coverage, 4), "parts": parts_of(report, text)}
+
+
+def parts_of(report: Report, text: str) -> list[Any]:
+    """A checked text in order, ready to colour: each part is the text between two sentences, or a
+    sentence with its verdict and its phrases, [words, colour]. A phrase without a colour stands
+    beside the words that a record contradicts, and is not counted as proved."""
     parts: list[Any] = []
     at = 0
     for f in report.findings:
@@ -84,7 +89,7 @@ def coloured(records: Verifier, text: str) -> dict[str, Any]:
             },
         ]
         at = end
-    return {"coverage": round(report.coverage, 4), "parts": [p for p in [*parts, text[at:]] if p]}
+    return [p for p in [*parts, text[at:]] if p]
 
 
 def _subgraph(graph: Mapping[str, Any], cut: Iterable[Any] = ()) -> Subgraph:

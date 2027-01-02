@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS facts (
     name     text NOT NULL,           -- "INC-42"
     field    text NOT NULL,
     value    text NOT NULL,
+    refs     text[] NOT NULL,         -- ids of the services or the change in the value
     PRIMARY KEY (team, incident, field)
 );
 
@@ -35,6 +36,7 @@ CREATE TABLE IF NOT EXISTS reports (
     text             text NOT NULL,
     revision         bigint NOT NULL,
     result           jsonb,
+    pieces           jsonb NOT NULL DEFAULT '{}',  -- result of each paragraph, see recheck.py
     checked_revision bigint NOT NULL DEFAULT 0,
     checked_facts    bigint NOT NULL DEFAULT 0,
     attempts         int NOT NULL DEFAULT 0,

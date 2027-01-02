@@ -10,6 +10,7 @@ docs is typed by hand: every one comes from a script in this folder.
 | `verifier_cases.yaml`, `verifier_eval.py` | Correct and wrong answers for the verifier, and the script that scores them |
 | `checkers.py` | Changes one record under a true sentence and asks AI fact checkers again (`factcov test-checker`). Its `shop` step records the answers that the live page shows |
 | `exam.py` | Fresh AI-written reports, labelled by an AI assistant before the checker reads them: true sentences proved, false ones proved |
+| `live_speed.py` | How long one changed fact takes in FactCov Live, with everything checked again and with only what can change. About two minutes; give numbers of incidents to run less |
 | `results/` | Measured results; the README tables are generated from them |
 
 ## How the questions were written
