@@ -5,7 +5,7 @@ changes are saved, without gaps, and a reader that has seen number 7 never misse
 """
 
 import os
-from collections.abc import Iterable, Mapping
+import re
 from importlib.resources import files
 from typing import Any
 
@@ -28,7 +28,9 @@ FIELDS = (
     "fixed by",
 )
 LEASE = 30  # seconds a worker has before another one may take the report
-TEXT, VALUE, REPORTS = 5000, 300, 100  # most characters of a report and a value; most reports
+BATCH = 25  # reports that a worker takes at once
+TEXT, VALUE = 5000, 300  # most characters of a report and of a value
+REPORTS, INCIDENTS = 100, 3000  # most of each in a team
 
 Row = dict[str, Any]
 
@@ -45,16 +47,6 @@ def create(db: psycopg.Connection[Row]) -> None:
     with db.transaction():
         db.execute("SELECT pg_advisory_xact_lock(4242)")  # two servers may start together
         db.execute(files(__package__).joinpath("schema.sql").read_text("utf-8"))
-
-
-def records(facts: Iterable[Mapping[str, str]]) -> dict[str, list[dict[str, Any]]]:
-    """The facts as a graph, as explorer.checker() takes it."""
-    incidents: dict[str, list[str]] = {}
-    for f in facts:
-        incidents.setdefault(f["name"], [f["name"]]).append(f"{f['field']}: {f['value']}")
-    if not incidents:
-        return {"nodes": [], "edges": []}
-    return notes.read("\n".join(line for block in incidents.values() for line in block))
 
 
 def _lock(db: psycopg.Connection[Row], team: str) -> None:
@@ -93,12 +85,44 @@ def _clean(what: str, text: Any, longest: int) -> str:
     return text
 
 
+def _refs(
+    db: psycopg.Connection[Row], team: str, key: str, name: str, known: dict[str, str], field: str
+) -> list[str]:
+    """Refuse an incident that cannot be read, and return what its new fact refers to."""
+
+    def read(facts: dict[str, str]) -> dict[str, Any]:
+        return notes.read("\n".join([name, *(f"{f}: {v}" for f, v in facts.items())]))
+
+    try:
+        read({f: known[f] for f in FIELDS if f in known})
+        edges = read({field: known[field]})["edges"] if field in known else []
+    except ValueError as error:
+        raise ValueError(str(error).rpartition("”: ")[2]) from None
+    refs = sorted({e["dst"] for e in edges})
+    # One id, one kind of thing. Else its kind would depend on which fact is read first.
+    both = db.execute(
+        "SELECT incident FROM facts WHERE team = %s AND incident = ANY(%s) "
+        "UNION SELECT %s WHERE %s = ANY(%s) "
+        "  OR EXISTS (SELECT 1 FROM facts WHERE team = %s AND %s = ANY(refs)) ORDER BY incident LIMIT 1",
+        [team, refs, key, key, refs, team, key],
+    ).fetchone()
+    if both:
+        raise ValueError(f"{both['incident']} cannot be an incident and a service or change.")
+    count = db.execute(
+        "SELECT count(DISTINCT incident) AS n FROM facts WHERE team = %s AND incident <> %s",
+        [team, key],
+    )
+    if count.fetchone()["n"] >= INCIDENTS:
+        raise ValueError(f"There are already {INCIDENTS} incidents.")
+    return refs
+
+
 def add_fact(
     db: psycopg.Connection[Row], team: str, event_id: Any, incident: Any, field: Any, value: Any
 ) -> tuple[int, bool]:
     """Save a fact; an empty value removes it. Returns its log number, and whether it is new: the
-    same event sent again changes nothing. Facts that cannot all be read together are refused here,
-    because one of them would stop the check of every report."""
+    same event sent again changes nothing. A fact that cannot be read is refused here, because it
+    would stop the check of every report."""
     event_id = _clean("event id", event_id, 100)
     incident, value = _clean("incident", incident, 60), _clean("value", value, VALUE)
     if not event_id:
@@ -118,25 +142,22 @@ def add_fact(
             if [old["body"][k] for k in ("incident", "field", "value")] != [key, field, value]:
                 raise Conflict("This event id was used for another fact.")
             return old["seq"], False
-        now = {(f["incident"], f["field"]): f for f in _facts(db, team)}
-        was = now.get((key, field), {}).get("value", "")
-        name = next((f["name"] for f in now.values() if f["incident"] == key), name)
-        now.pop((key, field), None)
-        if value:
-            now[key, field] = {"incident": key, "name": name, "field": field, "value": value}
-        try:
-            records(now.values())
-        except ValueError as error:
-            raise ValueError(str(error).rpartition("”: ")[2]) from None
+        rows = db.execute(
+            "SELECT name, field, value FROM facts WHERE team = %s AND incident = %s", [team, key]
+        ).fetchall()
+        now = {f["field"]: f["value"] for f in rows}
+        was, name = now.pop(field, ""), rows[0]["name"] if rows else name
+        refs = _refs(db, team, key, name, {**now, field: value} if value else now, field)
         body = {"incident": key, "name": name, "field": field, "value": value, "was": was}
         seq = _log(db, team, "fact", body, event_id)
         if value == was:
             return seq, True  # nothing to check again
         if value:
             db.execute(
-                "INSERT INTO facts VALUES (%s, %s, %s, %s, %s) "
-                "ON CONFLICT (team, incident, field) DO UPDATE SET value = EXCLUDED.value",
-                [team, key, name, field, value],
+                "INSERT INTO facts (team, incident, name, field, value, refs) "
+                "VALUES (%s, %s, %s, %s, %s, %s) ON CONFLICT (team, incident, field) "
+                "DO UPDATE SET value = EXCLUDED.value, refs = EXCLUDED.refs",
+                [team, key, name, field, value, refs],
             )
         else:
             db.execute(
@@ -153,12 +174,11 @@ def save_report(
     """Save a new text of a report. `based_on` is the revision that was edited, 0 for a new report:
     an edit of an older one is refused, so nobody's words are overwritten unseen."""
     report = _clean("report's name", report, 60)
-    if not isinstance(text, str) or not text.strip() or len(text) > TEXT or "\0" in text:
+    if not isinstance(text, str) or not text.strip() or len(text) > TEXT:
         raise ValueError(f"A report must be text of 1 to {TEXT} characters.")
-    try:
-        text.encode()
-    except UnicodeEncodeError:
-        raise ValueError("The report holds a broken character.") from None
+    text = text.replace("\r\n", "\n")
+    if re.search("[\0\ud800-\uf8ff]", text):  # broken and private characters, see inputs.py
+        raise ValueError("The report holds a character that is not text.")
     with db.transaction():
         _lock(db, team)
         old = db.execute(
@@ -181,59 +201,81 @@ def save_report(
         return revision
 
 
-def take(db: psycopg.Connection[Row]) -> Row | None:
-    """Take a report that is due, or None. No two workers get the same one (SKIP LOCKED), and one
+def take(db: psycopg.Connection[Row], most: int = BATCH) -> list[Row]:
+    """Take reports of one team that are due. No two workers get the same one (SKIP LOCKED), and one
     that a crashed worker held is due again after LEASE seconds."""
+    due = "r.due_at <= now() AND (r.checked_revision < r.revision OR r.checked_facts < t.facts)"
     return db.execute(
         "UPDATE reports SET attempts = attempts + 1, due_at = now() + make_interval(secs => %s) "
-        "WHERE (team, id) = (SELECT r.team, r.id FROM reports r JOIN teams t USING (team) "
-        "  WHERE r.due_at <= now() "
-        "    AND (r.checked_revision < r.revision OR r.checked_facts < t.facts) "
-        "  ORDER BY r.due_at, r.team, r.id LIMIT 1 FOR UPDATE OF r SKIP LOCKED) "
+        "WHERE (team, id) IN (SELECT r.team, r.id FROM reports r JOIN teams t USING (team) "
+        f"  WHERE {due} AND r.team = (SELECT r.team FROM reports r JOIN teams t USING (team) "
+        f"    WHERE {due} ORDER BY r.due_at, r.team LIMIT 1) "
+        "  ORDER BY r.due_at, r.id LIMIT %s FOR UPDATE OF r SKIP LOCKED) "
         "RETURNING team, id, attempts",
-        [LEASE],
-    ).fetchone()
+        [LEASE, most],
+    ).fetchall()
 
 
-def read_job(db: psycopg.Connection[Row], team: str, report: str) -> Row:
-    """The report and the facts as they were at one moment."""
+def read_job(
+    db: psycopg.Connection[Row], team: str, reports: list[str], known: int = -1
+) -> tuple[int, list[Row] | None, list[Row]]:
+    """The number of the facts, the facts, and the reports, as they were at one moment. The facts are
+    None if they are still those of number `known`."""
     with db.transaction():
         db.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ")
-        job = db.execute(
-            "SELECT r.text, r.revision, t.facts AS version FROM reports r JOIN teams t "
-            "USING (team) WHERE team = %s AND id = %s",
-            [team, report],
-        ).fetchone()
-        return {**job, "facts": _facts(db, team)}
+        row = db.execute("SELECT facts FROM teams WHERE team = %s", [team]).fetchone()
+        texts = db.execute(
+            "SELECT id, text, revision, pieces FROM reports WHERE team = %s AND id = ANY(%s) ORDER BY id",
+            [team, reports],
+        ).fetchall()
+        return row["facts"], None if row["facts"] == known else _facts(db, team), texts
 
 
 def finish(
-    db: psycopg.Connection[Row], team: str, report: str, revision: int, version: int, result: Row
-) -> bool:
-    """Save a result, unless a newer one is there: a slow worker must not bring back an old one.
-    The result goes into the log only if it differs from the last one."""
+    db: psycopg.Connection[Row],
+    team: str,
+    version: int,
+    results: list[tuple[str, int, Row, Row]],
+    counts: Row,
+) -> list[str]:
+    """Save the results (report, revision, result, pieces) of a batch, and return the reports saved. Where
+    a newer result is there, the old one is dropped: a slow worker must not bring it back. One log
+    entry tells of the batch, and holds only the results that differ from the last ones."""
     with db.transaction():
         _lock(db, team)
-        old = db.execute(
-            "SELECT result, checked_revision AS r, checked_facts AS f FROM reports "
-            "WHERE team = %s AND id = %s",
-            [team, report],
-        ).fetchone()
-        if old["r"] > revision or old["f"] > version or (old["r"], old["f"]) == (revision, version):
-            return False
-        db.execute(
-            "UPDATE reports SET result = %s, checked_revision = %s, checked_facts = %s, "
-            "attempts = 0, due_at = now() WHERE team = %s AND id = %s",
-            [Jsonb(result), revision, version, team, report],
+        rows = db.execute(
+            "SELECT id, result, pieces, checked_revision AS r, checked_facts AS f FROM reports "
+            "WHERE team = %s AND id = ANY(%s)",
+            [team, [r[0] for r in results]],
+        ).fetchall()
+        old = {row["id"]: row for row in rows}
+        told, same, new = [], [], []
+        for report, revision, result, pieces in results:
+            was = old[report]
+            if (
+                was["r"] > revision
+                or was["f"] > version
+                or (was["r"], was["f"]) == (revision, version)
+            ):
+                continue
+            entry = {"id": report, "revision": revision}
+            if was["result"] != result:
+                entry["result"] = result
+            if was["result"] == result and was["pieces"] == pieces:
+                same.append([revision, version, team, report])
+            else:
+                new.append([Jsonb(result), Jsonb(pieces), revision, version, team, report])
+            told.append(entry)
+        done = (
+            "checked_revision = %s, checked_facts = %s, attempts = 0, due_at = now() "
+            "WHERE team = %s AND id = %s"
         )
-        body = {"id": report, "revision": revision, "version": version}
-        _log(
-            db,
-            team,
-            "result",
-            body if old["result"] == result else {**body, "result": result},
-        )
-        return True
+        with db.cursor() as many:
+            many.executemany(f"UPDATE reports SET {done}", same)
+            many.executemany(f"UPDATE reports SET result = %s, pieces = %s, {done}", new)
+        if told:
+            _log(db, team, "result", {"version": version, "reports": told, **counts})
+        return [entry["id"] for entry in told]
 
 
 def put_back(db: psycopg.Connection[Row], team: str, report: str, attempts: int) -> None:

@@ -37,10 +37,21 @@ def fact(db, field, value, incident="INC-42", event=None):
 
 
 def work(db):
+    """Check all that is due. Returns how many reports that took."""
     worker, done = Worker(), 0
-    while worker.step(db):
-        done += 1
+    while taken := worker.step(db):
+        done += taken
     return done
+
+
+def value(db, field, incident="inc-42"):
+    facts = store.snapshot(db, T)["facts"]
+    return next(f["value"] for f in facts if (f["incident"], f["field"]) == (incident, field))
+
+
+def results(db):
+    rows = db.execute("SELECT body FROM log WHERE team = %s AND kind = 'result' ORDER BY seq", [T])
+    return [r["body"] for r in rows]
 
 
 def verdicts(db, report="customer-note"):
@@ -50,10 +61,10 @@ def verdicts(db, report="customer-note"):
 
 def test_a_changed_fact_checks_every_report_again(db):
     assert work(db) == 2
-    assert verdicts(db) == ["SUPPORTED"] * 3
+    assert verdicts(db) == ["SUPPORTED"] * 5
     fact(db, "caused by", "PR 409")
     assert work(db) == 2
-    assert verdicts(db) == ["SUPPORTED", "UNSUPPORTED", "SUPPORTED"]
+    assert verdicts(db) == ["SUPPORTED", "UNSUPPORTED", *["SUPPORTED"] * 3]
     assert work(db) == 0
 
 
@@ -68,7 +79,7 @@ def test_an_event_sent_twice_counts_once(db):
     first = fact(db, "severity", "minor", event="e1")
     fact(db, "severity", "major")
     assert fact(db, "severity", "minor", event="e1") == (first[0], False)
-    assert {f["field"]: f["value"] for f in store.snapshot(db, T)["facts"]}["severity"] == "major"
+    assert value(db, "severity") == "major"
     with pytest.raises(store.Conflict):
         fact(db, "severity", "critical", event="e1")
 
@@ -94,34 +105,84 @@ def test_a_fact_that_would_break_the_check_is_refused(db, field, value, says):
 
 def test_a_line_break_cannot_add_a_second_fact(db):
     fact(db, "title", "Slow\nseverity: none")
-    known = {f["field"]: f["value"] for f in store.snapshot(db, T)["facts"]}
-    assert known["title"] == "Slow severity: none"
-    assert known["severity"] == "major"
+    assert value(db, "title") == "Slow severity: none"
+    assert value(db, "severity") == "major"
 
 
 def test_all_facts_can_be_removed(db):
-    for field in store.FIELDS:
-        fact(db, field, "")
+    for incident in web.FACTS:
+        for field in store.FIELDS:
+            fact(db, field, "", incident)
     assert store.snapshot(db, T)["facts"] == []
     work(db)
     assert "SUPPORTED" not in verdicts(db)
 
 
 def test_a_slow_worker_cannot_bring_back_an_old_result(db):
-    old = store.read_job(db, T, "customer-note")
+    version, _, _ = store.read_job(db, T, ["customer-note"])
     fact(db, "caused by", "PR 409")
     work(db)
     now = verdicts(db)
-    saved = store.finish(db, T, "customer-note", old["revision"], old["version"], {"parts": []})
-    assert not saved
+    assert store.finish(db, T, version, [("customer-note", 1, {"parts": []}, {})], {}) == []
     assert verdicts(db) == now
 
 
 def test_a_report_held_by_a_crashed_worker_is_taken_again(db, monkeypatch):
     monkeypatch.setattr(store, "LEASE", 0)
-    first = store.take(db)  # and never finished
-    assert first["id"] in {store.take(db)["id"], store.take(db)["id"]}
+    held = {r["id"] for r in store.take(db)}  # and never finished
+    assert held == {r["id"] for r in store.take(db)} == {"customer-note", "incident-report"}
     assert work(db) == 2
+
+
+def test_two_workers_never_hold_the_same_report(db):
+    first, second = store.take(db, 1), store.take(db, 5)
+    assert len(first) == len(second) == 1
+    assert first[0]["id"] != second[0]["id"]
+    assert store.take(db) == []
+
+
+def test_only_the_paragraphs_that_a_fact_can_change_are_checked_again(db):
+    counts = []
+    for field, new, incident in (
+        (None, None, None),
+        ("caused by", "PR 409", "INC-42"),
+        ("severity", "major", "INC-43"),
+        ("services", "Payments", "INC-99"),
+        ("caused by", "PR 412", "INC-42"),
+    ):
+        if field:
+            fact(db, field, new, incident)
+        Worker().step(db)  # a new one each time: what it needs is in the database
+        last = results(db)[-1]
+        counts.append((last["again"], last["reused"]))
+    # Two paragraphs in each of two reports. An unrelated incident costs nothing.
+    assert counts == [(4, 0), (2, 2), (2, 2), (0, 4), (2, 2)]
+    assert "result" not in results(db)[3]["reports"][0]
+
+
+def test_a_worker_does_not_trust_its_memory_after_a_new_connection(db, monkeypatch):
+    worker = Worker()
+    worker.step(db)
+    db.execute("UPDATE facts SET value = 'PR 9' WHERE field = 'caused by'")  # as if restored
+    db.execute("UPDATE reports SET checked_facts = 0")
+    step = Worker.step
+
+    def once(self, connection):
+        self.stopping = True
+        return step(self, connection)
+
+    monkeypatch.setattr(Worker, "step", once)
+    worker.run()
+    assert verdicts(db)[1] == "UNSUPPORTED"
+
+
+@pytest.mark.parametrize(
+    ("name", "field", "value"),
+    [("INC-1", "caused by", "INC-42"), ("PR 412", "title", "x"), ("INC-7", "fixed by", "INC-7")],
+)
+def test_one_name_cannot_be_an_incident_and_a_change(db, name, field, value):
+    with pytest.raises(ValueError, match="cannot be an incident and"):
+        fact(db, field, value, name)
 
 
 def test_many_writers_and_workers_at_once(db):

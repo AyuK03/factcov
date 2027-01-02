@@ -12,6 +12,7 @@ let version = 0; // number of the newest entry that changed a fact
 let facts = new Map(); // "inc-42/status" -> fact
 let reports = new Map();
 let wait = 500;
+let work = null; // paragraphs that the newest change made the server look at: { again, reused }
 const editing = new Map(); // report id -> { text, based_on, problem }
 
 const sentences = (result) => (result?.parts ?? []).filter((p) => typeof p !== "string");
@@ -46,23 +47,29 @@ function take(entry) {
   if (entry.kind === "fact") {
     if (body.value === body.was) return;
     version = entry.seq;
+    work = null;
     for (const r of reports.values()) r.changed = new Set();
     if (body.value) facts.set(`${body.incident}/${body.field}`, body);
     else facts.delete(`${body.incident}/${body.field}`);
     tell(`${body.name}, ${body.field}: ${body.was || "nothing"} → ${body.value || "removed"}`);
   } else if (entry.kind === "report") {
     reports.set(body.id, { changed: new Set(), checked_revision: 0, checked_facts: 0, ...reports.get(body.id), ...body });
+    work = null;
     tell(`${body.title}: new text`);
   } else {
-    const report = reports.get(body.id);
-    if (body.result) {
-      const now = sentences(body.result), before = sentences(report.result).map(look);
-      report.changed = new Set(report.checked_revision ? now.filter((s, i) => look(s) !== before[i]) : []);
-      report.result = body.result;
-      if (report.changed.size) tell(`${report.title}: ${plural(report.changed.size, "sentence")} changed`);
+    for (const { id, revision, result } of body.reports) {
+      const report = reports.get(id);
+      if (result) {
+        const now = sentences(result), before = sentences(report.result).map(look);
+        report.changed = new Set(report.checked_revision ? now.filter((s, i) => look(s) !== before[i]) : []);
+        report.result = result;
+        if (report.changed.size) tell(`${report.title}: ${plural(report.changed.size, "sentence")} changed`);
+      }
+      report.checked_revision = revision;
+      report.checked_facts = body.version;
     }
-    report.checked_revision = body.revision;
-    report.checked_facts = body.version;
+    // Several workers may share the reports of one change.
+    if (body.version === version) work = { again: (work?.again ?? 0) + body.again, reused: (work?.reused ?? 0) + body.reused };
   }
 }
 
@@ -74,6 +81,7 @@ function tell(text) {
 function draw() {
   const cause = facts.get("inc-42/caused by")?.value;
   $("try").textContent = cause === "PR 409" ? "Change the cause back to PR 412" : "Correct the cause to PR 409";
+  $("work").textContent = work ? `Last change: ${work.again} of ${plural(work.again + work.reused, "paragraph")} checked again.` : "";
   drawFacts();
   for (const r of reports.values()) if (!editing.has(r.id)) drawReport(r);
 }
