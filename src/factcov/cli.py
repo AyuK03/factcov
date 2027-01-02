@@ -203,6 +203,21 @@ def _doctor(args: argparse.Namespace) -> int:
     return 2 if any(c.status == doctor.FAIL for c in checks) else 0
 
 
+def _live(args: argparse.Namespace) -> int:
+    try:
+        import psycopg
+
+        from factcov.live import web
+    except ImportError as error:
+        raise ValueError(f"{error.name} is missing. Run: uv sync --extra live") from None
+    try:
+        return web.main(args.port, args.workers)
+    except psycopg.OperationalError as error:
+        raise ValueError(
+            f"PostgreSQL does not answer. Start it with: docker compose up -d --wait\n{error}"
+        ) from None
+
+
 def _positive(text: str) -> int:
     value = int(text)
     if value <= 0:
@@ -283,6 +298,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--hops", type=_positive, default=1, help="with --around; default: 1")
     p.add_argument("--out", type=Path, help="write a Markdown file instead of printing")
     p.set_defaults(run=_graph)
+
+    p = commands.add_parser("live", help="check open reports again whenever a fact changes")
+    p.add_argument("--port", type=_positive, default=8600, help="default: 8600")
+    p.add_argument("--workers", type=_positive, default=2, help="default: 2")
+    p.set_defaults(run=_live)
 
     return parser
 

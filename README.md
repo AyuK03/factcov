@@ -87,6 +87,18 @@ factcov check report.md --store repo.rl
 - `--json` prints the result for another program. `-` reads the report from standard input.
 - **In an AI app:** `factcov-mcp` offers the same check as one MCP tool, `check_report`. Copy [mcp_config.example.json](mcp_config.example.json) into the app's settings, and set `FACTCOV_STORE` to use your own records.
 
+## FactCov Live: reports that stay checked
+
+Facts change while an incident is being worked on: the cause is corrected, the end time moves. FactCov Live keeps the facts and the reports of a team together. When a fact changes, every report is checked again, and every open page shows the sentences that changed.
+
+```bash
+uv sync --extra live
+docker compose up -d --wait      # PostgreSQL, only reachable from this computer
+uv run factcov live              # http://127.0.0.1:8600
+```
+
+Several workers share the checks, a crashed one loses nothing, and a page that was offline gets exactly what it missed. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#factcov-live) explains how. It has one team and no sign-in yet, so it runs on your own computer only.
+
 ## Test an AI fact checker
 
 An AI that approves a report may not have compared it with the records. `test-checker` finds out: it changes **one record**, so that a sentence the checker just approved is no longer true, and asks again. Software teams test their tests in the same way, by breaking the code on purpose (mutation testing).
@@ -210,7 +222,7 @@ The project began as RelatePack, a way to help small models answer questions fro
 
 ```bash
 git clone https://github.com/AyuK03/factcov.git && cd factcov
-uv sync && uv run pytest
+uv sync && uv run pytest    # FactCov Live is tested too if FACTCOV_TEST_DB names a PostgreSQL database
 ```
 
 | Folder | What it holds |

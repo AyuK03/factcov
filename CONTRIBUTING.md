@@ -29,6 +29,7 @@ uv run factcov check                                                     # the s
 uv run factcov check report.md --store data/eng_vault.rl                 # your own report
 uv run python eval/verifier_eval.py                                       # verifier results table
 uv run python scripts/build_site.py                                       # live page, in build/site
+docker compose up -d --wait && uv run factcov live                        # FactCov Live (uv sync --extra live)
 uv run python -m factcov.d2 build                                      # build the D2 store
 relate query -d data/eng_vault.rl --read-only                             # inspect the D1 store
 ```
